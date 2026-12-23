@@ -17,18 +17,7 @@ summaries:
     sequence of boons makes her reasoning as important to the rescue as her devotion.
 region: "Madra and Shalva in epic geography"
 datings:
-  - method: traditional-puranic
-    range: { earliest: "120531102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
-    grade: D
-    label: "Vaivasvata genealogical setting before the Pandavas"
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277-283" }
-      - { id: src.taylor-2021-visnu-purana, locator: "4.1 and 4.4" }
-      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
-    note: >-
-      The Mahabharata presents the story as earlier than the Pandavas. In the Puranic solar line,
-      Dyumatsena belongs to the lineage of Ikshvaku, son of Vaivasvata Manu. The bounds give the
-      full elapsed age of that Manu before the Kali epoch.
+  - { profile: mbh-war, phase: earlier-ages }
 claims:
   - text: >-
       The Savitri episode of the Mahabharata is narrated by Markandeya, who tells how Savitri
@@ -36,7 +25,34 @@ claims:
     grade: A
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.4; 3.281.16-62" }
+  - text: >-
+      Yama will not give back Satyavan's life with the first four boons. The fourth is a hundred sons for Savitri by
+      Satyavan. She points out that he has granted her sons and is taking away their father, asks for her husband's
+      life so that his own word may be true, and he lets Satyavan go.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.281.25-57" }
+  - text: >-
+      Markandeya tells the story when Yudhishthira asks whether any woman was ever as devoted as Draupadi, and ends
+      by saying that she too will carry the Pandavas through, as Savitri saved both her families.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.283.14-16" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277-283" }
+sequence: { corpus: mahabharata, book: 3, order: 277 }
 relations:
   - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.satyavan }
+  - { kind: related-to, target: person.yama }
+  - { kind: related-to, target: person.dyumatsena }
+  - { kind: related-to, target: person.ashvapati-of-madra }
+  - { kind: related-to, target: person.narada, note: "Foretells that Satyavan will die within a year (3.278.22)" }
+  - { kind: related-to, target: person.markandeya, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told in the forest" }
+  - { kind: related-to, target: person.draupadi, note: "The comparison that prompts the story" }
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

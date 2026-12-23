@@ -44,6 +44,7 @@ relations:
   - { kind: related-to, target: text.bhagavad-gita }
   - { kind: related-to, target: event.kurukshetra-war }
   - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.sanjaya, note: "Hears the dialogue by Vyasa's grace and reports it (6.40.74-75)" }
 image:
   commons: "File:Krishna Arjuna Gita.jpg"
   alt: "Gouache painting of Arjuna kneeling before Krishna beside his chariot"

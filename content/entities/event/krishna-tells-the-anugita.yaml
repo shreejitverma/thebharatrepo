@@ -1,0 +1,55 @@
+id: event.krishna-tells-the-anugita
+type: event
+kind: dharma
+names:
+  en: "Krishna teaches Arjuna again after the war"
+  iast: "Anugītopadeśa"
+  native: "अनुगीतोपदेश"
+summary: >-
+  In the Ashvamedhika Parvan of the Mahabharata, Krishna and Arjuna rest in the hall at Indraprastha after the
+  war. Arjuna asks to hear again what he was taught on the battlefield, because he has forgotten it. Krishna
+  reproaches him and teaches him through older dialogues, the Anugita, before leaving for Dvaraka.
+summaries:
+  kids: >-
+    When the war is over, Arjuna tells Krishna that he cannot remember the lessons he learned on the
+    battlefield. Krishna is disappointed, but he teaches his friend once more.
+  teen: >-
+    Even Arjuna forgets the Gita. Krishna tells him that a teaching given at such a moment cannot simply be
+    repeated, and answers in a different way, with old stories. Then he goes home to the family he has not
+    seen for a long time.
+region: "Indraprastha in epic geography"
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      The two friends wander through woods and hills and settle at Indraprastha, where they talk of the war.
+      There Arjuna asks to hear the teaching again, since Krishna will soon go home to Dvaraka.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.15.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.16.1-7" }
+  - text: >-
+      Krishna says that it is not possible for him to tell it again in full, for he spoke then in a state of
+      yoga of the supreme Brahman, and calls Arjuna's failure to take it in most unwelcome to him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.16.8-13" }
+  - text: >-
+      When he has finished, Krishna says that he longs to see his father. They go to Hastinapura, where
+      Yudhishthira gives him leave, and he sets out for home with Subhadra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.50.48-51" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.51.40-56" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.16.1" }
+sequence: { corpus: mahabharata, book: 14, order: 16 }
+relations:
+  - { kind: related-to, target: text.anugita, note: "The teaching he gives" }
+  - { kind: related-to, target: person.krishna, note: "The teacher" }
+  - { kind: related-to, target: person.arjuna, note: "The hearer" }
+  - { kind: related-to, target: event.krishna-teaches-arjuna, note: "The first teaching, which Arjuna has forgotten" }
+tags: [itihasa, mahabharata, krishna]
+review: { status: draft, author: claude-opus-5-6 }

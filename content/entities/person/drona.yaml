@@ -109,8 +109,21 @@ bonds:
   - bond: slain-by
     target: person.dhrishtadyumna
     telling: mbh-ce
+    event: event.kurukshetra-war-day-15
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.165.46-53" }
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.26-28" }
+    note: Made leader of one of the armies of Duryodhana's host.
+  - bond: boon-from
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.129.13" }
+    note: Given divine sight to look on the form Krishna shows in the Kuru assembly.
 tags:
   - mahabharata
   - teacher

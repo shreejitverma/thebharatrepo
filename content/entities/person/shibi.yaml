@@ -1,0 +1,77 @@
+id: person.shibi
+type: person
+kind: person
+names:
+  en: "Shibi"
+  iast: "Śibi Auśīnara"
+  native: "शिबि"
+  alternates:
+    - "Shibi Aushinara"
+    - "Sibi"
+    - "Aushinara"
+  qualifier: "son of Ushinara and Madhavi, famed for giving and truth"
+summary: >-
+  Shibi, son of Ushinara, is one of the four grandsons who raise Yayati back to heaven, and the epic's measure of
+  generosity and truth. He goes ahead of the others to heaven because he gave away everything he had. The summary of
+  contents calls the king tested by the hawk and the dove Shibi, while the story itself calls him Ushinara.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      When Ashtaka asks why Shibi's chariot has passed them all, Yayati answers that the son of Ushinara gave
+      everything he owned for the way of the gods, and lists his giving, austerity, truth, patience and gentleness.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.88.16-19" }
+  - text: >-
+      Offering Yayati his merit, he swears by never having spoken a falsehood, among children or women, in battle,
+      in games or in danger.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.120.8-11" }
+  - text: >-
+      The Adi Parvan's summary says that Indra, Agni and Dharma tested King Shibi in the story of the hawk and the
+      dove, and Bhishma, recalling Lomasha's words, says that Shibi gave his life for a dove. In the Aranyaka
+      Parvan's telling only Indra and Agni come, and the king is Ushinara, ruler of the Shibis.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.115" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.66.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.130.17-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.131.20-28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.115" }
+bonds:
+  - bond: child-of
+    target: person.ushinara
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.yayati
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.88.18" }
+  - bond: child-of
+    target: person.ushinara
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.116.17-20" }
+  - bond: child-of
+    target: person.madhavi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.116.17-20" }
+tags:
+  - mahabharata
+  - sub-tale
+  - shibi
+review:
+  status: draft
+  author: claude-opus-5-6

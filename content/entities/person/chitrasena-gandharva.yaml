@@ -1,0 +1,65 @@
+id: person.chitrasena-gandharva
+type: person
+kind: person
+names:
+  en: Chitrasena (gandharva)
+  iast: Citrasena Gandharva
+  native: चित्रसेन गन्धर्व
+  shared:
+    - Chitrasena
+  qualifier: gandharva king, friend and music teacher of Arjuna
+summary: >-
+  Chitrasena is a king of the gandharvas and a friend of Arjuna, whom he teaches music and dance in Indra's
+  heaven. Later, on Indra's order, he takes Duryodhana captive at the lake of Dvaitavana, where the Kauravas have
+  come to mock the exiled Pandavas. Arjuna fights him until he shows who he is, and he gives up his prisoners at
+  Yudhishthira's wish.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      When Arjuna has mastered the weapons, Indra tells him to learn from Chitrasena dance, song and the
+      instrumental music of the gods, which is not known among men, and gives him Chitrasena as a friend.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.45.6-8" }
+  - text: >-
+      Told that Duryodhana's men will not listen, he orders his gandharvas to punish them. When the Kauravas'
+      arrows throw them into fear he fights with a weapon of illusion, and he takes Duryodhana alive when the
+      king has lost his chariot.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.230.7-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.231.1-6" }
+  - text: >-
+      He attacks Arjuna with a mace and then unseen, until Arjuna's arrows make him show himself. He explains
+      that Indra knew what the Kauravas intended and told him to bring Duryodhana bound, and to protect
+      Arjuna, his friend and pupil.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.234.20-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.235.1-16" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.31" }
+bonds:
+  - bond: child-of
+    target: person.vishvavasu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.arjuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.164.54" }
+  - bond: friend-of
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.45.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.234.25-26" }
+tags:
+  - mahabharata
+  - gandharva
+review:
+  status: draft
+  author: claude-opus-5-6

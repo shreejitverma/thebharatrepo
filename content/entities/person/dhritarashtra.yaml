@@ -83,6 +83,12 @@ bonds:
     marriage: given by her father Subala at Bhishma's request
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.10-11" }
+  - bond: boon-from
+    target: person.vyasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.40.17" }
+    note: Sight, for one night, to see his dead sons rise from the Ganga.
 tags:
   - mahabharata
   - kuru

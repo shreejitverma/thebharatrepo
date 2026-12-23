@@ -1,0 +1,87 @@
+id: event.dhritarashtra-retires-to-the-forest
+type: event
+kind: event
+names:
+  en: Dhritarashtra, Gandhari and Kunti leave for the forest
+  iast: Dhṛtarāṣṭravanagamana
+  native: धृतराष्ट्रवनगमन
+  alternates:
+    - Dhritarashtra retires to the forest
+summary: >-
+  In the Ashramavasika Parvan of the Mahabharata, Dhritarashtra lives for fifteen years at Hastinapura, honoured by
+  Yudhishthira but wounded by Bhima's taunts. He asks leave to end his life as an ascetic, and Vyasa persuades
+  Yudhishthira to let him go. Gandhari goes with him, and so, against the pleas of her sons, does Kunti, with Vidura
+  and Sanjaya.
+summaries:
+  kids: >-
+    Old King Dhritarashtra lived with the Pandavas for fifteen years. Yudhishthira was kind to him, but Bhima said
+    hurtful things. At last the old king and Queen Gandhari decided to live quietly in the forest. Kunti went with
+    them to take care of them, even though her sons begged her to stay.
+  teen: >-
+    Winning the war does not end the quarrel inside the house. Yudhishthira serves the man whose sons he killed;
+    Bhima cannot forgive, and makes sure the old king hears it. Kunti's choice surprises her sons, who remind her
+    that she had urged them to fight. She answers that she did it so that they would not live in humiliation, not to
+    enjoy the kingdom they won.
+region: Hastinapura and Kurukshetra in epic geography
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      For fifteen years the Pandavas consult Dhritarashtra in all their affairs, and Yudhishthira tells his brothers
+      to spare him any pain. Bhima alone holds to his anger. He has the old king's orders undone in secret, and
+      boasts within his hearing of the arms that killed his sons, and Dhritarashtra loses heart.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.1.4-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.1.23-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.4.3-13" }
+  - text: >-
+      Dhritarashtra takes the blame for the ruin of the Kurus, reveals that he has long been eating only at every
+      fourth mealtime or even every eighth, and asks leave to go to the forest with Gandhari. Yudhishthira offers to
+      give up the throne to Yuyutsu and go himself. Vyasa tells him that a royal seer should die in battle or in the
+      forest, and he consents.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.5.1-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.6.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.8.1-22" }
+  - text: >-
+      They leave on the Karttika full moon, Gandhari's hand on Kunti's shoulder and Dhritarashtra's on Gandhari's.
+      Kunti asks Yudhishthira never to forget Karna and refuses to turn back. She says that she had urged her sons
+      to war so that Pandu's line should not perish. The party settles at the hermitage of the royal seer Shatayupa
+      in Kurukshetra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.21.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.22.4-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.23.1-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.25.8-18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.4.12" }
+sequence: { corpus: mahabharata, book: 15, order: 4, epicYear: 15 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: located-at, target: site.hastinapura, note: "The Kuru capital in the epic narrative." }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.gandhari }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.yuyutsu }
+  - { kind: related-to, target: person.karna }
+  - { kind: preceded, target: event.vidura-enters-yudhishthira }
+  - { kind: related-to, target: person.sanjaya, note: "Goes with the king (15.22.4)" }
+  - { kind: related-to, target: site.kurukshetra, note: "Where they settle in a hermitage (15.25.8-9)" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

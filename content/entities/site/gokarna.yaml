@@ -49,10 +49,18 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.73" }
       - { id: src.shah-1975-uttarakanda, locator: "7.9.37" }
+  - text: >-
+      In the Mahabharata Pulastya describes Gokarna as a place in the midst of the sea where gods, seers and
+      all creatures worship the lord of Uma, and Arjuna goes there on leaving Manalura.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.209.24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.83.22-25" }
 relations:
   - { kind: related-to, target: person.bhagiratha }
   - { kind: related-to, target: person.kesari }
   - { kind: related-to, target: event.ravana-boon-from-brahma }
+  - { kind: related-to, target: person.shiva, note: "Worshipped there in the Mahabharata (3.83.24-25)." }
 debate: >-
   The text uses the name for a place of penance, a mountain and a hermitage, and does not say whether they
   are one place. The archive records no identification of it on the map.
@@ -60,5 +68,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.41.12" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.32.3" }
 tags: [ramayana, tirtha]
 review: { status: draft, author: claude-opus-5-5 }

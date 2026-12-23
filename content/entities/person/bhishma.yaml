@@ -47,11 +47,14 @@ claims:
   - text: >-
       After Vichitravirya dies childless, Satyavati asks Bhishma to father sons on the two widows and to take the
       throne; he refuses, saying he would sooner see the elements give up their nature than break his word, and
-      proposes instead that a worthy brahmin be invited to raise sons in his brother's field.
+      proposes instead that a worthy brahmin be invited to raise sons in his brother's field. When Vyasa has fathered
+      Dhritarashtra, Pandu and Vidura, Bhishma brings up all three from birth as if they were his own.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.97.8-18" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.99.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.100.1-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.102.15" }
   - text: >-
       In the war he falls from his chariot so pierced by Arjuna's arrows that his body does not touch the ground,
       and, since the sun is in its southern course, he holds on to life to await its turn to the north.
@@ -91,6 +94,57 @@ bonds:
     speaker: person.ganga
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.32" }
+  - bond: pupil-of
+    target: person.parashurama
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.178.16" }
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.153.26" }
+    note: Duryodhana makes him first commander; Bhishma has said that he will not destroy Pandu's sons (5.153.21).
+  - bond: boon-from
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.129.13" }
+    note: Given divine sight to look on the form Krishna shows in the Kuru assembly.
+  - bond: slain-by
+    target: person.shikhandi
+    telling: mbh-ce
+    speaker: person.ganga
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.154.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.154.24-25" }
+    note: >-
+      Said in mourning, after his death at the turn of the sun.
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.154.29-31" }
+    note: >-
+      Said in answer to Ganga; he adds that Bhishma went to heaven by his own will.
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    speaker: person.ulupi
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.82.8-9" }
+    note: >-
+      She tells Arjuna that he struck Bhishma down against dharma, while Bhishma was engaged with Shikhandi.
+  - bond: slain-by
+    target: person.shikhandi
+    telling: mbh-ce
+    speaker: person.sanjaya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.14.5-9" }
+    note: >-
+      Said in his first report to Dhritarashtra, on the day Bhishma falls to the bed of arrows.
 tags:
   - mahabharata
   - kuru

@@ -1,0 +1,38 @@
+id: person.hiranyadhanus
+type: person
+kind: person
+names:
+  en: Hiranyadhanus
+  iast: Hiraṇyadhanus
+  native: हिरण्यधनुस्
+  qualifier: king of the Nishadas, father of Ekalavya
+summary: >-
+  Hiranyadhanus is the king of the Nishadas whose son Ekalavya comes to Drona to learn archery. The epic says
+  nothing more of him than his name, his title and his son.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The narrator names him when Ekalavya arrives, and Ekalavya names him when the Pandavas find him in the
+      forest and ask who he is and whose son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.24" }
+  - text: >-
+      The Harivamsha tells of Ekalavya's birth differently: he is a child of Shrutadeva, raised by the
+      Nishadas. It does not name the man who raised him.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.10" }
+tags:
+  - mahabharata
+  - nishada
+review:
+  status: draft
+  author: claude-opus-5-6

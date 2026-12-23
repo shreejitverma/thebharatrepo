@@ -81,6 +81,25 @@ bonds:
     speaker: person.indra
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.16-17" }
+  - bond: child-of
+    target: person.kadru
+    role: mother
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.40" }
+  - bond: cursed-by
+    target: person.kadru
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.18.6-8" }
+  - bond: friend-of
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.agni
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.215.7" }
 tags:
   - ramayana
   - naga

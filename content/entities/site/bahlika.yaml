@@ -49,6 +49,14 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.78.3" }
+  - text: >-
+      In the Mahabharata Arjuna subdues the Bahlikas with great slaughter on his northern campaign before the
+      Rajasuya; Karna, quarrelling with Shalya, repeats abuse of the Bahlika country, which his source sets
+      among the five rivers and the Sindhu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.24.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.30.9-11" }
 relations:
   - { kind: related-to, target: site.kekaya, note: "The messengers pass through Bahlika on the road to Kekaya." }
   - { kind: related-to, target: person.ila }
@@ -56,5 +64,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.6.20" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.24.21" }
 tags: [ramayana, region]
 review: { status: draft, author: claude-opus-5-5 }

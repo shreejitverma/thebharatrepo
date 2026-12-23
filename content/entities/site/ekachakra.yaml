@@ -1,0 +1,44 @@
+id: site.ekachakra
+type: site
+kind: site
+names:
+  en: "Ekachakra"
+  iast: "Ekacakrā"
+  native: एकचक्रा
+  qualifier: "town where the Pandavas hide after the house of lac"
+summary: >-
+  In the Mahabharata, the town where Vyasa lodges the Pandavas and Kunti in a brahmin's house after their escape
+  from the house of lac, and which Bhima frees from the rakshasa Baka. Its site is disputed.
+region: "Between the Matsya and Panchala countries, in epic geography"
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Dressed as ascetics, the Pandavas pass from forest to forest between the Matsyas, Trigartas, Panchalas
+      and Kichakas; Vyasa meets them, takes them to Ekachakra and leaves them in a brahmin's house to await
+      his return.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.144.1-20" }
+  - text: >-
+      The brothers beg their food in the town, and Bhima eats half of what they bring.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.145.2-6" }
+  - text: >-
+      Alexander Cunningham proposed Arrah in Bihar. N. L. Dey rejects that and follows A. Führer in placing
+      the town at Chakranagar, sixteen miles south-west of Etawah.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Ekachakra" }
+relations:
+  - { kind: related-to, target: event.house-of-lac, note: "The Pandavas come there after escaping the fire." }
+  - { kind: related-to, target: person.vyasa, note: "Lodges them there." }
+  - { kind: related-to, target: person.bhima, note: "Frees the town from Baka (1.55.20-21)." }
+  - { kind: related-to, target: person.baka, note: "The rakshasa who takes his meals from the town (1.148.3-7)" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.55.20" }
+tags: [mahabharata, town]
+review: { status: draft, author: claude-opus-5-6 }

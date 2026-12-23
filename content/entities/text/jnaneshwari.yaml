@@ -32,6 +32,7 @@ claims:
   - text: A state publication quotes the closing verses as dating its composition to 1290 at Nevasa.
     grade: B
     sources: [src.pradhan-1987-jnaneshvari-translation]
-relations: []
+relations:
+  - { kind: commented-on, target: text.bhagavad-gita, note: "An exposition in Marathi verse" }
 tags: [marathi, literature, bhagavad-gita, varkari]
 review: { status: draft, author: "codex-gpt-6" }

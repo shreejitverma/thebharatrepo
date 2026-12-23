@@ -21,8 +21,7 @@ members:
     locator: "1.31.5"
   - entity: person.takshaka
     locator: "1.31.5"
-  - node: karkotaka-naga
-    name: { en: "Karkotaka", iast: "Karkoṭaka" }
+  - entity: person.karkotaka
     locator: "1.31.5"
   - node: dhananjaya-naga
     name: { en: "Dhananjaya", iast: "Dhanaṃjaya" }

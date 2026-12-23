@@ -1,0 +1,83 @@
+id: event.bhima-meets-hanuman
+type: event
+kind: event
+names:
+  en: Bhima meets Hanuman on the way to the Saugandhika lotuses
+  iast: Saugandhikāharaṇa
+  native: सौगन्धिकाहरण
+  alternates:
+    - Bhima and Hanuman
+    - Saugandhika quest
+    - Saugandhikaharana
+summary: >-
+  In the Vana Parvan of the Mahabharata, the wind drops a fragrant thousand-petalled lotus before Draupadi and she
+  asks Bhima for more. On Gandhamadana an old monkey blocks his way and Bhima cannot lift his tail. It is Hanuman,
+  like him a son of the wind god, who shows him the form in which he leapt the ocean and promises help in the war.
+  Bhima then fights Kubera's guards at the lotus pool and takes the flowers.
+summaries:
+  kids: >-
+    Draupadi loved a sweet-smelling lotus and asked Bhima to find more. On the way an old monkey was lying across his
+    path. Strong Bhima tried to move the monkey's tail, but he could not lift it. The monkey was Hanuman, his own
+    brother! Hanuman hugged him and promised to help in the coming war.
+  teen: >-
+    Bhima boasts of Hanuman's leap to the sea-crosser himself without knowing him. The lesson is about pride, but it
+    is given with affection: both are sons of the wind. Hanuman explains that he could have killed Ravana alone and
+    left it to Rama so that Rama's fame would stand, and he promises to roar from Arjuna's banner.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Bhima rouses the sleeping Hanuman, demands the path and says he would leap over him as Hanuman leapt the sea if
+      he did not respect the self that fills all bodies; told to move the tail aside, he fails with one hand and then
+      with both, and asks pardon with joined hands.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.146.59-81" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.147.1-24" }
+  - text: >-
+      Hanuman shows his brother the vast form he took to cross the ocean, and says that Ravana was no match for him,
+      but that he left the killing to Rama so that Rama's fame would not be lost.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.149.1-20" }
+  - text: >-
+      Hanuman embraces Bhima and offers to destroy the Kauravas or their city at once; Bhima declines, and he promises
+      to add his roar to Bhima's war cry and to sound terrible cries from Arjuna's banner.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.150.1-15" }
+  - text: >-
+      At Kubera's pool Bhima refuses to ask leave, saying that kings do not beg and that a mountain pool belongs to
+      all, and kills or scatters the Krodhavasha guards; Kubera laughs and lets him take the flowers for Draupadi,
+      while Yudhishthira tells him not to act so again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.151.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.152.1-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.153.26-31" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.146.1" }
+sequence: { corpus: mahabharata, book: 3, order: 146 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: person.vayu }
+  - { kind: related-to, target: person.ghatotkacha }
+  - { kind: related-to, target: event.hanuman-leaps-the-ocean, note: "Hanuman shows Bhima the form in which he made the leap." }
+  - { kind: succeeded, target: event.pandavas-pilgrimage-with-lomasha }
+  - { kind: located-at, target: site.gandhamadana-mountain, note: "Bhima goes over its slopes for the flowers (3.146.19)" }
+  - { kind: related-to, target: site.badari, note: "The hermitage from which he sets out (3.145.23; 3.146.1)" }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - hanuman
+review:
+  status: draft
+  author: claude-opus-5-6

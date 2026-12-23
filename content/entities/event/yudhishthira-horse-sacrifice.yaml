@@ -1,0 +1,81 @@
+id: event.yudhishthira-horse-sacrifice
+type: event
+kind: event
+names:
+  en: "Yudhishthira's horse sacrifice"
+  iast: Yudhiṣṭhirāśvamedha
+  native: युधिष्ठिराश्वमेध
+  alternates:
+    - "Yudhishthira's ashvamedha"
+    - Ashvamedha of Yudhishthira
+summary: >-
+  In the Ashvamedhika Parvan of the Mahabharata, Yudhishthira performs a horse sacrifice to be free of the guilt of
+  the war, paying for it with gold that brahmins had left in the Himalaya after King Marutta's sacrifice. When
+  Arjuna returns with the horse, the rite is completed before the assembled kings. Yudhishthira gives the whole
+  earth to Vyasa, who returns it in exchange for gold for the priests.
+summaries:
+  kids: >-
+    Yudhishthira was sad about the war and wanted to make up for it. The sage Vyasa told him to hold a great
+    sacrifice. The brothers dug up old treasure in the mountains to pay for it. Kings came from everywhere, everyone
+    was fed, and Yudhishthira gave away huge gifts of gold.
+  teen: >-
+    The sacrifice is meant as atonement, not display. Yudhishthira will not tax a ruined land to pay for it, so the
+    Pandavas dig up abandoned gold. At the end he hands the earth itself to the priests and says he will go to the
+    forest; Vyasa gives it back for gold. The text calls him cleansed, and then brings in a mongoose who is not
+    impressed.
+region: Hastinapura in epic geography
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Urged by Vyasa to offer a horse sacrifice, Yudhishthira says that his treasury is empty and that he will not
+      ask the grieving young kings for tribute. Vyasa tells him of the gold left in the Himalaya by the brahmins at
+      Marutta's sacrifice, and the Pandavas, after worshipping Shiva, dig it up and carry it home.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.3.9-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.63.6-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.64.1-20" }
+  - text: >-
+      The priests kill the horse by rule, place Draupadi beside it as the rite requires, and cook its omentum;
+      Yudhishthira and his brothers breathe in the smoke, which is said to remove every sin, and sixteen priests
+      offer the remaining limbs in the fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.91.1-6" }
+  - text: >-
+      Yudhishthira gives the earth to Vyasa as the fee and says he will go to the forest. Vyasa gives it back and
+      asks for gold for the brahmins instead, Krishna agrees, and the king pays a threefold fee. Vyasa gives his own
+      share to Kunti. Yudhishthira also consecrates Duhshala's young grandson in his ancestral kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.91.7-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.91.34" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.70.13" }
+sequence: { corpus: mahabharata, book: 14, order: 70 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.babhruvahana }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.duhshala }
+  - { kind: related-to, target: person.marutta, note: "The gold is what the brahmins left after his sacrifice (14.3.20)." }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: event.yudhishthira-wishes-to-renounce }
+tags:
+  - mahabharata
+  - kuru
+  - ashvamedha
+review:
+  status: draft
+  author: claude-opus-5-6

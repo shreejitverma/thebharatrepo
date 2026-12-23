@@ -1,0 +1,65 @@
+id: person.alambusa
+type: person
+kind: person
+names:
+  en: Alambusa (rakshasa)
+  iast: Alambusa Ārśyaśṛṅgi
+  native: अलम्बुस
+  alternates:
+    - Arshyashringi
+  shared:
+    - Alambusa
+  qualifier: "rakshasa in Duryodhana's army, killer of Iravat"
+summary: >-
+  Alambusa, also called Arshyashringi, is a rakshasa chief who fights for Duryodhana and has been Bhima's enemy
+  since Bhima killed Baka. He kills Arjuna's son Iravat on the eighth day of the war, is beaten by Satyaki and
+  Abhimanyu on other days, and is crushed to death by Ghatotkacha on the fourteenth.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Duryodhana sends him against Iravat, naming his grudge over the killing of Baka; he takes the form of Garuda,
+      eats the nagas who help Iravat, and beheads him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.45-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.64-71" }
+  - text: >-
+      On the fourteenth day, driven from Bhima, he fights Ghatotkacha illusion for illusion until Ghatotkacha seizes
+      him, whirls him round and smashes him on the ground.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.83.13-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.83.36-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.84.1-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.84.20-29" }
+  - text: >-
+      The night battle that follows again has a rakshasa chief called Alambusa, who bars Arjuna's way and is driven
+      off; the text does not explain the name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.140.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.142.34-41" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.164" }
+bonds:
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.45-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.96.21-25" }
+  - bond: slain-by
+    target: person.ghatotkacha
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.84.20-28" }
+tags:
+  - mahabharata
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,68 @@
+id: person.bhagadatta
+type: person
+kind: person
+names:
+  en: Bhagadatta
+  iast: Bhagadatta
+  native: भगदत्त
+  qualifier: "king of Pragjyotisha, elephant warrior and friend of Indra"
+summary: >-
+  Bhagadatta is the old king of Pragjyotisha, a friend of Indra and of Pandu, who leads Kiratas, Chinas and men of
+  the sea coast. He fights Arjuna for eight days before agreeing to pay tribute for Yudhishthira's sacrifice. In the
+  war he fights for Duryodhana from a huge elephant and is killed by Arjuna on the twelfth day.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Arjuna comes to conquer the north, Bhagadatta fights him for eight days and then, laughing, calls himself
+      Indra's friend and asks what he can do for him; Arjuna calls him a friend of his father and asks for tribute.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.23.18-26" }
+  - text: >-
+      He gives Duryodhana a full akshauhini of Chinas and Kiratas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.14-15" }
+  - text: >-
+      He throws at Arjuna an elephant hook charged with the Vaishnava weapon, which Krishna stops on his own chest
+      and says he had given to Earth for her son Naraka, from whom it came to the king of Pragjyotisha. Arjuna kills
+      the elephant, pierces Bhagadatta's heart, and passes round him to the right, as one honours a friend of Indra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.16-43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.29.1" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.161" }
+bonds:
+  - bond: friend-of
+    target: person.indra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.29.1" }
+  - bond: friend-of
+    target: person.pandu
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.14" }
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.14-15" }
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-12
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.36-43" }
+tags:
+  - mahabharata
+  - pragjyotisha
+review:
+  status: draft
+  author: claude-opus-5-6

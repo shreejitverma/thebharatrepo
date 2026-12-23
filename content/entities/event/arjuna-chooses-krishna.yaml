@@ -1,0 +1,76 @@
+id: event.arjuna-chooses-krishna
+type: event
+kind: event
+names:
+  en: Arjuna chooses Krishna and Duryodhana takes his army
+  iast: Kṛṣṇasāhāyyavaraṇa
+  native: कृष्णसाहाय्यवरण
+  alternates:
+    - Choice between Krishna and his army
+    - Krishna becomes the charioteer of Arjuna
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, Duryodhana and Arjuna reach Dvaraka on the same day to ask for Krishna's
+  help and find him asleep. Duryodhana sits by his head and Arjuna stands at his feet. Krishna offers a great force of
+  warriors to one and himself, unarmed and not fighting, to the other. Arjuna, given first choice, takes Krishna and
+  asks him to drive his chariot.
+summaries:
+  kids: >-
+    Arjuna and Duryodhana both came to ask Krishna for help. Krishna said one could have his huge army, and the other
+    could have him alone, without weapons. Arjuna chose Krishna. Duryodhana was happy to have the army. Krishna agreed
+    to drive Arjuna's chariot in the war.
+  teen: >-
+    Each man thinks he has won. Duryodhana counts soldiers; Arjuna says that he could defeat the enemy alone but wants
+    to share Krishna's fame and has long wished for him as charioteer. Balarama, asked next, joins neither side,
+    saying that he cannot bear to be without Krishna.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Duryodhana arrives first and sits at the head of the sleeping Krishna, while Arjuna stands with joined hands by
+      his feet and is seen first on waking; Krishna says that he will help both, and that the younger should choose
+      first.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.7.1-15" }
+  - text: >-
+      Krishna sets on one side a vast force of cowherds as strong as himself, called the Narayanas, and on the other
+      himself, not fighting and with weapons laid down; Arjuna chooses Krishna, and Duryodhana takes the army with
+      delight.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.7.16-21" }
+  - text: >-
+      Balarama says that he has urged Krishna to treat both families alike and in vain, that he cannot be without him
+      for a moment, and that he will help neither; Kritavarman gives Duryodhana a full army.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.7.22-30" }
+  - text: >-
+      Asked why he chose a man who will not fight, Arjuna says that he too could win alone, but that the fame would go
+      to Krishna and he wants a share of it; he asks Krishna to be his charioteer, and Krishna agrees.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.7.31-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.7.1" }
+sequence: { corpus: mahabharata, book: 5, order: 7 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.balarama }
+  - { kind: related-to, target: person.kritavarman }
+  - { kind: related-to, target: event.krishna-teaches-arjuna, note: "Krishna speaks there as the charioteer chosen here." }
+  - { kind: succeeded, target: event.council-of-war-at-virata-city }
+  - { kind: located-at, target: site.dvaraka, note: "Arjuna and Duryodhana arrive on the same day (5.7.3-5)" }
+tags:
+  - mahabharata
+  - udyoga
+  - krishna
+  - alliance
+review:
+  status: draft
+  author: claude-opus-5-6

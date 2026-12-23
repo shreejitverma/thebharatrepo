@@ -43,11 +43,35 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.44.19; 9.45.91-92" }
       - src.kropman-2019-consecration-of-kumara
+  - text: >-
+      In the Aranyaka Parvan Markandeya tells Yudhishthira that Svaha, in love with Agni, took the forms of six of
+      the seven seers' wives and dropped his seed in a golden pit on the White Mountain, where the six-headed child
+      was born.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.213.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.213.50-52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.214.1-17" }
+    telling: mbh-ce
+  - text: >-
+      In the Shalya Parvan's account Shiva's seed falls into Agni, who cannot bear it and places it in Ganga. She
+      leaves it on the Himalaya, and the six Krittikas each claim the child, who drinks from them all with six
+      mouths.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.43.6-13" }
+    telling: mbh-ce
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.213-216" }
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: text.skanda-purana }
   - { kind: related-to, target: event.shiva-weds-parvati }
   - { kind: related-to, target: cosmology.vaivasvata-manvantara }
+  - { kind: related-to, target: person.svaha }
+  - { kind: related-to, target: person.agni }
+  - { kind: related-to, target: person.devasena }
+  - { kind: related-to, target: person.markandeya, note: "Tells the Aranyaka Parvan account (3.213-221)" }
 tags: [itihasa, kartikeya, skanda]
 review: { status: draft, author: "codex-gpt-6" }

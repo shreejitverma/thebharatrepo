@@ -1,0 +1,86 @@
+id: event.council-of-war-at-virata-city
+type: event
+kind: event
+names:
+  en: "The allies hold council in Virata's city"
+  iast: Virāṭasabhāyāṃ mantraṇā
+  native: विराटसभायां मन्त्रणा
+  alternates:
+    - Council of the Pandava allies
+    - Drupada's envoy to Hastinapura
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, four nights after Abhimanyu's wedding, the Pandavas' allies meet in
+  Virata's hall. Krishna proposes an envoy to ask for half the kingdom. Balarama puts the blame on Yudhishthira's love
+  of dice and advises humility; Satyaki answers him angrily. Drupada's plan prevails: call in allies at once and send
+  his priest to the Kurus.
+summaries:
+  kids: >-
+    After the wedding the Pandavas and their friends met to decide what to do. Krishna said they should send a
+    messenger and ask for half the kingdom. Balarama wanted soft words, and Satyaki wanted to fight. Wise King Drupada
+    said: talk, but also call your friends to be ready.
+  teen: >-
+    The council shows how divided even friends can be. Balarama says that Shakuni did nothing wrong, since
+    Yudhishthira chose to play an expert. Satyaki replies that the challenge itself was a trap. Drupada argues that
+    Duryodhana takes gentle words for weakness, so diplomacy and preparation must go together.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna recalls the unfair game and the pledge kept through thirteen years, asks what would be right for both
+      sides, and, since Duryodhana's mind is not known, proposes an able envoy to ask that Yudhishthira be given half
+      the kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.1.10-24" }
+  - text: >-
+      Balarama agrees to seek peace but says that Yudhishthira, a poor player, challenged Shakuni against his friends'
+      advice, so that Shakuni is not at fault. Satyaki replies that men who challenged a player without skill did not
+      win by dharma, and that begging from enemies is shameful.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.2.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.3.1-23" }
+  - text: >-
+      Drupada says that Duryodhana will never give up the kingdom for gentle words, and has messengers sent to the
+      kings before the other side reaches them; Krishna approves but reminds them that he is equally related to both
+      families, and goes home to Dvaraka.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.4.1-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.5.1-12" }
+  - text: >-
+      Drupada's priest tells the Kuru court that the sons of Pandu want their father's share and peace, though seven
+      armies stand ready. Bhishma supports him; Karna objects that they disregard the agreement and should serve out
+      the pledged time in the forest; and Dhritarashtra decides to send Sanjaya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.6.1-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.20.1-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.21.1-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.1.1" }
+sequence: { corpus: mahabharata, book: 5, order: 1 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.balarama }
+  - { kind: related-to, target: person.satyaki }
+  - { kind: related-to, target: person.drupada }
+  - { kind: related-to, target: person.virata }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: polity.panchala }
+  - { kind: related-to, target: polity.matsya }
+  - { kind: succeeded, target: event.abhimanyu-weds-uttara }
+  - { kind: located-at, target: site.bairat, note: "The epic setting of Virata's assembly hall (5.1.1)" }
+tags:
+  - mahabharata
+  - udyoga
+  - council
+review:
+  status: draft
+  author: claude-opus-5-6

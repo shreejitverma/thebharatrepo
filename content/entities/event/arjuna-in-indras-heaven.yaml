@@ -1,0 +1,87 @@
+id: event.arjuna-in-indras-heaven
+type: event
+kind: event
+names:
+  en: "Arjuna in Indra's heaven"
+  iast: Indralokābhigamana
+  native: इन्द्रलोकाभिगमन
+  alternates:
+    - Arjuna's journey to Indraloka
+    - Indralokabhigamana
+    - Urvashi's curse on Arjuna
+summary: >-
+  In the Vana Parvan of the Mahabharata, after Shiva's gift the guardians of the directions give Arjuna their weapons,
+  and Matali drives him in Indra's chariot to Amaravati. Indra seats his son beside him on his throne. Arjuna stays
+  five years, learning the divine weapons and, from the gandharva Chitrasena, music and dance. The tale of Urvashi's
+  curse belongs to an appendix of the critical edition, not to its constituted text.
+summaries:
+  kids: >-
+    Arjuna rode to heaven in the chariot of his father, the god Indra. Indra hugged him and let him sit on his own
+    throne. Arjuna stayed for five years. He learned to use the weapons of the gods, and he also learned singing,
+    playing music and dancing, which would help him later.
+  teen: >-
+    Arjuna's stay prepares him for the war and for a year in hiding: Indra has him study dance and music, saying that
+    it will do him good. The famous story in which he refuses the apsara Urvashi and is cursed to live as a dancer
+    without manhood is found in many manuscripts, but the critical edition prints it in an appendix.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Yama, Varuna and Kubera come to the mountain and give Arjuna the staff, the nooses and the weapon of
+      disappearance; Indra tells him that he must go to heaven, and Matali comes with a chariot drawn by ten thousand
+      horses.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.42.16-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.43.1-14" }
+  - text: >-
+      Indra embraces Arjuna, seats him on his own throne and strokes his bowstring-hardened arms; Arjuna lives five
+      years in his father's house, learns the thunderbolt weapon and others, and on Indra's advice learns song, dance
+      and instruments from Chitrasena.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.44.16-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.45.3-8" }
+  - text: >-
+      In a passage that many manuscripts of the north and south insert here, Indra sends Urvashi to Arjuna; he honours
+      her as the ancestress of his line and refuses her, and she curses him to live as a dancer among women, without
+      manhood. Indra limits the curse to the year in hiding.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.6.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.6.127-154" }
+  - text: >-
+      The seer Lomasha wonders to see a kshatriya on Indra's seat; Indra explains that Arjuna and Krishna are the
+      ancient seers Nara and Narayana, that Arjuna must destroy the Nivatakavachas, and asks Lomasha to take the news
+      to Yudhishthira and guard him on pilgrimage.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.45.9-38" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.43.1" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.6" }
+sequence: { corpus: mahabharata, book: 3, order: 43 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.matali }
+  - { kind: related-to, target: person.urvashi }
+  - { kind: related-to, target: person.yama }
+  - { kind: related-to, target: person.varuna }
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: artifact.indras-chariot, note: "The chariot Matali brings down for Arjuna." }
+  - { kind: succeeded, target: event.arjuna-receives-pashupata }
+  - { kind: related-to, target: person.chitrasena-gandharva, note: "Teaches Arjuna dance, song and music (3.45.6-8)" }
+  - { kind: related-to, target: person.lomasha, note: "Visits Indra and finds Arjuna on his seat (3.45.9-14)" }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - arjuna
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -26,10 +26,45 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.99.6-13" }
+  - text: >-
+      The gandharva Angaraparna tells Arjuna that Parashara recited the Veda in the womb of Adrishyanti, and so
+      turned his grandfather Vasishtha back from death. Learning that a rakshasa ate his father Shakti, he first
+      means to destroy the worlds. Held back by Vasishtha, he burns rakshasas in a sacrifice instead.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.167.11-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.169.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.172.1-4" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.53" }
+bonds:
+  - bond: kin-of
+    target: person.vasishtha
+    relation: grandparent
+    telling: mbh-ce
+    speaker: person.angaraparna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.169.2" }
+    note: >-
+      Vasishtha performs the birth rites of his dead son Shakti's child.
+  - bond: child-of
+    target: person.shakti-son-of-vasishtha
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.angaraparna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.169.1-3" }
+  - bond: child-of
+    target: person.adrishyanti
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.angaraparna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.169.1-3" }
 tags:
   - mahabharata
   - kuru

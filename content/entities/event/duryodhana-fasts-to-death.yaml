@@ -1,0 +1,80 @@
+id: event.duryodhana-fasts-to-death
+type: event
+kind: event
+names:
+  en: Duryodhana resolves to fast to death
+  iast: Duryodhanaprāyopaveśana
+  native: दुर्योधनप्रायोपवेशन
+  alternates:
+    - Duryodhana's fast
+    - Prayopavesha of Duryodhana
+summary: >-
+  In the Vana Parvan of the Mahabharata, Duryodhana, ashamed that the Pandavas saved him, sits down on the road home
+  to fast to death and offers the kingdom to Duhshasana. Karna and Shakuni cannot move him. The daityas and danavas
+  have him brought to the underworld by night and tell him that demons will enter Bhishma, Drona and Kripa in the war.
+  He wakes as if from a dream and goes home.
+summaries:
+  kids: >-
+    Duryodhana felt so ashamed at being rescued by his cousins that he refused to eat and wanted to give his kingdom
+    to his brother Duhshasana, who wept and would not take it. That night, as if in a dream, demons told him that they
+    were on his side. He got up and went home.
+  teen: >-
+    The episode shows Duryodhana from inside: his words to Karna are full of shame, and his brother's refusal of the
+    crown is moving. Shakuni even advises him to give the Pandavas their kingdom back. The danavas' promise puts the
+    war in a larger frame, a contest of gods and demons fought through human beings.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Karna, who had fled, congratulates him on a victory; Duryodhana tells him the truth, that he was brought bound
+      before Yudhishthira in the sight of the women and owes his life to those he had wronged, and says that death at
+      the gandharvas' hands would have been better.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.236.8-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.237.1-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.238.1-13" }
+  - text: >-
+      He tells Duhshasana to be king; Duhshasana falls weeping at his feet and says that he will never rule the earth
+      without him. Karna argues that subjects who serve their king have done nothing remarkable, and Shakuni that he
+      should thank the Pandavas and return their kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.238.21-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.239.1-8" }
+  - text: >-
+      The daityas and danavas raise a being by a rite and have him carried to the underworld; they say that his upper
+      body was made of thunderbolts by Shiva and the lower of flowers by the Goddess, and that demons will enter
+      Bhishma, Drona and Kripa so that they fight without affection.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.239.18-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.240.1-17" }
+  - text: >-
+      They add that the slain Naraka's spirit dwells in Karna; back at his place Duryodhana takes it all for a dream
+      but keeps it secret and believes that he will win, and at dawn, after Karna vows to kill Arjuna when the
+      thirteenth year is over, he rises and goes home.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.240.18-47" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.236.5" }
+sequence: { corpus: mahabharata, book: 3, order: 236 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.shakuni }
+  - { kind: related-to, target: person.duhshasana }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: succeeded, target: event.gandharvas-capture-duryodhana }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - danava
+review:
+  status: draft
+  author: claude-opus-5-6

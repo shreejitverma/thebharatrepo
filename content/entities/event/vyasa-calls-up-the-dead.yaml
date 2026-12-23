@@ -1,0 +1,87 @@
+id: event.vyasa-calls-up-the-dead
+type: event
+kind: event
+names:
+  en: Vyasa calls up the dead of the war from the Ganga
+  iast: Putradarśana
+  native: पुत्रदर्शन
+  alternates:
+    - The dead rise from the Ganga
+    - Putradarshana
+summary: >-
+  In the Ashramavasika Parvan of the Mahabharata, Vyasa offers the grieving families in the forest a wonder won by
+  his austerity. At nightfall he enters the Ganga and calls the dead of Kurukshetra, and both armies rise from the
+  water without anger. For one night the living and the dead are together; then the dead return to their worlds, and
+  the widows who wish to go enter the river after them.
+summaries:
+  kids: >-
+    Many years after the war, the families still missed those they had lost. One night the sage Vyasa stepped into
+    the Ganga and called to them. Out of the water came all the warriors, shining and smiling, with no more anger.
+    Families talked and hugged all night long. In the morning the visitors were gone, and hearts felt lighter.
+  teen: >-
+    The epic grants its mourners what no one else gets: one more night. Enemies meet as friends, the Pandavas
+    embrace Karna as a brother, and Dhritarashtra, blind from birth, sees his sons. The listener Janamejaya finds it
+    hard to believe and asks for proof, and Vyasa shows him his own dead father. The scene admits doubt and answers
+    it inside the story.
+region: The bank of the Ganga in epic geography
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Vyasa knows the grief that Dhritarashtra, Gandhari, Kunti, Draupadi and Subhadra carry, and offers them a
+      boon. Gandhari says that in sixteen years the king has found no peace, and asks that he may see his sons.
+      Kunti confesses before them all how the Sun gave her Karna and how she abandoned him, and Vyasa tells her that
+      she did no wrong.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.36.15-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.37.3-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.38.1-23" }
+  - text: >-
+      At night Vyasa enters the water and calls them, and Bhishma, Drona, Karna, Duryodhana, Abhimanyu and the rest
+      rise with their armies, dressed as they were in life and free of enmity. Dhritarashtra is given divine sight
+      to see them. The Pandavas are reconciled with Karna, and after one night the dead go back to their several
+      worlds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.40.4-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.41.1-16" }
+  - text: >-
+      Vyasa invites the widows who wish for their husbands' worlds to enter the Ganga; they do so, leave their human
+      bodies and join them. When Janamejaya says that he would believe it all if he could see his father, Vyasa
+      brings him Parikshit.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.41.17-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.43.4-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.36.15" }
+sequence: { corpus: mahabharata, book: 15, order: 36, epicYear: 16 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.gandhari }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.subhadra }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.abhimanyu }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.drona }
+  - { kind: related-to, target: person.parikshit-son-of-abhimanyu }
+  - { kind: related-to, target: person.janamejaya-son-of-parikshit }
+  - { kind: preceded, target: event.dhritarashtra-dies-in-forest-fire }
+  - { kind: related-to, target: event.kurukshetra-war }
+  - { kind: located-at, target: site.ganga, note: "The dead rise from its water (15.40.4-7)" }
+tags:
+  - mahabharata
+  - kuru
+  - ganga
+review:
+  status: draft
+  author: claude-opus-5-6

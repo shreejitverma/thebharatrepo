@@ -1,0 +1,41 @@
+id: person.sudeva-brahmin
+type: person
+kind: person
+names:
+  en: "Sudeva (brahmin of Vidarbha)"
+  iast: "Sudeva (dvija)"
+  native: "सुदेव"
+  shared:
+    - "Sudeva"
+  qualifier: "brahmin who finds Damayanti in Chedi"
+summary: >-
+  Sudeva is a brahmin sent out by King Bhima of Vidarbha to look for Damayanti and Nala. He recognizes Damayanti in
+  the palace of the Chedi king, and later carries to Ayodhya the false news of her second svayamvara.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He knows Damayanti by her beauty and by the birthmark between her brows, hidden under dirt, and tells her that
+      he is a dear friend of her brother. The Chedi king's mother then finds that Damayanti is her own sister's
+      daughter.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.65.6-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.66.1-14" }
+  - text: >-
+      Damayanti sends him to tell Rituparna that she will choose a second husband at sunrise the next day, since no
+      one knows whether Nala is alive.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.68.20-24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.65.6" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+review:
+  status: draft
+  author: claude-opus-5-6

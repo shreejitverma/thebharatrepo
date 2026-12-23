@@ -1,0 +1,42 @@
+id: person.angaraparna
+type: person
+kind: person
+names:
+  en: "Angaraparna"
+  iast: "Aṅgāraparṇa"
+  native: "अङ्गारपर्ण"
+  shared:
+    - "Chitraratha"
+  qualifier: "gandharva defeated by Arjuna, who tells him old stories"
+summary: >-
+  Angaraparna is the gandharva who challenges the Pandavas by night on the bank of the Ganga and is beaten by
+  Arjuna. He gives up that name along with his burnt chariot, becomes Arjuna's friend, and tells him the stories of
+  Tapati and of Vasishtha. He advises the brothers to find themselves a family priest.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He says that he was called Chitraratha, "of the bright chariot", and now that Arjuna's fire weapon has burnt
+      it he will be Dagdharatha, "of the burnt chariot".
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.158.35-38" }
+  - text: >-
+      Addressing Arjuna as Tapatya, he is asked what the name means and answers with the story of Tapati. A question
+      about Vasishtha then draws out the stories of Kalmashapada and Parashara.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.160.1-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.164.1-14" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.86" }
+tags:
+  - mahabharata
+  - sub-tale
+  - gandharva
+  - narrator
+review:
+  status: draft
+  author: claude-opus-5-6

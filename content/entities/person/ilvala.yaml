@@ -40,6 +40,8 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.10.53" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.77" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.94.4" }
 bonds:
   - bond: slain-by
     target: person.agastya
@@ -47,6 +49,13 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.60-64" }
+  - bond: child-of
+    target: person.viprachitti
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.75-77" }
 tags:
   - ramayana
   - asura

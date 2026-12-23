@@ -1,0 +1,75 @@
+id: event.yayati-exchanges-his-old-age
+type: event
+kind: event
+names:
+  en: "Yayati is cursed with old age and Puru takes it on"
+  iast: "Yayātijarāsaṃkrama"
+  native: "ययातिजरासंक्रम"
+summary: >-
+  Vaishampayana tells Janamejaya how a quarrel between Devayani, daughter of the asuras' teacher Shukra, and the
+  asura princess Sharmishtha leads to both living in King Yayati's household. When Devayani learns that Sharmishtha
+  has three sons by him, Shukra curses the king with old age. Only Puru, the youngest son, agrees to take it in
+  exchange for his youth, and he inherits the kingdom.
+summaries:
+  kids: >-
+    King Yayati broke a promise and was cursed to become old in a moment. He asked each of his five sons to trade
+    ages with him. Only the youngest, Puru, said yes. When Yayati had had enough of being young, he gave Puru back
+    his youth and made him king.
+  teen: >-
+    The story explains why the youngest branch of a family rules. It gives every side an argument: Devayani's anger,
+    Sharmishtha's plea for a child, Yayati's defence, and the citizens' complaint about the eldest son. The Yadavas
+    descend from the son who refused, and the Kurus from the one who agreed.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      After Sharmishtha throws Devayani into a well and Yayati pulls her out, Shukra will leave the asuras unless
+      his daughter is satisfied. Sharmishtha accepts service with a thousand maids for the sake of her people, and
+      goes with Devayani when she marries.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.73.6-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.75.10-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.76.16-35" }
+  - text: >-
+      Yayati tells Shukra that a man who refuses a woman who asks in her season is called a killer of the unborn.
+      Shukra answers that he should have been consulted, and the king is old at once. The curse can pass only to
+      someone else willing to take it, and the son who does so is to be king.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.30-41" }
+  - text: >-
+      Yadu, Turvasu, Druhyu and Anu refuse and are cursed. Puru gives his youth for a thousand years. Yayati then
+      returns it, takes back his old age, answers the citizens who object to passing over the eldest, and leaves for
+      the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.79.1-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.80.1-25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70-80" }
+sequence: { corpus: mahabharata, book: 1, order: 70 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.yayati }
+  - { kind: related-to, target: person.devayani }
+  - { kind: related-to, target: person.sharmishtha }
+  - { kind: related-to, target: person.shukra }
+  - { kind: related-to, target: person.vrishaparvan }
+  - { kind: related-to, target: person.puru }
+  - { kind: related-to, target: person.yadu }
+  - { kind: related-to, target: person.turvasu }
+  - { kind: related-to, target: person.druhyu }
+  - { kind: related-to, target: person.anu }
+  - { kind: related-to, target: person.vaishampayana, note: "Tells the story" }
+  - { kind: related-to, target: person.janamejaya-son-of-parikshit, note: "To whom it is told" }
+  - { kind: related-to, target: event.yayati-falls-from-heaven, note: "What becomes of Yayati afterwards" }
+tags:
+  - mahabharata
+  - sub-tale
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-6

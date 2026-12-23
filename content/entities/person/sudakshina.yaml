@@ -1,0 +1,48 @@
+id: person.sudakshina
+type: person
+kind: person
+names:
+  en: Sudakshina
+  iast: Sudakṣiṇa
+  native: सुदक्षिण
+  qualifier: "king of the Kambojas, ally of Duryodhana"
+summary: >-
+  Sudakshina of the Kambojas brings Duryodhana an akshauhini that includes Yavanas and Shakas, and fights on the
+  Kaurava side through the first two weeks of the war. He is killed by Arjuna on the fourteenth day, when he tries
+  to stop Arjuna's drive toward Jayadratha.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He joins Duryodhana with Yavanas and Shakas, a full akshauhini, compared to a swarm of locusts.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.21-22" }
+  - text: >-
+      His spear strikes Arjuna on the way to Jayadratha; Arjuna breaks up his chariot and bow and kills him with an
+      arrow through the heart, and the Kaurava troops run.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.67.59-71" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.15" }
+bonds:
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.21" }
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.67.66-70" }
+tags:
+  - mahabharata
+  - kamboja
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -47,6 +47,15 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.33.13-21" }
+  - text: >-
+      In the Mahabharata Kartavirya repays Renuka's welcome by carrying off the calf of Jamadagni's sacred cow and
+      breaking the hermitage trees, and Rama cuts off his thousand arms. In a story Krishna repeats to Arjuna, the
+      king first challenges the ocean, which sends him to Rama as his only equal.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.19-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.29.1-12" }
+    telling: mbh-ce
 corpus:
   - ramayana
 attested:
@@ -61,8 +70,17 @@ bonds:
       - { id: src.shah-1975-uttarakanda, locator: "7.33.18" }
     note: >-
       Arjuna releases Ravana at Pulastya's request and makes a friendship with him before fire.
+  - bond: slain-by
+    target: person.parashurama
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.29.11-12" }
+    note: >-
+      From a brahmin's story that Krishna repeats to Arjuna.
 tags:
   - ramayana
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

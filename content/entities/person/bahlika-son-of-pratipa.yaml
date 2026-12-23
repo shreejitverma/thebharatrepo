@@ -1,0 +1,57 @@
+id: person.bahlika-son-of-pratipa
+type: person
+kind: person
+names:
+  en: Bahlika (son of Pratipa)
+  iast: Bāhlīka Prātipīya
+  native: बाह्लीक
+  shared:
+    - Bahlika
+  qualifier: "elder brother of Shantanu, killed by Bhima in the night battle"
+summary: >-
+  Bahlika is a son of King Pratipa and brother of Devapi and Shantanu, and the father of Somadatta. He leaves the
+  Kuru throne to Shantanu and lives in his maternal uncle's house, yet generations later he is still among the Kuru
+  elders, fights for Duryodhana, and is killed by Bhima in the night battle of the fourteenth day.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The genealogies name Devapi, Shantanu and Bahlika as Pratipa's three sons; Dhritarashtra tells Duryodhana that
+      Bahlika gave up the kingdom for his maternal uncle's house and that Shantanu became king with his consent.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.52-53" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.147.15-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.147.27-28" }
+  - text: >-
+      In the night battle he attacks when his son Somadatta has been struck down unconscious; he makes Bhima reel
+      with a spear in the chest, and Bhima's mace takes off his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.132.10-15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.52" }
+bonds:
+  - bond: child-of
+    target: person.pratipa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.46" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.132.13-15" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

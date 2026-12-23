@@ -89,6 +89,12 @@ bonds:
     telling: mbh-ce-apparatus
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.95*566" }
+  - bond: boon-from
+    target: person.durvasas
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.144.40" }
 tags:
   - mahabharata
   - yadava

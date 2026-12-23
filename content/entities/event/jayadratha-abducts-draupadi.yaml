@@ -1,0 +1,88 @@
+id: event.jayadratha-abducts-draupadi
+type: event
+kind: event
+names:
+  en: Jayadratha abducts Draupadi
+  iast: Draupadīharaṇa
+  native: द्रौपदीहरण
+  alternates:
+    - Draupadi-harana
+    - Abduction of Draupadi
+summary: >-
+  In the Vana Parvan of the Mahabharata, Jayadratha of Sindhu, on his way to seek a bride, finds Draupadi alone while
+  the Pandavas hunt, and when she refuses him drags her to his chariot. The brothers overtake and destroy his army.
+  Yudhishthira spares him for the sake of Duhshala and Gandhari; Bhima shaves his head to five tufts. Jayadratha then
+  wins from Shiva the power to hold back all the Pandavas but Arjuna in battle.
+summaries:
+  kids: >-
+    King Jayadratha carried Draupadi away in his chariot while her husbands were out hunting. She was not afraid to
+    tell him that he would be sorry. The Pandavas chased him and won her back. They did not kill him, because he was
+    married to their cousin Duhshala, but Bhima shaved his head as a punishment.
+  teen: >-
+    Draupadi is no silent victim: she throws Jayadratha to the ground, and from his chariot she names each of her
+    husbands as they close in. Afterwards she asks for his death, while Yudhishthira thinks of the widow he would
+    leave. The mercy has a cost, since the boon Jayadratha then gains is what traps Abhimanyu in the war.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Jayadratha sends Kotikashya to ask who she is; she names her husbands and offers the visitors hospitality. When
+      Jayadratha urges her to leave men who have lost their kingdom she rebukes him, throws him down as he seizes her
+      upper garment, and is dragged to the chariot, with Dhaumya following on foot.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.248.4-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.250.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.251.8-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.252.22-27" }
+  - text: >-
+      A maid tells the returning Pandavas what has happened; as they come up Draupadi, asked by her captor, describes
+      each brother to him from the chariot. They rout his allies, and he sets her down and flees into the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.253.9-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.254.1-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.255.32-34" }
+  - text: >-
+      Yudhishthira says that Jayadratha must not be killed, thinking of Duhshala and Gandhari; Draupadi answers that a
+      man who carries off a wife deserves death even if he begs. Bhima beats him and leaves five tufts on his head,
+      and Draupadi herself then has him released.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.255.42-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.256.1-24" }
+  - text: >-
+      Ashamed, he does penance to Shiva at Gangadvara and asks to defeat all five Pandavas; Shiva refuses, but grants
+      that he will hold them back in battle, all except Arjuna, whom Krishna protects.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.256.24-30" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.248.1" }
+sequence: { corpus: mahabharata, book: 3, order: 248 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.jayadratha }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.duhshala }
+  - { kind: related-to, target: person.gandhari }
+  - { kind: related-to, target: person.shiva }
+  - { kind: related-to, target: event.abhimanyu-enters-formation, note: "Shiva's grant lets Jayadratha hold back the other Pandavas on that day." }
+  - { kind: related-to, target: person.kotikashya, note: "Sent to ask Draupadi who she is (3.248.12-16; 3.249.6)" }
+  - { kind: related-to, target: person.dhaumya, note: "Rebukes Jayadratha and follows the chariot (3.252.25-27)" }
+  - { kind: located-at, target: site.kamyaka-forest, note: "Where the Pandavas are living and hunting (3.248.1)" }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - draupadi
+review:
+  status: draft
+  author: claude-opus-5-6

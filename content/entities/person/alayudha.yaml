@@ -1,0 +1,66 @@
+id: person.alayudha
+type: person
+kind: person
+names:
+  en: Alayudha
+  iast: Alāyudha
+  native: अलायुध
+  qualifier: "rakshasa kinsman of Baka, killed by Ghatotkacha"
+summary: >-
+  Alayudha is a rakshasa chief, a kinsman of Baka, who comes to Duryodhana in the middle of the night battle to take
+  revenge on Bhima for the deaths of Baka, Kirmira and Hidimba. Ghatotkacha turns from Karna to fight him and
+  beheads him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He arrives with thousands of rakshasas, in a chariot like Ghatotkacha's, and asks to fight Bhima, naming
+      Hidimba, Baka and Kirmira as his kin killed by Bhima; the Kauravas greet him as men without a boat greet a
+      boat.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.1-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.152.1-3" }
+  - text: >-
+      Ghatotkacha whirls him round, cuts off his head and throws it before Duryodhana, who until then had counted on
+      Alayudha's promise to kill Bhima.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.153.27-40" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.1" }
+bonds:
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.2-12" }
+  - bond: slain-by
+    target: person.ghatotkacha
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.153.31-33" }
+  - bond: kin-of
+    target: person.baka
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.153.4" }
+    note: >-
+      Elsewhere the narrator calls him only Baka's kinsman (jnati; 7.151.3, 7.153.33).
+  - bond: friend-of
+    target: person.hidimba-rakshasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.3" }
+    note: >-
+      Alayudha himself counts Hidimba, Baka and Kirmira among his kin (7.151.6).
+tags:
+  - mahabharata
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-6

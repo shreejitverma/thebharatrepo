@@ -1,0 +1,90 @@
+id: event.yudhishthira-consecrated-at-hastinapura
+type: event
+kind: event
+names:
+  en: Yudhishthira is consecrated king at Hastinapura
+  iast: Yudhiṣṭhirābhiṣeka
+  native: युधिष्ठिराभिषेक
+  alternates:
+    - "Yudhishthira's coronation"
+    - "Yudhishthira's consecration"
+    - Coronation of Yudhishthira
+summary: >-
+  In the Shanti Parvan of the Mahabharata, Yudhishthira enters Hastinapura with Dhritarashtra placed at the head of
+  the procession, his brothers serving on his chariot. Inside the palace the rakshasa Charvaka, a friend of
+  Duryodhana disguised as a mendicant, denounces him as a killer of his kin and is struck down by the brahmins.
+  Dhaumya then consecrates him with Draupadi, and he gives his brothers and Vidura their offices.
+summaries:
+  kids: >-
+    The Pandavas came home to Hastinapura, and the streets were full of flowers and cheering people. The priest
+    Dhaumya made Yudhishthira king, with Draupadi seated beside him. The new king asked everyone to go on honouring
+    old King Dhritarashtra, and gave each of his brothers a job in looking after the kingdom.
+  teen: >-
+    The coronation is not a simple triumph. In the middle of the blessings a disguised rakshasa says aloud what
+    Yudhishthira fears, that a king who has killed his kin and teachers is better dead. The brahmins disown the
+    words, but Yudhishthira has already begged their pardon. One of his first acts as king is to order that the
+    father of his enemies be served.
+region: Hastinapura in epic geography
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Yudhishthira rides in on a new white chariot drawn by sixteen white oxen, with Bhima at the reins, Arjuna
+      holding the parasol and the twins the whisks, while Dhritarashtra and Gandhari go ahead. In the palace the
+      rakshasa Charvaka, dressed as a mendicant, claims to speak for the brahmins and calls shame on him; the
+      brahmins deny it and destroy Charvaka with the force of their angry cries.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.38.30-41" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.39.22-37" }
+  - text: >-
+      With Krishna's leave the priest Dhaumya seats Yudhishthira and Draupadi on a tiger skin, makes offerings in
+      the fire and consecrates him, as do Dhritarashtra and the people. The king tells his subjects to serve
+      Dhritarashtra as before, makes Bhima his heir apparent, and gives charges to Vidura, Nakula, Arjuna and
+      Sahadeva.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.40.12-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.41.4-14" }
+  - text: >-
+      Lines outside the constituted text give Krishna a larger part. In a line carried by nearly all the manuscripts
+      Krishna rises and takes up the honoured conch, and in two more lines, in fewer manuscripts, the king is
+      consecrated from the conch Panchajanya with his brothers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.40.14*56" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.40.15*57" }
+    telling: mbh-ce-apparatus
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.38.30" }
+sequence: { corpus: mahabharata, book: 12, order: 38 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: located-at, target: site.hastinapura, note: "The Kuru capital in the epic narrative." }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.gandhari }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.yuyutsu }
+  - { kind: related-to, target: person.satyaki }
+  - { kind: related-to, target: person.kunti }
+  - { kind: preceded, target: event.bhishma-teaches-from-arrows }
+  - { kind: related-to, target: person.dhaumya, note: "Prepares the altar as family priest (12.40.12)" }
+  - { kind: related-to, target: person.sanjaya, note: "Put in charge of income and spending (12.41.10)" }
+  - { kind: related-to, target: person.charvaka-rakshasa, note: "Curses the king in a brahmin's disguise and is killed by the brahmins (12.39.22-37)" }
+tags:
+  - mahabharata
+  - kuru
+  - abhisheka
+review:
+  status: draft
+  author: claude-opus-5-6

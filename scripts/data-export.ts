@@ -94,12 +94,13 @@ const ArchiveSchema = z.strictObject({
   translations: TranslationsSchema,
 });
 
-function json(value: unknown): string {
+/** Keys are sorted, so the bytes depend only on the content. `indent` is for the small files people open to read. */
+function json(value: unknown, indent?: number): string {
   return JSON.stringify(value, (_key, item) =>
     item && typeof item === 'object' && !Array.isArray(item)
       ? Object.fromEntries(Object.keys(item).sort().map((key) => [key, item[key]]))
       : item,
-  2) + '\n';
+  indent) + '\n';
 }
 const sha256 = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
 const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
@@ -181,6 +182,7 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
   };
   const csvOptions = { header: true, record_delimiter: 'windows' } as const;
   const files: Record<DataFile, string> = {
+    // Compact: indentation was a fifth of the file, which Cloudflare limits to 25 MiB.
     'archive.json': json(ArchiveSchema.parse({
       schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, ordersOfBattle, translations,
     })),
@@ -192,7 +194,7 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
       ...csvOptions,
       columns: ['entityId', 'ordinal', 'primary', 'method', 'grade', 'earliest', 'latest', 'best', 'precision', 'circa', 'label', 'note', 'sources'],
     }),
-    'schema.json': json(z.toJSONSchema(ArchiveSchema, { io: 'output' })),
+    'schema.json': json(z.toJSONSchema(ArchiveSchema, { io: 'output' }), 2),
   };
   const manifest: Manifest = ManifestSchema.parse({
     schemaVersion: DATA_SCHEMA_VERSION,
@@ -203,7 +205,7 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
     counts,
     sha256: Object.fromEntries(Object.entries(files).map(([name, contents]) => [name, sha256(contents)])),
   });
-  return { manifest, files: { ...files, 'manifest.json': json(manifest) } };
+  return { manifest, files: { ...files, 'manifest.json': json(manifest, 2) } };
 }
 
 /**

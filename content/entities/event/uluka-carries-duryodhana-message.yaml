@@ -1,0 +1,68 @@
+id: event.uluka-carries-duryodhana-message
+type: event
+kind: event
+names:
+  en: "Uluka carries Duryodhana's challenge to the Pandavas"
+  iast: Ulūkadūtāgamana
+  native: उलूकदूतागमन
+  alternates:
+    - Uluka's message
+    - Uluka-dutagamana
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, on the eve of the war, Duryodhana sends Uluka, the gambler Shakuni's son,
+  to the Pandava camp to taunt Yudhishthira, Bhima, Arjuna and Krishna with their losses and dare them to act like
+  men. The Pandavas are furious. Krishna and Arjuna send back that the fight will begin at dawn and that Bhishma will
+  be the first whom Arjuna strikes down.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      With Karna, Shakuni and Duhshasana present, Duryodhana tells Uluka to repeat his words before Krishna: the
+      Pandavas should remember the lost kingdom, the forest and Draupadi's suffering and be men, and Bhima should
+      drink Duhshasana's blood if he can.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.157.1-18" }
+  - text: >-
+      Uluka asks not to be blamed for the message; Yudhishthira tells him to speak without fear. He taunts Arjuna with
+      the braid that he wore in Virata's city and says that it was Draupadi who freed them from slavery, and that
+      Duryodhana will not give up the kingdom for fear of Krishna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.158.1-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.158.22-36" }
+  - text: >-
+      Krishna replies that he could burn all the kings in anger but will only drive Arjuna's chariot; Arjuna answers
+      that a man who boasts of others' strength is no man, and that he will bring down Bhishma first, on whose
+      protection Duryodhana relies. Uluka reports it and the army is ordered to be ready before sunrise.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.159.5-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.160.1-29" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.157.1" }
+sequence: { corpus: mahabharata, book: 5, order: 157 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.shakuni }
+  - { kind: related-to, target: person.duhshasana }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: succeeded, target: event.bhishma-made-commander }
+  - { kind: related-to, target: person.uluka-son-of-shakuni, note: "Carries the message (5.157.2-3)" }
+  - { kind: related-to, target: person.sanjaya, note: "Tells the episode to Dhritarashtra (5.157.1)" }
+tags:
+  - mahabharata
+  - udyoga
+  - war
+  - embassy
+review:
+  status: draft
+  author: claude-opus-5-6

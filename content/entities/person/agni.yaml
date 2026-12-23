@@ -79,6 +79,17 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.51.33" }
     note: >-
       Hanuman reasons that the fire on his tail does not burn him because of its friendship with his father.
+  - bond: cursed-by
+    target: person.bhrigu
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.7.1" }
+  - bond: boon-from
+    target: person.brahma
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.7.20-25" }
 tags:
   - ramayana
   - deity

@@ -1,0 +1,81 @@
+id: concept.sthitaprajna
+type: concept
+kind: dharma
+names:
+  en: "Sthitaprajna"
+  iast: "Sthitaprajña"
+  native: "स्थितप्रज्ञ"
+  alternates:
+    - "Person of steady wisdom"
+summary: >-
+  The sthitaprajna, one whose wisdom stands firm, is the ideal person described at the end of the second chapter
+  of the Bhagavad Gita, in answer to Arjuna's question how such a person speaks, sits and moves. The
+  commentators agree on the marks and differ on what the steady mind rests in.
+summaries:
+  kids: >-
+    Arjuna asks Krishna what a truly wise person is like. Krishna says such a person stays calm in good times
+    and bad. Rivers pour into the sea, yet the sea stays steady; a wise mind is like that.
+  teen: >-
+    The end of the Gita's second chapter is a portrait of someone whose mind no longer swings with success and
+    failure. It also traces how a mind falls apart: from brooding, to craving, to anger, to confusion. The
+    word sthitaprajna comes from Arjuna's own question about how such a person talks, sits and walks.
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Arjuna asks for the description of one whose wisdom is steady and who is fixed in concentration.
+      Krishna answers that such a person has let go of every desire of the mind and is content in the self
+      alone, is not shaken by sorrow or greedy for pleasure, is free of passion, fear and anger, and draws
+      in the senses as a tortoise draws in its limbs.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.54-58" }
+  - text: >-
+      Krishna also describes the opposite course: dwelling on objects breeds attachment, attachment desire,
+      desire anger, anger delusion, delusion loss of memory, and with that the ruin of understanding.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.62-63" }
+  - text: >-
+      The passage closes with the sea, which stays unmoved as the rivers enter it: so desires enter the
+      person who finds peace. Krishna calls this the state of Brahman, and says that one who stands in it
+      even at the last hour reaches the extinction that is Brahman.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.70-72" }
+  - text: >-
+      For Shankara (Advaita) this is a person convinced of being the supreme Brahman. The marks listed
+      describe the one who has arrived and are at the same time the means for one who has not, since they
+      can be acquired by effort.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 2.54-55" }
+  - text: >-
+      Ramanuja (Vishishtadvaita) takes the contentment in the self as the mind wholly occupied with the
+      individual self, all other desires being banished. He treats 2.55 as the highest stage in the culture
+      of wisdom, and the verses after it as stages below.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 2.55-56" }
+  - text: >-
+      Madhva (Dvaita) identifies the sthitaprajna with one who has direct knowledge of God. What the seeker
+      has to acquire by strenuous effort, such as freedom from desire and anger, has become natural to that
+      person.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 2.54-56" }
+  - text: >-
+      Abhinavagupta (non-dual Shaivism of Kashmir) derives the name from its parts: the understanding of
+      such a person has stood firm, that is, has struck permanent root in the self.
+    grade: B
+    sources:
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 2.54-55 (2.56-57 in this edition's numbering)" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.54" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "Described at 2.54-72" }
+tags: [mahabharata, bhagavad-gita, ethics, yoga, vedanta]
+review: { status: draft, author: claude-opus-5-6 }

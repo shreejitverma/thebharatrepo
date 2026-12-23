@@ -52,15 +52,33 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.21.24-28" }
+  - text: >-
+      In the Mahabharata Shiva, having fought Arjuna as a hunter, teaches him the weapon with the way to use
+      and withdraw it, and warns that loosed at a weak target it could burn the whole world.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.41.7-19" }
+    telling: mbh-ce
+  - text: >-
+      On the night before Jayadratha's death Arjuna goes with Krishna in a dream to Shiva, who grants him the
+      weapon again and the fulfilment of his vow.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.57.1-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.57.60-81" }
+    telling: mbh-ce
 relations:
   - { kind: related-to, target: person.shiva, note: "Grants Vishvamitra the weapons (1.54.18)" }
   - { kind: related-to, target: person.vishvamitra, note: "Hurls it at Vasishtha (1.55.6)" }
   - { kind: related-to, target: person.ravana, note: "Uses it against Yama's army (7.21.26)" }
   - { kind: related-to, target: person.yama, note: "His host is burned by it (7.21.28)" }
+  - { kind: related-to, target: person.arjuna, note: "Receives it in the Mahabharata." }
+  - { kind: related-to, target: event.arjuna-receives-pashupata, note: "The gift." }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.55.6" }
   - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.21.26" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.41.7" }
 tags: [ramayana, weapon, astra, shiva]
 review: { status: draft, author: claude-opus-5-5 }

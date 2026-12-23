@@ -1,0 +1,70 @@
+id: event.shalya-promises-both-sides
+type: event
+kind: event
+names:
+  en: Shalya is won by Duryodhana and makes Yudhishthira a promise
+  iast: Śalyavarapradāna
+  native: शल्यवरप्रदान
+  alternates:
+    - Shalya's promise
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, Shalya of Madra marches to join the Pandavas, two of whom are his sister's
+  sons. Duryodhana has splendid halls built along his road, and Shalya, thinking them Yudhishthira's, wants to reward
+  the builders; when Duryodhana steps forward he grants him a wish and is bound to lead his army. Yudhishthira then
+  asks him to weaken Karna's spirit when he drives his chariot, and he agrees.
+summaries:
+  kids: >-
+    King Shalya was on his way to help his nephews, the Pandavas. Duryodhana secretly built him lovely rest houses on
+    the road. Shalya thought that Yudhishthira had built them. When Duryodhana stepped out, Shalya was so pleased that
+    he granted him a wish, and Duryodhana asked him to fight on his side.
+  teen: >-
+    A trick and a request both test what a promise is worth. Shalya keeps his word to Duryodhana, but also agrees to
+    undermine Karna from the driver's seat. Yudhishthira himself admits that what he is asking should not be done.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Honoured like a god in the halls on his way, Shalya asks for the men of Yudhishthira who built them so that he
+      may reward them; Duryodhana steps out of hiding, and when Shalya offers him a wish he asks him to be a leader of
+      all his forces.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.1-13" }
+  - text: >-
+      Shalya goes on to Upaplavya and tells the Pandavas; Yudhishthira approves of his keeping his word but asks that,
+      when he is Karna's charioteer against Arjuna, he protect Arjuna and sap Karna's fighting spirit, a thing that he
+      says should not be done.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.14-27" }
+  - text: >-
+      Shalya promises to speak to Karna words that work against him, so that he loses pride and energy; he comforts
+      Yudhishthira with the story of Indra's own time of hiding, and repeats the promise before he leaves for
+      Duryodhana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.28-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.18.10-25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.1" }
+sequence: { corpus: mahabharata, book: 5, order: 8 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.shalya }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: succeeded, target: event.arjuna-chooses-krishna }
+  - { kind: related-to, target: site.upaplavya, note: "Shalya finds the Pandavas in their camp there (5.8.15)" }
+tags:
+  - mahabharata
+  - udyoga
+  - alliance
+review:
+  status: draft
+  author: claude-opus-5-6

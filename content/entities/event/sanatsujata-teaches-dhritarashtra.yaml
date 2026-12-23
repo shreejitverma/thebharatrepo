@@ -1,0 +1,50 @@
+id: event.sanatsujata-teaches-dhritarashtra
+type: event
+kind: dharma
+names:
+  en: "Sanatsujata teaches Dhritarashtra about death"
+  iast: "Sanatsujātopadeśa"
+  native: "सनत्सुजातोपदेश"
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, Vidura stops short of the highest teaching because of his birth and
+  calls up by thought the ancient seer Sanatsujata. In the last part of the night the seer tells Dhritarashtra
+  that heedlessness is death and heedfulness is the deathless.
+summaries:
+  kids: >-
+    Vidura thinks of a very old teacher named Sanatsujata, and he appears at once. He tells the frightened
+    king that being careless is what truly harms us, and that staying alert to truth keeps us safe.
+  teen: >-
+    Vidura, the wisest man at court, says that his birth does not allow him to teach the deepest things, so he
+    summons a seer to do it. What the seer then says is that truth, and not recitation, makes a Brahmin.
+region: "Kuru court in epic geography"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Vidura says that he knows the eternal wisdom of the seer but, being born of a Shudra womb, will not
+      utter it, while one of Brahmin birth incurs no blame from the gods for speaking even of deep secrets.
+      Sanatsujata appears as soon as he is thought of, and Vidura asks him to resolve the king's doubt.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.41.5-11" }
+  - text: >-
+      The king questions him alone, and the night passes as he talks with Sanatsujata and Vidura. At
+      daybreak the kings enter the hall to hear Sanjaya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.42.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.46.1-3" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.41.8" }
+sequence: { corpus: mahabharata, book: 5, order: 42 }
+relations:
+  - { kind: related-to, target: text.sanatsujatiya, note: "The teaching given that night" }
+  - { kind: related-to, target: person.sanatsujata, note: "The teacher" }
+  - { kind: related-to, target: person.dhritarashtra, note: "The hearer" }
+  - { kind: related-to, target: person.vidura, note: "Calls the seer by thought" }
+  - { kind: related-to, target: event.vidura-counsels-dhritarashtra, note: "Earlier the same night" }
+  - { kind: located-at, target: site.hastinapura, note: "The palace of Dhritarashtra in the epic" }
+tags: [itihasa, mahabharata, philosophy]
+review: { status: draft, author: claude-opus-5-6 }

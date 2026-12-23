@@ -1,0 +1,73 @@
+id: event.nahusha-serpent-seizes-bhima
+type: event
+kind: event
+names:
+  en: The serpent Nahusha seizes Bhima
+  iast: Ājagaraparvan
+  native: आजगरपर्वन्
+  alternates:
+    - Ajagara episode
+    - Nahusha and Yudhishthira
+    - Bhima and the python
+summary: >-
+  In the Vana Parvan of the Mahabharata, a huge serpent coils round Bhima, who cannot break free. It is Nahusha, an
+  ancestor of the Pandavas, whom Agastya cursed for his pride. He will release Bhima only if his questions are
+  answered. Yudhishthira answers that a brahmin is known by conduct and not by birth; Bhima is freed, and Nahusha,
+  released from the curse, returns to heaven.
+summaries:
+  kids: >-
+    A giant snake caught Bhima, and even he was not strong enough to escape. The snake had once been a great king
+    called Nahusha, who was cursed for being proud. Yudhishthira saved his brother not by fighting but by answering
+    the snake's hard questions, and the king was freed from the curse too.
+  teen: >-
+    Bhima's strength fails and Yudhishthira's thinking succeeds. Asked what makes a brahmin, he names truth, giving,
+    patience and kindness, and says that a shudra who has them is no shudra and a brahmin who lacks them is no
+    brahmin. Nahusha, ruined by pride in his own power, says it was this talk with a good man that ended his curse.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Hunting in the Himalaya, Bhima is gripped by a great serpent and loses his strength because of a boon it holds;
+      it says that it is Nahusha, son of Ayu and his own ancestor, cursed by Agastya for insulting brahmins, and that
+      whoever answers its questions will free it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.175.12-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.176.10-24" }
+  - text: >-
+      Asked who is a brahmin, Yudhishthira names truth, giving, patience, good character, non-cruelty, self-control
+      and compassion; where these are found in a shudra he is not a shudra, and where they are lacking in a brahmin he
+      is not a brahmin, for birth is hard to determine and conduct is what counts.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.177.15-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.177.28-32" }
+  - text: >-
+      Yudhishthira in turn questions the serpent on right action, rebirth and the mind; Nahusha says that power
+      clouded his judgment when a thousand seers carried his litter and his foot touched Agastya. Freed from the
+      curse, he lets Bhima go and rises to heaven.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.178.1-45" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.175.4" }
+sequence: { corpus: mahabharata, book: 3, order: 175 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.nahusha }
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: located-at, target: site.vishakhayupa, note: "The year in that forest in which the serpent seizes him (3.174.16-18)" }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - dharma
+  - curse
+review:
+  status: draft
+  author: claude-opus-5-6

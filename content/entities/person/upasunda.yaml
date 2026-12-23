@@ -1,0 +1,47 @@
+id: person.upasunda
+type: person
+kind: person
+names:
+  en: "Upasunda"
+  iast: "Upasunda"
+  native: "उपसुन्द"
+  qualifier: "asura, inseparable brother of Sunda"
+summary: >-
+  Upasunda is the younger of the two asura brothers whose friendship no one can break until Brahma has the apsaras
+  Tilottama made. He takes her left hand while Sunda holds her right, and the two kill each other.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In the quarrel Sunda says that she is his wife and so Upasunda's elder, and Upasunda answers that she is his
+      own wife and Sunda's daughter-in-law.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.13-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.200.18" }
+bonds:
+  - bond: slain-by
+    target: person.sunda-brother-of-upasunda
+    telling: mbh-ce
+    speaker: person.narada
+    event: event.sunda-and-upasunda-slain
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.17-19" }
+  - bond: boon-from
+    target: person.brahma
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.201.16-25" }
+    note: >-
+      Safety from every being except his brother.
+tags:
+  - mahabharata
+  - sub-tale
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,60 @@
+id: event.mudgala-declines-heaven
+type: event
+kind: event
+names:
+  en: "Mudgala feeds Durvasas and declines heaven"
+  iast: "Vrīhidrauṇika"
+  native: "व्रीहिद्रौणिक"
+summary: >-
+  Asked whether giving or austerity is harder, Vyasa tells Yudhishthira of Mudgala, who gleaned a measure of rice
+  each fortnight and gave it away. Durvasas tests him six times and finds no anger in him. When a messenger comes
+  with a chariot to take him to heaven in his body, Mudgala asks about its faults, hears that its dwellers must
+  fall, and chooses release instead.
+summaries:
+  kids: >-
+    Mudgala was very poor, but he always shared his food. A rude guest came again and again and ate it all, and
+    Mudgala never got angry. A chariot came to take him to heaven, but he asked questions first, and he decided he
+    wanted something even better.
+  teen: >-
+    Mudgala does what few people in stories do: he reads the terms before accepting a reward. Heaven has every
+    pleasure, but it lasts only as long as the merit that bought it. He turns it down and looks for a peace that
+    does not run out. Vyasa tells this to a king who has lost everything.
+region: "Kurukshetra in epic geography"
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Vyasa says that nothing on earth is harder than giving, since people risk their lives for wealth, and that
+      even a little given to a worthy person at the right time bears endless fruit.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.245.26-34" }
+  - text: >-
+      Durvasas praises Mudgala's mastery of hunger and says that he will go to heaven in his body. The messenger
+      arrives while he is still speaking.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.246.21-32" }
+  - text: >-
+      Mudgala wants only the place from which no one falls. Vyasa ends by promising Yudhishthira his kingdom after
+      the thirteenth year.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.247.38-47" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.245-247" }
+sequence: { corpus: mahabharata, book: 3, order: 245 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.mudgala-of-kurukshetra }
+  - { kind: related-to, target: person.durvasas }
+  - { kind: related-to, target: person.vyasa, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told in the forest" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

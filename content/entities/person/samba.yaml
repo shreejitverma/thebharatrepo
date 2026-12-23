@@ -71,6 +71,22 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2; HV 98.8" }
+  - bond: cursed-by
+    target: person.vishvamitra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.2.4-9" }
+    note: >-
+      The seers Vishvamitra, Kanva and Narada curse him together when he is brought before them dressed as a
+      woman with child.
+  - bond: cursed-by
+    target: person.narada
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.2.4-9" }
+    note: >-
+      The seers Vishvamitra, Kanva and Narada curse him together when he is brought before them dressed as a
+      woman with child.
 tags:
   - mahabharata
   - yadava

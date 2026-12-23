@@ -1,0 +1,75 @@
+id: event.draupadi-and-four-pandavas-fall
+type: event
+kind: event
+names:
+  en: Draupadi and four Pandavas fall on the final journey
+  iast: Draupadyādipatana
+  native: द्रौपद्यादिपतन
+  alternates:
+    - The fall of the Pandavas on the final journey
+summary: >-
+  In the Mahaprasthanika Parvan of the Mahabharata, the Pandavas and Draupadi walk around the land and turn north
+  beyond the Himalaya towards Mount Meru. One after another Draupadi, Sahadeva, Nakula, Arjuna and Bhima fall. Each
+  time Bhima asks why, and Yudhishthira names a fault, the last of them Bhima's own, and walks on without looking
+  back, with only the dog behind him.
+summaries:
+  kids: >-
+    On their last journey the Pandavas climbed past the great snowy mountains. One by one Draupadi, Sahadeva,
+    Nakula, Arjuna and Bhima grew weak and fell. Each time Bhima asked why, and Yudhishthira gently named a small
+    fault each one had. In the end only Yudhishthira was left walking, with the dog beside him.
+  teen: >-
+    The heroes do not die in battle but on a road, for ordinary failings: partiality, pride in wisdom, pride in
+    looks, boasting, greed for food. Yudhishthira names each fault and does not turn round. The text passes no
+    judgement on him for it, but in the next chapter he refuses heaven without the ones he left behind.
+region: Beyond the Himalaya in epic geography
+datings:
+  - { profile: mbh-war, phase: yadava-end }
+claims:
+  - text: >-
+      At the waters of the Lauhitya in the east Agni stands across their path like a mountain and asks that Arjuna
+      give the bow Gandiva back to Varuna, and Arjuna throws the bow and its two quivers into the water. They go
+      round by the south and west, where they see Dvaraka under the sea, and then north, past the Himalaya and a
+      desert of sand, until they see Mount Meru.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.1.31-44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.2.1-2" }
+  - text: >-
+      Draupadi falls first, and Yudhishthira says it is because she favoured Arjuna. Sahadeva falls because he
+      thought no one as wise as himself, and Nakula because he thought no one as handsome.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.2.3-17" }
+  - text: >-
+      Arjuna falls because he boasted that he would burn up the enemy in one day and did not, and because he scorned
+      other archers. When Bhima falls and asks why, he is told that he ate too much and bragged of his strength
+      without regard for others. Yudhishthira goes on without looking back, followed by the dog.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.2.18-26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.2.3" }
+sequence: { corpus: mahabharata, book: 17, order: 2 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.agni }
+  - { kind: related-to, target: person.varuna }
+  - { kind: related-to, target: event.pandavas-final-departure, note: "The journey that begins with their departure from Hastinapura." }
+  - { kind: preceded, target: event.yudhishthira-refuses-to-abandon-the-dog }
+  - { kind: related-to, target: artifact.gandiva, note: "Thrown into the water at Agni's demand (17.1.37-40)" }
+  - { kind: related-to, target: site.himalaya, note: "Crossed on the way north (17.2.1)" }
+  - { kind: related-to, target: site.meru, note: "Seen beyond the desert of sand (17.2.2)" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

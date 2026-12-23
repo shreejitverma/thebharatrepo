@@ -1,0 +1,65 @@
+id: event.bhima-slays-maniman
+type: event
+kind: event
+names:
+  en: Bhima kills Maniman and the Pandavas meet Kubera
+  iast: Maṇimadvadha
+  native: मणिमद्वध
+  alternates:
+    - Maniman-vadha
+    - Yaksha battle of Bhima
+summary: >-
+  In the Vana Parvan of the Mahabharata, Draupadi asks Bhima to clear the summit of Gandhamadana so that his friends
+  may see it. He climbs it alone and kills many of Kubera's guards and their chief Maniman. Yudhishthira rebukes him,
+  but Kubera comes in peace: the deaths fulfil a curse that Agastya once laid on Maniman and himself, and Bhima has
+  set him free of it.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Five-coloured flowers fall from the peak near Arshtishena's hermitage; Draupadi reminds Bhima of Arjuna's deeds
+      and asks him to drive the rakshasas from the mountain so that their companions can see its top without fear.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.157.14-24" }
+  - text: >-
+      Pierced in the right arm by Maniman's spear, Bhima breaks his lance and brings him down with the mace; the
+      survivors flee to Kubera, and Yudhishthira tells Bhima that this rash act displeases the gods and must not be
+      repeated.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.157.60-70" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.158.9-16" }
+  - text: >-
+      Kubera tells Yudhishthira not to be angry: Maniman once spat on Agastya's head from the sky, and the seer cursed
+      him to die with his troops at a man's hand and Kubera to grieve until he saw that man. He advises that Bhima,
+      fearless but untaught in dharma, be kept in check.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.158.40-59" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.159.9-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.157.6" }
+sequence: { corpus: mahabharata, book: 3, order: 157 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: succeeded, target: event.bhima-slays-jatasura }
+  - { kind: related-to, target: person.maniman, note: "Bhima runs at him with the mace (3.157.64)" }
+  - { kind: located-at, target: site.gandhamadana-mountain, note: "The mountain they reach at 3.155.34" }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - kubera
+review:
+  status: draft
+  author: claude-opus-5-6

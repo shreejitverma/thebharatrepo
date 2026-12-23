@@ -1,0 +1,72 @@
+id: event.kurukshetra-war-day-07
+type: event
+kind: event
+names:
+  en: "Drona kills Shankha before Virata"
+  iast: "Kurukṣetrayuddhasya saptamaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य सप्तमं दिनम्
+  alternates:
+    - "Kurukshetra War, day 7"
+summary: >-
+  On the seventh day of the Kurukshetra war Bhishma forms a ring and Yudhishthira the thunderbolt array. Drona
+  strips King Virata of his chariot and then kills Virata's son Shankha, who had taken his father up beside him. The
+  fighting ends after sunset.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhishma arrays his own troops in a clear dawn. When the sun has gone behind the western mountain and gives no
+      light, the leaders on both sides go to their camps, and the men sleep.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.77.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.82.40-56" }
+  - text: >-
+      Bhishma's array is the Mandala, a ring closed on every side; seeing it, Yudhishthira himself forms the Vajra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.77.11-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.77.21" }
+  - text: >-
+      Drona kills Virata's horses and driver, and Virata climbs onto Shankha's chariot. Father and son fight Drona
+      together until his arrow pierces Shankha's heart; Virata sees him fall and flees.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.78.14-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.77.11" }
+sequence: { corpus: mahabharata, book: 6, order: 77 }
+battle:
+  day: 7
+  commanders:
+    - { side: kauravas, person: person.bhishma }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: kauravas
+      name: "Mandala, the ring"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.77.12" }
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.77.20" }
+    - side: pandavas
+      name: "Vajra, the thunderbolt"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.77.21" }
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-08 }
+  - { kind: related-to, target: person.drona }
+  - { kind: related-to, target: person.virata }
+  - { kind: related-to, target: person.shankha-son-of-virata }
+  - { kind: related-to, target: person.bhishma }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

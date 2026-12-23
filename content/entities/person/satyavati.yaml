@@ -59,6 +59,14 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.63-68" }
     note: Unspoiled maidenhood and a bodily fragrance smelt a yojana away.
+  - bond: child-of
+    target: person.uparichara-vasu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.48-57" }
+    note: He gives her to a fisherman, who raises her as his own.
 tags:
   - mahabharata
   - lunar-line

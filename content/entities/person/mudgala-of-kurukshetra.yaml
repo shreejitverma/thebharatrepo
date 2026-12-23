@@ -1,0 +1,41 @@
+id: person.mudgala-of-kurukshetra
+type: person
+kind: person
+names:
+  en: "Mudgala (gleaner of Kurukshetra)"
+  iast: "Mudgala"
+  native: "मुद्गल"
+  qualifier: "seer who lives by gleaning and declines heaven"
+summary: >-
+  Mudgala lives in Kurukshetra with his wife and son on grains gleaned like a pigeon, eats once a fortnight and
+  still feeds every guest. Durvasas comes six times and eats everything, and Mudgala never grows angry. Offered
+  heaven in his own body, he asks what is wrong with it, and declines.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      His measure of rice grows when a guest appears, so that hundreds of brahmins can eat from it. Durvasas, coming
+      naked and raving, eats all of it and smears the leavings on his body.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.246.3-22" }
+  - text: >-
+      The gods' messenger admits that those in heaven fall when their merit is used up. Mudgala sends him away with
+      thanks, gives up even his gleaning, holds praise and blame and gold and clay alike, and reaches the highest
+      peace through meditation.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.246.32-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.247.28-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.247.35-43" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.245.34" }
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

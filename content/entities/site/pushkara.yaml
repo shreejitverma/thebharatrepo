@@ -50,13 +50,22 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.61.1-3" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.62.4" }
+  - text: >-
+      In the Mahabharata Pulastya calls Pushkara a tirtha famous in the three worlds, where Brahma has always
+      lived in delight, and Arjuna spends the last part of his first exile there.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.80.41-48" }
 relations:
   - { kind: related-to, target: person.vishvamitra }
   - { kind: related-to, target: event.shunahshepa-ambarisha }
   - { kind: related-to, target: event.menaka-vishvamitra }
+  - { kind: related-to, target: person.brahma, note: "Lives there in the Mahabharata (3.80.46)." }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.60.3" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.32.3" }
 tags: [ramayana, tirtha]
 review: { status: draft, author: claude-opus-5-5 }

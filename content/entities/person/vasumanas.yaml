@@ -1,0 +1,58 @@
+id: person.vasumanas
+type: person
+kind: person
+names:
+  en: "Vasumanas"
+  iast: "Vasumanas"
+  native: "वसुमनस्"
+  alternates:
+    - "Vasuman"
+    - "Raushadashvi"
+  qualifier: "grandson of Yayati, known for giving"
+summary: >-
+  Vasumanas is one of the four grandsons who raise Yayati back to heaven. Narada makes him the son of Haryashva of
+  Ayodhya and Madhavi, famed for his gifts. In the Adi Parvan he gives his name to Yayati with a different
+  patronymic, Raushadashvi.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He offers Yayati worlds as wide as the sky and suggests that he buy them for a straw if he will not take a
+      gift. Yayati refuses a false purchase.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.88.1-5" }
+  - text: >-
+      In Narada's telling he is the first of the four to give his merit, that of blamelessness, giving and patience.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.120.3-5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.81.5" }
+bonds:
+  - bond: child-of
+    target: person.haryashva-of-ayodhya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.16-19" }
+    note: >-
+      In the Adi Parvan he calls himself Raushadashvi, a patronymic from another father's name (1.88.1).
+  - bond: child-of
+    target: person.madhavi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.16-17" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -43,10 +43,20 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.12.22" }
+  - text: >-
+      In the Mahabharata Lomasha says that no rain fell on Anga because Lomapada had deceived the brahmins and they
+      had left him. He makes amends, has Rishyashringa brought, and settles cattle and herdsmen along the road so
+      that the boy's angry father is honoured as their owner at every stop.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.19-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.11-20" }
+    telling: mbh-ce
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.8.11" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.4" }
 bonds:
   - bond: friend-of
     target: person.dasharatha
@@ -54,8 +64,15 @@ bonds:
     speaker: person.vasishtha
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.12.22" }
+  - bond: friend-of
+    target: person.dasharatha
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.19" }
 tags:
   - ramayana
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

@@ -1,0 +1,89 @@
+id: text.yaksha-prashna
+type: text
+kind: dharma
+names:
+  en: "The Yaksha's questions (dialogue)"
+  iast: "Yakṣa-Yudhiṣṭhira-saṃvāda"
+  native: "यक्षयुधिष्ठिरसंवाद"
+  alternates:
+    - "The Yaksha's questions"
+  shared:
+    - "Yaksha Prashna"
+    - "Yaksha-prashna"
+summary: >-
+  The Yaksha's questions are the riddling dialogue at the end of the Aranyaka Parvan of the Mahabharata
+  (3.297-298), in which Yudhishthira answers a yaksha beside a pool where his four brothers lie dead. The
+  questions run from the sun and the sacrifice to grief, desire and the highest dharma. Some of the best-known
+  questions stand outside the critical text.
+summaries:
+  kids: >-
+    A giant spirit asks Yudhishthira riddles by a lake. What is faster than the wind? The mind! What is
+    heavier than the earth? A mother! Yudhishthira answers wisely, and because he is fair as well as clever,
+    his brothers come back to life.
+  teen: >-
+    The quiz at the lake starts as riddles and turns into a test of character. Yudhishthira says that the
+    highest dharma is not being cruel, and then has to act on it when he can save only one brother. A
+    much-quoted question, about what is most wonderful in the world, comes from a passage found in only a few
+    manuscripts.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+claims:
+  - text: >-
+      The yaksha, vast as a mountain, asks in pairs and fours, and Yudhishthira replies in kind. What is
+      heavier than the earth is the mother and what is higher than the sky the father; the mind is swifter
+      than the wind, and cares are more numerous than people.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.19-41" }
+  - text: >-
+      Asked for the highest dharma in the world, Yudhishthira names freedom from cruelty (anrishamsya). By
+      giving up pride one becomes dear, by giving up anger one is free of grief, by giving up desire one
+      becomes rich, and by giving up greed one is happy.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.54-57" }
+  - text: >-
+      Allowed one brother's life, he chooses Nakula over Bhima and Arjuna so that Madri as well as Kunti may
+      have a living son, giving the same principle as his reason. For this the yaksha restores all four.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.65-74" }
+  - text: >-
+      The yaksha reveals himself as Dharma, Yudhishthira's father, who took this form to test him and is
+      pleased by his freedom from cruelty. He grants that the Pandavas will live unrecognised through the
+      thirteenth year.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.298.6-24" }
+  - text: >-
+      The questions what is wonder, what is the path and what is the news belong to a passage found in a few
+      manuscripts and printed in an appendix of the critical edition. There the wonder is that beings go
+      daily to Yama's house while the rest wish to stay for ever, and conduct alone, not family or learning,
+      is what makes a Brahmin.
+    grade: A
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.32.41-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.32.59-72" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.11" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.32" }
+relations:
+  - { kind: part-of, target: text.mahabharata, note: "Aranyaka Parvan, 3.297-298" }
+  - { kind: related-to, target: event.yaksha-questions-yudhishthira, note: "The episode in the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "Answers the questions" }
+  - { kind: related-to, target: person.dharma, note: "The questioner, in the form of a yaksha" }
+tags: [mahabharata, ethics, riddle, anrishamsya, aranyaka-parvan]
+review: { status: draft, author: claude-opus-5-6 }

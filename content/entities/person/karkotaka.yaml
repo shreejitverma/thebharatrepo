@@ -1,0 +1,41 @@
+id: person.karkotaka
+type: person
+kind: person
+names:
+  en: "Karkotaka"
+  iast: "Karkoṭaka"
+  native: "कर्कोटक"
+  qualifier: "naga king who disguises Nala with his bite"
+summary: >-
+  Karkotaka is one of the chief nagas, named in the bard's list in the Adi Parvan. In the story of Nala he lies in a
+  burning forest, unable to move because a seer he deceived has cursed him. Nala carries him out, and he bites Nala
+  on the tenth step, which hides the king's looks and torments the spirit that possesses him.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Karkotaka tells Nala that the bite is for his good: people will not know him, the one who wronged him will
+      live in pain inside him, and he will win his battles. He sends him to Rituparna in Ayodhya under the name
+      Bahuka to learn the heart of the dice, and gives him two garments that will restore his own form.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.63.10-24" }
+  - text: >-
+      The bard names Karkotaka among the chief of the serpents in the Astika tale, and Narada names him among the
+      nagas of the city of Bhogavati.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.5" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - naga
+review:
+  status: draft
+  author: claude-opus-5-6

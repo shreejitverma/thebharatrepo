@@ -1,0 +1,45 @@
+id: site.kampilya
+type: site
+kind: site
+names:
+  en: "Kampilya"
+  iast: "Kāmpilya"
+  native: काम्पिल्य
+summary: >-
+  In the Mahabharata, the best of the southern Panchala towns, where Drupada lives after Drona takes the northern
+  half of his kingdom. It is identified with Kampil in Farrukhabad district, Uttar Pradesh.
+region: "On the Ganga in southern Panchala, in epic geography"
+location: { name: "Kampil, Uttar Pradesh (Dey's identification)", lat: 27.6123, lon: 79.2787 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      When Drona has taken the north, Drupada rules the southern Panchalas as far as the Charmanvati river,
+      living in low spirits at Makandi on the Ganga and at Kampilya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.128.12-16" }
+  - text: >-
+      In the story Bhishma tells of Shikhandin, the newly married Shikhandin returns to Kampilya, and the
+      bride finds out that her husband is a woman.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.190.13-14" }
+  - text: >-
+      N. L. Dey and B. C. Law identify the town with Kampil. The archaeology of the mounds there has its own
+      record, and pottery does not name Drupada's court.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kampilya" }
+      - { id: src.law-1954-historical-geography, locator: "pp. 91-92" }
+relations:
+  - { kind: related-to, target: person.drupada, note: "Rules from the town." }
+  - { kind: related-to, target: event.kampilya-panchala-center-emerges, note: "The archaeology of Kampil." }
+  - { kind: related-to, target: site.ahichhatra, note: "The northern Panchala capital, which Drona takes." }
+  - { kind: related-to, target: person.shikhandi, note: "Returns there after the wedding." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.128.15" }
+tags: [mahabharata, city, panchala]
+review: { status: draft, author: claude-opus-5-6 }

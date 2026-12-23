@@ -1,0 +1,44 @@
+id: artifact.kaumodaki
+type: artifact
+kind: dharma
+names:
+  en: "Kaumodaki"
+  iast: "Kaumodakī"
+  native: कौमोदकी
+  qualifier: "the mace of Krishna"
+summary: >-
+  In the Mahabharata and the Harivamsha, the mace of Krishna. In the epic Varuna gives it to him at Khandava; in
+  the Harivamsha it comes down from the sky to him with the bow Sharnga in his war with Jarasandha.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      When Agni arms the two friends for Khandava, Varuna gives Krishna the mace named Kaumodaki, which sounds
+      like thunder and kills daityas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.216.25" }
+  - text: >-
+      On the night before Jayadratha's death Krishna tells his charioteer to put Kaumodaki, with his spear,
+      discus, bow and arrows, on the chariot in case he has to fight.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.56.31-34" }
+  - text: >-
+      In the Harivamsha four weapons of Vishnu fall from the sky into the battle with Jarasandha: Balarama
+      takes the plough and the pestle, and Krishna the bow Sharnga and the mace Kaumodaki.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.55-65" }
+    telling: harivamsha-ce
+relations:
+  - { kind: related-to, target: person.krishna, note: "Its bearer." }
+  - { kind: related-to, target: person.varuna, note: "Gives it in the epic." }
+  - { kind: related-to, target: person.balarama, note: "Takes the plough and pestle that fall with it." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.216.25" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.59" }
+tags: [mahabharata, harivamsha, weapon, krishna]
+review: { status: draft, author: claude-opus-5-6 }

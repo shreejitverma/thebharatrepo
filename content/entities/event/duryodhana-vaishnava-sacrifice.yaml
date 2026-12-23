@@ -1,0 +1,62 @@
+id: event.duryodhana-vaishnava-sacrifice
+type: event
+kind: event
+names:
+  en: Duryodhana performs the Vaishnava sacrifice and Karna vows to kill Arjuna
+  iast: Duryodhanavaiṣṇavayajña
+  native: दुर्योधनवैष्णवयज्ञ
+  alternates:
+    - Duryodhana's Vaishnava sacrifice
+    - Karna's vow to kill Arjuna
+summary: >-
+  In the Vana Parvan of the Mahabharata, Duryodhana wants a Rajasuya like Yudhishthira's, but his priest says that
+  none can be held in his family while Yudhishthira and Dhritarashtra live. He performs the Vaishnava sacrifice
+  instead, with a golden plough. Karna then vows not to wash his feet until Arjuna is dead, and spies carry the news
+  to Yudhishthira.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      The priest tells Duryodhana that the Rajasuya cannot be performed in his family while Yudhishthira lives and
+      while his own father is alive, and offers a rite equal to it, the Vaishnava sacrifice, for which the ground is
+      ploughed with a plough made from the tribute of the kings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.241.19-33" }
+  - text: >-
+      Duhshasana sends a messenger to invite the Pandavas; Yudhishthira praises the sacrifice but says that they must
+      keep their agreement until the thirteenth year, and Bhima replies that they will come after it, to the sacrifice
+      of battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.242.7-16" }
+  - text: >-
+      Some onlookers say that the rite is not worth a sixteenth part of Yudhishthira's, while his friends say that it
+      surpasses all others; Karna vows that he will not wash his feet until Arjuna is slain, and Yudhishthira, hearing
+      of it, finds no peace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.243.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.243.15-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.241.15" }
+sequence: { corpus: mahabharata, book: 3, order: 241 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.duhshasana }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: event.yudhishthira-rajasuya, note: "The rite Duryodhana wishes to equal." }
+  - { kind: succeeded, target: event.duryodhana-fasts-to-death }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - sacrifice
+review:
+  status: draft
+  author: claude-opus-5-6

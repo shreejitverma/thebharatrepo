@@ -1,0 +1,79 @@
+id: event.parikshit-revived
+type: event
+kind: event
+names:
+  en: Krishna revives the stillborn Parikshit
+  iast: Parikṣitsaṃjīvana
+  native: परिक्षित्संजीवन
+  alternates:
+    - Birth of Parikshit
+    - "Parikshit's birth"
+    - "Parikshit's revival"
+summary: >-
+  In the Ashvamedhika Parvan of the Mahabharata, Uttara's son by the dead Abhimanyu is born lifeless, struck in the
+  womb by Ashvatthaman's weapon, while the Pandavas are away fetching gold for the horse sacrifice. Kunti, Subhadra
+  and Uttara beg Krishna to keep his promise. He withdraws the weapon and calls the child back by the truth of his
+  own life, and names him Parikshit.
+summaries:
+  kids: >-
+    Uttara's baby was born without life because of Ashvatthaman's terrible weapon. The women of the family wept and
+    begged Krishna to help. Krishna said that if he had always spoken the truth and never run from a fight, then the
+    child should live. Slowly, the baby began to move. Krishna named him Parikshit.
+  teen: >-
+    The whole Kuru line hangs on one child, and he is born dead. Krishna revives him not only by undoing the weapon
+    but by an act of truth: he lists what he has never done, such as lying or quarrelling with Arjuna, and asks that
+    by that truth the child live. The boy will be Janamejaya's father, so the epic's own listener owes his life to
+    this moment.
+region: Hastinapura in epic geography
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Parikshit is born a motionless body, struck by the brahma weapon, and the people's cries of joy break off.
+      Kunti, with Draupadi and Subhadra behind her, reminds Krishna that he promised after the night raid to revive
+      the child, and says that the lives of the Pandavas and the ancestral offerings of Pandu depend on it. Subhadra
+      and Uttara plead with him in turn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.65.8-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.66.1-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.67.11-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.68.1-15" }
+  - text: >-
+      Krishna touches water and withdraws the weapon. He declares that he has never spoken falsely, never turned
+      from battle, never been at odds with Arjuna, and killed Kamsa and Keshin rightly, and asks that by this truth
+      the child live. Little by little the boy begins to stir.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.68.16-24" }
+  - text: >-
+      The blazing weapon goes back to Brahma, and the child regains his breath. Krishna names him Parikshit because
+      he was born when the family was almost spent (parikshina). He is a month old when the Pandavas come home with
+      the treasure.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.69.1-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.65.8" }
+sequence: { corpus: mahabharata, book: 14, order: 65 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.parikshit-son-of-abhimanyu }
+  - { kind: related-to, target: person.uttara-daughter-of-virata }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.subhadra }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.abhimanyu }
+  - { kind: related-to, target: person.ashvatthaman }
+  - { kind: related-to, target: person.satyaki }
+  - { kind: located-at, target: site.hastinapura, note: "The Kuru capital in the epic narrative." }
+  - { kind: related-to, target: event.parikshit-enthroned }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

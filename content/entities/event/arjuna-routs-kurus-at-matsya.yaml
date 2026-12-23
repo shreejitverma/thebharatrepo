@@ -1,0 +1,94 @@
+id: event.arjuna-routs-kurus-at-matsya
+type: event
+kind: event
+names:
+  en: Arjuna routs the Kurus and recovers the cattle of Matsya
+  iast: Uttaragograhaṇa
+  native: उत्तरगोग्रहण
+  alternates:
+    - Uttara-gograhana
+    - Northern cattle raid
+    - Gograhana
+    - Virata war
+summary: >-
+  In the Virata Parvan of the Mahabharata, the Kurus seize sixty thousand cattle while Virata is away. His son Uttara
+  goes out with Brihannada as charioteer and runs from the sight of their army. Brihannada, who is Arjuna, stops him,
+  takes his bow Gandiva from the shami tree, tells him who he is, and with Uttara driving defeats Drona, Karna,
+  Bhishma and Duryodhana and brings the cattle home.
+summaries:
+  kids: >-
+    Prince Uttara boasted that he would beat the whole Kuru army, but when he saw it he jumped off his chariot and
+    ran. His driver, the dance teacher, ran after him, long braid flying, and brought him back. The dance teacher was
+    really Arjuna! With Uttara driving, Arjuna won the battle and brought back the cows.
+  teen: >-
+    Comedy turns into a preview of the great war. Most of the men who will lead the Kauravas are on the field, and one
+    archer beats them all. As they wait they argue whether the thirteenth year is over: Bhishma counts the extra
+    months and says that it is. Arjuna stuns them and spares them, and the prince carries off their cloaks.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Draupadi suggests Brihannada as charioteer to the boasting Uttara; at the sight of the Kurus he leaps down and
+      flees, and Arjuna, in red garments with his braid swinging, catches him, offers to fight in his place and makes
+      him the driver.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.33.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.34.1-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.36.8-47" }
+  - text: >-
+      At the shami tree Uttara takes down the bows, and Arjuna tells him who the king's servants are and proves
+      himself by explaining his own ten names.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.38.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.39.1-21" }
+  - text: >-
+      Duryodhana claims that Arjuna has shown himself before the thirteenth year is over; Bhishma reckons two added
+      months in every five years, so that the time is more than complete, and says that the Pandavas would choose
+      death before untruth. Duryodhana replies that he will not give back the kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.42.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.47.1-15" }
+  - text: >-
+      Arjuna turns back the cattle and drives off Karna, Drona, Ashvatthaman and Bhishma in turn; when they surround
+      him he stuns them with a weapon, has Uttara take their garments for his sister, and spares them, cutting only
+      Duryodhana's crown.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.48.8-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.53.62-69" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.55.15-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.59.40-44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.61.7-29" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.33.1" }
+sequence: { corpus: mahabharata, book: 4, order: 33 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.uttara-son-of-virata }
+  - { kind: related-to, target: person.uttara-daughter-of-virata }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.drona }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.kripa }
+  - { kind: related-to, target: person.ashvatthaman }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: polity.matsya }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: succeeded, target: event.trigartas-raid-matsya-cattle }
+  - { kind: related-to, target: artifact.gandiva, note: "Taken down from the shami tree (4.38.4-6; 4.38.14-16)" }
+tags:
+  - mahabharata
+  - virata
+  - exile
+  - battle
+  - arjuna
+review:
+  status: draft
+  author: claude-opus-5-6

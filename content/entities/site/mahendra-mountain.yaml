@@ -64,9 +64,19 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.4.63-66" }
+  - text: >-
+      In the Mahabharata Parashurama lives on Mahendra after giving away the earth to Kashyapa. The ascetics
+      there see him on the fourteenth and eighth days of the moon, and Yudhishthira spends a night on the
+      mountain to meet him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.114.26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.117.11-16" }
 relations:
   - { kind: related-to, target: person.hanuman, note: "Hanuman leaps to Lanka from its summit." }
   - { kind: related-to, target: event.hanuman-reaches-ashoka-grove }
+  - { kind: related-to, target: person.parashurama, note: "Lives there in the Mahabharata." }
 debate: >-
   The text does not say whether the Mahendra by the southern ocean is the Mahendra the Balakanda gives as
   Parashurama's retreat (1.74.8), and no identification of the leaping-point mountain is recorded here.
@@ -74,5 +84,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.74.8" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.58.4" }
 tags: [ramayana, mountain, sacred-geography]
 review: { status: draft, author: claude-opus-5-5 }

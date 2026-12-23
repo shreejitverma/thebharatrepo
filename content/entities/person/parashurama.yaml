@@ -90,9 +90,35 @@ bonds:
     speaker: person.rama
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.18.29" }
+  - bond: child-of
+    target: person.jamadagni
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.46-47" }
+  - bond: child-of
+    target: person.jamadagni
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.1-4" }
+  - bond: child-of
+    target: person.renuka
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.3-4" }
+    note: >-
+      The youngest of her five sons.
 tags:
   - ramayana
   - rishi
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

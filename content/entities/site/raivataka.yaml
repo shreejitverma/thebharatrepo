@@ -1,0 +1,55 @@
+id: site.raivataka
+type: site
+kind: site
+names:
+  en: "Mount Raivataka"
+  iast: "Raivataka"
+  native: रैवतक
+  alternates:
+    - "Raivataka"
+summary: >-
+  In the Mahabharata and the Harivamsha, the hill near Dvaraka where the Yadavas hold their festival and from
+  which Arjuna carries off Subhadra. It is usually identified with Girnar near Junagadh, though other hills have
+  been proposed.
+region: "Near Dvaraka, in epic geography"
+location: { name: "Girnar, Gujarat (Dey's identification)", lat: 21.527, lon: 70.5231 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The Vrishnis and Andhakas hold a great festival on Raivataka, with lamps, music and gifts to brahmins,
+      and Balarama, Ugrasena and many others take part.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.211.1-12" }
+  - text: >-
+      Subhadra has worshipped the hill and walked round it and is setting out for Dvaraka when Arjuna lifts
+      her into his chariot.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.212.6-8" }
+  - text: >-
+      In the Harivamsha Krishna, looking for ground for a city on the coast, sees Raivataka not far off, like
+      Mandara with its high peaks.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 84.24-27" }
+    telling: harivamsha-ce
+  - text: >-
+      N. L. Dey gives Girnar. B. C. Law reports that J. F. Fleet took Raivataka for one of the two hills of
+      Girnar, not Girnar proper, and that F. E. Pargiter preferred the Barada hills in Halar.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Raivata" }
+      - { id: src.law-1954-historical-geography, locator: "p. 294" }
+relations:
+  - { kind: related-to, target: site.dvaraka, note: "The hill stands near the city." }
+  - { kind: related-to, target: person.subhadra, note: "Carried off from the hill." }
+  - { kind: related-to, target: site.junagadh-girnar-rock, note: "The inscription rock at Girnar's foot is a historical record, not the epic's hill." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.210.8" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 84.27" }
+tags: [mahabharata, harivamsha, mountain]
+review: { status: draft, author: claude-opus-5-6 }

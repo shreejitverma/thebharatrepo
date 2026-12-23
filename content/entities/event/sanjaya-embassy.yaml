@@ -1,0 +1,94 @@
+id: event.sanjaya-embassy
+type: event
+kind: event
+names:
+  en: "Sanjaya's embassy to the Pandavas"
+  iast: Saṃjayayāna
+  native: संजययान
+  alternates:
+    - Embassy of Sanjaya
+    - Sanjayayana
+    - Request for five villages
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, Dhritarashtra sends Sanjaya to the Pandavas at Upaplavya with words of
+  peace but no offer of land. Sanjaya urges Yudhishthira to renounce war; Yudhishthira and Krishna answer that a
+  king's duty does not allow it. Yudhishthira ends by asking for five villages. When Sanjaya reports in the assembly,
+  Duryodhana refuses to give even a needle's point of ground.
+summaries:
+  kids: >-
+    Blind King Dhritarashtra sent his trusted adviser Sanjaya to ask the Pandavas for peace, but he did not offer to
+    give anything back. Yudhishthira said he did not want war. He asked for only five villages, one for each brother.
+    Duryodhana would not give even as much land as a needle can prick.
+  teen: >-
+    Sanjaya's argument is a serious one: what happiness could come from killing Bhishma and Drona, and is begging not
+    better than such a kingdom? Yudhishthira says that right and wrong can wear each other's clothes in hard times.
+    Krishna asks why no one preached dharma in the hall when Draupadi was dragged there.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Dhritarashtra praises the Pandavas, fears Yudhishthira's anger above all and tells Sanjaya to say whatever will
+      not lead to war; Sanjaya tells the Pandavas that victory and defeat would be equally ruinous, and that it would
+      be better to live on alms than to win a kingdom by war.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.34-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.25.1-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.27.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.27.24-27" }
+  - text: >-
+      Yudhishthira says that no one would choose war if he could have his due without it, and that he will make peace
+      if Indraprastha is his; Krishna wants peace for both but upholds the duty of kings, and says that he will come
+      to the Kurus himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.26.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.26.27-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.28.1-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.29.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.29.27-51" }
+  - text: >-
+      Yudhishthira's last message to Duryodhana asks him to give back Indraprastha or fight; he then asks for even a
+      part of the kingdom, five villages for five brothers: Kushasthala, Vrikasthala, Asandi, Varanavata and any
+      fifth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.30.46-47" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.31.17-23" }
+  - text: >-
+      Back in Hastinapura Sanjaya blames Dhritarashtra by night and next day gives Arjuna's warning to the assembly;
+      Dhritarashtra pleads for peace, but Duryodhana says that he will not give up as much land as the point of a
+      needle pierces.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.32.10-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.57.1-18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.1" }
+sequence: { corpus: mahabharata, book: 5, order: 22 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.karna }
+  - { kind: located-at, target: site.hastinapura, note: "Sanjaya sets out from the Kuru court and reports there." }
+  - { kind: succeeded, target: event.council-of-war-at-virata-city }
+  - { kind: preceded, target: event.krishna-peace-mission }
+  - { kind: related-to, target: person.sanjaya, note: "The envoy (5.22.1)" }
+  - { kind: related-to, target: site.upaplavya, note: "Where he is sent to find the Pandavas (5.22.1)" }
+tags:
+  - mahabharata
+  - udyoga
+  - embassy
+  - peace
+review:
+  status: draft
+  author: claude-opus-5-6

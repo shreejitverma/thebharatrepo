@@ -1,0 +1,84 @@
+id: event.arjuna-defeats-nivatakavachas
+type: event
+kind: event
+names:
+  en: Arjuna destroys the Nivatakavachas and Hiranyapura
+  iast: Nivātakavacayuddha
+  native: निवातकवचयुद्ध
+  alternates:
+    - Nivatakavacha war
+    - Nivatakavachayuddha
+    - Destruction of Hiranyapura
+summary: >-
+  In the Vana Parvan of the Mahabharata, Arjuna returns to his brothers and tells them how he paid his teacher's fee
+  to Indra. With Matali driving Indra's chariot he destroyed the Nivatakavachas, danavas whom the gods could not kill,
+  in their stronghold in the sea, and on the way back brought down Hiranyapura, the flying city of the Paulomas and
+  Kalakeyas, with Shiva's weapon.
+summaries:
+  kids: >-
+    Indra asked Arjuna for one thing in return for his lessons: to defeat the Nivatakavachas, enemies whom even the
+    gods could not beat. Riding in Indra's chariot, Arjuna fought through storms of stones, water, fire and darkness
+    and won. Then he came home and told his brothers everything.
+  teen: >-
+    Arjuna tells the story himself, including the moments when he was afraid. The boon that protected these beings
+    from the gods left out human beings, so a human had to win the war for heaven. When he offers to show the weapons
+    to his brothers, the earth shakes and Narada stops him: such weapons must never be used without a target.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Indra asks as his teacher's fee that Arjuna kill the Nivatakavachas, three crores of danavas who live in the
+      depths of the sea; he gives him the chariot, a crown and armour, and the gods give him the conch Devadatta.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.165.8-23" }
+  - text: >-
+      The danavas send showers of rocks, water, fire and wind and a darkness in which even Matali loses his nerve;
+      Arjuna counters them with weapon after weapon and at last with the thunderbolt weapon. Matali explains that by
+      Brahma's boon the gods could not kill them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.168.1-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.169.11-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.169.28-33" }
+  - text: >-
+      On the way back Arjuna sees Hiranyapura, a city that moves through the air and that Brahma's boon secures
+      against gods but not against a human; he fights sixty thousand chariots and destroys it with Shiva's Raudra
+      weapon.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.170.1-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.170.27-54" }
+  - text: >-
+      When Arjuna begins to show his brothers the divine weapons the earth trembles and the sun dims; Narada tells him
+      that they must never be discharged without a proper target or when he is not in distress, for they could destroy
+      the three worlds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.171.15-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.172.1-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.165.10" }
+sequence: { corpus: mahabharata, book: 3, order: 165 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.matali }
+  - { kind: related-to, target: person.shiva }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.nivatakavacha, note: "The clan Arjuna destroys." }
+  - { kind: related-to, target: person.kalakeya, note: "The Kalakeyas hold Hiranyapura with the Paulomas." }
+  - { kind: succeeded, target: event.arjuna-in-indras-heaven }
+  - { kind: related-to, target: artifact.devadatta-conch, note: "Given to Arjuna by the gods for this fight (3.165.22)" }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - arjuna
+review:
+  status: draft
+  author: claude-opus-5-6

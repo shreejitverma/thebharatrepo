@@ -1,0 +1,89 @@
+id: person.viprachitti
+type: person
+kind: person
+names:
+  en: Viprachitti
+  iast: Vipracitti
+  native: विप्रचित्ति
+  alternates:
+    - Vipracitti
+  qualifier: eldest of the danavas, reborn as Jarasandha
+summary: >-
+  Viprachitti is the first-born and king of the sons of Danu, the danavas, and one of the great enemies of the
+  gods. The Mahabharata says that he was born among men as Jarasandha of Magadha. The Harivamsha makes him the
+  husband of Simhika and father of a line of danavas that includes Vatapi, Namuci and Ilvala.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Harivamsha's setting in a Krita Yuga (Krita of the current mahayuga)
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 32.10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 33.19" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      The Harivamsha sets the Tarakamaya war of gods and demons, in which Viprachitti's son Shveta takes the
+      field, in a Krita Yuga. The text does not say which cycle of ages it means; this range is the Krita
+      (Satya) Yuga of the present, 28th mahayuga in the standard 4:3:2:1 scheme. It places the figure's part
+      in the story and is not a date for the text.
+claims:
+  - text: >-
+      The list of births puts him at the head of Danu's forty sons, and the account of the portions opens its
+      list of demons born as kings with him, as Jarasandha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.4" }
+  - text: >-
+      Indra counts him among those he killed to become lord of the gods. Krishna, urging Yudhishthira to use
+      cunning against Duryodhana, says that he himself killed Viprachitti and Taraka by such means in times
+      past.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.48-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.30.11" }
+  - text: >-
+      In the Harivamsha his wife is Simhika, daughter of Diti and Kashyapa, and their sons, of mixed daitya
+      and danava birth, are called the Simhikeyas.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.58" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.75-78" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.21" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.58" }
+bonds:
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.69-70" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.48-49" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.30.11" }
+    note: >-
+      Krishna says that he did it in times past.
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

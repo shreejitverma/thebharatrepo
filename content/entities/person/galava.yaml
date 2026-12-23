@@ -1,0 +1,56 @@
+id: person.galava
+type: person
+kind: person
+names:
+  en: "Galava"
+  iast: "Gālava"
+  native: "गालव"
+  qualifier: "pupil of Vishvamitra, who seeks eight hundred horses"
+summary: >-
+  Galava serves his teacher Vishvamitra through a hundred years of standing penance and then insists on paying him a
+  fee. Annoyed, Vishvamitra asks for eight hundred moon-white horses, each with one black ear. Narada tells the
+  story to Duryodhana as a warning against obstinacy.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Vishvamitra tells him again and again to go, saying his service was payment enough. Galava keeps asking what
+      he owes until the teacher names the horses. His friend Garuda carries him in search of them and brings him to
+      Yayati.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.104.14-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.105.16-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.112.5-20" }
+  - text: >-
+      Three kings give two hundred horses each. Garuda tells him that no more exist, since the rest of the thousand
+      once given for Satyavati were lost in the river Vitasta, and that he should offer Madhavi herself for the last
+      two hundred. Vishvamitra accepts, and asks why she was not brought to him first.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.117.1-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.104.7" }
+bonds:
+  - bond: pupil-of
+    target: person.vishvamitra
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.104.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.104.19" }
+  - bond: friend-of
+    target: person.garuda
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.105.16" }
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

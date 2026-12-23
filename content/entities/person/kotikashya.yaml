@@ -1,0 +1,62 @@
+id: person.kotikashya
+type: person
+kind: person
+names:
+  en: Kotikashya
+  iast: Koṭikāśya
+  native: कोटिकाश्य
+  alternates:
+    - Kotika
+  qualifier: prince of the Shibis, son of Suratha, companion of Jayadratha
+summary: >-
+  Kotikashya, son of King Suratha of the Shibis, rides with Jayadratha of Sindhu when they come upon Draupadi
+  alone at the Pandavas' hermitage. Jayadratha sends him to ask who she is. She tells him, and he advises
+  Jayadratha to go home. In the fight that follows the abduction he shields Jayadratha from Bhima, who kills him.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      He asks Draupadi whether she is a goddess, a yakshi or a serpent king's daughter, and names himself and
+      the princes with him. She answers only because no one else is there to do so, and offers the party her
+      husbands' hospitality.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.248.12-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.249.1-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.250.1-9" }
+  - text: >-
+      He reports that she is the honoured queen of the five Pandavas, and tells Jayadratha to go back in peace
+      to his own Suviras now that he has met her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.251.5-6" }
+  - text: >-
+      As Bhima charges Jayadratha with a mace, Kotikashya surrounds him with chariots. Bhima beheads his
+      driver without his noticing, and kills him with a lance when his horses have run off with him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.255.4-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.255.24-26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.248.12" }
+bonds:
+  - bond: ally-of
+    target: person.jayadratha
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.248.12-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.255.4-5" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.jayadratha-abducts-draupadi
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.255.24-26" }
+tags:
+  - mahabharata
+  - shibi
+review:
+  status: draft
+  author: claude-opus-5-6

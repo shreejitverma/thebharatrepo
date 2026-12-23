@@ -1,0 +1,62 @@
+id: person.sanatsujata
+type: person
+kind: person
+names:
+  en: "Sanatsujata"
+  iast: "Sanatsujāta"
+  native: "सनत्सुजात"
+  qualifier: ancient seer who teaches Dhritarashtra
+summary: >-
+  Sanatsujata is the ancient and ever-young seer who teaches king Dhritarashtra about death and the immortal on
+  the night before the Pandavas' message is heard. The Mahabharata counts him among seven mind-born sons of
+  Brahma who follow the way of withdrawal from action. A commentary identifies him with Sanatkumara.
+summaries:
+  kids: >-
+    Sanatsujata is a very old teacher who always looks young. When Vidura thinks of him, he appears at once
+    and helps the worried King Dhritarashtra to understand death and how to live well.
+  teen: >-
+    Sanatsujata appears in the epic for a single night, called up by Vidura's thought. The epic elsewhere
+    lists him among the sons born from the mind of Brahma, who turned away from action to seek release.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Vidura calls him the eternal youth, ancient and everlasting, who has declared that there is no death.
+      He appears as soon as Vidura thinks of him, is received with the due rites, and answers the king's
+      questions until dawn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.41.2-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.42.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.46.1" }
+  - text: >-
+      In the Narayaniya he is named with Sana, Sanaka, Sanandana, Sanatkumara, Kapila and Sanatana as one of
+      the seven mind-born seers whose knowledge came of itself, who took up the dharma of withdrawal and are
+      teachers in the science of release. There he and Sanatkumara are two seers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.64-66" }
+  - text: >-
+      Telang reports that the commentary ascribed to Shankara takes Sanatsujata to be Sanatkumara and
+      explains the name as born from Brahman.
+    grade: C
+    sources:
+      - { id: src.telang-1882-bhagavadgita-sanatsugatiya-anugita, locator: "pp. 135 and 149, note 1" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.41.2" }
+bonds:
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: emanation
+    telling: mbh-ce
+    speaker: person.vishnu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.64-65" }
+    note: One of seven mind-born sons, as the voice of the supreme Person tells the gods beside the ocean of milk.
+relations:
+  - { kind: related-to, target: person.sanatkumara, note: "Listed beside him at 12.327.64; identified with him by the commentary ascribed to Shankara" }
+tags: [mahabharata, rishi]
+review: { status: draft, author: claude-opus-5-6 }

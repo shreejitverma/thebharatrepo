@@ -1,0 +1,49 @@
+id: person.maitreya
+type: person
+kind: person
+names:
+  en: Maitreya
+  iast: Maitreya
+  native: मैत्रेय
+  qualifier: seer who curses Duryodhana; not the future Buddha
+summary: >-
+  Maitreya is a seer who comes to Hastinapura from the exiled Pandavas and asks Duryodhana to make peace with
+  them. Duryodhana slaps his thigh and does not answer, and Maitreya curses him to have that thigh broken by
+  Bhima's mace. In the Anushasana Parvan a Maitreya who feeds Vyasa at Varanasi hears from him the praise of
+  giving.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Vyasa announces his coming and warns that he will curse Duryodhana if his advice is not followed. After
+      the curse Maitreya tells Dhritarashtra that it will not take effect if his son makes peace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.11.4-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.11.28-36" }
+  - text: >-
+      When Balarama is angry that Bhima struck Duryodhana's thighs, Krishna gives the curse as one of his
+      reasons for seeing no fault in it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.13-15" }
+  - text: >-
+      Bhishma tells how Vyasa, travelling unrecognised, was given a fine meal by a Maitreya at Varanasi. Their
+      talk weighs learning, austerity and giving, and Vyasa tells his host to hold to a householder's duties.
+      The text does not say whether this is the seer of the curse.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.121.2-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.122.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.123.10-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.8" }
+tags:
+  - mahabharata
+  - rishi
+  - curse
+review:
+  status: draft
+  author: claude-opus-5-6

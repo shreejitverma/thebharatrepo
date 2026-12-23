@@ -2928,3 +2928,25 @@
   reason: The text's own general-information file (MBh00.txt) is headed "Electronic text (C) Bhandarkar Oriental Research Institute, Pune, India, 1999" and signed by John D. Smith, who describes its derivation from Muneo Tokunaga's keyed text of the critical edition (BORI, 1933-66). It is an electronic text of the edition, not the printed edition, and source ids name the first author or editor.
   sources:
     - src.smith-1999-mahabharata-electronic-text
+- date: 2026-12-23
+  target: event.savitri-reclaims-satyavan
+  before: The story had its own dating, the whole elapsed age of Vaivasvata Manu before the Kali epoch, with a note that in the Puranic solar line Dyumatsena belongs to the lineage of Ikshvaku, cited to the Vishnu Purana 4.1 and 4.4.
+  after: The story takes its traditional dating from the Mahabharata profile, in the ages before the war, and the statement about Dyumatsena's lineage is withdrawn.
+  reason: Neither the text nor the index of Taylor's translation of the Vishnu Purana names Dyumatsena, so the cited chapters do not support the statement. The Mahabharata calls him a king of the Shalvas (3.278.7) and gives him no ancestry there. That the story is older than the Pandavas stands, and the profile's phase says so.
+  sources:
+    - src.taylor-2021-visnu-purana
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.bhishma
+  before: The claim on Satyavati's request after Vichitravirya's death ended with Bhishma proposing that a worthy brahmin be invited to raise sons in his brother's field.
+  after: The claim adds that when Vyasa has fathered Dhritarashtra, Pandu and Vidura, Bhishma brings up all three from birth as if they were his own.
+  reason: The narrator says that Bhishma protected the three like sons from their birth (1.102.15). The record left this out, and the claim is extended because a record has at most four claims. Nothing in the earlier text was wrong.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.kuntibhoja
+  before: The claim on Pritha's adoption called Shura the son of Kuntibhoja's father's sister.
+  after: The claim calls Shura the son of Kuntibhoja's mother's brother.
+  reason: The verse says that Shura gave Pritha to his own father's sister's son (paitrishvaseya, 1.104.2), so Kuntibhoja is the aunt's son and Shura the uncle's. The records of Shura and Kunti already agreed with the verse.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition

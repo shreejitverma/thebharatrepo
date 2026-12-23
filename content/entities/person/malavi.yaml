@@ -1,0 +1,33 @@
+id: person.malavi
+type: person
+kind: person
+names:
+  en: "Malavi"
+  iast: "Mālavī"
+  native: "मालवी"
+  qualifier: "eldest queen of Ashvapati of Madra, mother of Savitri"
+summary: >-
+  Malavi is the eldest queen of King Ashvapati of Madra and the mother of Savitri. By Yama's boon to her daughter
+  she later bears a hundred sons, from whom the Malavas take their name.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Yama promises Savitri that her father will have a hundred sons by Malavi, to be known as the Malavas, and
+      Markandeya says that it came about.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.281.58" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.283.13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.22" }
+tags:
+  - mahabharata
+  - sub-tale
+  - savitri-and-satyavan
+  - madra
+review:
+  status: draft
+  author: claude-opus-5-6

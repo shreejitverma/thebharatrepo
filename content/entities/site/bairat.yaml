@@ -39,9 +39,22 @@ claims:
     grade: "B"
     sources:
       - "src.singh-2008-ancient-early-medieval-india"
+  - text: >-
+      Tradition takes Bairat for the capital of Virata, king of the Matsyas, where the Pandavas live
+      unrecognised for a year in the Mahabharata; N. L. Dey and B. C. Law record the identification. It is
+      separate from the Ashokan and Buddhist remains.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.1.13-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.5.4-9" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Birata" }
+      - { id: src.law-1954-historical-geography, locator: "pp. 333-334" }
 relations:
   - kind: "related-to"
     target: "person.ashoka"
+  - { kind: related-to, target: person.virata, note: "Tradition makes the place his capital." }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.1.1" }
 tags:
   - "rajasthan"
   - "ashoka"

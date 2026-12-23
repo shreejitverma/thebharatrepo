@@ -1,0 +1,94 @@
+id: event.balarama-sarasvati-pilgrimage
+type: event
+kind: event
+names:
+  en: "Balarama goes on pilgrimage along the Sarasvati"
+  iast: "Baladevatīrthayātrā"
+  native: बलदेवतीर्थयात्रा
+summary: >-
+  In the Shalya Parvan of the Mahabharata, Balarama will fight for neither side and spends the war on a pilgrimage
+  up the Sarasvati from the sea to its source, giving gifts at each holy place. He comes back on its last day in
+  time to see his two pupils, Bhima and Duryodhana, fight with maces.
+summaries:
+  kids: >-
+    Balarama was the teacher of both Bhima and Duryodhana, and he did not want to choose between them. So during
+    the war he went on a long journey beside the Sarasvati river, giving gifts at each holy place. He came back
+    in time to see his two pupils fight their last duel.
+  teen: >-
+    The pilgrimage is a pause in the war story: for twenty chapters the reader leaves the battlefield and walks
+    up a river with a man who has refused to take part. The list of holy places is also one of the epic's
+    fullest descriptions of the Sarasvati, a river it says vanishes into the ground and appears again.
+region: "Along the Sarasvati from the western sea to the Himalaya, in epic geography"
+routes:
+  - label: "Balarama's pilgrimage up the Sarasvati, in traditional geography"
+    kind: journey
+    path:
+      - [70.401, 20.888]
+      - [76.5832, 29.9784]
+      - [76.878, 29.969]
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.36; 9.38.23-30; 9.51.25-26; 9.53.1" }
+      - { id: src.law-1954-historical-geography, locator: "p. 293" }
+      - { id: src.law-1954-historical-geography, locator: "p. 12" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kurukshetra" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Sarasvati" }
+    note: >-
+      Stops in the text's order: Prabhasa by the sea (Prabhas Patan), Prithudaka (Pehowa) and Kurukshetra
+      (Thanesar). The text names some thirty tirthas; those with no agreed place, among them Chamasodbheda,
+      Udapana, Vinashana and Dvaitavana, are left out, and so is Plaksha Prasravana at the source, which N. L.
+      Dey puts in the Sirmur hills without a point, and the return to Kurukshetra for the duel. The line does
+      not trace the river's bed, whose course is a matter of debate.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Krishna will not help both sides alike, Balarama, who says his affection for his two pupils is
+      equal and that he cannot watch the Kauravas perish, goes to the tirthas of the Sarasvati.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.23-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.10-12" }
+  - text: >-
+      He sends to Dvaraka for priests, fires, gold, cattle and horses, and travels up the river from the sea
+      with a great train, feeding travellers and giving wealth to brahmins at each place.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.15-32" }
+  - text: >-
+      Janamejaya asks for the origin of each tirtha, and the narrator tells their stories one after another,
+      among them the Moon at Prabhasa, Trita in the well, the contest of Vasishtha and Vishvamitra and the
+      consecration of Karttikeya at the Sarasvati.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.33-77" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.1-52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.41.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.43.1-4" }
+  - text: >-
+      Balarama says he has been forty-two days on the way, having left under Pushya and returned under
+      Shravana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.33.5" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.balarama }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.narada, note: "Tells him of the duel." }
+  - { kind: related-to, target: person.bhima, note: "His pupil." }
+  - { kind: related-to, target: person.duryodhana, note: "His pupil." }
+  - { kind: related-to, target: event.kurukshetra-war, note: "He is on pilgrimage while the war is fought." }
+  - { kind: related-to, target: site.prabhasa, note: "The first tirtha." }
+  - { kind: related-to, target: site.vinashana, note: "He bathes where the river vanishes." }
+  - { kind: related-to, target: site.dvaita-forest, note: "He honours its hermits." }
+  - { kind: related-to, target: site.prithudaka, note: "He bathes there." }
+  - { kind: related-to, target: site.kurukshetra, note: "The seers tell him its merit." }
+  - { kind: related-to, target: site.plaksha-prasravana, note: "The end of his way." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.12" }
+sequence: { corpus: mahabharata, book: 9, order: 34 }
+tags: [mahabharata, shalya, pilgrimage, sarasvati, journey]
+review: { status: draft, author: claude-opus-5-6 }

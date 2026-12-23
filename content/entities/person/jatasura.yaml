@@ -1,0 +1,54 @@
+id: person.jatasura
+type: person
+kind: person
+names:
+  en: Jatasura
+  iast: Jaṭāsura
+  native: जटासुर
+  qualifier: rakshasa who carries off Draupadi and three Pandavas in the forest
+summary: >-
+  Jatasura is a rakshasa who lives among the Pandavas in the forest disguised as a learned brahmin, watching for a
+  chance to take their weapons. While Bhima is out hunting he seizes Yudhishthira, the twins and Draupadi and makes
+  off with them. Bhima meets him on the way and kills him. In the war his son attacks Ghatotkacha to avenge him.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Passing for a brahmin versed in mantras and weapons, he takes his true form when Bhima is away and carries
+      off the weapons, Draupadi and three of the brothers. Sahadeva breaks free, and Yudhishthira makes himself
+      heavy to slow him down.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.154.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.154.19-21" }
+  - text: >-
+      Bhima says he had seen through the disguise but would not strike a guest who had done no wrong. They fight
+      with trees, rocks and fists until Bhima throws him down and knocks his head from his body.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.154.32-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.154.45-60" }
+  - text: >-
+      His son comes to Duryodhana in the war asking leave to avenge his father, and is sent against Ghatotkacha,
+      who kills him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.5-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.19-32" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.44" }
+bonds:
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.bhima-slays-jatasura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.154.56-60" }
+tags:
+  - mahabharata
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-6

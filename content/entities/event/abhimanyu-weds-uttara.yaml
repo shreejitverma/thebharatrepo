@@ -1,0 +1,82 @@
+id: event.abhimanyu-weds-uttara
+type: event
+kind: event
+names:
+  en: The Pandavas reveal themselves and Abhimanyu marries Uttara
+  iast: Abhimanyūttarāvivāha
+  native: अभिमन्यूत्तराविवाह
+  alternates:
+    - Marriage of Abhimanyu and Uttara
+    - Wedding of Abhimanyu and Uttara
+summary: >-
+  In the Virata Parvan of the Mahabharata, Virata, angry that Kanka praises Brihannada above his son, strikes him in
+  the face with a die. On the third day the Pandavas sit on the kings' seats in his hall and Arjuna says who they are.
+  Virata offers his daughter Uttara to Arjuna, who accepts her as a wife for his son Abhimanyu. Krishna and the allied
+  kings come to the wedding.
+summaries:
+  kids: >-
+    King Virata was amazed to learn that his cook, his dance teacher and his other servants were the famous Pandavas.
+    He wanted his daughter Uttara to marry Arjuna. Arjuna said that she had been like a daughter to him, and that she
+    should marry his son Abhimanyu. Krishna and many kings came to the wedding.
+  teen: >-
+    Arjuna has taught Uttara for a year, and he knows what people might say. By asking for her as his daughter-in-law,
+    he explains, he makes her good name and his own clear. The wedding also gathers the alliance that will fight the
+    war, and the couple's son Parikshit will one day be king.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Told of Uttara's victory, Virata boasts of his son while Yudhishthira credits Brihannada; the king hits him with
+      a die and Draupadi catches the blood in a bowl, since blood of his on the ground would have ruined the kingdom.
+      Uttara makes his father apologise and says that a son of a god won the battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.63.36-54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.64.1-32" }
+  - text: >-
+      Three days later the Pandavas take royal seats in the hall; Arjuna first names Yudhishthira as fit for Indra's
+      own seat and then his brothers, Draupadi and himself, and Virata offers his kingdom and his daughter.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.65.1-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.66.1-27" }
+  - text: >-
+      Arjuna declines to marry Uttara because he lived in the women's rooms and she trusted him like a father and a
+      teacher; as his daughter-in-law no doubt can attach to her or to him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.66.28-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.1-9" }
+  - text: >-
+      Drupada, the sons of Draupadi, Shikhandi, Dhrishtadyumna, Krishna, Balarama and others gather, Krishna gives
+      rich gifts, and Arjuna and Yudhishthira receive Uttara for Abhimanyu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.14-38" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.63.1" }
+sequence: { corpus: mahabharata, book: 4, order: 63 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.abhimanyu }
+  - { kind: related-to, target: person.uttara-daughter-of-virata }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.virata }
+  - { kind: related-to, target: person.uttara-son-of-virata }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.drupada }
+  - { kind: related-to, target: person.subhadra }
+  - { kind: related-to, target: polity.matsya }
+  - { kind: succeeded, target: event.arjuna-routs-kurus-at-matsya }
+  - { kind: related-to, target: site.upaplavya, note: "Where the Pandavas settle after the thirteenth year (4.67.14)" }
+tags:
+  - mahabharata
+  - virata
+  - marriage
+review:
+  status: draft
+  author: claude-opus-5-6

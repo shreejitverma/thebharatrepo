@@ -1,0 +1,89 @@
+id: concept.vishvarupa
+type: concept
+kind: dharma
+names:
+  en: "Vishvarupa, Krishna's universal form"
+  iast: "Viśvarūpadarśana"
+  native: "विश्वरूपदर्शन"
+  alternates:
+    - "Universal form of Krishna"
+    - "Vishvarupa-darshana"
+  shared:
+    - "Vishvarupa"
+    - "Viśvarūpa"
+summary: >-
+  The vishvarupa is the universal form in which Krishna shows Arjuna the whole world gathered in his body, in
+  the eleventh chapter of the Bhagavad Gita. The Mahabharata tells of other such visions, to the Kuru court, to
+  the sage Uttanka and to Narada. Commentators ask whether this form, or the human one, is Krishna's own.
+summaries:
+  kids: >-
+    Arjuna asks to see who Krishna really is. Krishna gives him special eyes, and Arjuna sees the whole
+    universe inside him, shining like a thousand suns. It is so huge and frightening that he asks to see his
+    friend's kind face again.
+  teen: >-
+    The eleventh chapter of the Gita turns argument into vision. Arjuna sees all beings, and the coming deaths
+    of the warriors, inside a single form that names itself Time. He is amazed and afraid, and asks for the
+    human Krishna back. The Mahabharata has Krishna show such a form more than once, including in the court of
+    the Kurus.
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Arjuna asks to see the lordly form, and Krishna gives him a divine eye for it. He sees in the body of
+      the god of gods the entire world in its many divisions, with countless mouths, eyes and arms, and a
+      light as if a thousand suns had risen together.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.33.1-17" }
+  - text: >-
+      The form declares itself to be Time, grown great to destroy the worlds: the warriors facing Arjuna
+      will not live even without him, having been slain already, and he is to be only the instrument.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.33.32-34" }
+  - text: >-
+      Arjuna, thrilled and terrified, begs for the familiar form with crown, mace and discus, and Krishna
+      returns to his gentle human shape. He says that no one else has seen this form, and that neither the
+      Vedas nor austerity, gifts or sacrifice can show it, but only devotion to him alone.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.33.45-54" }
+  - text: >-
+      Two other scenes stand beside this one. In the Kuru court, when Duryodhana plans to seize him, Krishna
+      laughs and the gods, the Pandavas and the Vrishnis appear from his body, while the kings shut their
+      eyes, except those to whom he gives divine sight. After the war he shows the sage Uttanka the form
+      that Arjuna had seen.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.129.1-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.54.3-8" }
+  - text: >-
+      Shankara (Advaita) explains that exclusive devotion lets one know this form from scripture, realise it
+      directly, and enter into it, which is release.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 11.54" }
+  - text: >-
+      Ramanuja (Vishishtadvaita) says that the form shows the Lord as the ruler, the refuge and the cause of
+      all, and that by devotion he can be seen as he is in essence.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 11.52-54" }
+  - text: >-
+      Madhva (Dvaita) insists that the universal form is as much the Lord's own as the form of Krishna, and
+      not something put on by illusion. When Sanjaya says that Krishna showed his own form again, he is
+      voicing the mistaken impression of those who thought otherwise.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 11.50" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.33.9" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "Chapter 11 of the Gita" }
+  - { kind: related-to, target: person.arjuna, note: "Sees the form by the divine eye Krishna gives him" }
+  - { kind: related-to, target: event.krishna-peace-mission, note: "The vision in the Kuru court (5.129)" }
+tags: [mahabharata, bhagavad-gita, krishna, theophany, bhakti]
+review: { status: draft, author: claude-opus-5-6 }
