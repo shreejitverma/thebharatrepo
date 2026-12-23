@@ -4,11 +4,14 @@
  * Exit code 1 when any problem is found.
  */
 
+import { nasalSpellingWarnings } from '../src/lib/content/hindi-spelling';
 import { loadContentUncached } from '../src/lib/content/load';
 import { orderStatements } from '../src/lib/content/order-of-battle';
 import { GRADES, KINDS, citationId, isTraditional } from '../src/lib/content/schema';
 
 const g = loadContentUncached();
+const hindi = g.translations.get('hi');
+if (hindi) g.warnings.push(...nasalSpellingWarnings(Object.values(hindi).flatMap((set) => [...set.values()])));
 const report = process.argv.includes('--report');
 const scopeIdx = process.argv.indexOf('--scope');
 const scope = scopeIdx > 0 ? process.argv[scopeIdx + 1] : undefined;
