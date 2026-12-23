@@ -72,7 +72,7 @@ export default async function ArchivePage({ params }: { params: Params }) {
                 // An entry without a translation shows its English name and summary, tagged as English.
                 const lang = langAttr(g, i.id);
                 return (
-                  <Link key={i.id} href={i.href} className="card">
+                  <Link key={i.id} href={i.href} prefetch={false} className="card">
                     <h3 lang={lang}>{i.name}</h3>
                     <EntityNames native={i.native} iast={i.iast} nativeLang={i.nativeLang} iastLang={i.iastLang} className="card__names" />
                     {/* Adult summary only: teen and kids versions on all cards would double this page's weight. Entity pages switch level. */}

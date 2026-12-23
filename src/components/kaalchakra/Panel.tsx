@@ -167,7 +167,7 @@ export default function Panel({ item, byId, onSelect, version, lens, cal, level,
         </p>
       ) : null}
       <p style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
-        <Link className="btn btn--primary" href={item.href}>
+        <Link className="btn btn--primary" href={item.href} prefetch={false}>
           {item.members ? `Open the ${item.name} hub` : 'Full record and sources'}
         </Link>
         <button type="button" className="btn" onClick={copy}>
@@ -207,7 +207,7 @@ function ClusterMembers({ members, byId, onSelect }: { members: readonly string[
           return (
             <li key={m.id}>
               <span className="kc-panel__member">
-                <Link href={m.href} lang={m.lang}>
+                <Link href={m.href} prefetch={false} lang={m.lang}>
                   {m.name}
                 </Link>
                 <span className="muted">{KIND_LABELS[m.kind]}</span>

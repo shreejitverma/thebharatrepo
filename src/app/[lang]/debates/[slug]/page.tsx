@@ -262,7 +262,7 @@ export default async function DebatePage({ params }: { params: Params }) {
           {related.map((i) => {
             const dating = primaryDating(i, 'both');
             return (
-              <Link key={i.id} href={i.href} className="card">
+              <Link key={i.id} href={i.href} prefetch={false} className="card">
                 <h3 lang={langAttr(g, i.id)}>{i.name}</h3>
                 <EntityNames native={i.native} iast={i.iast} nativeLang={i.nativeLang} iastLang={i.iastLang} className="card__names" />
                 {/* As formatDating(dating, 'ce') in the Kaalchakra, in the page language. */}

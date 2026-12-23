@@ -254,7 +254,7 @@ export default async function SourcePage({ params }: { params: Params }) {
           <ul className="source-records__list">
             {records.map(({ entity: e }) => (
               <li key={e.id}>
-                <Link href={href(entityHref(e.id))} lang={langAttr(g, e.id)}>{e.names.en}</Link>{' '}
+                <Link href={href(entityHref(e.id))} prefetch={false} lang={langAttr(g, e.id)}>{e.names.en}</Link>{' '}
                 <span className="muted">
                   {t.labels.kind[e.kind]}, {summarizeDatings(e.datings, tf)}
                 </span>
@@ -293,7 +293,7 @@ export default async function SourcePage({ params }: { params: Params }) {
             <ul className="cited-by__list">
               {cited.entities.map(({ entity: e, contexts }) => (
                 <li key={e.id}>
-                  <Link href={href(entityHref(e.id))} lang={langAttr(g, e.id)}>{e.names.en}</Link> <span className="muted">{t.labels.kind[e.kind]}</span>
+                  <Link href={href(entityHref(e.id))} prefetch={false} lang={langAttr(g, e.id)}>{e.names.en}</Link> <span className="muted">{t.labels.kind[e.kind]}</span>
                   <ul className="cited-by__contexts">
                     {contexts.map((ctx) => (
                       <li key={`${ctx.kind}-${ctx.index}`}>
