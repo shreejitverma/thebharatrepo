@@ -1129,4 +1129,4 @@ names:
   It never links to a historical polity of the same name.
 - The `side` slugs are the ones the `battle` blocks of the war's days use, and a day that names any other side is rejected.
 - Notes are not translatable yet, and a page in Hindi marks them as English.
-  A `native` name is shown there in place of the English one.
+  A `native` name is shown there in place of the English one, so it has the Hindi spelling (`docs/i18n.md`, Rules).

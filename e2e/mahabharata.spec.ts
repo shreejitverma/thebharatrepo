@@ -293,7 +293,7 @@ test.describe('source page', () => {
     await page.goto('/sources/fixture-epic-edition');
     const record = (path: string) => page.locator('.cited-by__compact > li', { has: page.locator(`> a[href="/archive/${path}"]`) });
     await expect(record('person/fixture-osha')).toHaveCount(1);
-    await expect(record('person/fixture-osha')).toContainText(/\d+ bonds at .*1\.1\.68/);
+    await expect(record('person/fixture-osha')).toContainText(/\d+ bonds \(.+\) at .*1\.1\.68/);
     await expect(record('event/fixture-war-day-01')).toContainText(/2 battle formations at 1\.1\.87; 1\.1\.88/);
     const people = page.locator('details.cited-by__group', { has: page.locator('summary', { hasText: 'People' }) });
     const open = (await people.getAttribute('open')) !== null;

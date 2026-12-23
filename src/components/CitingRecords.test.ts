@@ -34,10 +34,28 @@ describe('the archive records of a source many records cite', () => {
     const ivar = records.find((r) => r.entity.id === f('ivar'))!;
     const bonds = ivar.contexts.filter((c) => c.kind === 'bond').length;
     expect(bonds).toBeGreaterThan(1);
-    expect(itemOf(render(records), f('ivar'))).toContain(`${bonds} bonds at `);
+    expect(itemOf(render(records), f('ivar'))).toMatch(new RegExp(`${bonds} bonds \\(.+\\) at `));
     const claim = records.flatMap((r) => r.contexts).find((c) => c.kind === 'claim');
     if (claim?.kind === 'claim') expect(render(records)).not.toContain(claim.claim.text);
-    expect(render(records, 'hi')).toContain(`${bonds} नाते, उद्धृत स्थल `);
+    expect(render(records, 'hi')).toMatch(new RegExp(`${bonds} नाते \\(.+\\), उद्धृत स्थल `));
+  });
+
+  it('names every bond that cites the source, with its status when the telling does more than state it', () => {
+    const html = render(records);
+    const { labels } = i18n('en').t;
+    const plain = (s: string) => s.replace(/<[^>]*>/g, '');
+    let qualified = 0;
+    for (const { entity, contexts } of records) {
+      const item = plain(itemOf(html, entity.id));
+      for (const c of contexts) {
+        if (c.kind !== 'bond') continue;
+        const { bond, target, status } = c.bond;
+        const said = `${labels.bond[bond]} ${graph.entities.get(target)!.names.en}`;
+        if (status && status !== 'stated') qualified++;
+        expect(item, entity.id).toContain(status && status !== 'stated' ? `${said}, ${labels.bondStatus[status]}` : said);
+      }
+    }
+    expect(qualified).toBeGreaterThan(0);
   });
 
   it('groups records by type and closes only a long group, in markup that needs no script', () => {
