@@ -23,10 +23,10 @@ summaries:
     she became the wife of all five Pandava brothers. When she was badly mistreated in the royal hall after a
     game of dice, she bravely questioned the kings and elders about what was right.
   teen: >-
-    Draupadi stands at the centre of the Kuru quarrel. She was born from fire with a prophecy of war, married to
-    five brothers by a fate the text traces to a boon in her past life, and humiliated in the assembly. Her sharp
-    question there, whether a man who has already lost himself can stake his wife, is one the elders cannot
-    answer.
+    Draupadi stands at the centre of the Kuru quarrel. She rose from the altar with a prophecy of ruin for the
+    kshatriyas, was married to five brothers by a fate the text traces to a boon in her past life, and humiliated
+    in the assembly. Her sharp question there, whether a man who has already lost himself can stake his wife, is
+    one the elders cannot answer.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -65,6 +65,8 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40*543" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40*544" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40*547" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.41*551" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.178.17*1827" }
   - text: >-
       Bhatta Narayana builds his play Venisamhara on her unbound hair. Bhima promises her that he will tie it
@@ -154,7 +156,7 @@ bonds:
     target: person.dhritarashtra
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.63.27-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.63.27-34" }
     note: She asks for the freedom of her husbands and declines a third boon.
   - bond: boon-from
     target: person.shiva

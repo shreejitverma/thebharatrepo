@@ -99,6 +99,7 @@ bonds:
     telling: harivamsha-ce
     speaker: person.narada
     sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.25-27" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.15" }
     note: Narada calls Devaki Kamsa's father's sister, though the genealogy makes her the daughter of Ugrasena's brother Devaka.
   - bond: kin-of

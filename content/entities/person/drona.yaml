@@ -50,17 +50,18 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.122.39-47" }
   - text: >-
-      Krishna urges the Pandavas to set dharma aside and tell Drona his son is dead; Arjuna
-      refuses, Bhima kills an elephant named Ashvatthaman and announces the death, and Yudhishthira, asked by
-      Drona, says only, and indistinctly, that the elephant is slain, which Drona takes for news of his son.
-      Seers also come to tell him that his time is complete and that such slaughter does not befit a brahmin.
-      Drona lays down his weapons and enters yoga, and Dhrishtadyumna beheads him while Arjuna cries out to spare
-      him.
+      Krishna urges the Pandavas to set dharma aside and tell Drona his son is dead; Arjuna refuses, Bhima kills
+      an elephant named Ashvatthaman and announces the death, and Yudhishthira, asked by Drona, says indistinctly
+      that the elephant is slain, which Drona takes for news of his son; in Kripa's later account he also tells
+      Drona aloud that his dear son has been struck down. Seers also come to tell him that his time is complete
+      and that such slaughter does not befit a brahmin. Drona lays down his weapons and enters yoga, and
+      Dhrishtadyumna beheads him while Arjuna cries out to spare him.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.68-73" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.86-108" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.165.32-53" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.165.112-117" }
 origin:
   mode: pot
   telling: mbh-ce

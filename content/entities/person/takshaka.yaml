@@ -81,6 +81,7 @@ bonds:
     speaker: person.indra
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.16-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.51.7" }
   - bond: child-of
     target: person.kadru
     role: mother

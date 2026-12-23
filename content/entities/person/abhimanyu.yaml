@@ -11,8 +11,8 @@ names:
 summary: >-
   Abhimanyu is the son of Arjuna and Subhadra, Krishna's sister, raised as Krishna's favourite and taught the
   whole science of arms by his father. At the end of the Pandavas' year in hiding Arjuna accepts Virata's
-  daughter Uttara as his wife. In the war, still a youth, he breaks into the Kaurava battle formation alone and
-  is killed there by many warriors at once, the final blow falling from Duhshasana's son.
+  daughter Uttara as Abhimanyu's wife. In the war, still a youth, he breaks into the Kaurava battle formation
+  alone and is killed there by many warriors at once, the final blow falling from Duhshasana's son.
 summaries:
   kids: >-
     Abhimanyu was the brave young son of Arjuna and Subhadra. His father taught him to be a great archer. In the
@@ -129,10 +129,12 @@ bonds:
     telling: mbh-ce
     event: event.kurukshetra-war-day-13
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.47.31-37" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.11-13" }
     note: >-
-      After six warriors had together left him without chariot, bow, horses, sword and shield; the narrator says
-      that one was killed by many.
+      Karna had cut his bow, Kritavarma killed his horses and Kripa his drivers, six great warriors had together
+      showered him with arrows once he had no chariot, and Drona and Karna had then cut away his sword and
+      shield; the narrator says that one was killed by many.
 tags:
   - mahabharata
   - kuru
