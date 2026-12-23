@@ -208,6 +208,7 @@ Wrangler's own line, "Read N files from the assets directory", counts directorie
 
 A `<Link>` in view prefetches its page unless it says `prefetch={false}`.
 Links to a record, a listing, the archive or a source all say it; links to an article category, an article, a learning path, a debate, the methodology and the open data page do not.
+The links inside a family tree's drawing and list are plain anchors (`src/components/StaticMarkup.tsx`): they prefetch nothing, and a click loads the page in full.
 In an export a prefetch is four requests: a `HEAD` of the page (a billed Worker request on an English content page), its route tree, its page segment, and a 307 before that one, because the asset layer redirects the `$` in the file name to `%24`.
 A record links to about 14 others, and the best connected to over 200.
 Measured in Chromium on 2026-12-23 on the Cloudflare build, scrolling once through `/archive/person/rama`:
