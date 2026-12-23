@@ -3,13 +3,17 @@
  * public content page, built at build time by buildAgentIndex (src/lib/agents/agent-index.ts) and published as
  * /agents/index.json. The Worker reads that file once per isolate and searches it in memory.
  *
- * No node or Next.js imports: this file is bundled into the Worker.
+ * No node or Next.js imports, here or in what it imports: this file is bundled into the Worker.
  *
  * Ranking, by design simple and explainable: every query term must match somewhere in a record (a term is a word of
  * the query, accents and case ignored, so "asoka" finds Aśoka). A record then scores by where its terms match: the
  * title above other names, other names above the summary, and a whole-word match above a prefix. A query that is a
  * record's whole title or one of its names puts that record first. Ties keep the index order (kind, then title).
+ * A Devanagari namesake (NAMESAKES in ../search/normalise.ts) is searched as typed, and in its other spelling only when
+ * no record has the word as typed; that is never a match of a whole title or name.
  */
+
+import { NAMESAKES, foldNasals, foldWord, nasalSpellings } from '../search/normalise';
 
 /** Where the build publishes the index (scripts/build-agent-files.ts). */
 export const AGENT_INDEX_PATH = '/agents/index.json';
@@ -68,9 +72,12 @@ export function fold(text: string): string {
   return text.normalize('NFKD').replace(/[\u0300-\u036f]+/g, '').normalize('NFC').toLowerCase();
 }
 
-/** The words of a text: runs of letters, digits and the marks that belong to them (Indic vowel signs, viramas), in any script. */
+/**
+ * The words of a text: runs of letters, digits and the marks that belong to them (Indic vowel signs, viramas), in any
+ * script. The two ways to write a nasal in Devanagari are one, गङ्गा is गंगा, except in a namesake: कुम्भ is not कुंभ.
+ */
 export function words(text: string): string[] {
-  return fold(text).match(/[\p{L}\p{N}\p{M}]+/gu) ?? [];
+  return (fold(text).match(/[\p{L}\p{N}\p{M}]+/gu) ?? []).map(foldWord);
 }
 
 interface Prepared {
@@ -84,12 +91,16 @@ interface Prepared {
 
 const WEIGHT = { title: 8, names: 5, label: 2, summary: 1 } as const;
 
-/** How well one query term matches a field: 2 for a whole word, 1 for a word it begins (from three letters), else 0. */
+/** How well one query term matches a field: 2 for a whole word, 1 for a longer word it begins (from three letters), else 0. */
 function termMatch(term: string, fieldWords: readonly string[]): number {
+  const start = foldNasals(term);
   let best = 0;
   for (const w of fieldWords) {
     if (w === term) return 2;
-    if (term.length >= 3 && w.startsWith(term)) best = 1;
+    // Folding never changes a word's first letter, so most words need none.
+    if (term.length < 3 || w[0] !== start[0]) continue;
+    const folded = foldNasals(w);
+    if (folded !== start && folded.startsWith(start)) best = 1;
   }
   return best;
 }
@@ -117,17 +128,25 @@ export function createAgentSearch(index: AgentIndex) {
     markdownUrl: `${index.site}${r.path}.md`,
   });
 
+  /** A namesake in the spelling some record has, the typed one first; any other word as it is. */
+  function indexedSpelling(term: string): string {
+    if (!NAMESAKES.has(foldNasals(term))) return term;
+    const has = (word: string) => prepared.some((p) => p.title.includes(word) || p.names.includes(word) || p.summary.includes(word));
+    return nasalSpellings(term).find(has) ?? term;
+  }
+
   function search(query: string, options: AgentSearchOptions = {}): AgentSearchResult[] {
     const limit = Math.min(Math.max(Math.trunc(options.limit ?? 10), 1), MAX_LIMIT);
     const terms = [...new Set(words(query))].slice(0, MAX_TERMS);
     if (terms.length === 0) return [];
     const phrase = terms.join(' ');
+    const indexed = terms.map(indexedSpelling);
     const scored: { p: Prepared; score: number }[] = [];
     for (const p of prepared) {
       if (options.type && p.record.type !== options.type) continue;
       let score = 0;
       let all = true;
-      for (const term of terms) {
+      for (const term of indexed) {
         const t = termMatch(term, p.title) * WEIGHT.title;
         const n = termMatch(term, p.names) * WEIGHT.names;
         const s = termMatch(term, p.summary) * WEIGHT.summary;

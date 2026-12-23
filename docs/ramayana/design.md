@@ -97,7 +97,7 @@ A shape lists star passages and appendices only where the e-text has them.
 
 `bonds: [{ bond, target, role?, parentage?, relation?, telling, sources, note? }]`.
 Added: the fields `speaker`, `status`, `event`, `portion`, `marriage` and `patronymic`; the kinds `reborn-as`, `pupil-of`, `charioteer-of`, `sworn-friend-of`, `boon-from`, `purohita-of` and `friend-of`; the parentages `legal`, `begetter`, `ritual` and `unstated`; the `kin-of` relation `twin`; and the entity field `origin`.
-A bond with a `speaker` is a character's statement and enters no derived kinship; it is returned apart, as `asserted`.
+A bond with a `speaker` is a character's statement and enters no derived kinship; it is returned apart, as `asserted`, and a tree draws it on a line of its own class, with the teller (docs/mahabharata/design.md, "What characters tell, in the trees").
 A bond whose `status` is `denied`, `conditional` or `foretold` is returned apart, as `qualified`, and a `contested` one is derived from and flagged.
 The build also derives siblings through the legal father, siblings-in-law, cousins and the way up to the root of a recited line (STYLE.md section 18).
 
@@ -243,6 +243,7 @@ The Mahabharata adds a row and a directory.
 | Houses and families | `src/lib/epics/houses.ts` |
 | Layered layout | `src/lib/epics/layout.ts` |
 | Drawn tree: edges, styles, collapse | `src/lib/epics/tree.ts` |
+| What only characters tell, as the drawings pick it | `src/lib/epics/spoken.ts` |
 | Per-hub data, derived once per graph | `src/lib/epics/hub-data.ts` |
 | Family panel, three-generation drawing, citations, telling filter | `src/components/epics/FamilyPanel.tsx`, `FamilyMini.tsx`, `Cite.tsx`, `TellingFilter.tsx` |
 | Tree drawing, list and island | `src/components/epics/TreeView.tsx`, `TreeIsland.tsx` |
@@ -261,6 +262,7 @@ Choices made while building:
   A bond stated only in a telling the registry gives another hub's corpus groups nobody on this hub, into a house or a family, though the trees still draw it; so a Mahabharata parent never places a Ramayana figure in a Mahabharata house.
   A house whose lineages name no entity (a catalogue of names alone) has no members and no tree.
   Kin left without a house form a family named after its eldest root; a spouse or parent kin only to members of houses is drawn in their trees and has no family of their own.
+  What a character tells makes nobody a member of a house or a family; it only adds persons and lines to the drawings.
 - A hub shows a lineage whose house is a registry row of its corpus, or that names an entity of its corpus as a member or as the target of a catalogue's `sharedBonds`.
   A lineage whose house is a registry row of another hub's corpus is that hub's alone, even when it names a figure both corpora share.
   A name-only member in a family panel or a tree links to its line on that lineage's page, never to an archive page.

@@ -1,0 +1,62 @@
+id: person.suratha-son-of-jayadratha
+type: person
+kind: person
+names:
+  en: Suratha (of Sindhu)
+  iast: Suratha Saindhava
+  native: सुरथ
+  shared:
+    - Suratha
+  qualifier: "prince of Sindhu, son of Jayadratha and Duhshala"
+summary: >-
+  Suratha is the son of Jayadratha of Sindhu and Duhshala, sister of the Kauravas. After the war, when Arjuna
+  comes to Sindhu behind the sacrificial horse, the news of his coming kills Suratha, who is still grieving for
+  his father. His mother carries his small son to Arjuna and asks for peace.
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Duhshala tells Arjuna how he died. He knew that Arjuna had killed his father, and when he heard that
+      Arjuna had come to fight, following the horse, he fell to the ground at the very name and gave up his
+      life.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.77.26-29" }
+  - text: >-
+      She brings his little son in a chariot to win peace for all the warriors of Sindhu, and compares the boy
+      to Parikshit, son of Abhimanyu. Arjuna, thinking of Gandhari and Dhritarashtra, reviles the kshatriya's
+      dharma, comforts her and sends her home.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.77.22-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.77.33-41" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.77.22" }
+relations:
+  - { kind: related-to, target: event.arjuna-follows-the-sacrificial-horse, note: "He dies at the news of Arjuna coming with the horse (14.77.28-29)." }
+bonds:
+  - bond: child-of
+    target: person.duhshala
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.duhshala
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.77.29" }
+  - bond: child-of
+    target: person.jayadratha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.duhshala
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.77.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.77.35" }
+tags:
+  - mahabharata
+  - sindhu
+review:
+  status: draft
+  author: claude-opus-5-6

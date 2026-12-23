@@ -253,6 +253,14 @@ bonds:
     sources:
       - { id: src.fausboll-1887-jataka-volume-4, locator: "4.81" }
     note: "The text calls her Devagabbha."
+  - bond: pupil-of
+    target: person.upamanyu-devotee-of-shiva
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.15.2-4" }
+    note: >-
+      Initiated by him for his penance to Shiva.
 wikidata: null
 image:
   commons: "File:Krishna Arjuna Gita.jpg"

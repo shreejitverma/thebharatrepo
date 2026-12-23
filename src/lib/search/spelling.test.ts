@@ -9,19 +9,22 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as indexer from 'pagefind';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { SPELLING_MARKS } from './normalise';
-import { RANKING, isGenuineResult, matchedWords, prepareQuery, similarSpellings, type Pagefind } from './pagefind';
+import { EXACT_FILTER, NAMESAKES, SPELLING_MARKS, exactFilterValues, exactHash, exactKey, foldNasals, lookupValues, nasalSpellings } from './normalise';
+import { RANKING, exactHits, isGenuineResult, matchedWords, pinExact, prepareQuery, similarSpellings, type Pagefind, type PagefindResult } from './pagefind';
 
 const made: string[] = [];
 
-/** Builds an index of `texts` (url to text) with the build's settings and loads Pagefind's browser code on it. */
-async function indexOf(language: string, texts: Record<string, string>): Promise<Pagefind> {
+/**
+ * Builds an index of `texts` (url to text) with the build's settings and loads Pagefind's browser code on it. A page
+ * in `titles` carries the exact-name values of its title.
+ */
+async function indexOf(language: string, texts: Record<string, string>, titles: Record<string, string> = {}): Promise<Pagefind> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pagefind-spelling-'));
   made.push(dir);
   const { index } = await indexer.createIndex({ includeCharacters: SPELLING_MARKS });
   if (!index) throw new Error('no index');
   for (const [url, content] of Object.entries(texts)) {
-    const { errors } = await index.addCustomRecord({ url, content, language, meta: { title: url } });
+    const { errors } = await index.addCustomRecord({ url, content, language, meta: { title: url }, filters: titles[url] ? { [EXACT_FILTER]: exactFilterValues(titles[url]) } : {} });
     if (errors.length) throw new Error(errors.join('; '));
   }
   const { errors } = await index.writeFiles({ outputPath: dir });
@@ -43,6 +46,16 @@ async function find(pagefind: Pagefind, query: string): Promise<string[]> {
   const top = await results[0].data();
   if (!(await isGenuineResult(pagefind, term, matchedWords(top)))) return [];
   return Promise.all(results.map(async (r) => (await r.data()).url));
+}
+
+/** The URLs the search page lists for a query with the exact names first, and those it pins as exact names. */
+async function listed(pagefind: Pagefind, query: string): Promise<{ pinned: string[]; all: string[] }> {
+  const { results } = await pagefind.search(await prepareQuery(pagefind, query));
+  const lookups = lookupValues(exactHash(exactKey(query))).map((value) => pagefind.search(null, { filters: { [EXACT_FILTER]: value } }));
+  const groups = (await Promise.all(lookups)).map((r) => r.results);
+  const all = pinExact(results, groups);
+  const urls = (list: PagefindResult[]) => Promise.all(list.map(async (r) => (await r.data()).url));
+  return { pinned: await urls(exactHits(all, groups)), all: await urls(all) };
 }
 
 /** Whether a query finds words spelled as it is, only similar ones (the page then says so), or nothing. */
@@ -125,6 +138,93 @@ describe('Hindi words that share their consonants', () => {
   });
 });
 
+describe('the two spellings of a nasal', () => {
+  let hi: Pagefind;
+  beforeAll(async () => {
+    hi = await indexOf('hi', {
+      '/ganga': 'भगीरथ गंगा को पृथ्वी पर लाते हैं।',
+      '/bhagiratha': 'गंगा के तट पर भगीरथ का तप।',
+      '/native': 'नदी का संस्कृत नाम गङ्गा है।',
+      '/gandharva': 'गन्धर्व चित्ररथ का गान।',
+      '/kishkindha': 'किष्किन्धाकाण्ड में सुग्रीव की कथा।',
+      '/sharnga': 'विष्णु का धनुष शार्ङ्ग।',
+      '/ganaka': 'गगन और गण।',
+      '/kumbha': 'राक्षस कुम्भ लड़ता है।',
+      '/nikumbha': 'कुम्भ और निकुम्भ।',
+      '/kumbh-mela': 'प्रयाग का कुंभ मेला।',
+      '/danda': 'राजा दण्ड का राज्य।',
+    });
+  });
+
+  it.each([
+    ['the conjunct for a word indexed with the anusvara', 'गङ्गा', ['/bhagiratha', '/ganga']],
+    ['the spelling most pages have, as typed', 'गंगा', ['/bhagiratha', '/ganga']],
+    ['the anusvara for a word indexed with the conjunct', 'गंधर्व', ['/gandharva']],
+    ['a word indexed with the conjunct, as typed', 'गन्धर्व', ['/gandharva']],
+    ['a word typed with one nasal of each kind', 'किष्किंधाकाण्ड', ['/kishkindha']],
+    ['a word being typed', 'किष्किंध', ['/kishkindha']],
+    ['a nasal after a virama', 'शार्ङ्ग', ['/sharnga']],
+    ['one word of two', 'गङ्गा भगीरथ', ['/bhagiratha', '/ganga']],
+    ['a namesake in the spelling fewer pages have, as typed', 'कुंभ', ['/kumbh-mela']],
+    ['a namesake in the spelling more pages have, as typed', 'कुम्भ', ['/kumbha', '/nikumbha']],
+    ['a namesake the index has only in the other spelling', 'दंड', ['/danda']],
+    ['a namesake with punctuation, as typed', 'कुंभ,', ['/kumbh-mela']],
+  ])('finds %s: %s', async (_, query, urls) => {
+    expect((await find(hi, query)).sort()).toEqual(urls);
+  });
+
+  it('finds a misspelling of a word whose nasal the index spells otherwise, as a similar one', async () => {
+    expect(await outcome(hi, 'गंधर्वि')).not.toBe('nothing');
+    expect(await outcome(hi, 'झंझझटट')).toBe('nothing');
+  });
+});
+
+describe('the exact names pinned for the two spellings of a nasal', () => {
+  let hi: Pagefind;
+  beforeAll(async () => {
+    hi = await indexOf(
+      'hi',
+      {
+        '/ganga': 'भगीरथ गंगा को पृथ्वी पर लाते हैं।',
+        '/gandharva': 'गन्धर्व चित्ररथ का गान।',
+        '/kumbha': 'राक्षस कुम्भ लड़ता है।',
+        '/kumbh-mela': 'प्रयाग का कुंभ मेला।',
+        '/danda': 'राजा दण्ड का राज्य।',
+        '/angada': 'वाली के पुत्र अङ्गद।',
+        '/guru-angad': 'सिखों के गुरु अंगद।',
+        '/kumbhakarna': 'रावण के भाई कुम्भकर्ण।',
+        '/rana-kumbha': 'मेवाड़ के महाराणा कुंभकर्ण।',
+      },
+      { '/ganga': 'गंगा', '/gandharva': 'गन्धर्व', '/kumbha': 'कुम्भ', '/danda': 'दण्ड', '/angada': 'अङ्गद', '/guru-angad': 'अंगद', '/kumbhakarna': 'कुम्भकर्ण', '/rana-kumbha': 'कुंभकर्ण' },
+    );
+  });
+
+  it.each([
+    ['गङ्गा', '/ganga'],
+    ['गंगा', '/ganga'],
+    ['गंधर्व', '/gandharva'],
+    ['कुम्भ', '/kumbha'],
+    ['अङ्गद', '/angada'],
+    ['अंगद', '/guru-angad'],
+    ['कुम्भकर्ण', '/kumbhakarna'],
+    ['कुंभकर्ण', '/rana-kumbha'],
+    ['दण्ड', '/danda'],
+  ])('pins the record named %s, and no namesake', async (query, url) => {
+    const { pinned, all } = await listed(hi, query);
+    expect(pinned).toEqual([url]);
+    expect(all[0]).toBe(url);
+  });
+
+  it.each([
+    ['कुंभ', ['/kumbh-mela', '/rana-kumbha']],
+    ['दंड', ['/danda']],
+  ])('pins nothing for %s, whose namesake alone is a title', async (query, urls) => {
+    const { pinned, all } = await listed(hi, query);
+    expect(pinned).toEqual([]);
+    expect(all.sort()).toEqual(urls);
+  });
+});
+
 describe('English words', () => {
   let en: Pagefind;
   beforeAll(async () => {
@@ -187,6 +287,20 @@ describe('the words of the Hindi translations', () => {
       else if (results.length < records.get(word)!.length) lost.push(`${word}: ${results.length} of ${records.get(word)!.length} records`);
     }
     expect(lost).toEqual([]);
+
+    // A word typed with its nasal written the other way finds as many records as the spelling the archive uses. A
+    // namesake is two words, each found in its own spelling (above).
+    const nasals = words.filter((w) => nasalSpellings(w).length > 1 && !NAMESAKES.has(foldNasals(w)));
+    const askedNasals = nasals.filter((_, i) => i % Math.ceil(nasals.length / 150) === 0);
+    expect(askedNasals.length).toBeGreaterThan(75);
+    const missed: string[] = [];
+    for (const word of askedNasals) {
+      for (const typed of nasalSpellings(word).slice(1)) {
+        const { results } = await hi.search(await prepareQuery(hi, typed));
+        if (results.length < records.get(word)!.length) missed.push(`${typed}: ${results.length} of the ${records.get(word)!.length} records with ${word}`);
+      }
+    }
+    expect(missed).toEqual([]);
 
     // The commonest slip: the last vowel sign long for short, or short for long. 176 of 225 such words found something
     // before queries asked for their own spelling, so at least that share must still.

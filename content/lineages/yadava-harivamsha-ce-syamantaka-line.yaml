@@ -48,8 +48,7 @@ members:
     link: child
     parent: anamitra-son-of-kroshtu
     locator: "HV 28.11"
-  - node: prasena-son-of-nighna
-    name: { en: "Prasena", iast: "Prasena" }
+  - entity: person.prasena-son-of-nighna
     link: child
     parent: nighna
     locator: "HV 28.11"

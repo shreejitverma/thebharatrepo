@@ -1,0 +1,65 @@
+id: person.sudhanvan-son-of-angiras
+type: person
+kind: person
+names:
+  en: Sudhanvan (son of Angiras)
+  iast: Sudhanvan Āṅgirasa
+  native: सुधन्वन्
+  shared:
+    - Sudhanvan
+  qualifier: "brahmin rival of Virochana, judged by Prahlada"
+summary: >-
+  Sudhanvan is a brahmin, son of Angiras, who disputes with the daitya prince Virochana over which of them is
+  the better. He takes the question to Virochana's own father, Prahlada, wins, and gives the loser back his
+  life. Vidura tells the story in the dice hall and again to Dhritarashtra.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He touches Virochana's golden seat but will not sit on it beside him as an equal. He is content to put the
+      question to Virochana's father, sure that Prahlada would not lie even for his son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.35.10-16" }
+  - text: >-
+      He warns Prahlada what a false judge brings on himself. In the version told in the dice hall he says that
+      Indra will break his head in a hundred pieces if he lies or keeps silent, and the shaken Prahlada goes to
+      ask Kashyapa first.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.35.24-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.62-76" }
+  - text: >-
+      Prahlada declares Angiras better than himself and Sudhanvan better than Virochana. Because he chose dharma
+      over love for his son, Sudhanvan gives Virochana back. Vidura draws the lesson twice: that the hall must
+      answer Draupadi's question, and that Dhritarashtra should not lie for the sake of land.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.77-80" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.35.28-32" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.59" }
+relations:
+  - { kind: related-to, target: text.vidura-niti, note: "Vidura tells his story there (5.35.5-31)." }
+bonds:
+  - bond: child-of
+    target: person.angiras
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    speaker: person.vidura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.58-59" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.77" }
+    note: >-
+      Prahlada weighs the two fathers as well as the two sons.
+tags:
+  - mahabharata
+  - rishi
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -72,6 +72,7 @@ A son begotten for a husband by another is `child-of` the husband `legal` and of
 `speaker` names the character who asserts a bond the narrator does not state.
 `status` is `stated` (the default), `contested`, `denied`, `conditional` or `foretold`.
 Kinship is derived from the narrator's stated and contested bonds only.
+What a character says is drawn in the trees on lines of its own, always with the teller ("What characters tell, in the trees", below), and still enters no derived kinship.
 
 The entity field `origin: { mode, telling, sources, note? }` records a birth outside a womb; `mode` is `womb`, `pot`, `reeds`, `fire-altar`, `joined-halves`, `earth` (born from the earth, not a womb) or `other`.
 
@@ -202,9 +203,10 @@ The Mahabharata's surfaces are the Ramayana desk's generic epic pages with one m
 | Days of each war, deaths, the fate of each warrior | `src/lib/epics/war.ts` |
 | War view | `src/components/epics/WarView.tsx`, `src/components/epics/OrderOfBattle.tsx`, `warRoute` in `src/components/epics/routes.tsx` |
 | Line of descent | `src/components/epics/AncestryLadder.tsx`, in the family panel and the tree's focus view (`TreeIsland.tsx`) |
+| What only characters tell | `src/lib/epics/spoken.ts`, `hubHears` in `src/lib/epics/houses.ts`, `src/components/epics/SpokenMark.tsx` |
 | Edge styles of the two fathers | `PARENTAGE_STYLE` in `src/lib/epics/tree.ts`, `src/styles/epics.css` |
 | Routes | `src/app/[lang]/mahabharata/` (hub, `tree`, `lineages`, `war`) |
-| Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
+| Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/lib/epics/spoken.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
 
 Choices made while building:
 
@@ -263,6 +265,30 @@ Choices made while building:
 - `llms.txt` has a section on the epics, which links each hub with content and the pages under it that the sitemap lists.
 - Every page of a hub, the war view included, already shares the hub's Open Graph image (`hubOg`), one per language.
 - Not done: the cards of a hub and the trees do not show qualifiers, the notes of the order of battle have no Hindi, and the Worker's search (`/mcp`) does not hold name-only lineage members, which `get_lineage` returns.
+
+### What characters tell, in the trees
+
+Much of both epics' kinship is spoken, and most persons with a spoken parent or spouse have no other: Nala, Damayanti and Savitri are known from the seers who tell their stories.
+The trees therefore draw a bond with a `speaker`, and never as the narrator's.
+
+- The derived kinship is unchanged: siblings, cousins, in-laws, ancestry, houses, families and the validators read the narrator only.
+  The drawings pick the spoken parents, spouses and children from `asserted` (`spokenKin`).
+- A spoken line is its own class, whatever its parentage: short dashes in a colour no other line has, with a quotation mark on every line, so it is told apart without colour.
+  Its entry in the key says it is told by a character and not by the narrator.
+  The teller is in the line's accessible name ("as Lomasha tells it"), in the list, and in the citation the line opens; the parentage is in words.
+  Where a line's bonds give one parent two parentages, each is worded with its own tellers.
+- Where the narrator of the same telling states a tie between the same two persons, or the narrator of the telling shown first does, the spoken bond adds nothing to the drawing, whatever parentage the character gives.
+  Where only the narrator of another telling states it, both are drawn, each on its own line.
+- A bond that is `denied`, `conditional` or `foretold` is not drawn, whoever says it; a `contested` one is drawn and reads as contested.
+- The combined tree of a hub draws every person of its corpus to whom a character gives a parent, a spouse or a child, so a person known only from speech has a tree there, and the link on their page opens it at them.
+  A house's tree adds the parents, spouses and children a character gives a member, one step from the member, and nobody unconnected.
+  A person added so is a member of no house: they carry no house colour and stay among the hub's other characters.
+- A hub draws the characters of its own tellings only (`hubHears`: the corpus of the registry row, else its text), so nobody the Valmiki Ramayana's characters name enters a tree of the Mahabharata.
+- The small drawing on a person's page adds the same kin after the narrator's in each row, with the quotation mark, and its caption names the tellers of the lines it shows.
+  It shows the first telling that gives the person a parent, a spouse or a child, and the link below it opens the first hub whose tree draws them, their own corpora's before the rest, so Savitri, whose record lists the Ramayana, leads to the Mahabharata's.
+- The routing is the same for every line: a spoken main line is routed as the narrator's are, and a spoken begetter, deity or rite, or a line of another telling, is a curve.
+  Spoken lines are drawn beneath the narrator's, so a stretch both share reads as the narrator's.
+- A tree to which no spoken line is added keeps its geometry.
 
 ## Phases
 

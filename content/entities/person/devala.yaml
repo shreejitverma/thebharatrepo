@@ -66,6 +66,20 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.14" }
     note: >-
       Merit, fame and long life.
+  - bond: child-of
+    target: person.pratyusha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.25" }
+    note: >-
+      The list of births does not say whether this seer Devala is the one of the other passages.
+  - bond: pupil-of
+    target: person.jaigishavya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.49.52-54" }
 tags:
   - mahabharata
   - rishi

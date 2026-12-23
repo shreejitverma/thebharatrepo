@@ -12,6 +12,8 @@ export interface Statement {
   note?: string;
   /** Language of the note when it is not the page's (an untranslated note). */
   noteLang?: string;
+  /** The character who says so, as text ("as Lomasha tells it"), for a bond the narrator does not state. */
+  said?: string;
 }
 
 export interface TellingLabel {
@@ -73,7 +75,10 @@ export default function Cite({
             const source = sources.get(c.id);
             return (
               <li key={i}>
-                <span className="cite__told">{rich(t.epic.telling.asToldIn, { telling: <span lang={telling.lang}>{telling.label}</span> })}</span>
+                <span className="cite__told">
+                  {rich(t.epic.telling.asToldIn, { telling: <span lang={telling.lang}>{telling.label}</span> })}
+                  {s.said ? `, ${s.said}` : null}
+                </span>
                 <span className="cite__source">{source ? <SourceCitation source={source} locator={c.locator} record i18n={i18n} /> : `${c.id}, ${c.locator}`}</span>
                 {s.note && (i === 0 || citations[i - 1].s !== s) ? (
                   <span className="cite__note" lang={s.noteLang}>

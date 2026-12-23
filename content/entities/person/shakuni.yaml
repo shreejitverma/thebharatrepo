@@ -87,6 +87,11 @@ bonds:
     event: event.kurukshetra-war-day-18
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.55-60" }
+  - bond: incarnation-of
+    target: person.dvapara-companion-of-kali
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.72" }
 tags:
   - mahabharata
   - gandhara

@@ -197,10 +197,10 @@ test.describe('language switcher', () => {
   test('keeps the current page when switching language, both ways', async ({ page }) => {
     await page.goto(TRANSLATED_ENTITY);
     await expect(page.locator('.lang-switch summary')).toContainText('English');
-    await switchTo(page, 'हिन्दी');
+    await switchTo(page, 'हिंदी');
     await expectUrl(page, new RegExp(`/hi${TRANSLATED_ENTITY}$`));
     await expect(page.locator('h1')).toHaveText('अशोक');
-    await expect(page.locator('.lang-switch li a[aria-current="true"]')).toHaveText('हिन्दी');
+    await expect(page.locator('.lang-switch li a[aria-current="true"]')).toHaveText('हिंदी');
     await switchTo(page, 'English');
     await expectUrl(page, new RegExp(`${TRANSLATED_ENTITY}$`));
     await expect(page.locator('h1')).toHaveText('Ashoka');
@@ -209,7 +209,7 @@ test.describe('language switcher', () => {
   test('keeps the query string, so a Kaalchakra view survives the switch', async ({ page }) => {
     await page.goto('/kaalchakra?id=person.ashoka&view=list');
     await expect(page.locator('.kc-panel .dating').first()).toBeVisible({ timeout: 20_000 });
-    await switchTo(page, 'हिन्दी');
+    await switchTo(page, 'हिंदी');
     await expectUrl(page, /\/hi\/kaalchakra\?id=person\.ashoka&view=list$/);
     // The interactive Kaalchakra replaces its server placeholder once its code and items have loaded.
     await expect(page.locator('.kc-panel h2').first()).toHaveText('अशोक', { timeout: 20_000 });
@@ -221,7 +221,7 @@ test.describe('language switcher', () => {
     const links = await page.locator('.lang-switch li a').evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute('lang'), a.getAttribute('hreflang'), a.getAttribute('href')]));
     expect(links).toEqual([
       ['English', 'en', 'en', '/learn'],
-      ['हिन्दी', 'hi', 'hi', '/hi/learn'],
+      ['हिंदी', 'hi', 'hi', '/hi/learn'],
     ]);
   });
 
@@ -247,7 +247,7 @@ test.describe('language switcher', () => {
     await page.locator('.lang-switch summary').click();
     const hindi = page.locator('.lang-switch li a[lang="hi"]');
     await expect(hindi).toBeVisible();
-    await expect(hindi).toHaveText('हिन्दी');
+    await expect(hindi).toHaveText('हिंदी');
     await page.evaluate(() => document.fonts.ready);
     // A system face: the page's own stacks would fetch the Devanagari reading font for this one word.
     expect(await hindi.evaluate((a) => getComputedStyle(a).fontFamily)).not.toContain('Devanagari');
@@ -323,7 +323,7 @@ test.describe('translated and untranslated content', () => {
     await page.goto(`/hi${untranslated.path}`);
     const notice = page.locator('.translation-notice');
     await expect(notice).toHaveAttribute('data-translation', 'fallback');
-    await expect(notice).toContainText('हिन्दी अनुवाद अभी नहीं हुआ है');
+    await expect(notice).toContainText('हिंदी अनुवाद अभी नहीं हुआ है');
     await expect(notice.locator('a')).toHaveAttribute('href', untranslated.path);
     await expect(page.locator('h1')).toHaveText(untranslated.name);
     await expect(page.locator('h1')).toHaveAttribute('lang', 'en');

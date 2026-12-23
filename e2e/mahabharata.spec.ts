@@ -98,7 +98,8 @@ test.describe('two fathers in the tree', () => {
     // The fixture's tellings are not the Mahabharata's default, so each line names the telling that states it.
     const main = 'As told in Fixture epic, main telling (test fixture)';
     await expect(begetter.locator('title')).toHaveText(`Fixture Garen, child of Fixture Hesh, as begetter; ${main}`);
-    await expect(page.locator('.tree__edges .tree__edge--divine')).toHaveCount(2);
+    // Fixture Jorun's sons Fixture Ivar, Fixture Kesh and Fixture Osha, whom a character's word brings into this tree.
+    await expect(page.locator('.tree__edges .tree__edge--divine')).toHaveCount(3);
     await expect(page.locator('.tree__edges .tree__edge--birth title', { hasText: `Fixture Garen, child of Fixture Calen, by law; Fixture Elin; ${main}` })).toHaveCount(1);
     // A line of another telling is numbered, in the order of the key, and the key names the telling of each number:
     // the lines of the fixture's main telling 1, the one line of its regional variant alone 2.
@@ -142,6 +143,39 @@ test.describe('two fathers in the tree', () => {
       if (!box) continue;
       const overlaps = box.x < tools.x + tools.width && tools.x < box.x + box.width && box.y < tools.y + tools.height && tools.y < box.y + box.height;
       expect(overlaps).toBe(false);
+    }
+  });
+
+  test('draws what only a character tells on a line of its own, with the teller', async ({ page }) => {
+    // Fixture Osha: only the god Fixture Jorun says Fixture Calen, of the Lunar house, is his father in law.
+    await page.goto('/mahabharata/tree/fixture-lunar');
+    await expect(node(page, f('osha'))).toHaveCount(1);
+    const line = page.locator('.tree__edges .tree__edge--spoken', { has: page.locator('title', { hasText: 'Fixture Osha, child of Fixture Calen' }) });
+    await expect(line).toHaveCount(1);
+    await expect(line.locator('title')).toHaveText('Fixture Osha, child of Fixture Calen, by law; as Fixture Jorun tells it; As told in Fixture epic, main telling (test fixture)');
+    await expect(page.locator('.tree__legend')).toContainText('Told by a character, not by the narrator');
+    await expect(page.locator('.tree-list li[data-id="person.fixture-osha"] > .tree-list__links')).toContainText('as Fixture Jorun tells it');
+    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    await line.locator('.tree__edge-hit').dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
+    await expect(page.locator('.tree__pop')).toContainText('as Fixture Jorun tells it');
+    await expect(page.locator('.tree__pop')).toContainText('1.1.64');
+    // The character's word makes him no member of the house.
+    await page.goto('/mahabharata');
+    const house = page.locator('.hub__house', { has: page.locator('h3', { hasText: 'Fixture Lunar house (test fixture)' }) });
+    await expect(house.locator('a', { hasText: 'Fixture Calen' })).toHaveCount(1);
+    await expect(house.locator('a', { hasText: 'Fixture Osha' })).toHaveCount(0);
+  });
+
+  test('marks every spoken line of the whole tree and names its teller, whatever the archive holds', async ({ page }) => {
+    for (const path of ['/mahabharata/tree', '/ramayana/tree']) {
+      await page.goto(path);
+      const titles = await page.locator('.tree__edges .tree__edge--spoken title').allTextContents();
+      // The fixture gives the Mahabharata's tree one at least.
+      if (path.startsWith('/mahabharata')) expect(titles.length).toBeGreaterThan(0);
+      for (const title of titles) expect(title).toMatch(/[;,] as .+ tells? it/);
+      await expect(page.locator('.tree__marks use')).toHaveCount(titles.length);
+      // The narrator's lines name no teller.
+      for (const title of await page.locator('.tree__edges .tree__edge:not(.tree__edge--spoken) title').allTextContents()) expect(title).not.toMatch(/tells? it/);
     }
   });
 

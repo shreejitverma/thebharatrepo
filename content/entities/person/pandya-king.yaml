@@ -1,0 +1,70 @@
+id: person.pandya-king
+type: person
+kind: person
+names:
+  en: The Pandya king (Kurukshetra war)
+  iast: Pāṇḍyarāja
+  native: पाण्ड्यराज
+  alternates:
+    - Malayadhvaja
+  qualifier: "southern king who fights for the Pandavas, killed by Ashvatthaman"
+summary: >-
+  The king of the Pandyas, whom the epic names only by his people and by his banner of Malaya, brings warriors
+  of the sea coast to Yudhishthira. On the sixteenth day he breaks Karna's division and falls to Ashvatthaman
+  after a long duel.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Sanjaya says that he held himself the equal of Bhishma and Karna, and would not grant that even Krishna
+      and Arjuna were above him. His arrows go through the ranks that Karna commands and kill men of many
+      nations.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.15.3-10" }
+  - text: >-
+      Ashvatthaman destroys his chariot and all his weapons, but does not kill him then, wanting more of the
+      fight. The king mounts an elephant that has lost its rider and shatters the jewelled ornament on
+      Ashvatthaman's head with a lance. Ashvatthaman then cuts off his arms and his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.15.19-42" }
+  - text: >-
+      He comes to Yudhishthira with a large and splendid army, and Bhishma ranks him as a great chariot-warrior
+      devoted to the Pandavas. Arjuna, listing Krishna's deeds before the war, says that he killed a Pandya at
+      Kavata, who must be another man.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.9-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.70" }
+  - text: >-
+      A passage of the Northern manuscripts, outside the constituted text, says that Krishna had killed this
+      king's father. The son mastered the weapons of Bhishma, Drona, Rama and Kripa and meant to destroy
+      Dvaraka, but his friends talked him out of it and he gave up the feud.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.22.58*167" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.9" }
+bonds:
+  - bond: ally-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.9-10" }
+  - bond: slain-by
+    target: person.ashvatthaman
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-16
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.15.39-42" }
+tags:
+  - mahabharata
+  - pandya
+review:
+  status: draft
+  author: claude-opus-5-6

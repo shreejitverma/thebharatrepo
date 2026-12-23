@@ -4,8 +4,8 @@
  * public/og/, and each page's metadata names its image with `ogImage()` (src/lib/seo/metadata.ts). Both go through the
  * same builders below, so a page can only name an image that the build renders (src/lib/seo/og.test.ts checks it).
  *
- * Which pages get an image of their own (measured against Cloudflare's 100,000 files per Worker version, of which the
- * export uses about 68,000; see docs/deploy/cloudflare.md):
+ * Which pages get an image of their own (measured against Cloudflare's limit on files per Worker version; see
+ * docs/deploy/cloudflare.md, "File count and limits"):
  * - The home page, each index page and each article category, in every language.
  * - Each article and learning path, in English and in every language that translates it; a page shown in the English
  *   fallback shows the English image, as its text is English.

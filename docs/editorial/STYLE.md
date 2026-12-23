@@ -684,6 +684,9 @@ Much of the kinship in an epic is spoken, so use `speaker` wherever the place ci
 - A spoken bond is that character's statement.
   It enters no derived kinship, no parent count and no loop check, and it is never anybody's reverse authoring.
 - It is shown apart from the narrator's kinship, with its speaker, on both persons it joins.
+- A spoken `child-of` or `spouse-of` bond is drawn in the family trees and in the small drawing of a person's page, on a line of its own class with a quotation mark, and the teller is named.
+  It adds nothing to a drawing where the narrator of the same telling, or of the telling shown first, states a tie between the same two persons.
+  It makes nobody a member of a house.
 - The narrator and a character may state the same tie; write one bond for each.
 
 ### 18.4 Status
@@ -700,7 +703,7 @@ Much of the kinship in an epic is spoken, so use `speaker` wherever the place ci
 
 - Kinship is derived from `stated` and `contested` bonds only.
 - A `contested` bond stays in place and is flagged as contested wherever it shows, and so is a sibling reached through a contested parent.
-- A `denied`, `conditional` or `foretold` bond is shown apart, with its status and its speaker if it has one, and nothing is derived from it.
+- A `denied`, `conditional` or `foretold` bond is shown apart, with its status and its speaker if it has one, and nothing is derived from it and no tree draws it.
 - Two `contested` fathers of one child are not a parent-count conflict.
 
 ### 18.5 Stated kinship: `kin-of`
@@ -954,6 +957,7 @@ The epic hubs group their characters by house, and each named house has a tree (
   Within a telling, a birth or legal father comes before an adoptive, foster, ritual or unstated one, so a child a king fosters stays of their birth father's house.
   A divine, boon, emanation or begetter parent makes nobody a member of a house.
   On one epic's hub, a bond stated only in a telling the registry gives another epic's corpus groups nobody into a house or a family; the trees still draw it.
+- What a character says makes nobody a member of a house (18.3), but a house's tree also draws the parents, spouses and children a character gives a member, and the combined tree everyone of the corpus to whom a character gives such kin.
 - A house's recitations are shown on the hub of the house's corpus only, even when they name a figure another epic shares.
 - A rooted house holds its root and every person whose house the rule above traces to the root, even a person the recitation of an older house names.
   Persons above the root stay where the recitations put them, and the rooted house's own recitations still name members of it.

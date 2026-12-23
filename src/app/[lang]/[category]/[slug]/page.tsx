@@ -136,7 +136,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
             <ul className="relations">
               {linked.map((e) => (
                 <li key={e.id}>
-                  <Link href={href(entityHref(e.id))}>
+                  <Link href={href(entityHref(e.id))} prefetch={false}>
                     <span lang={langAttr(g, e.id)}>{e.names.en}</span>
                     <span>{summarizeDatings(e.datings, tf)}</span>
                   </Link>

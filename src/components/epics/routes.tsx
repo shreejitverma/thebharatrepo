@@ -513,7 +513,10 @@ export function treeRoute(hub: Hub) {
         <Breadcrumbs i18n={i18n} hub={hub} trail={found.house ? [{ name: x.title, path: treeHref(hub) }, { name: title }] : [{ name: x.title }]} />
         <p className="eyebrow">{x.eyebrow}</p>
         <h1 lang={found.house ? langAttr(g, found.house) : undefined}>{title}</h1>
-        <p className="lede">{found.house ? x.houseLede : fmt(x.combinedLede, { hub: s.name })}</p>
+        <p className="lede">
+          {found.house ? x.houseLede : fmt(x.combinedLede, { hub: s.name })}
+          {model.edges.some((e) => e.spoken) ? ` ${x.spokenNote}` : null}
+        </p>
         {d.named.length ? (
           <nav className="tree-page__nav" aria-label={x.houses}>
             <ul className="relations">

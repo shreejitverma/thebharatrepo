@@ -229,8 +229,8 @@ describe('the fixture family tree', () => {
 });
 
 describe('two fathers: the Fixture epic tree', () => {
-  // Bonds that enter no kinship (a character's assertion, a denied bond) are drawn nowhere, so the tree is compared
-  // with the bonds kinship derives from.
+  // Lines of kinship are compared with the bonds kinship derives from. A denied bond is drawn nowhere, and what a
+  // character says has lines of its own (spoken.test.ts).
   const g = epicGraph();
   const t = hubData(g, MAHABHARATA).combined;
   const descent = (child: string, parent: string, style?: string) => t.edges.find((e) => e.kind === 'descent' && e.child === f(child) && e.parents!.includes(f(parent)) && (!style || e.style === style))!;
@@ -287,7 +287,8 @@ describe('two fathers: the Fixture epic tree', () => {
     const drawn = new Set(t.nodes.map((n) => n.id));
     const kinship = kinshipOf(g);
     const derived = [...drawn].flatMap((id) => (kinship.get(id)?.parents ?? []).filter((l) => drawn.has(l.id)).map((l) => `${id} child-of ${l.id} ${l.telling} ${l.term}`)).sort();
-    expect(drawnBonds(t).filter((b) => b.includes(' child-of '))).toEqual(derived);
+    const narrated = { ...t, edges: t.edges.filter((e) => !e.spoken) };
+    expect(drawnBonds(narrated).filter((b) => b.includes(' child-of '))).toEqual(derived);
     expect(treeOverlaps(t)).toEqual([]);
   });
 });

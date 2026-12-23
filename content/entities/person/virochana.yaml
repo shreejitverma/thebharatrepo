@@ -1,0 +1,81 @@
+id: person.virochana
+type: person
+kind: person
+names:
+  en: Virochana
+  iast: Virocana
+  native: विरोचन
+  qualifier: "daitya, son of Prahlada and father of Bali"
+summary: >-
+  Virochana is a son of the daitya king Prahlada and the father of Bali. In a story Vidura tells twice, he
+  quarrels with the brahmin Sudhanvan over which of them is the better, stakes his life on the answer, and loses
+  when his own father judges against him.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The girl Keshini asks him whether brahmins or the sons of Diti are the better. He answers that his people
+      are, that these worlds are theirs, and that gods and brahmins are nothing beside them. She has him wait
+      with her until Sudhanvan comes in the morning.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.35.5-9" }
+  - text: >-
+      He offers to stake gold, cattle and horses, and Sudhanvan makes the stake their lives. They go to
+      Prahlada, who tells his son that he is beaten and that Sudhanvan is now master of his life. Sudhanvan
+      gives him back.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.35.13-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.58-79" }
+  - text: >-
+      Indra counts him among those he killed to become lord of the gods, and Krishna, before Bhima strikes
+      Duryodhana down, tells Arjuna that Indra beat Virochana by deceit.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.48-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.19" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.60" }
+relations:
+  - { kind: related-to, target: text.vidura-niti, note: "Vidura tells his story there (5.35.5-31)." }
+bonds:
+  - bond: child-of
+    target: person.prahlada
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.19" }
+  - bond: child-of
+    target: person.prahlada
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.60" }
+  - bond: child-of
+    target: person.prahlada
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.vidura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.59" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.48-49" }
+tags:
+  - mahabharata
+  - asura
+  - daitya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

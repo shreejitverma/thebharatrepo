@@ -1,0 +1,65 @@
+id: person.shala-son-of-somadatta
+type: person
+kind: person
+names:
+  en: Shala (son of Somadatta)
+  iast: Śala Saumadatti
+  native: शल
+  shared:
+    - Shala
+    - Saumadatti
+  qualifier: "Kuru prince, brother of Bhurishravas"
+summary: >-
+  Shala is one of the three warrior sons of the Kuru Somadatta, and fights for Duryodhana beside his brother
+  Bhurishravas from the first days of the war. He dies on the fourteenth day, by Satyaki's account; the text
+  does not say outright who killed him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      With his father and brothers he is among the suitors at Draupadi's svayamvara. In the war his standard is
+      a great silver elephant, adorned with peacocks of many-coloured gold.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.47.17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.80.24" }
+  - text: >-
+      On the fourteenth day a son of Somadatta, whom the passage does not name, presses the five sons of
+      Draupadi until Sahadeva's son beheads him. Bhurishravas is killed only later that day, and Bhuri in the
+      night, so this may be Shala, but the text does not say so.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.83.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.118.31-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.141.11-13" }
+  - text: >-
+      That night Satyaki throws it at Somadatta that Bhurishravas is dead and Shala too, who had been worn down
+      by his brother's ruin. Gandhari, on the field after the war, speaks of both brothers lying dead. Another
+      Shala is named among the sons of Dhritarashtra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.24.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.62.1-5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.14" }
+relations:
+  - { kind: related-to, target: event.kurukshetra-war-day-14, note: "He is dead by the night of this day, Satyaki says (7.131.10)." }
+bonds:
+  - bond: child-of
+    target: person.somadatta
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.dhrishtadyumna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.14" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

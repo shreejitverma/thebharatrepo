@@ -1,0 +1,53 @@
+id: person.bhuri
+type: person
+kind: person
+names:
+  en: Bhuri
+  iast: Bhūri
+  native: भूरि
+  qualifier: "Kuru prince, son of Somadatta and brother of Bhurishravas"
+summary: >-
+  Bhuri is one of the three warrior sons of the Kuru Somadatta, with Bhurishravas and Shala. In the night
+  fighting of the fourteenth day he tries to keep Satyaki from Drona, and Satyaki kills him with a spear.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Dhrishtadyumna names him first of Somadatta's three sons among the suitors at Draupadi's svayamvara, and
+      he comes with his father and brothers to Yudhishthira's Rajasuya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.31.8" }
+  - text: >-
+      He and Satyaki fight evenly for a while, and each cuts the other's bow. Then Satyaki hurls a spear into
+      his chest, and he falls from his chariot. Ashvatthaman runs at Satyaki on seeing him dead.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.140.6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.141.1-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.14" }
+bonds:
+  - bond: child-of
+    target: person.somadatta
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.dhrishtadyumna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.14" }
+  - bond: slain-by
+    target: person.satyaki
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.141.11-13" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

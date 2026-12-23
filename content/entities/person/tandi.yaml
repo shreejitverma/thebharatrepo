@@ -1,0 +1,79 @@
+id: person.tandi
+type: person
+kind: person
+names:
+  en: Tandi
+  iast: Taṇḍi
+  native: तण्डि
+  qualifier: "seer of the Krita age who made known the hymn of Shiva's names"
+summary: >-
+  Tandi is a seer of the Krita age and a worshipper of Shiva. The hymn of the god's thousand and eight names,
+  which Krishna recites in the Anushasana Parvan, is said to have been brought down by him from heaven to earth.
+  The seer Upamanyu tells Krishna his story.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Mahabharata's setting in a Krita Yuga (Krita of the current mahayuga)
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.16.12" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      Upamanyu says that Tandi worshipped Shiva in the Krita age. The text does not say which cycle of ages it
+      means; this range is the Krita (Satya) Yuga of the present, 28th mahayuga in the standard 4:3:2:1 scheme. It
+      places the figure's part in the story and is not a date for the text.
+claims:
+  - text: >-
+      For ten thousand years he worships Shiva in deep meditation, until he sees the god and praises him in a
+      hymn, saying that not even Brahma, Indra and Vishnu truly know him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.16.12-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.16.66-67" }
+  - text: >-
+      Shiva promises him freedom from decay and sorrow, fame, divine knowledge, and a son who will compose a
+      sutra. Asked what more he wants, he asks only that his devotion be firm.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.16.68-71" }
+  - text: >-
+      Upamanyu says that Tandi came to his hermitage and told him the story and the names. At the end of the
+      hymn he gives a longer descent: from Brahma through Indra, Death and the Rudras to Tandi, from Tandi to
+      Shukra, and through others to Markandeya, from whom he had it himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.16.72-75" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.17.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.17.164-169" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.3" }
+relations:
+  - { kind: related-to, target: text.shiva-sahasranama, note: "He is said to have brought the hymn to earth (13.17.22)." }
+bonds:
+  - bond: devotee-of
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.upamanyu-devotee-of-shiva
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.16.12" }
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.upamanyu-devotee-of-shiva
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.16.67-71" }
+    note: >-
+      Freedom from decay and sorrow, a son who will compose a sutra, and firm devotion.
+tags:
+  - mahabharata
+  - rishi
+  - shiva
+  - shaiva
+review:
+  status: draft
+  author: claude-opus-5-6

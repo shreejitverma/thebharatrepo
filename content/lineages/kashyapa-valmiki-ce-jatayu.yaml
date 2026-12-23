@@ -27,10 +27,11 @@ members:
     parent: daksha-recited
     alignKey: person.diti
     locator: "3.13.11"
-  - node: danu
+  - node: danu-recited
     name: { en: Danu, iast: Danu }
     link: child
     parent: daksha-recited
+    alignKey: person.danu
     locator: "3.13.11"
   - node: kalaka-daughter-of-daksha
     name: { en: Kalaka, iast: Kālakā }
@@ -91,7 +92,7 @@ members:
   - node: ashvagriva
     name: { en: Ashvagriva, iast: Aśvagrīva }
     link: child
-    parent: danu
+    parent: danu-recited
     begetter: { entity: person.kashyapa }
     locator: "3.13.16"
   - node: naraka

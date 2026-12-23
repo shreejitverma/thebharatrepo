@@ -122,7 +122,7 @@ function StepBody({ s, level, g, i18n, pathLang }: { s: ResolvedStep; level: 'ad
         </div>
       ) : null}
       <p style={{ margin: '0 0 8px' }}>
-        <Link href={href(s.href)}>{x.openEntry}</Link>
+        <Link href={href(s.href)} prefetch={false}>{x.openEntry}</Link>
       </p>
     </>
   );

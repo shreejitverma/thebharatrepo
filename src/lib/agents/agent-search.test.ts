@@ -19,6 +19,7 @@ describe('agent search', () => {
   it('folds accents and case, and splits words in any script', () => {
     expect(fold('Aśoka')).toBe('asoka');
     expect(words('Valmiki Rāmāyaṇa, अशोक!')).toEqual(['valmiki', 'ramayana', 'अशोक']);
+    expect(words('गङ्गा')).toEqual(words('गंगा'));
   });
 
   it('finds a record by any of its names, accents ignored, Devanagari included', () => {
@@ -66,6 +67,57 @@ describe('agent search', () => {
     expect(first).toMatchObject({ total: 2, offset: 0, nextOffset: 1 });
     expect(s.browse('entity', 1, 1).nextOffset).toBeNull();
     expect(s.counts()).toEqual({ entity: 2, article: 1, learning: 1, debate: 0, source: 1 });
+  });
+});
+
+describe('namesakes that differ by the spelling of a nasal', () => {
+  const record = (slug: string, title: string, names: string[], summary = '') => ({ path: `/archive/person/${slug}`, type: 'entity' as const, title, label: 'People', summary, names });
+  const namesakes = createAgentSearch({
+    site: SITE,
+    records: [
+      record('kumbha', 'Kumbha', ['कुम्भ'], 'A rakshasa.'),
+      record('kumbh-mela', 'Kumbh Mela', [], 'The fair at Prayag, कुंभ.'),
+      record('angada', 'Angada', ['अङ्गद']),
+      record('guru-angad', 'Guru Angad', ['अंगद']),
+      record('kumbhakarna', 'Kumbhakarna', ['कुम्भकर्ण']),
+      record('rana-kumbha', 'Rana Kumbha', ['कुंभकर्ण']),
+      record('danda', 'Danda', ['दण्ड'], 'A king.'),
+      record('danda-studies', 'Danda studies', ['राजा दण्ड']),
+      record('dandaka', 'Dandaka forest', ['दण्डक']),
+      record('ganga', 'Ganga', ['गङ्गा']),
+    ],
+  });
+  const found = (query: string) => namesakes.search(query).map((r) => r.title);
+
+  it.each([
+    ['अङ्गद', ['Angada']],
+    ['अंगद', ['Guru Angad']],
+    ['कुम्भकर्ण', ['Kumbhakarna']],
+    ['कुंभकर्ण', ['Rana Kumbha']],
+  ])('finds the record named %s as typed, and not its namesake', (query, titles) => {
+    expect(found(query)).toEqual(titles);
+  });
+
+  it('puts neither the rakshasa first for the fair nor the fair for the rakshasa', () => {
+    expect(found('कुंभ')).not.toContain('Kumbha');
+    expect(found('कुंभ')).toContain('Kumbh Mela');
+    expect(found('कुम्भ')[0]).toBe('Kumbha');
+    expect(found('कुम्भ')).not.toContain('Kumbh Mela');
+  });
+
+  it('finds a namesake the index has only in the other spelling, but not as an exact name', () => {
+    expect(found('दण्ड')).toEqual(['Danda', 'Danda studies', 'Dandaka forest']);
+    // Not only the longer word, which the typed spelling begins too.
+    expect(found('दंड').sort()).toEqual(['Danda', 'Danda studies', 'Dandaka forest']);
+    // An exact name comes before a better title match; a name in the other spelling is no exact name.
+    const ranked = createAgentSearch({ site: SITE, records: [record('king', 'King', ['दण्ड']), record('titled', 'राजा दण्ड', [])] });
+    expect(ranked.search('दण्ड')[0].title).toBe('King');
+    expect(ranked.search('दंड')[0].title).toBe('राजा दण्ड');
+  });
+
+  it('still finds any other word by either spelling, and longer words by their beginning', () => {
+    for (const query of ['गङ्गा', 'गंगा']) expect(found(query)).toEqual(['Ganga']);
+    for (const query of ['कुम्भक', 'कुंभक']) expect(found(query).sort()).toEqual(['Kumbhakarna', 'Rana Kumbha']);
   });
 });
 

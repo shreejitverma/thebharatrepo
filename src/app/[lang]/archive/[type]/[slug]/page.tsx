@@ -186,7 +186,7 @@ export default async function EntityPage({ params }: { params: Params }) {
         {img && e.image ? (
           <figure data-pagefind-ignore>
             {/* Anonymous CORS keeps Wikimedia from reading or setting third-party cookies. Lazy, because React turns an eager image
-                into a preload hint in this page's RSC payload, and every prefetched link to this entity would then download it. */}
+                into a preload hint in this page's RSC payload, which would download it ahead of the text. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img.thumb} alt={e.image.alt} lang={lang} width={img.width} height={img.height} loading="lazy" decoding="async" crossOrigin="anonymous" />
             <figcaption>

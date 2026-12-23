@@ -77,7 +77,7 @@ export default function RelationGraph({ name, groups, node, i18n, lang }: { name
                       if (!other) return null;
                       return (
                         <li key={e.other}>
-                          <Link href={other.href} data-direction={e.direction} title={e.note ?? `${kinds[other.kind]}, ${t.direction[e.direction]}`} style={{ color: `var(--k-${other.kind})` }}>
+                          <Link href={other.href} prefetch={false} data-direction={e.direction} title={e.note ?? `${kinds[other.kind]}, ${t.direction[e.direction]}`} style={{ color: `var(--k-${other.kind})` }}>
                             <span className="chip__dot" aria-hidden="true" />
                             <span className="relgraph__text">
                               <span className="relgraph__name" lang={other.lang}>{other.name}</span>

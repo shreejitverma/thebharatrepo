@@ -34,3 +34,17 @@ jobs:
           if bash scripts/verify-production.sh https://www.thebharatrepo.com; then exit 0; fi
           sleep 60
           bash scripts/verify-production.sh https://www.thebharatrepo.com
+      # The apex is not the Worker's: a zone redirect rule sends it to www. On 2026-12-23 it answered 503 for hours,
+      # because it then still depended on the Vercel project, and nothing watched it.
+      - name: Check that https://thebharatrepo.com redirects to www
+        if: ${{ !cancelled() }}
+        run: |
+          want='308 https://www.thebharatrepo.com/hi/archive?type=person'
+          for attempt in 1 2 3; do
+            # The step runs under bash -e: without `|| true` a timeout or refused connection would end it at once, with no retry.
+            got="$(curl -s -o /dev/null --max-time 30 -w '%{http_code} %{redirect_url}' 'https://thebharatrepo.com/hi/archive?type=person' || true)"
+            if [ "$got" = "$want" ]; then echo "ok   $got"; exit 0; fi
+            echo "attempt $attempt: got [$got], expected [$want]"
+            if [ "$attempt" -lt 3 ]; then sleep 20; fi
+          done
+          exit 1

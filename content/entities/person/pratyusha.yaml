@@ -1,0 +1,47 @@
+id: person.pratyusha
+type: person
+kind: person
+names:
+  en: Pratyusha
+  iast: Pratyūṣa
+  native: प्रत्यूष
+  qualifier: "one of the eight Vasus, father of the seer Devala"
+summary: >-
+  Pratyusha is one of the eight Vasus. The Mahabharata's list of births makes him a son of Prajapati, born of
+  Prabhata as his brother Prabhasa is, and the father of the seer Devala. The Harivamsha gives him the same son.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births names the eight Vasus as the sons of Prajapati, himself a son of Brahma the
+      Grandfather, and gives each his mother. Pratyusha and Prabhasa are the two sons of Prabhata.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.16-19" }
+  - text: >-
+      His son is a seer named Devala, who has two sons of his own, forbearing and wise.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.25" }
+  - text: >-
+      The Harivamsha makes the Vasus the children of Vasu, one of the ten wives of Dharma. It too lists
+      Pratyusha among the eight, with the seer Devala as his son.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.26-27" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.32" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.37" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.17" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.32" }
+tags:
+  - mahabharata
+  - deity
+  - vasu
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

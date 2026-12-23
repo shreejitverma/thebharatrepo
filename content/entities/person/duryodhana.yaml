@@ -153,6 +153,12 @@ bonds:
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.15" }
+  - bond: incarnation-of
+    target: person.kali-who-enters-nala
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.80" }
 tags:
   - mahabharata
   - kuru

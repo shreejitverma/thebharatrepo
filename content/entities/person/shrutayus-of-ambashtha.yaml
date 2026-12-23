@@ -1,0 +1,50 @@
+id: person.shrutayus-of-ambashtha
+type: person
+kind: person
+names:
+  en: Shrutayus (king of the Ambashthas)
+  iast: Śrutāyus Ambaṣṭha
+  native: श्रुतायुस्
+  shared:
+    - Shrutayus
+  qualifier: "ally of Duryodhana, killed by Arjuna on the fourteenth day"
+summary: >-
+  Shrutayus, king of the Ambashthas, fights for Duryodhana. On the fourteenth day he bars Arjuna's way to
+  Jayadratha and strikes Krishna with his mace, and Arjuna cuts off his arms and his head.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Arjuna kills his horses and cuts his bow. He leaps at the chariot with a mace and hits Krishna; Arjuna
+      breaks the mace to pieces, and he takes up another and strikes them both again and again, until Arjuna
+      severs his raised arms and then his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.68.56-65" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.18" }
+  - text: >-
+      Others in the war have the same name. One Shrutayus, fighting beside Achyutayus, stuns Arjuna earlier that
+      day, and Arjuna kills the pair and then their sons. Another, at the head of the Kalingas, falls to Bhima
+      on the second day.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.68.7-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.61-68" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.68.56" }
+bonds:
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.68.56-65" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.18" }
+tags:
+  - mahabharata
+  - ambashtha
+review:
+  status: draft
+  author: claude-opus-5-6

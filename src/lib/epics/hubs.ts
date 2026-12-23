@@ -93,15 +93,6 @@ export function hubForCorpus(corpus: string): Hub | undefined {
   return HUBS.find((h) => h.corpus === corpus);
 }
 
-/** The hub of an entity: the first of its corpora that has one. */
-export function hubOf(e: { corpus?: readonly string[] }): Hub | undefined {
-  for (const c of e.corpus ?? []) {
-    const hub = hubForCorpus(c);
-    if (hub) return hub;
-  }
-  return undefined;
-}
-
 /* ---------- Paths under a hub ---------- */
 
 /** The slug of an entity id, the part after the type: polity.ikshvaku-dynasty is ikshvaku-dynasty. */

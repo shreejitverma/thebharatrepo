@@ -1,0 +1,64 @@
+id: person.shrutayudha
+type: person
+kind: person
+names:
+  en: Shrutayudha
+  iast: Śrutāyudha
+  native: श्रुतायुध
+  qualifier: "king of Kalinga, son of Varuna, killed by his own mace"
+summary: >-
+  Shrutayudha, a king of Kalinga who fights for Duryodhana, is the son of the god Varuna and the river Parnasha.
+  He carries a mace from his father that must never be thrown at a man who is not fighting. On the fourteenth
+  day he throws it at Krishna, and it turns back and kills him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      His mother asks Varuna that no enemy may be able to kill her son. Varuna answers that no man can be
+      deathless, but gives him a mace charged with spells that will make him hard to overcome, and warns him
+      that if it is thrown at one who is not fighting it will fall on himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.67.44-50" }
+  - text: >-
+      When Arjuna has killed his horses and driver, he runs at him with the mace and strikes Krishna, who takes
+      the blow on his shoulder. Since Krishna was not fighting, the mace goes back and kills its owner before
+      the eyes of all the archers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.67.41-57" }
+  - text: >-
+      He is one of the ten kings who lead Duryodhana's divisions on the first morning. After his death the
+      narrator sums up that Arjuna has killed him, as he has Sudakshina.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.69.2" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.23" }
+relations:
+  - { kind: related-to, target: event.kurukshetra-war-day-14, note: "His own mace kills him (7.67.51-57)." }
+  - { kind: related-to, target: person.krishna, note: "He throws the mace at him, though he is not fighting (7.67.51-55)." }
+bonds:
+  - bond: child-of
+    target: person.varuna
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.67.44" }
+  - bond: boon-from
+    target: person.varuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.67.46-50" }
+    note: >-
+      A mace that makes him hard to overcome, unless it is thrown at one who is not fighting.
+tags:
+  - mahabharata
+  - kalinga
+review:
+  status: draft
+  author: claude-opus-5-6

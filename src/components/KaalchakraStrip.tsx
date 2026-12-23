@@ -97,7 +97,7 @@ export default function KaalchakraStrip({
               <ul>
                 {nb[g].map((b) => (
                   <li key={b.id}>
-                    <Link href={b.href} lang={lang?.(b.id)}>{b.name}</Link>
+                    <Link href={b.href} prefetch={false} lang={lang?.(b.id)}>{b.name}</Link>
                   </li>
                 ))}
               </ul>

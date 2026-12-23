@@ -1,0 +1,52 @@
+id: person.tuladhara
+type: person
+kind: person
+names:
+  en: Tuladhara
+  iast: Tulādhāra
+  native: तुलाधार
+  qualifier: "trader of Varanasi who teaches the ascetic Jajali"
+summary: >-
+  Tuladhara, whose name means the holder of the scales, is a trader of Varanasi. In a story that Bhishma tells,
+  he teaches the brahmin ascetic Jajali that the highest way of life is the one that harms living beings not at
+  all, or as little as may be.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He greets Jajali and tells him, before he can speak, of the birds, of his pride and of the voice he heard.
+      He buys and sells perfumes, wood, herbs and juices, though not liquor, without deceit. He neither praises
+      nor blames what others do, and his scales, he says, stand even for all beings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.253.46-51" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.254.2-13" }
+  - text: >-
+      He condemns those who geld, pierce and load cattle, who keep men as slaves, and who sell living creatures.
+      Even farming, which people think good, he calls a cruel trade, since the plough kills what lives in the
+      earth, and he asks Jajali to look at the oxen in the yoke.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.254.37-45" }
+  - text: >-
+      Called an unbeliever, he answers that he does not revile sacrifice, but that the greedy have made a false
+      one. The gods can be worshipped with reverence, with the study of the Veda and with herbs. The self, he
+      tells Jajali, is the place of pilgrimage: he need not go visiting countries.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.255.4-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.255.39" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.253.1" }
+relations:
+  - { kind: related-to, target: text.mokshadharma-parvan, note: "His teaching is told there (12.253-256)." }
+  - { kind: related-to, target: site.varanasi, note: "Where he trades (12.253.8, 12.253.45)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - ahimsa
+review:
+  status: draft
+  author: claude-opus-5-6
