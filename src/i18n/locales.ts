@@ -34,7 +34,7 @@ export const LOCALES = {
     preloadFonts: ['tiro-devanagari-hindi-normal-latin', 'noto-serif-normal-latin', 'noto-sans-normal-latin'],
   },
   hi: {
-    name: 'हिन्दी',
+    name: 'हिंदी',
     htmlLang: 'hi',
     dir: 'ltr',
     script: 'Deva',

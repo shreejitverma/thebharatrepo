@@ -53,7 +53,7 @@ export default async function DataPage({ params }: { params: Params }) {
   const manifest = readManifest();
   const size = (name: string) => formatBytes(fs.statSync(path.join(DATA_DIR, name)).size, x.size);
   const files = (Object.keys(DATA_FILES) as DataFile[]).map((name) => ({ name, format: DATA_FILES[name].format, ...x.files[FILE_KEYS[name]], size: size(name), sha256: manifest.sha256[name] }));
-  // Each language named in the page's own language: "Hindi" on the English page, "हिन्दी" on the Hindi one.
+  // Each language named in the page's own language: "Hindi" on the English page, "हिंदी" on the Hindi one.
   const languageNames = new Intl.DisplayNames([LOCALES[locale].htmlLang], { type: 'language' });
   const translations = [...translationFilesByLanguage(manifest)].map(([language, list]) => ({
     language: language as Locale,
