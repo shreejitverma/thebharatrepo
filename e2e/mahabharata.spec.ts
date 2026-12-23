@@ -285,3 +285,22 @@ test.describe('war', () => {
     await axeClean(page, 'main');
   });
 });
+
+test.describe('source page', () => {
+  test('lists the bonds, births and formations that cite an edition, each with its telling and place', async ({ page }) => {
+    await page.goto('/sources/fixture-epic-edition');
+    const record = (name: string) => page.locator('.cited-by__list > li', { has: page.locator(`> a[href="/archive/${name}"]`) });
+    const slain = record('person/fixture-osha').locator('.cited-by__contexts > li', { hasText: 'slain by' });
+    await expect(slain).toHaveText('Bond slain by Fixture Kesh as told in Fixture epic, main telling (test fixture), cited at 1.1.68');
+    await expect(slain.locator('a')).toHaveAttribute('href', '/archive/person/fixture-kesh');
+    // A bond only foretold says so, and who says it.
+    await expect(record('person/fixture-arv').locator('.cited-by__contexts > li', { hasText: 'slain by' })).toContainText('(foretold, said by Fixture Hesh)');
+    await expect(record('event/fixture-war-day-01').locator('.cited-by__contexts > li', { hasText: 'Fixture wedge' })).toContainText('Battle formation Fixture wedge, cited at 1.1.87');
+    await axeClean(page, '.cited-by');
+  });
+
+  test('is in Hindi', async ({ page }) => {
+    await page.goto('/hi/sources/fixture-epic-edition');
+    await expect(page.locator('.cited-by__contexts > li', { hasText: 'Fixture Kesh: वध करने वाले' })).toHaveCount(1);
+  });
+});

@@ -16,7 +16,8 @@ import { entityHref, formatSource, sourceHref } from '@/lib/content/kaalchakra';
 import { citedByCount, emptyCitedBy, type CitedBy, type EntityContext } from '@/lib/content/references';
 import { debateHref } from '@/lib/content/debates';
 import { learnHref } from '@/lib/content/learning';
-import { articleRef, langAttr } from '@/lib/content/translations';
+import { articleRef, langAttr, type LocalizedGraph } from '@/lib/content/translations';
+import { tellingLabeller } from '@/lib/epics/view';
 import { sourceIdentifiers } from '@/lib/content/verification';
 import { summarizeDatings } from '@/lib/content/lens';
 import { sourceIndexable } from '@/lib/seo/indexing';
@@ -109,7 +110,13 @@ function articleDetail(inText: number, dating: boolean, locators: string[], { lo
   return at ? fmt(x.datingAt, at) : x.dating;
 }
 
-function Context({ ctx, lang, i18n }: { ctx: EntityContext; /** `lang` of the entity's text on this page. */ lang: string | undefined; i18n: PageI18n }) {
+/** "as told in <telling>" beside a bond or a birth. The registry's telling labels are English. */
+function ToldIn({ telling, g, i18n }: { telling: string; g: LocalizedGraph; i18n: PageI18n }) {
+  const label = tellingLabeller(g)(telling);
+  return <span className="muted">{rich(i18n.t.sources.record.toldIn, { telling: <span lang={label.lang}>{label.label}</span> })}</span>;
+}
+
+function Context({ ctx, lang, g, i18n }: { ctx: EntityContext; /** `lang` of the entity's text on this page. */ lang: string | undefined; g: LocalizedGraph; i18n: PageI18n }) {
   const { t, tf } = i18n;
   const x = t.sources.record;
   const locator = ctx.locators.length ? <span className="muted">, {fmt(x.citedAt, { locator: ctx.locators.join('; ') })}</span> : null;
@@ -119,6 +126,49 @@ function Context({ ctx, lang, i18n }: { ctx: EntityContext; /** `lang` of the en
       <>
         <span className="cited-by__what">{x.dating}</span> {formatRange(d.range, tf)}, {t.labels.method[d.method]}
         {d.label ? <> (<span lang={lang}>{d.label}</span>)</> : ''} <GradeBadge grade={d.grade} showLabel={false} t={t.labels} />
+        {locator}
+      </>
+    );
+  }
+  if (ctx.kind === 'bond') {
+    // The record's own side of the bond, with what the telling says of it; a bond has no grade.
+    const b = ctx.bond;
+    const name = (id: string) => g.entities.get(id)?.names.en ?? id;
+    const details = [
+      ...(b.role ? [t.labels.bondRole[b.role]] : []),
+      ...(b.parentage ? [t.labels.parentage[b.parentage]] : []),
+      ...(b.relation ? [t.labels.kinRelation[b.relation]] : []),
+      ...(b.status && b.status !== 'stated' ? [t.labels.bondStatus[b.status]] : []),
+      ...(b.speaker ? [fmt(t.epic.family.saidBy, { name: name(b.speaker) })] : []),
+    ];
+    return (
+      <>
+        <span className="cited-by__what">{x.bond}</span>{' '}
+        {rich(x.bondOf, {
+          bond: t.labels.bond[b.bond],
+          name: (
+            <Link href={i18n.href(entityHref(b.target))} prefetch={false} lang={langAttr(g, b.target)}>
+              {name(b.target)}
+            </Link>
+          ),
+        })}
+        {details.length ? ` (${details.join(x.listSeparator)})` : ''} <ToldIn telling={b.telling} g={g} i18n={i18n} />
+        {locator}
+      </>
+    );
+  }
+  if (ctx.kind === 'origin') {
+    return (
+      <>
+        <span className="cited-by__what">{x.origin}</span> {t.labels.originMode[ctx.origin.mode]} <ToldIn telling={ctx.origin.telling} g={g} i18n={i18n} />
+        {locator}
+      </>
+    );
+  }
+  if (ctx.kind === 'formation') {
+    return (
+      <>
+        <span className="cited-by__what">{x.formation}</span> <span lang={i18n.locale === DEFAULT_LOCALE ? undefined : 'en'}>{ctx.formation.name}</span>
         {locator}
       </>
     );
@@ -297,7 +347,7 @@ export default async function SourcePage({ params }: { params: Params }) {
                   <ul className="cited-by__contexts">
                     {contexts.map((ctx) => (
                       <li key={`${ctx.kind}-${ctx.index}`}>
-                        <Context ctx={ctx} lang={langAttr(g, e.id)} i18n={i18n} />
+                        <Context ctx={ctx} lang={langAttr(g, e.id)} g={g} i18n={i18n} />
                       </li>
                     ))}
                   </ul>
