@@ -48,6 +48,65 @@ claims:
     grade: A
     sources:
       - src.malinar-2007-bhagavadgita-doctrines-contexts
+  - text: >-
+      In the critical edition the Gita is chapters 23 to 40 of the Bhishma Parvan: eighteen chapters and 700
+      verses, from Dhritarashtra's question to Sanjaya's closing words. The epic's own list of its sections
+      names it as the Bhagavadgita Parvan.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.23-40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.56" }
+  - text: >-
+      Shankara, whose commentary is an older witness to the text than any manuscript, says that the Gita
+      consists of seven hundred verses. S. K. Belvalkar, its editor in the critical edition, adopted with
+      stated exceptions the text on which Shankara commented.
+    grade: B
+    sources:
+      - { id: src.belvalkar-1947-bhishmaparvan, locator: "Introduction, p. lxxii" }
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "introduction to the commentary" }
+  - text: >-
+      A verse found after the last chapter in some manuscripts gives a larger count: 620 verses to Krishna,
+      57 to Arjuna, 67 to Sanjaya and one to Dhritarashtra, 745 in all. The critical edition prints it in
+      the apparatus and not in the text.
+    grade: A
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.40.78*112" }
+  - text: >-
+      Belvalkar calls the tradition of 745 verses relatively late and not adequately authenticated. He
+      suggests that it counts the Gita together with a summary called the Gitasara, since commentators who
+      quote the figure still give a text of 700.
+    grade: C
+    sources:
+      - { id: src.belvalkar-1947-bhishmaparvan, locator: "Introduction, pp. lxxxiii-lxxxiv" }
+  - text: >-
+      The text current in Kashmir, which Abhinavagupta follows, has many different readings and, by F. O.
+      Schrader's count, fourteen more verses and four half-verses. Schrader argued that some of these are
+      original. Belvalkar held most of the Kashmirian variants to be secondary, made to smooth or simplify
+      the text.
+    grade: C
+    sources:
+      - { id: src.belvalkar-1947-bhishmaparvan, locator: "Introduction, pp. lxxx-lxxxiii" }
+  - text: >-
+      The Mahabharata looks back on the Gita twice. The Narayaniya says that its dharma of exclusive
+      devotion was sung by the Lord himself when the armies were drawn up and Arjuna lost heart, and in the
+      Ashvamedhika Parvan Arjuna confesses that he has forgotten the teaching and Krishna answers with the
+      Anugita.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.336.8-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.16.5-12" }
+  - text: >-
+      The schools do not find one doctrine in it. Shankara reads it as leading through action to knowledge
+      of the self's identity with Brahman, Ramanuja as leading through action and knowledge to loving
+      devotion, Madhva as teaching the supremacy of a Lord distinct from souls, and Abhinavagupta as
+      teaching the unity of knowledge and action in consciousness.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 18.55 and 18.66" }
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 3.3, 7.17 and 11.54" }
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 13.23 and 18.66" }
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 3.3-5" }
 relations:
   - { kind: related-to, target: person.krishna, note: "In the text, Krishna instructs Arjuna" }
   - { kind: part-of, target: text.mahabharata }

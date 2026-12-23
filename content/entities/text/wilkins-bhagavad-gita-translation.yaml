@@ -27,7 +27,8 @@ claims:
       Gita in 1785, under the title The Bhagvat-Geeta.
     grade: A
     sources: *a1
-relations: []
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "English translation of it" }
 tags:
   - text
 review:
