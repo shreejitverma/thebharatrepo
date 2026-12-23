@@ -1,9 +1,11 @@
 # Hosting on Cloudflare Workers
 
 The site is served from Cloudflare Workers static assets, and was served from Vercel before.
-This document is the design, the differences from Vercel, and the runbook for setup, cutover, rollback and decommissioning Vercel.
+This document is the design, the differences from Vercel, and the runbook for setup, rollback and the open question of decommissioning Vercel.
 
-Status: `www.thebharatrepo.com` has been served by the Worker since the cutover of 2026-12-06 ([Production checks](#production-checks)).
+Status: production is the Worker, deployed from `main` by the `deploy-cloudflare` job of `.github/workflows/ci.yml`; `www.thebharatrepo.com` has been served by it since the [cutover](#cutover) of 2026-12-06.
+The apex redirects to `www` by a zone rule since 2026-12-23 ([Production checks](#production-checks)).
+The Vercel project still exists but is paused.
 Nothing in this repository changes DNS or the Cloudflare zone.
 
 ## Contents
@@ -19,7 +21,8 @@ Nothing in this repository changes DNS or the Cloudflare zone.
 - [One-time setup](#one-time-setup)
 - [Cutover](#cutover)
 - [Rollback](#rollback)
-- [After cutover](#after-cutover)
+- [Production checks](#production-checks)
+- [Decommissioning Vercel](#decommissioning-vercel)
 - [Agent endpoints](#agent-endpoints)
 - [Risks and open questions](#risks-and-open-questions)
 
@@ -57,7 +60,7 @@ One routing source feeds both hosts.
 | `headers` immutable caching for Pagefind chunks and fonts | Long caching | `_headers`, from the same `IMMUTABLE_DIRECTORIES` list. |
 | Immutable caching of `/_next/static` (built into Next.js) | Long caching | `_headers`: `/_next/static/*`. |
 | `experimental.globalNotFound` served with status 404 | The bilingual 404 page | The export still writes it, as `out/404.html`. The Worker serves it with status 404 for every path that matches no file, under `/hi` too. See below for why not `not_found_handling`. |
-| Vercel's `Strict-Transport-Security` and `Access-Control-Allow-Origin: *` | HSTS, and cross-origin reads of the open data | `_headers` `/*`, and the Worker on its own responses. Measured on production on 2026-12-06: `strict-transport-security: max-age=63072000` on everything, `access-control-allow-origin: *` on files and pages. No other security header is set today. |
+| Vercel's `Strict-Transport-Security` and `Access-Control-Allow-Origin: *` | HSTS, and cross-origin reads of the open data | `_headers` `/*`, and the Worker on its own responses. Measured on production on 2026-12-06: `strict-transport-security: max-age=63072000` on everything, `access-control-allow-origin: *` on files and pages. No other security header was set. |
 | `outputFileTracingExcludes` for unpublished debates | Drafts never ship | Not needed: an export ships no content tree, only rendered pages, and drafts are not rendered. `build-cloudflare.ts` still refuses a deployable output that holds one. |
 | Proxy or middleware | Not used | Nothing to replace. |
 | Image optimization | Not used (`next/image` is not imported) | Nothing to replace. |
@@ -119,7 +122,8 @@ npx tsx scripts/compare-hosts.ts <reference url> <candidate url>   # URL by URL 
 `out/` is the assets directory and is rewritten by each build.
 `build/cloudflare/routes.json` (the Worker's data) and `build/cloudflare/build.json` (the build stamp) are generated beside it; all three are ignored by git.
 Both hosts' builds write `.next`, so build the export first when both are needed at once: the Cloudflare output is complete in `out/`, and `next start` needs the second build.
-The local server keeps its scratch files in `.wrangler/` (ignored by git). A server that is killed rather than stopped can leave bundles in `.wrangler/tmp`, which ESLint then reports as warnings, because `eslint.config.mjs` does not ignore that directory yet; delete `.wrangler/`, or add `.wrangler/**` to the ignores there.
+The local server keeps its scratch files in `.wrangler/`, which git and ESLint both ignore.
+A server that is killed rather than stopped can leave bundles in `.wrangler/tmp`; delete `.wrangler/` to clear them.
 
 ### Why `preview:cloudflare` is not `wrangler dev`
 
@@ -132,6 +136,7 @@ An export does not change while it is served, so nothing is lost.
 
 ## Differences from Vercel
 
+`next start` routes by the rules in `next.config.ts` that Vercel built from, so it stands for Vercel here (Vercel itself differs where noted).
 `scripts/compare-hosts.ts` asks `next start` and the Cloudflare build for the same URLs and compares status, redirect target, content type, `Link`, `Content-Signal`, immutable caching, and the body.
 Run on 2026-12-06 over 1,304 URLs (every site page in both languages, the agent discovery files and Worker endpoints, every alias redirect of both kinds in both languages, samples of every content kind as page, `.md` and negotiated, trailing slashes, `/en/...`, unknown addresses, open data, the search index, fonts, build assets, `HEAD` requests, `robots.txt`, `sitemap.xml` and `llms.txt` byte for byte, every Atom feed and every Open Graph image), it found no difference outside this list.
 A page is compared by its language, title, meta description, `og:image`, feed link, canonical and `hreflang` links, `<h1>`, Markdown link and robots meta, so the social and search metadata cannot drift between hosts.
@@ -141,22 +146,24 @@ The list:
 | Difference | Reason | Visible to |
 |---|---|---|
 | `Vary` | Next.js sends its router `Vary` on pages. The Worker sends `Vary: Accept` on English content pages and their Markdown; other files send none. | Caches. Correct for both. |
-| `Access-Control-Allow-Origin: *` everywhere | Vercel adds it; `next start` does not. Cloudflare matches Vercel. | No one, against production. |
+| `Access-Control-Allow-Origin: *` everywhere | Vercel added it; `next start` does not. Cloudflare matches Vercel. | No one, against production. |
 | Charset parameter, `text/javascript` for `application/javascript`, `image/vnd.microsoft.icon` for `image/x-icon` | Each host's own MIME table. Same media types; JSON goes out as `application/json` without `charset=utf-8`. | No one in practice. |
 | No `Content-Type` on a redirect | Cloudflare sends no body; Next.js sends the target as text. | No one. |
 | No `Link` to a Markdown rendition on a redirect or a 404 | Next.js adds it by path pattern, even where no rendition exists. | Agents get fewer dead links. |
 | A discovery file the build did not write (the bot key directory, while no key is published) is an HTML 404 | Next.js applies the path's header rule to its 404 page, labelling the HTML with the file's media type. Both send status 404. | No one. |
 | A missing rendition asked for as Markdown is an HTML 404 | Next.js sends the 404 page's HTML labelled `text/markdown` with the Markdown headers. Both send status 404. | Agents, who now get an honest type. |
 | A request with an `RSC` header gets the page | A file host cannot read it; the router asks for `<page>.txt` instead. | No one: the export's own router never sends it. |
-| The agent endpoints (`/mcp`, `/a2a`, `/.well-known/search`, the OAuth paths) answer; `next start` and Vercel answer 404 | They are Worker code ([Agent endpoints](#agent-endpoints)); the static discovery files that list them are identical on both. | Agents, from the cutover. |
+| The agent endpoints (`/mcp`, `/a2a`, `/.well-known/search`, the OAuth paths) answer; `next start` answers 404, as Vercel did | They are Worker code ([Agent endpoints](#agent-endpoints)); the static discovery files that list them are identical on both. | Agents, since the cutover. |
 | `<page>.html` redirects (307) to `<page>` | The asset layer's HTML handling. Next.js answers 404. Nothing links to the `.html` form. | No one in practice. |
 
 Not compared by the script, and worth knowing:
 
 - `/index.html` and `/index` redirect to `/` for the same reason as `.html`.
 - The `.txt` payload files are new public URLs (`/history.txt`). They are not linked from anywhere a crawler follows.
-- `Cache-Control` on pages and files is `public, max-age=0, must-revalidate` on both Vercel and Cloudflare. Production today sends `max-age=14400` on a few files (`robots.txt`, `pagefind.js`, the icons), which matches a Cloudflare zone Browser Cache TTL rather than anything in this repository; whether the zone applies it to Worker responses too was not tested.
-- Vercel sends `Content-Disposition: inline; filename=...`; Cloudflare sends none.
+- `Cache-Control` on pages and files is `public, max-age=0, must-revalidate` from both Vercel and Cloudflare.
+  Production once sent `max-age=14400` on a few files (`robots.txt`, `pagefind.js`, the icons), which matched a Cloudflare zone Browser Cache TTL rather than anything in this repository.
+  On 2026-12-23 those files answered `max-age=0` ([Production checks](#production-checks), zone settings).
+- Vercel sent `Content-Disposition: inline; filename=...`; Cloudflare sends none.
 - Range requests: Workers static assets answer a `Range` request with the whole file and status 200. The site serves no media that needs ranges.
 
 ## File count and limits
@@ -266,7 +273,7 @@ Considered on 2026-12-23 and not chosen, for the segment files of records:
 
 ## Deploy guards
 
-The Vercel guards are unchanged and stay until Vercel is decommissioned.
+The Vercel guards are unchanged and stay while the Vercel project exists.
 The same two rules now cover Cloudflare (`src/lib/hosting/target.ts`):
 
 - `assertFixturesNotDeployed` and `assertPreviewNotDeployed` (run by `next.config.ts` on every build) refuse the e2e fixture content and `DEBATES_PREVIEW=1` when the build is a deployment: `VERCEL` or `VERCEL_ENV` for Vercel, and `DEPLOY_TARGET=cloudflare` for Cloudflare, which `npm run build:cloudflare` sets. `WORKERS_CI` and `CF_PAGES` count too, in case the project is ever built by Cloudflare's own build service.
@@ -276,7 +283,7 @@ The same two rules now cover Cloudflare (`src/lib/hosting/target.ts`):
 
 ## CI and deploys
 
-`.github/workflows/ci.yml` gains four jobs:
+`.github/workflows/ci.yml` has four jobs for Cloudflare:
 
 | Job | Runs | Does |
 |---|---|---|
@@ -285,10 +292,11 @@ The same two rules now cover Cloudflare (`src/lib/hosting/target.ts`):
 | `deploy-cloudflare` | `main` only, after `verify`, every `e2e` project, `lighthouse`, `cloudflare` and `production-export` pass | Builds with `npm run build:cloudflare` and runs `npm run deploy:cloudflare -- production`. |
 | `preview-cloudflare` | Pull requests from this repository, when the repository variable `CLOUDFLARE_PREVIEWS` is `true` | Builds and uploads a version with the alias `pr-<number>`, which takes no traffic; its address is in the job summary. |
 
-Both deploy jobs skip with a notice when `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` is missing, so nothing fails before setup.
+Both deploy jobs skip with a notice when `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` is missing, so a repository without them does not fail.
 A deploy uploads only the files whose content changed since the last version.
-Vercel keeps deploying from its own Git integration; the two are independent.
-The deploy build checks out the whole history, so the sitemap dates every page by its last commit (Vercel's shallow clone dates only recent changes).
+Vercel's Git integration is independent of this workflow.
+The project was found paused on 2026-12-23; while it is paused, its check on a pull request stays pending or fails, which says nothing about the code.
+The deploy build checks out the whole history, so the sitemap dates every page by its last commit (Vercel's shallow clone dated only recent changes).
 The sitemap index and its children (`/sitemap.xml`, `/sitemaps/<section>-<code>.xml`) are plain files of the export: the asset layer serves them as `application/xml` with no rule of their own in `_headers`, `_redirects` or `run_worker_first`, and they count as six files against the file limit.
 Before the build is stamped as deployable, `scripts/build-cloudflare.ts` runs the indexing checks of `scripts/seo-verify.ts` on `out/` (sitemap URLs, canonical URLs and `hreflang`; `README.md`, "For agents and crawlers") and the click-depth check of `scripts/check-click-depth.ts` (every indexable record within three static links of a home page; `README.md`, "Titles and descriptions"); any problem fails the build, so it cannot be deployed.
 
@@ -298,7 +306,8 @@ That is also what lets the deploy token stay at one permission.
 
 ## One-time setup
 
-All of these are for the owner; none was done by the migration work.
+All of these are for the owner.
+Steps 1 to 5 were done for production on 2026-12-06, and are needed again only for a new account, a new token or a deleted Worker.
 
 1. Workers Paid.
    In the Cloudflare dashboard open Workers & Pages, then Plans, and subscribe the account to Workers Paid (it includes 10 million Worker requests a month; requests answered by static assets are free).
@@ -311,12 +320,12 @@ All of these are for the owner; none was done by the migration work.
    Permissions: Account, Workers Scripts, Edit. Nothing else.
    Account resources: this account only. No zone resources.
    This is narrower than Cloudflare's "Edit Cloudflare Workers" template, which also grants KV, R2, routes and more.
-   Not verified here, because nothing was deployed: if the first deploy reports an authorization error on another endpoint, add only the permission that error names.
+   If a deploy reports an authorization error on another endpoint, add only the permission that error names.
 4. GitHub secrets.
    Repository, Settings, Secrets and variables, Actions, New repository secret: `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (the account ID from the Workers & Pages overview).
 5. First deploy.
    Merge to `main`, or re-run the latest `main` workflow; `deploy-cloudflare` creates the Worker.
-   The first upload is the whole site, about 1.6 GiB; later ones are the changed files.
+   The first upload is the whole site (1,872 MiB on 2026-12-23); later ones are the changed files.
    To deploy from a laptop instead:
 
    ```sh
@@ -328,42 +337,44 @@ All of these are for the owner; none was done by the migration work.
 
 6. Pull request previews, optional, after the Worker exists.
    Repository, Settings, Secrets and variables, Actions, Variables: `CLOUDFLARE_PREVIEWS` = `true`.
+   It was not set on 2026-12-23.
 
 ## Cutover
 
-Do these in order.
-Each step up to step 4 changes nothing for visitors.
+Done on 2026-12-06: the Worker route `www.thebharatrepo.com/*` was added on the zone, in front of the proxied DNS records, which were left pointing at Vercel.
+A route was chosen over Custom Domains because it needs no DNS change and is removed in one click.
+On 2026-12-23 the Vercel project, which still redirected the apex to `www`, was found paused and the apex answered 503; the zone redirect rule has done that since ([Production checks](#production-checks)).
+
+### Attaching the hostname again
+
+For a new Worker, account or zone, or after the route was removed.
+Steps 1 to 3 change nothing for visitors.
 
 1. Deploy and confirm the Worker is current: the `deploy-cloudflare` job of the latest `main` run is green.
-2. Verify on the workers.dev address, against production:
+2. Verify on the workers.dev address against `next start`, from a checkout of the deployed commit, with no `CONTENT_ROOTS`:
 
    ```sh
-   npx tsx scripts/compare-hosts.ts https://www.thebharatrepo.com https://thebharatrepo.<subdomain>.workers.dev
+   npm run build:cloudflare        # first: both builds write .next
+   npm run build
+   npx next start -p 4717 &
+   npx tsx scripts/compare-hosts.ts http://localhost:4717 https://thebharatrepo.<subdomain>.workers.dev
    ```
 
-   Run it from a checkout of the deployed commit, after `npm run build:cloudflare` (it draws its URLs from the content and from the built search index), with no `CONTENT_ROOTS`.
+   The script draws its URLs from the content and from the built search index.
    It sends about 1,000 requests to each host; if Cloudflare's bot protection challenges them, lower `--sample`.
-   Against Vercel, expect the differences listed above; the reference there is Vercel itself, which this comparison has not yet been run against.
+   Expect the differences listed above.
    Also open the workers.dev address in a browser: home, a Hindi page, the Kaalchakra, search, a 404, and an old URL such as `/archive/concept/rigvedic-sarasvati`.
    Every response there carries `X-Robots-Tag: noindex`; that is intended and is absent on the public hostnames.
-3. Check the zone settings that will now apply to Worker responses instead of Vercel's: the apex to www redirect rule stays; HSTS is sent by the Worker, so the zone's own HSTS setting can stay as it is; no cache rule should cache HTML (see `README.md`, For agents and crawlers), though a Worker runs before the cache in any case.
-4. Send production traffic to the Worker.
-   Two ways; the first is recommended because it needs no DNS change and rolls back in one click.
+3. Check the zone settings that apply to Worker responses: the apex to `www` redirect rule; HSTS is sent by the Worker, so the zone's own HSTS setting can stay as it is; no cache rule should cache HTML (see `README.md`, For agents and crawlers), though a Worker runs before the cache in any case.
+   The other settings that matter are under [Production checks](#production-checks).
+4. Send production traffic to the Worker: in the dashboard, Workers & Pages, `thebharatrepo`, Settings, Domains & Routes, Add, Route.
+   Add `www.thebharatrepo.com/*` on the zone `thebharatrepo.com`, and no route for the apex.
+   The `www` record must exist and be proxied.
 
-   **Option A, Worker routes (recommended).**
-   The DNS records keep pointing at Vercel and stay proxied.
-   In the dashboard: Workers & Pages, `thebharatrepo`, Settings, Domains & Routes, Add, Route.
-   Add `www.thebharatrepo.com/*` on the zone `thebharatrepo.com`, and no route for the apex ([Production checks](#production-checks)).
-   From that moment Cloudflare runs the Worker for `www` and Vercel receives nothing.
-   Vercel stays deployed and current as the fallback.
-
-   **Option B, Custom Domains.**
-   Cloudflare refuses a Custom Domain on a hostname that already has a CNAME record, so the Vercel records must go first, and the hostname does not resolve between the two steps.
-   Do it in a quiet hour.
-   In the zone's DNS records, note the current values, then delete the `www` record (CNAME to Vercel) and the apex record (A `216.198.79.1`).
-   Immediately, in Workers & Pages, `thebharatrepo`, Settings, Domains & Routes, Add, Custom Domain: add `www.thebharatrepo.com`, then `thebharatrepo.com`.
-   Cloudflare creates the DNS records and certificates.
-
+   The alternative is a Custom Domain, which is what Cloudflare recommends for a Worker that is the origin.
+   Cloudflare refuses one on a hostname that already has a CNAME record, so that record must be deleted first, and the hostname does not resolve between the two steps.
+   Do it in a quiet hour: note the current value of the `www` record, delete it, and immediately add `www.thebharatrepo.com` as a Custom Domain; Cloudflare creates the DNS record and certificate.
+   Leave the apex record proxied for the redirect rule.
 5. Verify production, within a minute:
 
    ```sh
@@ -372,24 +383,28 @@ Each step up to step 4 changes nothing for visitors.
    curl -sI -H 'Accept: text/markdown' https://www.thebharatrepo.com/archive/person/ashoka | grep -i -E '^(HTTP|content-type|vary)'
    curl -sI https://www.thebharatrepo.com/hi/no-such-page | grep -i '^HTTP'
    curl -sI https://thebharatrepo.com/ | grep -i -E '^(HTTP|location)'
+   bash scripts/verify-production.sh https://www.thebharatrepo.com
    ```
 
-   Expect: no `x-vercel-id` header on the first; `308` to `/archive/concept/ghaggar-hakra-sarasvati-debate`; `text/markdown; charset=utf-8` with `vary: Accept`; `404`; and the apex redirecting to `www`.
+   Expect: no `x-vercel-id` header on the first; `308` to `/archive/concept/ghaggar-hakra-sarasvati-debate`; `text/markdown; charset=utf-8` with `vary: Accept`; `404`; the apex redirecting to `www`; and `RESULT PASS`.
    Then load the site in a browser, search, and switch language.
    Watch Workers & Pages, `thebharatrepo`, Observability for errors for the next hour.
 
 ## Rollback
 
-- After Option A: delete the route (Workers & Pages, `thebharatrepo`, Settings, Domains & Routes). Traffic returns to Vercel at once; no DNS change, nothing to propagate.
-- After Option B: remove the two Custom Domains, then recreate the records noted before the cutover, proxied: the apex A record `216.198.79.1`, and `www` as it was (the CNAME to Vercel, or an A record `216.198.79.1`). The hostname does not resolve between the two steps.
-- A bad deploy, with the hostnames staying on Cloudflare: Workers & Pages, `thebharatrepo`, Deployments, and roll back to the previous version, or `npx wrangler rollback` with the token. This is independent of DNS.
+- A bad deploy, with the hostname staying on Cloudflare: Workers & Pages, `thebharatrepo`, Deployments, and roll back to the previous version, or `npx wrangler rollback` with the token.
+  This is independent of DNS.
+  The deploy job does this itself when production fails its check twice.
+- Back to Vercel, with the Worker route: unpause the Vercel project and check that it serves the current `main`, then delete the route (Workers & Pages, `thebharatrepo`, Settings, Domains & Routes).
+  Traffic returns to Vercel at once; no DNS change, nothing to propagate.
+- Back to Vercel, with a Custom Domain: unpause and check as above, remove the Custom Domain, then recreate the `www` record, proxied (the CNAME to Vercel, or an A record `216.198.79.1`, Vercel's address at the cutover).
+  The hostname does not resolve between the two steps.
 
-Rollback to Vercel works only while the Vercel project is running and still deploying `main`, so keep it until the steps below.
-It was found paused on 2026-12-23, answering 503, so check it before moving traffic back.
+Rollback to Vercel works only while the Vercel project exists and can deploy `main`.
+Vercel has no Markdown negotiation and no [agent endpoints](#agent-endpoints), so `scripts/verify-production.sh` fails against it, and with it the production monitor and the check after each deploy.
 
 ## Production checks
 
-Cutover was done on 2026-12-06 with Option A: the Worker route `www.thebharatrepo.com/*`.
 The apex is redirected to `www` by a zone redirect rule, "Apex to www (308)" (Rules, Redirect Rules), which keeps the path and the query and answers before any origin is asked.
 It was added on 2026-12-23, when the Vercel project that did this until then was paused and the apex answered 503.
 The Worker has no apex redirect of its own, so do not route the apex to it, and keep the apex DNS record proxied, or the rule sees no traffic.
@@ -400,11 +415,15 @@ The Worker has no apex redirect of its own, so do not route the apex to it, and 
 - Runs on `main` are never cancelled by a newer push (they queue), so the latest green commit always reaches production.
 - Zone settings that matter: Browser Cache TTL "Respect Existing Headers" (a fixed TTL made browsers keep the 6 Dec 2026 plain-text pages for hours); no cache rule that caches HTML; AI Crawl Control allowing every crawler.
 
-## After cutover
+## Decommissioning Vercel
 
-Once the Worker has served production for long enough to trust it (two weeks is a reasonable minimum):
+Not decided: whether to decommission the Vercel project is the owner's decision.
+Until then it is the only way back to a second host.
+If it is decommissioned:
 
-1. If Option A was used, move to Custom Domains as in Option B, which is what Cloudflare recommends for a Worker that is the origin. The alternative is to keep the routes and point the proxied records at the discard address (`AAAA 100::`), an older pattern its documentation still describes. Either removes the last dependency on Vercel's address.
+1. Remove the last dependency on Vercel's address, the DNS records left in place at the cutover.
+   Either move `www` to a Custom Domain ([Attaching the hostname again](#attaching-the-hostname-again)), or keep the route and point the proxied records at the discard address (`AAAA 100::`), an older pattern Cloudflare's documentation still describes.
+   The apex record stays proxied either way.
 2. Disconnect the Vercel project from the repository, then delete the project.
 3. In a follow-up change: remove `vercel.json`, the `VERCEL` branches of `src/lib/hosting/target.ts` and their tests, the server configuration in `next.config.ts` if `next start` is no longer wanted as the test reference, and the Vercel notes in `README.md`; point the `e2e` and `lighthouse` CI jobs at the Cloudflare build (`E2E_TARGET=cloudflare`).
 4. Optionally list the hostnames in `wrangler.jsonc` (`routes`), which makes the configuration the record of where the Worker is attached; the deploy token then also needs Zone, Workers Routes, Edit.
@@ -426,10 +445,8 @@ The static discovery files that describe them (Server Card, AI Catalog, Agent Ca
 
 ### Agent endpoints before the cutover
 
-On Vercel, and on Cloudflare before the hostnames are attached, the Worker endpoints answer 404 while the discovery files already list them.
-That was chosen over listing them only in the Cloudflare build for three reasons: the two hosts then serve identical files (the parity comparison has nothing new to explain), agents and the Agent Readiness scan cache discovery documents and the cutover is the next step, and every file that lists a Worker endpoint also says where the same records are when it does not answer (the Markdown pages and the open data).
-The cost is a window in which an agent that follows the Server Card or Agent Card gets a 404.
-To close it sooner, attach the hostnames (Cutover, step 4).
+Until 2026-12-06 the discovery files listed the Worker endpoints while the site, on Vercel, answered them with 404; a Vercel deployment still would.
+Listing them only in the Cloudflare build was rejected for three reasons: the two hosts then serve identical files (the parity comparison has nothing extra to explain), agents and the Agent Readiness scan cache discovery documents and the cutover was the next step, and every file that lists a Worker endpoint also says where the same records are when it does not answer (the Markdown pages and the open data).
 
 ### How the MCP server reads the archive
 
@@ -475,20 +492,22 @@ npx tsx scripts/oauth-keygen.ts | npx wrangler secret put OAUTH_SIGNING_KEY
 ```
 
 The deploy job does not set or need these secrets; a Worker deployed without them is fully functional except for OAuth.
+On 2026-12-23 production had both signing keys set (`/.well-known/jwks.json` listed a key and the bot key directory was signed); `wrangler.jsonc` binds no `OAUTH_KV`.
 
 ### DNS-AID
 
 `npx tsx scripts/dns-aid.ts` prints the records (`src/lib/agents/dns-aid.ts`): ServiceMode SVCB at `_index._agents`, `_mcp._agents` and `_a2a._agents`, TXT fallbacks at the same names, and an ARD TXT at `_catalog._agents`, all in the zone `thebharatrepo.com`, targeting `www.thebharatrepo.com`.
 Unregistered DNS-AID keys use the private-use numbers of the reference implementation: `key65400` (descriptor URI), `key65402` (agent protocol), `key65409` (well-known suffix).
-Add them in the Cloudflare dashboard (DNS, Records, Add record; type SVCB or TXT, the fields the script prints) with DNSSEC on, then check with the DoH commands it prints: the answers should carry `"AD":true`.
-They point at the Worker endpoints and the discovery files, so publish them at or after the cutover.
+They are published: on 2026-12-23 the three SVCB names and the ARD TXT resolved with `"AD":true` (the TXT fallbacks were not queried).
+To add or change them, use the Cloudflare dashboard (DNS, Records, Add record; type SVCB or TXT, the fields the script prints) with DNSSEC on, then check with the DoH commands it prints: the answers should carry `"AD":true`.
+They point at the Worker endpoints and the discovery files, so they are only right while the Worker serves the site.
 
 ## Risks and open questions
 
-- Nothing here has run on Cloudflare's network. Parity was measured against `wrangler`'s local runtime (workerd with Cloudflare's own asset router), which is the same code but not the same deployment. Step 2 of the cutover is the check that closes this.
-- The API token permission is the minimum by Cloudflare's permission model, not by a test.
+- Parity is measured against `wrangler`'s local runtime (workerd with Cloudflare's own asset router), which is the same code but not the same deployment.
+  This repository records no `compare-hosts.ts` run against the deployed Worker; production is checked by `scripts/verify-production.sh`, which covers far fewer URLs.
+- The API token permission is the minimum by Cloudflare's permission model, not by a test: deploys succeed with the CI token, whose permissions were not read back.
 - `_redirects` and `_headers` applying before or after the Worker on its own paths: the Worker does not depend on either answer, because it holds its own redirects and sets its own headers.
 - Version skew: for a short time after a deploy, a page from the old version can ask for a script that only the old version had (<https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/>). The Worker answers 404 and the browser does not cache it, so a reload gets the new page; nothing here makes the old script available.
-- The local server and the CI job were verified on macOS; the `cloudflare` CI job runs the same scripts on Linux for the first time when this branch is pushed.
 - File count: the build fails above 90% of the limit. See [File count and limits](#file-count-and-limits).
 - Request cost: English content page views, their `HEAD` prefetch checks, and 404s are billed Worker requests: 10 million a month are included in Workers Paid and each further million costs 0.30 USD (<https://developers.cloudflare.com/workers/platform/pricing/>, read 2026-12-06). A crawler storm on unknown URLs counts against that.

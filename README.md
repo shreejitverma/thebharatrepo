@@ -499,9 +499,10 @@ On the build of 2026-12-15 (3,188 indexable records, English and Hindi, each mea
 ## Deployment
 
 Production is on Cloudflare Workers static assets.
-The Vercel project that served the site before builds `main` with `npm run build` (`vercel.json`) through its Git integration, when it is not paused, until it is decommissioned.
+The Vercel project that served the site before still exists but is paused; when it runs, it builds with `npm run build` (`vercel.json`) through its Git integration.
+Whether to decommission it is the owner's decision.
 
-[`docs/deploy/cloudflare.md`](docs/deploy/cloudflare.md) is the design and the runbook: what a static export drops and what replaces each piece, which requests run the Worker, the measured differences from Vercel, the file count against Cloudflare's limits, one-time setup, cutover, rollback and decommissioning Vercel.
+[`docs/deploy/cloudflare.md`](docs/deploy/cloudflare.md) is the design and the runbook: what a static export drops and what replaces each piece, which requests run the Worker, the measured differences from Vercel, the file count against Cloudflare's limits, one-time setup, the record of the cutover, rollback, and what decommissioning Vercel would take.
 In short:
 
 - `npm run build:cloudflare` runs every gate of `npm run build`, then `next build` as a static export (`output: 'export'`, switched on by `DEPLOY_TARGET=cloudflare` in `next.config.ts`), the search index, and `scripts/build-cloudflare.ts`, which moves the English pages to the unprefixed URLs and writes `_redirects`, `_headers` and the Worker's routes.

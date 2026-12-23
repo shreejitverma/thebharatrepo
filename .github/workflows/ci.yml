@@ -20,7 +20,8 @@ env:
 # Parallel jobs: verify, one e2e job per Playwright project, Lighthouse, the Cloudflare build, and the production export. Lighthouse runs alone on its runner so Playwright never
 # competes with it for CPU, which would skew the simulated-throttling metrics its budgets gate on.
 # After them, on main only, the site is deployed to Cloudflare Workers; a pull request can get a preview version. Both skip, with a notice, until the
-# repository has the Cloudflare secrets. Vercel deploys from its own Git integration, independently of this workflow, until cutover (docs/deploy/cloudflare.md).
+# repository has the Cloudflare secrets. Production is the Cloudflare Worker (docs/deploy/cloudflare.md). The Vercel project still exists, paused; its
+# Git integration is independent of this workflow, and its check on a pull request stays pending or fails while it is paused.
 jobs:
   verify:
     name: Lint, types, unit tests, content gates
@@ -206,8 +207,8 @@ jobs:
           retention-days: 7
 
   # Production deploy to Cloudflare Workers: main only, and only after every other job passed. It builds for itself, without the e2e fixture content,
-  # and scripts/cloudflare-deploy.ts refuses any other build. Until the Worker has the public hostnames (the cutover in docs/deploy/cloudflare.md) this
-  # only updates its workers.dev address, so it is safe to run beside Vercel.
+  # and scripts/cloudflare-deploy.ts refuses any other build. This is the production deploy: www.thebharatrepo.com is routed to the Worker
+  # (docs/deploy/cloudflare.md), so the new version is live at once.
   deploy-cloudflare:
     name: Deploy to Cloudflare Workers
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
