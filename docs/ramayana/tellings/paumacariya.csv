@@ -18,7 +18,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 17,Mahavira's sermon on Mount Vipula,,event,episode,2.32-96,,event.mahavira-preaches-on-vipula,2,new,"The gods' arrival, Indra's hymn (2.43-45), the assembly hall in twelve sections and the sermon on souls, karma and rebirth."
 18,Mount Vipula,viulagiri,place,mountain,2.37,,site.vipulagiri,2,new,"The hill near Rajagriha where Mahavira preaches (2.37, 2.41); Shrenika goes there to hear him."
 19,Indra,inda,being,deity,2.38,12,person.indra,2,exists,"Here the lord of the gods (sakka, 2.38-43), who rides Airavata to Mahavira and praises him. Not the vidyadhara king Indra of uddesas 7-13, a separate row. The critical-text row is the deity."
-20,Airavata,erāvaṇa,being,elephant,2.38,,node:airavata,3,new,Indra's elephant (2.38); Shrenika names it again among the marvels he doubts (2.115).
+20,Airavata,erāvaṇa,being,elephant,2.38,,person.airavata,3,exists,Indra's elephant (2.38); Shrenika names it again among the marvels he doubts (2.115).
 21,Gautama (Indrabhuti),goyama,being,human,2.60,,person.gautama-indrabhuti,1,new,Mahavira's chief disciple (gaṇahara); he tells the whole story to Shrenika from uddesa 3 on. Not the rishi Gautama of the critical text.
 22,Shrenika's doubts about the story of Ravana,,event,episode,2.97-119,,event.shrenika-doubts-ravana-story,1,new,"That night Shrenika wonders how the Rakshasas could be flesh-eaters, Kumbhakarna sleep six months and Indra be bound by Ravana, as other poets tell it, and resolves to ask the Jina's disciple."
 23,Ravana,rāvaṇa,being,vidyadhara,2.107,55,person.ravana,1,exists,"First named in Shrenika's doubts (2.107-115). In this telling he is a vidyadhara of the Rakshasa house, not a flesh-eating demon (3.15); son of Ratnashravas and Kekasi, named Dahamuha when nine faces show in the gems of Bhima's necklace (7.89-96). Identified with Ravana by name, house, rule of Lanka and the abduction of Sita."
@@ -292,7 +292,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 291,Pushpaka,pupphavimāṇa,object,vimana,8.128,356,artifact.pushpaka,1,exists,"Vaishravana's vimana, taken by Ravana."
 292,Harishena,hariseṇa,being,human,8.139,,person.harishena,2,new,"The tenth Chakravartin, whose Jina temples Ravana sees on the way south; his story (8.142-211)."
 293,Story of Harishena,,event,episode,8.140-211,,event.story-of-harishena,3,new,"His mother Vapra's chariot procession, his wanderings, Madanavali, his elephant feat and his victory."
-294,Kampilyapura,kampillapura,place,city,8.143,,site.kampilya,3,new,Harishena's birthplace.
+294,Kampilyapura,kampillapura,place,city,8.143,,site.kampilya,3,exists,Harishena's birthplace.
 295,Simhadhvaja,sīhaddhaya,being,human,8.143,,node:simhadhvaja,3,new,Harishena's father.
 296,Vapra,vappā,being,human,8.144,,node:vapra,3,new,Harishena's mother.
 297,Lakshmi (co-wife of Vapra),lacchī,being,human,8.146,,node:lakshmi-co-wife-of-vapra,3,new,

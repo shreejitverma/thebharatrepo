@@ -29,7 +29,8 @@ The desk's `check-ledger-ids.mjs`, kept with the desk's other tools outside this
 - `tellings`: `valmiki-ce`, and `valmiki-ce;valmiki-uttara` for the Uttara Kanda.
 - `tier`: 1 for the principals, 2 for every other named figure or place with a role, 3 for names that only appear in a list.
 - `entity_or_node`: the existing or proposed archive id, or `node:<slug>` for a name-only lineage node.
-- `status`: `exists` when the archive already has the entity, otherwise `new`.
+- `status`: `exists` when the archive already has the entity, otherwise `new` (896 rows `exists` and 651 `new` on 2026-12-23, after the Mahabharata records were matched by identity; a shared name alone is not a match).
+  Two rows share an id where one record covers both figures (Madhu and Kaitabha), and a telling's single row for a pair with two records takes the first (Nara, with Narayana's id in the note).
 - `notes`, `kandas`, `aliases_of`: the reviewers' notes and flags, the kandas the row occurs in, and the sweep rows merged into it.
 - `print_reading`: where the printed edition corrects the electronic text at a verse the row cites or names, the printed reading and the electronic one.
 
@@ -43,7 +44,7 @@ The desk's `check-ledger-ids.mjs`, kept with the desk's other tools outside this
 After the critical text, phase 3 swept the passages of the vulgate the critical edition excised and six retellings, with the same method: every named figure, place, object and episode, every kinship statement, each mapped to the ledger row of the same figure where there is one, and every locator checked mechanically against an index of an e-text whose numbering was compared with the registered edition's scan.
 Each telling has two files and a method note under [`tellings/`](tellings/): `<telling>.csv` (columns `row, name_en, name_telling, kind, subkind, first_locator, ledger_row, entity_or_node, tier, status, notes`) and `<telling>-kinship.csv` (columns `stmt, subject_row, subject, bond, role, parentage, target_row, target, locator, speaker, ce_stmt, relation_to_ce, notes`).
 The vulgate's two files add a trailing `etext_locator` column, which its method note describes.
-Where `ledger_row` is set, `entity_or_node` is that row's id as the ledger stands after wave 3, so several rows of a telling can share an id where the ledger folds their episodes into one archive event; the Paumacariya's method note gives the matched rows that keep an id of their own, and Bhavabhuti's Ashtavakra, a name-only `node:ashtavakra` in the ledger, has the proposed `person.ashtavakra` because the play gives him a part.
+Where `ledger_row` is set, `entity_or_node` is that row's id as the ledger stands after wave 3 and the Mahabharata records of 2026-12-23, so several rows of a telling can share an id where the ledger folds their episodes into one archive event; the Paumacariya's method note gives the matched rows that keep an id of their own.
 `status` is `exists` when the archive has the id (`content/entities`, `content/houses.yaml` or `content/lineages`), otherwise `new`.
 `relation_to_ce` says whether the critical text states the same, something different, or nothing on the point; a telling is never a deviation from Valmiki, and Jain, Buddhist and Southeast Asian tellings are their own traditions.
 Every sweep was reviewed by an agent that had not built it, and each method note ends with that review.

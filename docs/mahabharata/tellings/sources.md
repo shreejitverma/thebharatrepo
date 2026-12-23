@@ -9,12 +9,12 @@ A telling is never described as a deviation from the epic: a sweep says only whe
 
 | Telling | Edition | Rows | With an archive record | Statements | Same | Differs | Not in the critical text |
 |---|---|---|---|---|---|---|---|
-| [`bhasa-plays`](bhasa-plays.md) | Devadhar, 1962 | 73 | 58 | 27 | 24 | 0 | 3 |
+| [`bhasa-plays`](bhasa-plays.md) | Devadhar, 1962 | 73 | 60 | 27 | 24 | 0 | 3 |
 | [`venisamhara`](venisamhara.md) | Kale, 1936 | 76 | 61 | 17 | 16 | 0 | 1 |
-| [`kiratarjuniya`](kiratarjuniya.md) | Cappeller, 1912 | 35 | 23 | 6 | 6 | 0 | 0 |
-| [`shishupalavadha`](shishupalavadha.md) | Durgaprasad and Sivadatta, 1905 | 47 | 32 | 8 | 6 | 0 | 2 |
+| [`kiratarjuniya`](kiratarjuniya.md) | Cappeller, 1912 | 35 | 25 | 6 | 6 | 0 | 0 |
+| [`shishupalavadha`](shishupalavadha.md) | Durgaprasad and Sivadatta, 1905 | 47 | 36 | 8 | 6 | 0 | 2 |
 | [`abhijnanashakuntala`](abhijnanashakuntala.md) | Kale, 1969 | 39 | 19 | 10 | 9 | 0 | 1 |
-| [`ghata-jataka`](ghata-jataka.md) | Fausboll, volume IV | 44 | 13 | 25 | 3 | 5 | 17 |
+| [`ghata-jataka`](ghata-jataka.md) | Fausboll, volume IV | 44 | 14 | 25 | 3 | 5 | 17 |
 | [`jinasena-harivamshapurana`](jinasena-harivamshapurana.md) | Pannalal Jain, 1962 (partial) | 71 | 53 | 31 | 10 | 16 | 5 |
 
 ## Columns

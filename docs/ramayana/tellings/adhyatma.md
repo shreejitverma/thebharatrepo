@@ -96,7 +96,7 @@ The frame narrator is Shiva telling Parvati, so a statement in his narration has
 | event | 133 | 137 | 4 | 274 |
 | total | 203 | 292 | 108 | 603 |
 
-474 rows name an archive entity that exists, and 129 propose one; 56 episodes have no counterpart in the ledger.
+485 rows name an archive entity that exists, and 118 propose one; 56 episodes have no counterpart in the ledger.
 
 Statements by bond: 136 `child-of`, 78 `incarnation-of`, 59 `kin-of`, 46 `spouse-of`, 45 `slain-by`, 21 `boon-from`, 16 `devotee-of`, 13 `pupil-of`, 13 `servant-of`, 10 `cursed-by`, 8 `ally-of`, 7 `minister-of`, 7 `friend-of`, 4 `sworn-friend-of`, 3 `reborn-as`, 3 `purohita-of`, 3 `charioteer-of`.
 Against the critical text: 365 `same`, 11 `differs`, 96 `absent-in-ce`.

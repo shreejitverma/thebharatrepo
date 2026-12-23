@@ -39,7 +39,7 @@ The journey, the seasons, the mountain, the games and the evening (cantos 3 to 1
 | event | 8 | 2 | 0 | 10 |
 | total | 16 | 12 | 19 | 47 |
 
-32 rows name an archive entity that exists, and 15 are name-only.
+36 rows name an archive entity that exists, and 11 are name-only.
 
 Statements: 4 `child-of`, 2 `reborn-as`, 1 `slain-by`, 1 `spouse-of`.
 Against the critical text: 6 `same`, 0 `differs`, 2 `absent-in-ce`.

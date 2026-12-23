@@ -46,7 +46,7 @@ A play has no narrator, so `speaker` names the character; the soldiers who repor
 | event | 12 | 1 | 0 | 13 |
 | total | 36 | 17 | 20 | 73 |
 
-58 rows name an archive entity that exists, and 15 are name-only.
+60 rows name an archive entity that exists, and 13 are name-only.
 
 Statements: 15 `child-of`, 5 `spouse-of`, 4 `pupil-of`, 1 `slain-by`, 1 `cursed-by`, 1 `boon-from`.
 Against the critical text: 24 `same`, 0 `differs`, 3 `absent-in-ce`.

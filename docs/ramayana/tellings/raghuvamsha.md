@@ -15,7 +15,7 @@ The Raghuvamsha is presented as a telling of its own, a court epic on the line o
 The columns are those of the phase 3 brief.
 `name_telling` is the IAST name as the poem has it; where the poem never uses the archive's name, it is the form the poem does use (Kauśika for Vishvamitra, Gṛdhra for Jatayu, Gautamavadhū for Ahalya, Tāḍakāsuta for Maricha).
 `kind`, `subkind` and `tier` follow the ledger; tier 3 is a name with no role beyond a list or a mention.
-`entity_or_node` is the ledger's id where `ledger_row` is set, as the ledger stands after wave 3; otherwise a proposed id, with `node:` for tier 3.
+`entity_or_node` is the ledger's id where `ledger_row` is set, as the ledger stands after wave 3 and the Mahabharata records of 2026-12-23; otherwise a proposed id, with `node:` for tier 3.
 `status` is `exists` when the archive has the id (`content/entities`, `content/houses.yaml` or `content/lineages`).
 
 ## Edition and e-text
@@ -97,7 +97,7 @@ Decisions:
 | event | 43 | 19 | 5 | 67 | 37 |
 | all | 88 | 116 | 136 | 340 | 215 |
 
-202 rows name an entity that exists in the archive; 138 propose new ids.
+214 rows name an entity that exists in the archive; 126 propose new ids.
 Of the 125 rows with no ledger row, most are figures and places the critical text does not have: Dilipa's queen Sudakshina, Nandini and Kumbhodara, Kautsa, Indumati, her brother Bhoja and the svayamvara kings, Priyamvada, Harini, Atithi, Kumuda and Kumudvati, the twenty-two kings of cantos 18 and 19, and the peoples of Raghu's conquest.
 
 Statements: 219, of which 34 are spoken by a character.

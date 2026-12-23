@@ -70,7 +70,7 @@ Rows and statements were written after each uddesa or pair of uddesas.
 - One row per named being, place and object, and one per episode at uddesa or multi-uddesa grain, as `SWEEP-BRIEF.md` defines them.
 - `name_telling` is the Prakrit name in IAST as the edition spells it (normalised; paüma is written pauma), with alternatives joined by `|` where the telling uses two names for one figure (Rama: pauma, rama; Lakshmana: lakkhana, narayana).
 - `first_locator` is the first occurrence outside the table of contents of uddesa 1 (as the ledger preferred narrative first appearances to the summary sargas 1.1-1.4); a figure named only there is located there. Frame mentions count: Ravana is first named in Shrenika's doubts (2.107), born at 7.89.
-- `ledger_row` follows the ledger, and so does `entity_or_node` for a matched figure, place or object, and for a matched episode that is the same act by the same figures (as the ledger stands after wave 3).
+- `ledger_row` follows the ledger, and so does `entity_or_node` for a matched figure, place or object, and for a matched episode that is the same act by the same figures (as the ledger stands after wave 3 and the Mahabharata records of 2026-12-23).
   A matched row keeps an id of its own where the telling changes who acts or suffers, what is done, where, or the thing itself, and its note names the difference: the vidyadhara Yama and Indra (304, 385, 389), Ratnashravas for Vishrava (258, 260), the vidyas for Brahma's boons (263), Vali at Ashtapada for Shiva at Kailasa (333), Sahasrakirana for Kartavirya with the outcome reversed (345), Anaranya's renunciation (350), Madhu's marriage (369), Uparambha (379), Hanuman's birth (444), the Hari and Ikshvaku lines (473, 502), Sita's birth (543), the Vajravarta strung for Shiva's bow broken (555, 556), two weddings for four (557), Bharata ruling from Saketa (586), Dandaka (652), no mutilation (664), Lakshmana fighting Kharadushana (665), Ravana's own cry (667), Sahasagati (690, 692), the Koti rock (698), no burning of Lanka (723), the march for the muster (724) and Sugriva and Bhamandala bound (750).
 - A figure of the Jain universal history or of the vidyadhara houses with no counterpart in the critical text has a proposed id or a `node:`.
 - Statements use the vocabulary of STYLE.md section 18; `speaker` names the character when the place is a speech (63 statements), including the former births told by a muni or a kevalin.
@@ -86,7 +86,7 @@ Rows and statements were written after each uddesa or pair of uddesas.
 | event | 79 | 62 | 21 | 162 |
 | all | 141 | 221 | 389 | 751 |
 
-- 125 rows are matched to a ledger row (60 beings, 49 events, 13 places, 3 objects); 114 rows name an entity the archive already has.
+- 125 rows are matched to a ledger row (60 beings, 49 events, 13 places, 3 objects); 116 rows name an entity the archive already has.
 - 451 statements: child-of 261, spouse-of 85, reborn-as 20, slain-by 18, pupil-of 16, kin-of 14, servant-of 13, boon-from 8, ally-of 7, friend-of 4, devotee-of 2, minister-of 2, charioteer-of 1.
 - Against `kinship.csv`: 37 same, 39 differs, 375 absent-in-ce (most statements concern figures the critical text does not have).
 - Counts after the review below.
