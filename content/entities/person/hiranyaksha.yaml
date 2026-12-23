@@ -7,9 +7,9 @@ names:
   native: हिरण्याक्ष
   qualifier: "daitya killed by Vishnu as the boar, brother of Hiranyakashipu"
 summary: >-
-  Hiranyaksha is a daitya, son of Diti and brother of Hiranyakashipu, whom Vishnu kills in the form of the boar.
-  The critical texts of the Mahabharata and the Harivamsha only allude to this; the battle itself is told in a
-  long passage that the edition of the Harivamsha prints in its appendix.
+  Hiranyaksha, son of Diti and brother of Hiranyakashipu, is a daitya whom Vishnu kills in the form of the
+  boar. The critical texts of the Mahabharata and the Harivamsha only allude to this; the battle itself is
+  told in a long passage that the edition of the Harivamsha prints in its appendix.
 datings:
   - method: traditional-puranic
     range:
@@ -59,7 +59,7 @@ attested:
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.58" }
   - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.447" }
 relations:
-  - { kind: related-to, target: text.narayaniya, note: "Narayana foretells his death there (12.326.73)." }
+  - { kind: related-to, target: text.narayaniya, note: "Narayana foretells Hiranyaksha's death there (12.326.73)." }
   - { kind: related-to, target: concept.avatara, note: "The boar is one of the forms listed there." }
 bonds:
   - bond: child-of

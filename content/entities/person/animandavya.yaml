@@ -43,7 +43,7 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.77" }
 relations:
-  - { kind: related-to, target: person.vidura, note: "Dharma is born as Vidura by his curse (1.101.27)." }
+  - { kind: related-to, target: person.vidura, note: "Dharma is born as Vidura by Mandavya's curse (1.101.27)." }
 tags:
   - mahabharata
   - rishi

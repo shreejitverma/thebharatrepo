@@ -12,8 +12,9 @@ names:
   qualifier: "thousand-armed asura of Shonitapura, father of Usha"
 summary: >-
   Bana is the eldest son of the asura king Bali, a thousand-armed favourite of Shiva who rules at Shonitapura.
-  He asks Shiva for a battle and gets one when Krishna comes to free his grandson Aniruddha, whom Bana has bound
-  for his union with Usha, Bana's daughter. Krishna cuts off all but two of his arms and lets him live.
+  He asks Shiva for a battle and gets one when Krishna comes to free his grandson Aniruddha, whom Bana has
+  bound for his union with Usha, Bana's daughter. Krishna cuts off all but two of Bana's arms and lets him
+  live.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -37,8 +38,8 @@ claims:
   - text: >-
       He binds Aniruddha with arrows that turn into serpents. Krishna comes on Garuda with Balarama and
       Pradyumna, holds off Shiva and Skanda, and cuts through Bana's arms with the discus until Shiva asks for
-      his life. Shiva then frees Bana from death and grants his wish to stand first among his hosts under the
-      name Mahakala.
+      the asura's life. Shiva then frees Bana from death and grants his wish to stand first among Shiva's
+      hosts under the name Mahakala.
     grade: D
     telling: harivamsha-ce
     sources:
@@ -58,7 +59,7 @@ attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.20" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.61" }
 relations:
-  - { kind: related-to, target: person.kartikeya, note: "Drives him into Mount Krauncha (9.45.71-73) and later fights Krishna on his side (HV 112.33-46)." }
+  - { kind: related-to, target: person.kartikeya, note: "Drives Bana into Mount Krauncha (9.45.71-73) and later fights Krishna on Bana's side (HV 112.33-46)." }
   - { kind: related-to, target: text.harivamsha, note: "Tells his war with Krishna (HV 106-113)." }
 bonds:
   - bond: child-of

@@ -53,7 +53,7 @@ attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.29" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.6" }
 relations:
-  - { kind: related-to, target: event.krishna-visits-pandavas-in-forest, note: "Krishna tells the war with him there (3.15-23)." }
+  - { kind: related-to, target: event.krishna-visits-pandavas-in-forest, note: "Krishna tells of the war with Shalva there (3.15-23)." }
   - { kind: related-to, target: artifact.sudarshana-chakra, note: "Cuts Saubha and then him in two (3.23.32-37)." }
   - { kind: related-to, target: person.amba, note: "The king she had chosen is also called lord of Saubha (1.96.48)." }
   - { kind: related-to, target: person.shishupala, note: "He attacks Dvaraka to avenge him (3.15.5)." }

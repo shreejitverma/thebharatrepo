@@ -33,7 +33,7 @@ claims:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 75.36-45" }
   - text: >-
       Narada says that Chanura and Mushtika are the danavas Varaha and Kishora in a new birth. In the
-      Mahabharata Vidura names him among those whom Krishna killed, and one of Vishnu's thousand names is
+      Mahabharata Vidura names Chanura among those whom Krishna killed, and one of Vishnu's thousand names is
       slayer of Chanura the Andhra.
     grade: D
     sources:
@@ -47,7 +47,7 @@ attested:
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.73" }
 relations:
   - { kind: related-to, target: event.kamsa-slain, note: "He dies in the arena just before Kamsa." }
-  - { kind: related-to, target: text.vishnu-sahasranama, note: "One of the names recalls his death (13.135.101)." }
+  - { kind: related-to, target: text.vishnu-sahasranama, note: "One of the names recalls Chanura's death (13.135.101)." }
 bonds:
   - bond: servant-of
     target: person.kamsa

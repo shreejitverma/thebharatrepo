@@ -32,15 +32,15 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.171.1-22" }
   - text: >-
       The list of births calls him the son of Chyavana and of Arushi, a daughter of Manu, and the father of
-      Richika. A few verses on it gives him a hundred sons, with Jamadagni, whom it has just made Richika's son,
-      at their head.
+      Richika. A few verses on it gives Aurva a hundred sons, with Jamadagni, whom it has just made Richika's
+      son, at their head.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.45-48" }
   - text: >-
       In the Harivamsha he keeps the widow of the exiled king Bahu from her husband's pyre. Her son Sagara is
-      born in his hermitage, and Aurva teaches him the Vedas and gives him the weapon of fire with which he
-      defeats the Haihayas.
+      born in his hermitage, and Aurva teaches him the Vedas and gives him the weapon of fire with which
+      Sagara defeats the Haihayas.
     grade: D
     telling: harivamsha-ce
     sources:
@@ -58,7 +58,7 @@ attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.87" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 10.25" }
 relations:
-  - { kind: related-to, target: person.parashara, note: "Vasishtha tells him the story to turn him from revenge (1.169-171)." }
+  - { kind: related-to, target: person.parashara, note: "Vasishtha tells Parashara the story to turn him from revenge (1.169-171)." }
 bonds:
   - bond: child-of
     target: person.chyavana

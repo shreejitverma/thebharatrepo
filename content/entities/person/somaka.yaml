@@ -7,9 +7,9 @@ names:
   native: सोमक
   qualifier: "king who has his only son sacrificed to gain a hundred"
 summary: >-
-  Somaka is a king with a hundred wives and, after long effort, one son, Jantu. In Lomasha's tale he lets his
-  priest sacrifice the boy so that all the wives may bear sons, and they do. After death he finds the priest
-  burning in hell for it, and insists on sharing the punishment.
+  Somaka is a king with a hundred wives and, after long effort, one son, Jantu. In Lomasha's tale the king
+  lets his priest sacrifice the boy so that all the wives may bear sons, and they do. After death he finds the
+  priest burning in hell for it, and insists on sharing the punishment.
 datings:
   - { profile: mbh-war, phase: lunar-line }
 claims:
@@ -48,7 +48,7 @@ attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.119" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.101" }
 relations:
-  - { kind: related-to, target: event.pandavas-pilgrimage-with-lomasha, note: "Lomasha tells the tale at his hermitage on the pilgrimage (3.128.18-19)." }
+  - { kind: related-to, target: event.pandavas-pilgrimage-with-lomasha, note: "Lomasha tells the tale at Somaka's hermitage on the pilgrimage (3.128.18-19)." }
 tags:
   - mahabharata
   - panchala

@@ -27,9 +27,9 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.17-22" }
   - text: >-
-      Bali asks him to beget sons on his wives. Queen Sudeshna, unwilling, sends her nurse's daughter, who bears
-      eleven sons, Kakshivat first, whom the seer claims as his own. When the queen comes herself he touches her
-      limbs, and she bears Anga.
+      Bali asks him to beget sons on the king's wives. Queen Sudeshna, unwilling, sends her nurse's daughter,
+      who bears eleven sons, Kakshivat first, whom the seer claims as his own. When the queen comes herself he
+      touches her limbs, and she bears Anga.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.23-32" }
@@ -44,7 +44,7 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.16" }
 relations:
-  - { kind: related-to, target: person.vyasa, note: "Bhishma tells his story to Satyavati before she calls Vyasa (1.98-99)." }
+  - { kind: related-to, target: person.vyasa, note: "Bhishma tells the seer's story to Satyavati before she calls Vyasa (1.98-99)." }
 bonds:
   - bond: child-of
     target: person.utathya
