@@ -1,0 +1,72 @@
+row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
+1,Andhakavrishni,andhakavṛṣṇi,being,human,18.12,,node:andhakavrishni,2,new,Father of the ten brothers.
+2,Samudravijaya,samudravijaya,being,human,18.12-14,,node:samudravijaya,1,new,
+3,Vasudeva,vasudeva,being,human,18.14,,person.vasudeva-son-of-shura,1,exists,
+4,Kunti,kuntī,being,human,18.15,,person.kunti,1,exists,
+5,Madri,madrī,being,human,18.15,,person.madri,2,exists,
+6,Ugrasena,ugrasena,being,human,18.16,,person.ugrasena-son-of-ahuka,2,exists,
+7,Jarasandha,jarāsandha,being,human,18.22,,person.jarasandha,1,exists,The ninth rival king of the age.
+8,Devaki,devakī,being,human,35.3,,person.devaki,1,exists,
+9,Kamsa,kaṃsa,being,human,35.5,,person.kamsa,1,exists,"Introduced in canto 33, which was not swept."
+10,Nanda,nanda,being,human,35.34,,person.nandagopa,2,exists,
+11,Yashoda,yaśodā,being,human,35.34,,person.yashoda,2,exists,
+12,Krishna,"kṛṣṇa, hari",being,human,35.34,,person.krishna,1,exists,
+13,Balarama,"baladeva, rāma",being,human,35.24,,person.balarama,1,exists,
+14,Rukmini,rukmiṇī,being,human,42,,person.rukmini,2,exists,
+15,Pradyumna,pradyumna,being,human,47.22,,person.pradyumna,2,exists,
+16,Shantanu,śantanu,being,human,45.31,,person.shantanu,2,exists,
+17,Dhritaraja,dhṛtarāja,being,human,45.33,,node:dhritaraja,2,new,Has the place of Vichitravirya.
+18,Ambika,ambikā,being,human,45.33,,person.ambika,3,exists,
+19,Ambalika,ambālikā,being,human,45.33,,person.ambalika,3,exists,
+20,Amba,ambā,being,human,45.33,,person.amba,3,exists,A third wife of Dhritaraja and Vidura's mother here.
+21,Dhritarashtra,dhṛtarāṣṭra,being,human,45.34,,person.dhritarashtra,2,exists,
+22,Pandu,pāṇḍu,being,human,45.34,,person.pandu,1,exists,
+23,Vidura,vidura,being,human,45.34,,person.vidura,2,exists,A Jain monk by 47.8.
+24,Bhishma,bhīṣma,being,human,45.35,,person.bhishma,2,exists,
+25,Rukmana,rukmaṇa,being,human,45.35,,node:rukmana-father-of-bhishma,3,new,
+26,"Ganga, a princess",gaṅgā,being,human,45.35,,node:ganga-princess,3,new,
+27,Duryodhana,duryodhana,being,human,45.36,,person.duryodhana,1,exists,
+28,Karna,karṇa,being,human,45.37,,person.karna,1,exists,
+29,Yudhishthira,yudhiṣṭhira,being,human,45.37,,person.yudhishthira,1,exists,
+30,Arjuna,arjuna,being,human,45.37,,person.arjuna,1,exists,
+31,Bhima,bhīma,being,human,45.37,,person.bhima,1,exists,
+32,Nakula,nakula,being,human,45.38,,person.nakula,2,exists,
+33,Sahadeva,sahadeva,being,human,45.38,,person.sahadeva,2,exists,
+34,Shakuni,śakuni,being,human,45.41,,person.shakuni,2,exists,
+35,Drona,droṇa,being,human,45.41,,person.drona,2,exists,Given a teaching line of his own (45.44-47).
+36,Ashvini,aśvinī,being,human,45.48,,node:ashvini-wife-of-drona,3,new,Ashvatthaman's mother here.
+37,Ashvatthaman,aśvatthāman,being,human,45.48,,person.ashvatthaman,2,exists,
+38,Drupada,drupada,being,human,45.121-122,,person.drupada,2,exists,
+39,Draupadi,draupadī,being,human,45.122,,person.draupadi,1,exists,
+40,Hridayasundari,hṛdayasundarī,being,human,45.114-118,,node:hridayasundari,3,new,Wife of Bhima from the Hidimba line.
+41,Kichaka,kīcaka,being,human,46.27,,person.kichaka,1,exists,
+42,Virata,virāṭa,being,human,46.23,,person.virata,2,exists,
+43,Neminatha,nemi,being,jina,50.3,,person.neminatha,1,exists,
+44,Shivadevi,śivādevī,being,human,50.3,,node:shivadevi,2,new,
+45,Padmanabha,padmanābha,being,human,54.8,,node:padmanabha-of-amarakanka,2,new,
+46,Narada,nārada,being,rishi,54.4,,person.narada,2,exists,
+47,Subhadra,subhadrā,being,human,54.71,,person.subhadra,3,exists,
+48,Dvaipayana,dvīpāyana,being,human,61.23,,node:dvaipayana-ascetic,1,new,Brother of Rohini here and not the author of the epic.
+49,Jaratkumara,jaratkumāra,being,human,61.30,,node:jaratkumara,1,new,Son of Vasudeva.
+50,Hastinapura,hāstinapura,place,city,45.148,,site.hastinapura,2,exists,
+51,Makandi,mākandī,place,city,45.119-120,,node:makandi,3,new,Drupada's city.
+52,Dvaraka,dvāravatī,place,city,50.2,,site.dvaraka,1,exists,
+53,Amarakanka,amarakaṅkā,place,city,54.8,,node:amarakanka,2,new,
+54,Southern Mathura,mathurā,place,city,54.73,,node:southern-mathura,2,new,Founded by the Pandavas.
+55,The wheel,cakra,object,weapon,52.55,,artifact.sudarshana-chakra,1,exists,
+56,Gandiva,gāṇḍīva,object,weapon,45.126,,artifact.gandiva,2,exists,
+57,Exchange of Devaki's children,,event,episode,35.3-32,,node:exchange-of-devakis-children,1,new,
+58,Attempt on the Pandavas by fire,,event,episode,45.55-59,,event.house-of-lac,1,exists,
+59,Draupadi's choice,,event,episode,45.120-151,,event.draupadi-svayamvara,1,exists,She marries Arjuna alone.
+60,The dice game,,event,episode,46.3-5,,event.pandavas-lose-dice-game,1,exists,"Twelve years of living unknown, as Duryodhana demands."
+61,Arjuna fights a sky-goer dressed as a Kirata,,event,episode,46.7-14,,event.arjuna-receives-pashupata,2,exists,The opponent is the vidyadhara Sutara and not Shiva.
+62,Kichaka is beaten and becomes a monk,,event,episode,46.26-61,,event.bhima-kills-kichaka,1,exists,He is not killed.
+63,Kunti goes to Karna,,event,episode,50.87-101,,event.kunti-meets-karna,1,exists,
+64,War of Krishna and Jarasandha,,event,episode,50.102-52.88,,event.kurukshetra-war,1,exists,Takes the place of the war at Kurukshetra.
+65,Death of Jarasandha,,event,episode,52.55-84,,event.jarasandha-slain,1,exists,By the wheel in battle; in the epic Bhima kills him in a wrestling match (2.22).
+66,Draupadi is carried off by Padmanabha,,event,episode,54.4-53,,node:draupadi-carried-off-by-padmanabha,1,new,Not in the epic.
+67,Krishna sends the Pandavas to the south,,event,episode,54.64-74,,node:pandavas-found-southern-mathura,1,new,Not in the epic.
+68,Neminatha's renunciation,,event,episode,55.81-125,,node:neminatha-renounces,1,new,
+69,The burning of Dvaraka,,event,episode,61.17-90,,event.dvaraka-submerged,1,exists,
+70,Death of Krishna,,event,episode,62.14-63,,event.balarama-and-krishna-depart,1,exists,
+71,The Pandavas become monks,,event,episode,64.137-146,,event.pandavas-final-departure,1,exists,Three will reach liberation in this life.

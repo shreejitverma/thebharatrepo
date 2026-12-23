@@ -25,10 +25,26 @@ claims:
     grade: A
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.40.52-56; 3.41.7-19" }
+  - text: >-
+      Bharavi's Kiratarjuniya has Vyasa teach Arjuna the lore himself and send a yaksha to guide him. Indra's
+      nymphs try to break his penance and fail, the demon Muka attacks him as a boar, and he faces Shiva's army
+      under Skanda before he wrestles with the god, who reveals himself when Arjuna seizes his feet in mid-air
+      and then gives him the weapon.
+    grade: D
+    telling: kiratarjuniya
+    sources:
+      - { id: src.cappeller-1912-kiratarjuniya, locator: "3.22-30" }
+      - { id: src.cappeller-1912-kiratarjuniya, locator: "6.39-47" }
+      - { id: src.cappeller-1912-kiratarjuniya, locator: "10.62-63" }
+      - { id: src.cappeller-1912-kiratarjuniya, locator: "12.33-39" }
+      - { id: src.cappeller-1912-kiratarjuniya, locator: "15.1-30" }
+      - { id: src.cappeller-1912-kiratarjuniya, locator: "18.11-15" }
+      - { id: src.cappeller-1912-kiratarjuniya, locator: "18.44" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.38" }
+  - { telling: kiratarjuniya, source: src.cappeller-1912-kiratarjuniya, locator: "3.22-30" }
 sequence: { corpus: mahabharata, book: 3, order: 38 }
 relations:
   - { kind: related-to, target: text.mahabharata }

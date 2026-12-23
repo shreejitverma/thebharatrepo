@@ -9,7 +9,7 @@ names:
 summary: >-
   Jarasandha, son of Brihadratha, is the king of Magadha who dominates the kings of his time and drives the Yadavas
   from Mathura. Krishna tells how he was born in two halves to Brihadratha's twin queens and joined into one body by
-  the rakshasi Jara, after whom he is named, and how Kamsa's marriage to his daughters made him the Yadavas' enemy.
+  the rakshasi Jara, after whom he is named, and how the killing of his son-in-law Kamsa made him the Yadavas' enemy.
   Krishna, Bhima and Arjuna go to his city, and Bhima kills him in a wrestling match that clears the way for
   Yudhishthira's Rajasuya.
 datings:
@@ -33,11 +33,22 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.22.1-10" }
+  - text: >-
+      Jinasena's Jain account makes him the great enemy of the age and the war of the epic kings his war with
+      Krishna. His wheel circles Krishna and settles in his hand, and Krishna offers him peace before throwing
+      it back and killing him.
+    grade: D
+    telling: jinasena-harivamshapurana
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "18.22-23" }
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "52.55-66" }
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "52.76-84" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.86" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 22.14" }
+  - { telling: jinasena-harivamshapurana, source: src.jinasena-1962-harivamsa-purana, locator: "18.22" }
 origin:
   mode: joined-halves
   telling: mbh-ce

@@ -1,0 +1,26 @@
+stmt,subject_row,subject,bond,role,parentage,target_row,target,locator,speaker,ce_stmt,relation_to_ce,notes
+GJ001,2,Kamsa,child-of,father,birth,1,King Mahakamsa,4.79,,,differs,The epic makes him Ugrasena's son.
+GJ002,3,Upakamsa,child-of,father,birth,1,King Mahakamsa,4.79,,,absent-in-ce,
+GJ003,4,Devagabbha,child-of,father,birth,1,King Mahakamsa,4.79,,,differs,The epic makes Devaki the daughter of Devaka.
+GJ004,5,"Nandagopa, the servant",spouse-of,,,6,Andhakavenhu,4.79,,,absent-in-ce,
+GJ005,9,Upasagara,child-of,father,birth,7,Mahasagara,4.79,,,absent-in-ce,
+GJ006,8,Sagara,child-of,father,birth,7,Mahasagara,4.79,,,absent-in-ce,
+GJ007,4,Devagabbha,spouse-of,,,9,Upasagara,4.80,,,absent-in-ce,Her brothers give her to him.
+GJ008,10,Anjanadevi,child-of,mother,birth,4,Devagabbha,4.80,,,absent-in-ce,
+GJ009,11,Vasudeva,child-of,mother,birth,4,Devagabbha,4.81,,1.57.83,same,
+GJ010,11,Vasudeva,child-of,father,birth,9,Upasagara,4.81,Andhakavenhu,,differs,The epic names his father Vasudeva.
+GJ011,12,Baladeva,child-of,mother,birth,4,Devagabbha,4.81,,,differs,"The epic gives him to Rohini, or moves him from Devaki to her."
+GJ012,19,Ghata,child-of,mother,birth,4,Devagabbha,4.81,,,absent-in-ce,
+GJ013,20,Ankura,child-of,mother,birth,4,Devagabbha,4.81,,,absent-in-ce,
+GJ014,17,Ajjuna,child-of,mother,birth,4,Devagabbha,4.81,,,absent-in-ce,
+GJ015,18,Pajjuna,child-of,mother,birth,4,Devagabbha,4.81,,,absent-in-ce,
+GJ016,11,Vasudeva,child-of,mother,foster,5,"Nandagopa, the servant",4.80-81,,,absent-in-ce,
+GJ017,21,Chanura,slain-by,,,12,Baladeva,4.82,,5.128.45-46,differs,The epic names Krishna.
+GJ018,22,Mutthika,slain-by,,,12,Baladeva,4.82,,,absent-in-ce,
+GJ019,2,Kamsa,slain-by,,,11,Vasudeva,4.82,,2.13.33,same,
+GJ020,3,Upakamsa,slain-by,,,11,Vasudeva,4.82,,,absent-in-ce,
+GJ021,12,Baladeva,slain-by,,,22,Mutthika,4.88,,,absent-in-ce,As a yaksha.
+GJ022,11,Vasudeva,slain-by,,,26,Jara,4.88-89,,16.5.19-21,same,The archive leaves this bond out of the epic record by decision; the event records it.
+GJ023,11,Vasudeva,reborn-as,,,27,Sariputta,4.89,person.gautama-buddha,,absent-in-ce,
+GJ024,25,Rohineyya,reborn-as,,,28,Ananda,4.89,person.gautama-buddha,,absent-in-ce,
+GJ025,19,Ghata,reborn-as,,,29,The Buddha,4.89,person.gautama-buddha,,absent-in-ce,

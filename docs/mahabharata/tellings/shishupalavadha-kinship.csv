@@ -1,0 +1,9 @@
+stmt,subject_row,subject,bond,role,parentage,target_row,target,locator,speaker,ce_stmt,relation_to_ce,notes
+SP001,1,Krishna,child-of,father,birth,2,Vasudeva,1.1,,1.57.83,same,
+SP002,5,Hiranyakashipu,reborn-as,,,6,Ravana,1.42-48,person.narada,,absent-in-ce,
+SP003,6,Ravana,reborn-as,,,9,Shishupala,1.66-69,person.narada,,absent-in-ce,The epic says that Shishupala was Hiranyakashipu on earth (1.61.5) and does not name Ravana between.
+SP004,9,Shishupala,child-of,father,birth,15,Damaghosha,2.60,person.balarama,2.42.30,same,
+SP005,9,Shishupala,child-of,mother,birth,31,Shishupala's mother,2.108,person.uddhava,2.40.19-20,same,
+SP006,9,Shishupala,slain-by,,,1,Krishna,20.78,,2.42.21-25,same,
+SP007,22,Bhishma,child-of,father,birth,23,Shantanu,14.53,,1.90.50; 1.93.44,same,
+SP008,13,Rukmini,spouse-of,,,1,Krishna,2.38,person.balarama,5.155.11; 16.8.71-72,same,Her seizure is given as the root of the feud.

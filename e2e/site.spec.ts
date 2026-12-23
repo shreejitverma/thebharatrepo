@@ -1094,6 +1094,7 @@ test.describe('files for search engines and AI agents', () => {
     expect(text.split('\n')[0]).toBe('# The Bharat Repo');
     expect(text).toContain(`(${SITE}${ARTICLE_WITH_TABLE}.md)`);
     expect(text).toContain(`(${SITE}/data/archive.json)`);
+    expect(text).toContain(`(${SITE}/data/translations/hi/event.json)`);
   });
 
   for (const path of [ENTITY, ARTICLE_WITH_TABLE, '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka', '/debates/date-of-the-buddha']) {
@@ -1189,7 +1190,10 @@ test('open data page links every export file, each matching its manifest checksu
     const response = await request.get(`/data/${name}`);
     expect(response.status()).toBe(200);
     expect(createHash('sha256').update(await response.body()).digest('hex')).toBe(sha256);
-    await expect(page.locator('.data-file', { hasText: `Download ${name}` }).locator('code')).toHaveText(sha256 as string);
+    expect((await response.body()).length, name).toBe(manifest.bytes[name]);
+    // A file has a card of its own; the translation files of a language share one, each with its checksum.
+    const listed = name.startsWith('translations/') ? page.locator('.data-file__list > li', { hasText: name }) : page.locator('.data-file', { hasText: `Download ${name}` });
+    await expect(listed.locator('code')).toHaveText(sha256 as string);
   }
   // Compared as the page writes it ("1,027"), through the page's own formatter.
   const entities = page.locator('.data-counts > div').filter({ has: page.locator('dt', { hasText: /^entities$/ }) });

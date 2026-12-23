@@ -1,0 +1,36 @@
+row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
+1,Yudhishthira,yudhiṣṭhira,being,human,1.1,,person.yudhishthira,1,exists,
+2,The forest spy,vanecara,being,human,1.1,,node:spy-of-yudhishthira,2,new,Sent to observe Duryodhana's rule; not in the epic.
+3,Duryodhana,suyodhana,being,human,1.7,,person.duryodhana,2,exists,
+4,Duhshasana,duḥśāsana,being,human,1.22,,person.duhshasana,3,exists,
+5,Draupadi,"kṛṣṇā, drupadātmajā",being,human,1.26,,person.draupadi,1,exists,
+6,Bhima,vṛkodara,being,human,1.34,,person.bhima,1,exists,
+7,Arjuna,dhanaṃjaya,being,human,1.35,,person.arjuna,1,exists,
+8,Nakula and Sahadeva,yamau,being,human,1.36,,person.nakula,3,exists,Named together as the twins.
+9,Vyasa,"parāśarātmaja, dvaipāyana",being,rishi,2.54,,person.vyasa,1,exists,
+10,Parashurama,jāmadagnya,being,rishi,3.18,,person.parashurama,3,exists,
+11,Bhishma,bhīṣma,being,human,3.19,,person.bhishma,3,exists,
+12,Karna,rādheya,being,human,3.21,,person.karna,3,exists,
+13,The yaksha guide,guhyaka,being,yaksha,3.29,,node:yaksha-guide-of-arjuna,2,new,Sent by Vyasa.
+14,Indra,"gotrabhid, maghavan, śatakratu",being,deity,3.29,,person.indra,1,exists,
+15,The nymphs,surasundarī,being,apsaras,6.39,,node:nymphs-sent-to-arjuna,2,new,
+16,The gandharvas,gandharva,being,gandharva,7.7,,node:gandharvas-sent-to-arjuna,3,new,
+17,Shiva,"śiva, śaṃkara, pinākin",being,deity,11.81,,person.shiva,1,exists,Named in similes earlier; enters the story here.
+18,Muka,mūka,being,danava,12.36,,node:muka-danava,2,new,A danava in the shape of a boar.
+19,Skanda,senānī,being,deity,15.29,,person.kartikeya,2,exists,Rallies the ganas.
+20,The guardians of the world,lokapāla,being,deity,18.46,,node:lokapalas,3,new,
+21,Pandu,pāṇḍu,being,human,11.45,,person.pandu,3,exists,
+22,Dvaitavana,dvaitavana,place,forest,1.1,,site.dvaita-forest,2,exists,
+23,Himalaya,himācala,place,mountain,5.1,,node:himalaya,2,new,
+24,Indrakila,indrakīla,place,mountain,7.17,,node:indrakila,1,new,
+25,Ganga,tripathagā,place,river,6.1,,node:ganga-river,3,new,
+26,Gandiva,gāṇḍiva,object,weapon,13.16,,artifact.gandiva,2,exists,
+27,Pashupata,raudra astra,object,weapon,18.44,,artifact.pashupata,1,exists,"Called the weapon of Rudra, given with the science of the bow."
+28,The spy reports,,event,episode,1.1-25,,node:spy-reports-on-duryodhana,1,new,Not in the epic.
+29,"Draupadi, Bhima and Yudhishthira debate",,event,episode,1.27-2.53,,event.draupadi-yudhishthira-debate-forbearance,1,exists,
+30,Vyasa instructs Arjuna,,event,episode,3.10-30,,event.arjuna-receives-pashupata,1,exists,"In the epic Vyasa gives the lore to Yudhishthira, who teaches it to Arjuna (3.37-38)."
+31,The nymphs fail,,event,episode,6.39-10.63,,node:nymphs-tempt-arjuna,1,new,Not in the epic.
+32,Indra tests Arjuna as an old sage,,event,episode,11.1-81,,event.arjuna-receives-pashupata,1,exists,
+33,The boar and the hunter,,event,episode,12.36-14.26,,event.arjuna-receives-pashupata,1,exists,
+34,Arjuna fights Shiva's army,,event,episode,14.27-15.53,,node:arjuna-fights-the-ganas,1,new,Not in the epic.
+35,The wrestling match and the gift,,event,episode,18.1-48,,event.arjuna-receives-pashupata,1,exists,

@@ -36,7 +36,8 @@ export interface PageEnv {
   title: string;
   /** href of the first <link> with this rel (and type, when given), or null. */
   link(rel: string, type?: string): string | null;
-  search(query: string, limit: number): Promise<{ title: string; url: string; excerpt: string }[]>;
+  /** `similar`: nothing has the query as spelled, and the results are for similar spellings. */
+  search(query: string, limit: number): Promise<{ results: { title: string; url: string; excerpt: string }[]; similar: boolean }>;
   today(): string;
 }
 
@@ -93,8 +94,8 @@ export function webMcpTools(page: PageEnv): WebMcpTool[] {
         const query = typeof input.query === 'string' ? input.query.trim() : '';
         if (!query) return failure('query must be a non-empty string');
         const limit = Number.isInteger(input.limit) ? Math.min(20, Math.max(1, input.limit as number)) : 5;
-        const results = await page.search(query, limit);
-        return result({ query, results });
+        const { results, similar } = await page.search(query, limit);
+        return result({ query, results, ...(similar ? { note: `No exact match for "${query}". These results are for similar spellings.` } : {}) });
       },
     },
     {
@@ -171,11 +172,15 @@ export function browserPage(): PageEnv {
       return el ? el.href : null;
     },
     async search(query, limit) {
-      const { loadPagefind } = await import('../search/pagefind');
+      const { isGenuineResult, loadPagefind, matchedWords, prepareQuery, similarSpellings } = await import('../search/pagefind');
       const { pagefind } = await loadPagefind();
-      const found = await pagefind.search(query);
-      const data = await Promise.all(found.results.slice(0, limit).map((r) => r.data()));
-      return data.map((d) => ({ title: d.meta.title ?? d.url, url: new URL(d.url, window.location.origin).href, excerpt: d.excerpt.replace(/<[^>]+>/g, '') }));
+      const term = await prepareQuery(pagefind, query);
+      const { results } = await pagefind.search(term);
+      const exact = results.length > 0 && (await isGenuineResult(pagefind, term, matchedWords(await results[0].data())));
+      const similar = exact ? null : await similarSpellings(pagefind, query);
+      const data = await Promise.all((exact ? results : (similar ?? [])).slice(0, limit).map((r) => r.data()));
+      const found = data.map((d) => ({ title: d.meta.title ?? d.url, url: new URL(d.url, window.location.origin).href, excerpt: d.excerpt.replace(/<[^>]+>/g, '') }));
+      return { results: found, similar: similar !== null };
     },
     today: () => new Date().toISOString().slice(0, 10),
   };

@@ -73,6 +73,21 @@ export function fileCountCheck(files: number): FileCountCheck {
   return { level: 'ok', message: `${count}, ${room}.` };
 }
 
+/** Above this share of LIMITS.fileBytes a file is named in a warning; above the limit itself the build fails. */
+export const FILE_SIZE_WARNING_SHARE = 0.8;
+
+/**
+ * How one static asset stands against Cloudflare's limit on a file: null while it is within 80% of it. `file` is its
+ * path in the site, such as data/archive.json.
+ */
+export function fileSizeCheck(file: string, bytes: number): { level: 'warning' | 'error'; message: string } | null {
+  if (bytes <= LIMITS.fileBytes * FILE_SIZE_WARNING_SHARE) return null;
+  const mib = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MiB`;
+  const size = `${file} is ${mib(bytes)}, ${((bytes / LIMITS.fileBytes) * 100).toFixed(1)}% of the ${mib(LIMITS.fileBytes)} Cloudflare allows a file`;
+  if (bytes > LIMITS.fileBytes) return { level: 'error', message: `${size}: it cannot be deployed. Split it (docs/deploy/cloudflare.md, "File count and limits").` };
+  return { level: 'warning', message: `${size}. Plan a split now (docs/deploy/cloudflare.md, "File count and limits").` };
+}
+
 /** Sent with every response. Vercel adds both to everything it serves, so the open data stays readable cross-origin. */
 export const SITE_HEADERS: Readonly<Record<string, string>> = {
   'Strict-Transport-Security': 'max-age=63072000',

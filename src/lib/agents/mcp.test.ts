@@ -4,7 +4,7 @@ import path from 'node:path';
 import { SUPPORTED_PROTOCOL_VERSIONS as SDK_VERSIONS } from '@modelcontextprotocol/server';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadPublicContent, writeDataExport } from '../../../scripts/data-export';
-import { Archive, type ArchiveExport } from '../mcp/archive';
+import { exportFiles, isolateArchive } from '../mcp/__fixtures__/export';
 import { SUPPORTED_PROTOCOL_VERSIONS } from './endpoints';
 import { MCP_TOOL_NAMES } from './mcp-constants';
 import { RECORD_TOOLS, createMcpEndpoint, zodFor } from './mcp';
@@ -102,8 +102,7 @@ describe('MCP endpoint with the record tools', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bharat-mcp-sdk-'));
     try {
       writeDataExport(dir, loadPublicContent() as Parameters<typeof writeDataExport>[1], { date: '2026-12-01T00:00:00.000Z', note: null });
-      const archive = new Archive(JSON.parse(fs.readFileSync(path.join(dir, 'archive.json'), 'utf8')) as ArchiveExport);
-      withArchive = createMcpEndpoint({ site: SITE, loadIndex: async () => index, readText: async (p) => FILES[p] ?? null, loadArchive: async () => archive, today: () => '2026-12-06' });
+      withArchive = createMcpEndpoint({ site: SITE, loadIndex: async () => index, readText: async (p) => FILES[p] ?? null, loadArchive: isolateArchive(exportFiles(dir)), today: () => '2026-12-06' });
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

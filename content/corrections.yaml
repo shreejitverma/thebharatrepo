@@ -2951,26 +2951,75 @@
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
-  target: person.uddhava
-  before: The summary said that Uddhava, knowing what is coming, takes leave of the Yadavas at Prabhasa.
-  after: The summary says that Uddhava takes leave, and that Krishna, who knows what is coming, does not stop him.
-  reason: The verse gives the knowledge of the Vrishnis' destruction to Krishna, not to Uddhava (16.4.11). The record's first claim already said so.
+  target: event.pandavas-pilgrimage-with-lomasha
+  before: The children's summary said that Ghatotkacha and his friends carried everyone through the air.
+  after: It says that they carried Draupadi, the brothers and the brahmins.
+  reason: 'Lomasha is not carried: he travels by the path of the siddhas on his own power (3.145.7-9).'
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
-  target: person.shakuni
-  before: The summary said that Shakuni brings Gandhari to the Kurus and stays at Hastinapura as Duryodhana's counsellor.
-  after: The summary says that he brings her, goes back to his own city, and is later Duryodhana's counsellor.
-  reason: The narrator says that Shakuni returned to his own city after giving his sister (1.103.15).
+  target: event.duryodhana-fasts-to-death
+  before: The summary said that Duryodhana wakes as if from a dream.
+  after: The summary says that he is carried back and takes it all for a dream.
+  reason: No sleep or waking is told. The being that fetched him returns him to the place of his fast, and he then thinks of it all as a dream (3.240.27-29).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
-  target: person.nandagopa
-  before: The claim said that Vishnu tells the goddess Nidra to be born as the ninth child of Yashoda.
-  after: The claim says that he tells her to be born to Yashoda as the ninth child "in our family", after Devaki's eight.
-  reason: In the verse Vishnu counts her as the ninth child in our family (asmakam kule, HV 47.34), following Devaki's seventh and eighth (HV 47.30-32). It does not give Yashoda nine children.
+  target: event.bhima-kills-kichaka
+  before: The summary for teenagers gave Draupadi the details of the plan against Kichaka.
+  after: It gives her the promise that draws Kichaka into the trap.
+  reason: Bhima speaks the plan, with the evening, the dancing hall and the secrecy (4.21.2-5), and Draupadi carries it out.
   sources:
-    - src.vaidya-1969-harivamsa-critical-edition
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.trigartas-raid-matsya-cattle
+  before: The first claim made the attack in two stages the advice of Susharman and Karna.
+  after: The claim says that they advise an attack and that Duryodhana orders the two stages.
+  reason: Karna leaves the division of the army to Duryodhana (4.29.15), who gives the order himself (4.29.20-26).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.shankha-son-of-virata
+  before: The record called Shankha the eldest son of Virata without qualification.
+  after: The record says that one verse calls him the eldest and that another gives the title to his brother Uttara.
+  reason: The critical text uses the same words of Shankha at 4.30.14 and of Uttara at 4.64.1.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.arjuna-routs-kurus-at-matsya
+  before: The last claim said that Arjuna drives off Karna, Drona, Ashvatthaman and Bhishma in turn and cuts only Duryodhana's crown.
+  after: The claim says that he drives off Drona, Karna and Bhishma, and fights Ashvatthaman until his arrows run out; the word only is gone.
+  reason: 'Ashvatthaman is not driven off: his arrows are spent and Arjuna leaves him to attack Karna (4.54.14-19). After the stunning Arjuna also kills Bhishma''s horses and wounds him (4.61.17-18).'
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.abhimanyu-weds-uttara
+  before: The second claim said that the Pandavas take royal seats three days later.
+  after: The claim says that they do so on the third day.
+  reason: The verse has tritiye divase, on the third day (4.65.1), as the record's summary already said.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.sanjaya-embassy
+  before: The summary for teenagers said that Krishna asks why no one preached dharma in the hall when Draupadi was dragged there.
+  after: It says that Krishna reproaches Sanjaya, who preached no dharma there, and that only Vidura spoke up.
+  reason: Krishna says that Vidura alone spoke of dharma in the hall, and reproaches Sanjaya, who did not (5.29.33-35).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.krishna-tells-karna-his-birth
+  before: The last claim had Krishna see that his words have not reached Karna's heart and then name the new moon for the start of battle.
+  after: The claim puts the new moon first and the words about Karna's heart after Karna's account of the omens.
+  reason: Krishna names the new moon at 5.140.18 and speaks of Karna's heart at 5.141.43.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.bhishma-made-commander
+  before: The children's summary said that Karna would not fight as long as Bhishma was in command.
+  after: It says that he would not fight as long as Bhishma was alive.
+  reason: Karna's vow is tied to Bhishma's life (5.153.25), as the record's summary and claim already said.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
   target: person.rukmin
   before: The record said that Rukmin never forgave Krishna for carrying off Rukmini, came to the Pandavas still angry, and was turned away by both sides for his boasting.
@@ -2979,9 +3028,679 @@
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
+  target: person.rukmin
+  before: The record said that Rukmin had once sworn to kill Krishna for carrying off his sister, and that he gave his daughter to Pradyumna.
+  after: The record says that he once could not bear his sister's abduction, that he offers Arjuna his help if he is afraid, and that his daughter chooses Pradyumna at her svayamvara.
+  reason: The text says first that he formerly could not bear the abduction (5.155.11), and his offer to Arjuna is made on the condition that he is afraid (5.155.21). The daughter chooses Pradyumna at Harivamsha 89.5.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+    - src.vaidya-1969-harivamsa-critical-edition
+- date: 2026-12-23
   target: person.rukmini
   before: The summary said that Rukmini's brother never forgave Krishna for carrying her off.
   after: The summary says that her brother at the time would not bear it.
   reason: The verse puts his anger in the past (5.155.11), and he later comes to the Pandavas wishing to please Vasudeva (5.155.19).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.rukmini
+  before: The summary said that her brother at the time would not bear her abduction, the first claim that he had never accepted it, and the children's summary that he wanted her to marry someone else.
+  after: The summary and the claim say that Rukmin once could not bear it, and the children's summary that he would not let her marry Krishna and that her father promised her to another king.
+  reason: The Mahabharata says that Rukmin formerly could not bear it (5.155.11). In the Harivamsha Rukmin refuses her to Krishna (87.16), and Bhishmaka gives her to Shishupala (87.25).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+    - src.vaidya-1969-harivamsa-critical-edition
+- date: 2026-12-23
+  target: event.uluka-carries-duryodhana-message
+  before: The summary listed Krishna among those whom Uluka is sent to taunt.
+  after: The summary says that Uluka is to taunt Yudhishthira, Bhima and Arjuna in Krishna's hearing.
+  reason: Duryodhana tells Uluka to speak to the Pandavas while Vasudeva listens (5.157.3), and no taunt in the message is addressed to Krishna.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.vriddhakshatra
+  before: The record said that Vriddhakshatra had his son late in life and practised austerities near Samantapanchaka.
+  after: The record says that he had his son after a long wait and practises austerities outside Samantapanchaka.
+  reason: The verse says that he got the son after a long time and does not give his age (7.121.17). It places him outside Samantapanchaka (7.121.24, and again 7.121.34).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.uddhava
+  before: The summary said that Uddhava, knowing what is coming, takes leave of the Yadavas at Prabhasa.
+  after: The summary says that Uddhava takes leave, and that Krishna, who knows what is coming, does not stop him.
+  reason: The verse gives the knowledge of the Vrishnis' destruction to Krishna, not to Uddhava (16.4.11). The record's first claim already said so.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.uddhava
+  before: The summary said that Krishna, who knows what is coming, does not stop him.
+  after: The summary says that Krishna, knowing what is coming, does not stop him.
+  reason: A change of wording only, closer to the verse, in which Hari does not wish to hold him back, knowing the destruction of the Vrishnis (16.4.11).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: text.prolegomena-mahabharata-critical-edition
+  before: The claim on the testimonia said that Sukthankar used the Persian rendering made for Akbar.
+  after: The claim says that he lists the Persian rendering but could not consult it, because it was still unedited.
+  reason: Page xxv lists the rendering among the testimonia, and page xxviii says that it could not be consulted.
+  sources:
+    - src.sukthankar-1933-prolegomena
+- date: 2026-12-23
+  target: person.nandagopa
+  before: The claim said that Vishnu tells the goddess Nidra to be born as the ninth child of Yashoda.
+  after: The claim says that he tells her to be born to Yashoda as the ninth child "in our family", after Devaki's eight.
+  reason: In the verse Vishnu counts her as the ninth child in our family (asmakam kule, HV 47.34), following Devaki's seventh and eighth (HV 47.30-32). It does not give Yashoda nine children.
+  sources:
+    - src.vaidya-1969-harivamsa-critical-edition
+- date: 2026-12-23
+  target: person.nandagopa
+  before: The claim said that Nidra is to be born to Yashoda as the ninth child "in our family", after Devaki's eight, and the summary said only that the Mahabharata does not tell Krishna's childhood among the cowherds.
+  after: The claim quotes Vishnu's words, "the ninth child in our family", without the count from Devaki's eight, and the summary adds that Shishupala belittles deeds of that childhood.
+  reason: The verse says only that she will be the ninth child in our family (Harivamsha 47.34); the count from Devaki's eight is drawn from the verses before it (47.27-32). Shishupala speaks of Putana, the cart and Govardhana at 2.38.4-9.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+    - src.vaidya-1969-harivamsa-critical-edition
+- date: 2026-12-23
+  target: event.daksha-sacrifice-disrupted
+  before: The first claim said that Uma asks why Shiva has no share in Daksha's sacrifice.
+  after: The claim says that she asks why he is not going, and that he answers that the gods give him no share.
+  reason: The question is at 12.274.24, and the lack of a share is Shiva's answer at 12.274.25-26.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.yudhishthira-refuses-to-abandon-the-dog
+  before: The summary said that Indra argues that heaven has no place for dogs.
+  after: The summary says that heaven has no place for those who keep dogs.
+  reason: The word is shvavatam, those who have dogs (17.3.10), as the record's claim already said.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.durvasa-visits-pandavas-in-forest
+  before: The last claim said that Krishna assures the Pandavas that the seer will not return.
+  after: The claim says that they have nothing to fear from the seer, who has already fled.
+  reason: That is what Krishna says; he says nothing of a return (3 App.I.25.141-142).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.satrajit
+  before: The summary said that Krishna returns the Syamantaka jewel to Satrajit.
+  after: The summary says that he gives it to Satrajit.
+  reason: In this telling Prasena got the jewel from the sea and wore it (Harivamsha 28.12-15), and Krishna gives it to Satrajit (28.30).
+  sources:
+    - src.vaidya-1969-harivamsa-critical-edition
+- date: 2026-12-23
+  target: person.shakuni
+  before: The summary said that Shakuni brings Gandhari to the Kurus and stays at Hastinapura as Duryodhana's counsellor.
+  after: The summary says that he brings her, goes back to his own city, and is later Duryodhana's counsellor.
+  reason: The narrator says that Shakuni returned to his own city after giving his sister (1.103.15).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.jarasandha
+  before: The summary said that Kamsa's marriage to Jarasandha's daughters made him the Yadavas' enemy.
+  after: The summary says that the killing of his son-in-law Kamsa did so.
+  reason: Krishna says that Jarasandha rose against the Yadavas after he and Rama had killed Kamsa (2.13.33-34). The marriage gave Kamsa power over his kin (2.13.29-31).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.akrura
+  before: The claim said that Akrura does not come to Shatadhanvan's aid when Krishna pursues him.
+  after: The claim says that he does not come to his aid in the fight with Krishna.
+  reason: Shatadhanvan looks for Akrura during the battle, and flees only afterwards (Harivamsha 29.12-14).
+  sources:
+    - src.vaidya-1969-harivamsa-critical-edition
+- date: 2026-12-23
+  target: event.arjuna-follows-the-sacrificial-horse
+  before: The note on the route said that Arjuna fights in all the countries it leaves out, Kashi, Kosala and Surashtra among them.
+  after: The note says that he passes through them.
+  reason: Kashi and Kosala receive him with honour (14.84.4-5), and Surashtra is only passed (14.84.12).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.devaki
+  before: The teen summary said that Devaki's story is told in full only in the Harivamsha.
+  after: The teen summary says that the Mahabharata does not tell her story in full and the Harivamsha does.
+  reason: The Harivamsha tells the story (HV 48), but the record had no evidence that no other text does.
+  sources:
+    - src.vaidya-1969-harivamsa-critical-edition
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.shakuntala
+  before: The teen summary said that Shakuntala turns to leave the court with her boy.
+  after: The teen summary says only that she turns to leave.
+  reason: She tells Dushyanta that she will go back to the hermitage and that he must not abandon the child (1.68.71), and only she sets out (1.69.28).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.gandhari
+  before: The teen summary traced the birth of the hundred sons to Gandhari's long pregnancy and her jealousy at Kunti's firstborn.
+  after: The teen summary names her grief on hearing of Kunti's firstborn.
+  reason: The constituted text calls her motive grief (duhkha), in the narrator's words and in her own (1.107.9-15).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.yayati
+  before: The kids summary said that Yayati broke a promise to Devayani's father, and the teen summary that he crowned Puru over the protests of his subjects.
+  after: The kids summary says that he went against what her father had told him, and the teen summary that he crowned Puru after answering his subjects' objection.
+  reason: Shukra gives an instruction and Yayati makes no promise (1.76.34-35). The subjects object, are answered and agree before the consecration (1.80.12-24).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.puru
+  before: The record said that Yayati consecrated Puru over the protest that Yadu is the eldest, and the kids summary that Puru offered to grow old in his father's place.
+  after: The record says that Yayati answered the objection before the consecration, and the kids summary that Puru agreed to grow old.
+  reason: The subjects are satisfied when Puru is consecrated (1.80.22-24). Yayati asks Puru after his four brothers have refused, and he consents (1.79.24-28).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.urvashi
+  before: The claim on the sons of Pururavas and Urvashi said that six are born and five are named.
+  after: The claim gives the five names and says that Dhimat is the sixth if that word, "wise", is read as a name.
+  reason: The verse announces six sons and gives six words (1.70.22), one of which can be a name or an adjective. The record hid the doubt.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.duryodhana
+  before: The claim on the attempts to kill Bhima said that Duryodhana has him bound and thrown into the water.
+  after: The claim says that Duryodhana himself binds the sleeping Bhima and throws him in, and has the snakes and the poison set on him.
+  reason: Duryodhana is the one who binds and throws (1.119.34); only the bites and the poison are done through others (1.119.36-39).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.vidura
+  before: The summary called Vidura the one voice that warns Dhritarashtra against Duryodhana, and the claim on Animandavya said that the seer was punished for piercing insects as a child.
+  after: The summary calls him a voice that warns, and the claim says that the seer had put a grass blade into the tails of insects.
+  reason: The brahmins give the same warning with Vidura (1.107.29-33). Dharma names the insects and no childhood (1.101.24); the childhood belongs to the other telling, of one small bird (1.57.78).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.dharma
+  before: The claim on Animandavya said that he was punished for piercing insects as a child.
+  after: The claim says that he was punished for putting a reed into the tails of insects.
+  reason: The words "as a child" stand here only in a passage the edition prints in its apparatus (1.101.23-24 and star passage 1*1100). The constituted text has the childhood in another telling, of one small bird (1.57.78).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.karna
+  before: The teen summary said that Krishna and then Kunti reveal Karna's birth to him.
+  after: The teen summary says that they speak to him of his birth.
+  reason: Karna answers Krishna that he knows it all (5.139.2-4).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.shura
+  before: The claim from the Harivamsha called Shura the son of Devamidhusha by Ashmaki.
+  after: The claim says that the verse sets the name Devamidhusha beside Shura's and names no begetter, and that the Mahabharata calls Devamidha his father.
+  reason: Both names stand in the accusative in HV 24.14, so the fatherhood is an inference there; the Mahabharata states it (7.119.6-7).
+  sources:
+    - src.vaidya-1969-harivamsa-critical-edition
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.kauravas-born
+  before: The summaries said that Vyasa divided the mass of flesh, and the teen summary spoke of Gandhari's jealousy of Kunti.
+  after: The summaries say that the mass parts by itself when Vyasa has it sprinkled with cold water, and the teen summary speaks of her grief.
+  reason: The mass parts as it is sprinkled (1.107.18-21), and the text names her motive as grief (1.107.10-15).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.jayadratha
+  before: The claim on Shiva's boon said that Jayadratha stops each Pandava who tries to break into Drona's formation.
+  after: The claim says that he stops every enemy who tries.
+  reason: The verses speak of whichever enemy tries, and list Matsyas, Panchalas and Kekayas with the Pandavas (7.42.18-19).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.bhima
+  before: The summaries set Bhima's vow at the moment when Draupadi is dragged into the hall, and a claim said that Duryodhana tried to leap aside in the mace duel.
+  after: The summaries set the vow when Duhshasana tries to strip her, and the claim says that Duryodhana tries to trick Bhima by leaping up.
+  reason: The oath follows the pulling of her garment (2.61.40-46), not the dragging (2.60.22-28). The verse on the duel says to leap up (9.57.41-43).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.sharadvat
+  before: The claim said that Sharadvat makes known the family and lineage of his children to the king.
+  after: The claim says that he makes them known, without naming the hearer.
+  reason: The verse says only "to him" (1.120.19), and the next line uses the same pronoun for Kripa.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.ashvatthaman
+  before: The claim on Krishna's curse said that Krishna takes the jewel Ashvatthaman was born with.
+  after: The claim says that Ashvatthaman gives the jewel to the Pandavas.
+  reason: Ashvatthaman gives it up and the Pandavas take it, with Krishna at their head (10.16.19-21).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.drupada
+  before: The summary said that Drupada promises Drona a share of his kingdom, and that Dhrishtadyumna and Draupadi are both born from the fire; the claims said that he served Yaja and Upayaja until Yaja performed the rite, and had a bow made that no one else could string.
+  after: The record says that, by Drona's account, the kingdom was to be Drona's to enjoy; that the son rises from the fire and the daughter from the altar; that Upayaja refused him and sent him to Yaja; and that the bow could hardly be bent.
+  reason: Drona reports the promise and mentions no share (1.122.29-30). Drupada waits on Upayaja (1.155.9-19), the daughter rises from the middle of the altar (1.155.41), and the bow is stiff and not to be bent (1.176.9).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.ekalavya
+  before: The teen summary said that the text tells Ekalavya's story without comment.
+  after: The teen summary says that the narrator calls Drona's demand a cruel word and Ekalavya always devoted to truth.
+  reason: The narrator uses both words himself (1.123.36).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.house-of-lac
+  before: The kids summary said that Duryodhana sent the Pandavas and their mother to live in the house, and the teen summary called the lac house the first open attempt on the Pandavas' lives.
+  after: The kids summary says that King Dhritarashtra sent them to the town where Duryodhana had the house built, and the teen summary calls it a secret plan to kill all five brothers and their mother at once, after earlier attempts on Bhima.
+  reason: Duryodhana himself says that the Pandavas are sent to Varanavata by Dhritarashtra (1.132.6). He has already tried to drown, poison and kill Bhima with snakes (1.119.34-39), and Purochana is told to keep the plan unsuspected (1.132.12).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.hidimba
+  before: The summary and the marriage note said that Yudhishthira allows Hidimba to be with Bhima by day until a son is born.
+  after: They say that she may be with him by day if she brings him back each night, for a time.
+  reason: Yudhishthira sets only the return each night (1.143.17-18), and the time later runs out (1.143.36). The limit at the birth of a son is star passage 1*1561.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.dhrishtadyumna
+  before: The summary said that Dhrishtadyumna is killed in his sleep, and the teen summary that Drupada asked the fire for a son.
+  after: The summary says that he is woken and trampled to death, and the teen summary that Drupada had the priest Yaja perform the rite.
+  reason: Ashvatthaman wakes him with his foot, and he knows his killer and asks for death by a weapon (10.8.14-21). The request for a son is made to Yaja (1.155.29).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.draupadi
+  before: The teen summary said that Draupadi was born from fire with a prophecy of war.
+  after: The teen summary says that she rose from the altar with a prophecy of ruin for the kshatriyas.
+  reason: She rises from the middle of the altar (1.155.41), and the voice speaks of the ruin of the kshatriyas (1.155.44). Only her brother rises from the fire (1.155.37).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.prishati
+  before: The record said that the son and the daughter rise from the fire.
+  after: The record says that the son rises from the fire and the daughter from the altar.
+  reason: Dhrishtadyumna rises from the fire (1.155.37) and Draupadi from the middle of the altar (1.155.41).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.kripi
+  before: The claim said that Drona marries for the sake of a son at his ancestors' bidding.
+  after: The claim says that he marries at the bidding of his father or forefathers.
+  reason: The word pitri can mean either, and the line before tells of the death of his father Bharadvaja (1.121.11).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.draupadi-svayamvara
+  before: The kids summary said that Draupadi placed the wedding garland on Arjuna, and the summary that he receives it.
+  after: Both say that she comes to him, smiling, with the garland.
+  reason: She takes up the garland and goes to him (1.179.22); the constituted text does not say that she puts it on him.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.chitrangada-of-manalura
+  before: The claim said that Arjuna returns to Manalura after his pilgrimage.
+  after: The claim says that he returns after freeing the five tirthas of the southern sea and before he goes on to Gokarna.
+  reason: The pilgrimage goes on from there to Gokarna, the western tirthas and Prabhasa (1.209.23-24; 1.210.1-3).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.subhadra
+  before: The summary said that Arjuna takes Subhadra in his chariot from the festival on Mount Raivataka.
+  after: The summary says that he falls in love with her at the festival and later takes her as she sets out for Dvaraka after worshipping the hill.
+  reason: Messengers go to Yudhishthira and his consent comes back before Arjuna seizes her (1.211.24-25; 1.212.1-7).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.duryodhana-in-maya-hall
+  before: The summary said that the servants and the Pandavas laugh at Duryodhana.
+  after: The summary says that the servants, Bhima, Arjuna and the twins laugh.
+  reason: The verse names those four brothers and not Yudhishthira (2.43.6-7).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.duhshasana
+  before: The claim said that Duryodhana sends Duhshasana when Draupadi will not come to the hall.
+  after: The claim says that he is sent when the messenger hesitates, whom Duryodhana calls afraid of Bhima.
+  reason: Duryodhana gives this reason himself (2.60.16-18), and no verse says that she refuses.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.vikarna
+  before: The summary called Vikarna the only Kaurava who speaks for Draupadi in the assembly.
+  after: The summary calls him the only one of the brothers who does.
+  reason: Vidura, of the same house, has already said that she is not a slave (2.59.4).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.pandavas-go-into-exile
+  before: The teen summary said that each brother names his enemy, and the route note that the brothers live three times in the Dvaita forest and make the pilgrimage after their first stay at Kamyaka.
+  after: The teen summary speaks of the four younger brothers, and the note of four stays in the Dvaita forest and of the second stay at Kamyaka.
+  reason: Bhima, Arjuna, Sahadeva and Nakula vow (2.68.26-45). The stays begin at 3.25.16, 3.174.21, before 3.226.12 and at 3.295.3, and the brothers have come back to Kamyaka at 3.37.37-39 before the pilgrimage.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.pandavas-enter-kamyaka-forest
+  before: The claim said that some brahmins with their fires and pupils follow Yudhishthira to the Ganga.
+  after: The claim says that brahmins with and without sacred fires follow him, with their pupils and kinsmen.
+  reason: The verse names both kinds and the kinsmen (3.1.41).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.drona
+  before: The claim on Drona's death said that Yudhishthira says Ashvatthaman is dead and adds indistinctly that it was an elephant.
+  after: The claim says that he says indistinctly that the elephant is slain, and that in Kripa's later account he also tells Drona aloud that his dear son has been struck down.
+  reason: The narrator gives Yudhishthira only the indistinct words about the elephant (7.164.106). The plain statement about the son is in the account Kripa gives Ashvatthaman (7.165.112-117).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: lineage.panchala-mbh-ce-drupada-sacrifice
+  before: The context said that a son and a daughter were born from the fire of Drupada's rite.
+  after: The context says that the son rose from the fire and the daughter from the middle of the altar.
+  reason: Dhrishtadyumna rises from the fire (1.155.37) and Draupadi from the middle of the altar (1.155.41).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: concept.three-gunas
+  before: The last claim said that in the Anugita a teacher tells his pupil that the three gunas live in pairs, lean on one another and follow one another.
+  after: The claim says that Brahma tells it to the seers, in a dialogue that the teacher repeats to his pupil.
+  reason: The teacher reports what the seers asked Brahma and what Brahma answered (14.35.15-22), and the words on the gunas are in Brahma's answer (14.36.4-7).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.agastya-drinks-the-ocean
+  before: The teen summary said that Agastya cheerfully says that the gods must refill the sea themselves.
+  after: The teen summary says it without cheerfully.
+  reason: The verse gives his answer and says nothing of his mood (3.103.16).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.ashtavakra-defeats-bandin
+  before: The teen summary said that people judge Ashtavakra by what they see, a child, and a crooked one.
+  after: The teen summary says that they see a child.
+  reason: The doorkeeper objects only to his age (3.133.5-15). That he was born crooked is told earlier, of his father's curse (3.132.9-10).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.galava-and-madhavi
+  before: The kids summary said that Galava kept asking even when his teacher said nothing, and the last claim that Narada tells the story after the assembly has urged Duryodhana to accept Krishna's terms of peace.
+  after: The kids summary says that the teacher told him again and again just to go, and the claim that Narada speaks after Bhishma and others have spoken to Duryodhana and himself urges peace with the Pandavas.
+  reason: Vishvamitra tells him many times to go (5.104.19-24). Narada speaks after Bhishma and others (5.104.4) and ends by telling Duryodhana to make peace with the Pandavas (5.121.20).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.indra-slays-vritra
+  before: One claim gave Bhishma the words that Vritra is righteous and devoted to Vishnu, and another said that Indra suffered and hid with his wife.
+  after: The first claim gives those words to Yudhishthira, who asks how Indra could kill such a Vritra, and the second says that Indra suffered, with his wife, and lived in hiding.
+  reason: Yudhishthira asks the question (12.272.1-6). Indra and his wife suffer together (5.8.37), but he hides alone in the waters (5.10.43), where she has to find him (5.14.5-12).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.kalmashapada-cursed-by-shakti
+  before: The claim on the widow's curse said that the king had eaten the brahmin as the couple made love.
+  after: The claim says that he surprised them as they were about to make love, caught the husband as they fled and ate him.
+  reason: The couple run away with their purpose unfulfilled, and the king seizes the brahmin as they run (1.173.8-14).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.kurukshetra-war-day-10
+  before: The claim on Bhishma's fall said that he stops resisting Arjuna.
+  after: The claim says that he no longer advances on Arjuna, but still hurls a spear at him and takes up sword and shield.
+  reason: The text says that he did not go against Arjuna (6.114.40; 6.114.49), and then has him throw a spear and take a shield and sword (6.114.62-64).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.kurukshetra-war-day-13
+  before: The summary said that six great warriors strip Abhimanyu of chariot and weapons, and the teen summary that six warriors disarm him together.
+  after: The summary says that Karna, Drona and others do so, and the teen summary that several great warriors disarm him one after another, while six at once shoot at him.
+  reason: Karna cuts his bow, Kritavarma kills his horses, Kripa kills his drivers, and Drona and Karna cut his sword and shield (7.47.31-37). The six are those who shower him with arrows (7.47.33).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.parashurama-avenges-jamadagni
+  before: The second claim said that the king's sons take revenge on the unarmed Jamadagni.
+  after: The claim says that he does not fight back.
+  reason: The verse says that he was not fighting, and does not speak of weapons (3.116.26).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.rishyashringa-lured-to-anga
+  before: The last claim said that Vibhandaka is told that the cattle are his son's, and asks only that his son return to the forest after a child is born.
+  after: The claim says that he is told that the cattle and fields are his son's, and tells his son to do all that the king wishes and to return once a son is born.
+  reason: The herdsmen are to name both the cattle and the ploughed land (3.113.13). Vibhandaka tells his son to come back when a son is born, after doing everything that pleases the king (3.113.21).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.sunda-and-upasunda-slain
+  before: The teen summary said that Arjuna soon has to pay the penalty that the Pandavas agree on.
+  after: The teen summary says that he has to pay it in time.
+  reason: The theft that makes him break the rule comes after a long time (1.205.5).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: event.yayati-exchanges-his-old-age
+  before: The kids summary said that Yayati broke a promise, and the second claim that the curse can pass only to someone else willing to take it.
+  after: The kids summary says that he went against what his wife's father had told him, and the claim that Shukra lets him pass the old age to another if he wishes.
+  reason: Yayati recalls an order that Shukra gave him, not a promise he made (1.77.15). Shukra allows him to pass the old age to another if he wishes, and sets no condition that the other be willing (1.78.38-41).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.abhimanyu
+  before: The summary said that Arjuna accepts Uttara as his wife, which could be read as Arjuna's own, and the note on Abhimanyu's death that six warriors had together left him without chariot, bow, horses, sword and shield.
+  after: The summary says as Abhimanyu's wife, and the note names Karna, Kritavarma, Kripa and Drona for what each destroyed and gives the six the shower of arrows.
+  reason: Arjuna accepts her as a daughter-in-law, for Abhimanyu (4.67.7-9). The text names who cuts the bow, kills the horses and drivers, and cuts the sword and shield (7.47.31-37), and says that six shot at him (7.47.33).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.ashtaka
+  before: The claim said that Ashtaka goes to a city of his own.
+  after: The claim says that he goes to a city that shines like the city of Soma.
+  reason: The verse likens the city to Soma's and does not say whose it is (5.117.19).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.bandin
+  before: The claim said that Bandin blesses King Janaka and praises his sacrifice as the men rise again.
+  after: The claim says that he first tells that Ashtavakra will see his father at once, and that he wishes the king well when the men have risen.
+  reason: The promise is at 3.134.31, the men rise at 3.134.32, and Bandin's words to the king follow at 3.134.35-36.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.brihadashva-seer
+  before: The claim said that Yudhishthira has all his brothers and learned brahmins with him.
+  after: The claim says that he has his brothers, Draupadi and learned brahmins around him.
+  reason: Brihadashva names his brothers, Draupadi and the brahmins (3.78.8-9), and does not say that all the brothers are there.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.damayanti
+  before: The summary said that Damayanti makes her own way to shelter and home. The claims said that the ministers come to Nala first on their own and then at her call, and that she sends brahmins through the kingdoms.
+  after: The summary says that a brahmin sent by her father recognizes her in Chedi and that she is taken home. The claims say that she announces the ministers both times, and that her father sends the brahmins at her urging and she gives them the words.
+  reason: The brahmin Sudeva recognizes her in Chedi (3.65.6-27), and the king's mother sends her home with an escort (3.66.20-22). She announces the ministers at 3.56.15 and 3.57.6. King Bhima sends the brahmins (3.67.6), and she tells them what to say (3.67.8-19).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.devasena
+  before: The claim said that Daityasena went with Keshin willingly, while Devasena refused him.
+  after: The claim says that Keshin had already carried Daityasena off, and that by Devasena's account her sister desires him and she herself does not.
+  reason: Devasena says that her sister was carried off before (3.213.16; 3.213.19), and that her sister wants Keshin and she does not (3.213.18).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.devayani
+  before: The claim said that Devayani learns of Sharmishtha's sons in a grove.
+  after: The claim says that she learns of them in a great forest.
+  reason: She goes out with Yayati to a great forest and sees the boys there (1.78.11-12).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.divodasa-of-kashi
+  before: The claim said that Divodasa has long hoped for this.
+  after: The claim says that he has wanted it since he heard of it.
+  reason: He says that he had heard of the matter before and wished for it on hearing it (5.115.4).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.galava
+  before: The claim said that Vishvamitra tells Galava to go, saying that his service was payment enough.
+  after: The claim says that Vishvamitra, pleased with his service, tells him again and again to go.
+  reason: Vishvamitra is pleased and gives him leave (5.104.19; 5.104.23); he does not speak of payment.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.haryashva-of-ayodhya
+  before: The summary called Haryashva generous.
+  after: The summary calls him rich.
+  reason: The verses that describe him give him treasure, grain and a strong army (5.113.18-19), and do not call him generous.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.kalanemi
+  before: The claim said that Kalanemi recites what Vishnu has done to his people, down to the killing of Hiranyakashipu.
+  after: The claim says that his list includes that killing.
+  reason: The list does not end there. He goes on to the birth from Aditi and the three strides (Harivamsha 38.19-20).
+  sources:
+    - src.vaidya-1969-harivamsa-critical-edition
+- date: 2026-12-23
+  target: person.kartavirya-arjuna
+  before: The last claim said that the king challenges the ocean, which sends him to Rama as his only equal.
+  after: The claim says that he attacks the ocean and asks who can match him in battle, and that the ocean sends him to Jamadagni's son.
+  reason: He covers the ocean with arrows (14.29.3) and asks for an equal (14.29.6). The ocean names the son of Jamadagni and does not call him the only one (14.29.7).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.kripa
+  before: The claim said that the twins are found with a bow, arrows and a deerskin.
+  after: The claim says that they are found with a bow, arrows and black antelope skins.
+  reason: The verse has the skins in the plural and names the black antelope (1.120.15).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.lomasha
+  before: The claim said that several of Lomasha's answers end by pointing to the place itself and its bathing place.
+  after: The claim says that three of the answers it names end by pointing to the place and telling the king to bathe or make offerings there.
+  reason: He tells the king to bathe at 3.97.27 and 3.113.25 and to make offerings at 3.125.11.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.madayanti
+  before: The summary said that after Kalmashapada's release a second curse forbids him to touch Madayanti.
+  after: The summary says that the curse of a brahmin's widow, laid on him in the forest, still forbids it.
+  reason: The widow curses him while he is still under the first curse (1.173.5-20), and he remembers it after his release (1.173.22-23).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.malavi
+  before: The summary said that the Malavas take their name from Malavi's hundred sons.
+  after: The summary says that the hundred sons are called the Malavas.
+  reason: Yama says that the sons will be Malavas by name (3.281.58).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.nakula
+  before: The bond with Kunti as foster mother was given as foretold, in Madri's words.
+  after: The bond is given as stated by Kunti, and its note keeps Madri's request.
+  reason: Madri asks Kunti to treat her sons as her own (1.116.28), which is a request and not a prophecy. Kunti later calls Nakula her child (5.88.39-41).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.parikshit-son-of-abhimanyu
+  before: The bond with Kripa as teacher was marked as foretold.
+  after: The bond is given as stated by Krishna, with a note that he foretells it before Parikshit is born.
+  reason: Krishna tells Ashvatthaman that Parikshit will receive all weapons from Kripa (10.16.13), and the text also tells it as having come about, since Yudhishthira gives Parikshit to Kripa as a pupil (17.1.13).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.sahadeva
+  before: The bond with Kunti as foster mother was given as foretold, in Madri's words.
+  after: The bond is given as stated by Kunti, and its note keeps Madri's request.
+  reason: Madri asks Kunti to treat her sons as her own (1.116.28), which is a request and not a prophecy. Kunti later calls Sahadeva her son (2.70.8).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.sanjaya
+  before: The kids summary said that Sanjaya told the king day after day what was happening in the war.
+  after: The kids summary says that he came back from the battlefield and told the king all that had happened.
+  reason: Sanjaya comes from the battle and tells Dhritarashtra that Bhishma has already fallen (6.14.1-3).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.satyavan
+  before: The summary said that Savitri chooses Satyavan although Narada says he has one year to live. The last claim said that on waking he thinks he has only slept too long, and that his first thought is for his parents.
+  after: The summary says that she keeps to her choice when Narada says so. The claim says that he also asks where the dark man is who dragged him away and whether he dreamed it, and that he wants only to reach his parents when Savitri offers to stay the night.
+  reason: She has chosen him before Narada speaks (3.278.10-11) and holds to it afterwards (3.278.25-27). His first words are about the dark man (3.281.63; 3.281.70), and he speaks of his parents after her offer (3.281.79-80).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.savitri
+  before: The last claim said that Savitri chooses Satyavan although he has a year to live.
+  after: The claim says that she chooses him and holds to her choice when Narada says so.
+  reason: She has chosen him before Narada speaks (3.278.10-11) and refuses to choose again afterwards (3.278.25-27).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.son-of-duhshasana
+  before: The summary said that six warriors have left Abhimanyu without chariot, bow or sword.
+  after: The summary says that other Kaurava warriors have done so.
+  reason: Those named are Karna, Kritavarma, Kripa and Drona (7.47.31-37). The six are those who shower him with arrows (7.47.33).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.tilottama
+  before: The claim said that no one can look at Tilottama for long.
+  after: The claim says that no one can see her clearly.
+  reason: Brahma says that her brightness will keep anyone from seeing her well (1.204.23).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.uluka-son-of-shakuni
+  before: The summary listed Krishna among those to whom Uluka is sent to recite insults.
+  after: The summary says that the insults are for Yudhishthira, Bhima and Arjuna, in Krishna's hearing.
+  reason: Duryodhana tells Uluka to speak to the Pandavas while Vasudeva listens (5.157.3).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.uparichara-vasu
+  before: The claim said that the seers ask Vasu to judge between them and the gods.
+  after: The claim says that the gods and the seers ask him together.
+  reason: The gods and the seers agree on it and go to him together (12.324.9-10).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.yavakrita
+  before: The claim said that Yavakrita will not stop, and that Indra gives way.
+  after: The claim says that he asks for whatever is possible and for boons that will raise him above others, and that Indra grants that the Vedas will be revealed to him and his father.
+  reason: After the lesson of the sand he asks for what can be done (3.135.39-40), and Indra grants the boons (3.135.41-42).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: site.pragjyotisha
+  before: The claim said that Bhagadatta calls Arjuna his son because Arjuna's father Indra is his friend.
+  after: The claim says that he says he is a friend of Indra and addresses Arjuna fondly as a son.
+  reason: He calls himself Indra's friend (2.23.22) and uses the fond words tata and putraka (2.23.22-23), without giving the one as the reason for the other.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: text.danadharma-parvan
+  before: The claims said that Yudhishthira asks which gift follows the giver beyond death, that Bhishma repeats Panchachuda's sayings on women and agrees with them, and that Bhishma himself says that a woman does not have independence.
+  after: The claims say only that the gift follows the giver, that Bhishma tells Yudhishthira it is as he says when Yudhishthira adds complaints of his own, and that the verse on independence is one Bhishma gives as sung by the princess of Videha.
+  reason: The question does not mention death (13.58.2). Bhishma's assent answers Yudhishthira's words (13.39.1-12; 13.40.1). The verse is introduced as sung by the daughter of the king of Videha (13.46.11-13).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: text.mokshadharma-parvan
+  before: The first claim made the grief of losing wealth, wife, son or father part of Yudhishthira's opening question, and said that a person who sees how empty the world is strives for release.
+  after: The claim makes it a second question, asked after Bhishma's reply, and says that such a person should strive.
+  reason: Yudhishthira first asks only for the best dharma of the stages of life (12.168.1) and asks about grief at 12.168.6. Bhishma says that a thoughtful man should strive (12.168.5).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: text.shiva-sahasranama
+  before: The kids summary said that Krishna climbed the snowy mountains.
+  after: The kids summary says that he went to them.
+  reason: Garuda carries him to the Himalaya (13.14.26).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: text.yaksha-prashna
+  before: The claim said that the yaksha asks in pairs and fours.
+  after: The claim says that he asks mostly in sets of four.
+  reason: Each verse of questions in the passage holds four (3.297.26-36; 3.297.40), except one that holds a single question (3.297.38).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition

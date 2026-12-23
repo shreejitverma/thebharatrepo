@@ -7,6 +7,7 @@ import { add, commit, init } from 'isomorphic-git';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { assembleContent, readContentRecords } from '../src/lib/content/load';
 import { readManifest } from '../src/lib/content/open-data';
+import { TRANSLATED_RECORDS } from '../src/lib/content/translation-files';
 import { NO_GIT_NOTE, SHALLOW_NOTE, contentCommitDate, contentFileDates, type ContentCommitDate } from './content-commit-date';
 import { verifyDataExport, writeDataExport } from './data-export';
 
@@ -37,7 +38,8 @@ function contents(file: string) {
 }
 
 function snapshot(dir = temp) {
-  return Object.fromEntries(fs.readdirSync(dir).sort().map((name) => [name, fs.readFileSync(path.join(dir, name), 'utf8')]));
+  const names = fs.readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((name) => fs.statSync(path.join(dir, name)).isFile());
+  return Object.fromEntries(names.sort().map((name) => [name, fs.readFileSync(path.join(dir, name), 'utf8')]));
 }
 
 function csvRows(file: string) {
@@ -47,14 +49,29 @@ function csvRows(file: string) {
   return rows.map((row) => Object.fromEntries(columns.map((column, i) => [column, row.split(',')[i]])));
 }
 
-function replaceArchive(update: (archive: ReturnType<typeof JSON.parse>) => void) {
-  const archive = JSON.parse(contents('archive.json'));
-  update(archive);
-  const bytes = JSON.stringify(archive);
-  fs.writeFileSync(path.join(temp, 'archive.json'), bytes);
+/** Rewrites a JSON file of the export and its entry in the manifest, so that only the content checks can object. */
+function replaceFile(file: string, update: (value: ReturnType<typeof JSON.parse>) => void) {
+  const value = JSON.parse(contents(file));
+  update(value);
+  const bytes = `${JSON.stringify(value)}\n`;
+  fs.writeFileSync(path.join(temp, file), bytes);
   const manifest = JSON.parse(contents('manifest.json'));
-  manifest.sha256['archive.json'] = createHash('sha256').update(bytes).digest('hex');
-  fs.writeFileSync(path.join(temp, 'manifest.json'), JSON.stringify(manifest));
+  manifest.sha256[file] = digest(bytes);
+  manifest.bytes[file] = Buffer.byteLength(bytes);
+  fs.writeFileSync(path.join(temp, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+}
+
+const digest = (text: string) => createHash('sha256').update(text).digest('hex');
+const replaceArchive = (update: (archive: ReturnType<typeof JSON.parse>) => void) => replaceFile('archive.json', update);
+
+/** The same for a translation file, with its entry in archive.json. */
+function replaceTranslations(file: string, update: (value: ReturnType<typeof JSON.parse>) => void) {
+  replaceFile(file, update);
+  replaceArchive((archive) => {
+    const ref = archive.translationFiles.find((f: { file: string }) => f.file === file);
+    ref.sha256 = digest(contents(file));
+    ref.bytes = Buffer.byteLength(contents(file));
+  });
 }
 
 describe('translations in the export', () => {
@@ -68,31 +85,117 @@ describe('translations in the export', () => {
     return graph;
   }
 
-  it('carries every usable translation by language, article translations without their body, and round-trips', () => {
+  const PERSON = 'translations/hi/person.json';
+  const FILES = ['article', 'learning-path', 'person', 'source'].map((records) => `translations/hi/${records}.json`);
+
+  it('writes one file per language and record type, article translations without their body, and round-trips', () => {
     const graph = translatedGraph();
-    writeDataExport(temp, graph, known);
-    const { translations } = JSON.parse(contents('archive.json'));
-    expect(Object.keys(translations)).toEqual(['hi']);
-    expect(translations.hi.entities).toEqual([expect.objectContaining({ id: 'person.someone', name: 'कोई व्यक्ति', basis: 'a2dcd0483fc3c094', claims: ['इस काल्पनिक व्यक्ति का नाम एक अभिलेख में आता है।'] })]);
-    expect(translations.hi.sources).toEqual([expect.objectContaining({ id: 'src.doe-2001-a-book', note: 'दूसरा संस्करण, नई भूमिका के साथ।' })]);
-    expect(translations.hi.learningPaths[0]).toMatchObject({ id: 'learn.a-path', title: 'एक काल्पनिक पथ' });
-    expect(translations.hi.articles).toEqual([{ ref: 'history/fixture', basis: '3386a49712479879', title: 'काल्पनिक लेख', summary: expect.stringContaining('काल्पनिक लेख'), review: expect.objectContaining({ status: 'draft' }) }]);
+    const manifest = writeDataExport(temp, graph, known);
+    expect(Object.keys(snapshot()).sort()).toEqual([...DATA_FILES, 'manifest.json', ...FILES].sort());
+    const read = (file: string) => JSON.parse(contents(file));
+
+    expect(read(PERSON)).toEqual({
+      schemaVersion: 7, license: 'CC BY-SA 4.0', language: 'hi', records: 'person',
+      translations: [expect.objectContaining({ id: 'person.someone', name: 'कोई व्यक्ति', basis: 'a2dcd0483fc3c094', claims: ['इस काल्पनिक व्यक्ति का नाम एक अभिलेख में आता है।'] })],
+    });
+    expect(read('translations/hi/source.json').translations).toEqual([expect.objectContaining({ id: 'src.doe-2001-a-book', note: 'दूसरा संस्करण, नई भूमिका के साथ।' })]);
+    expect(read('translations/hi/learning-path.json').translations[0]).toMatchObject({ id: 'learn.a-path', title: 'एक काल्पनिक पथ' });
+    expect(read('translations/hi/article.json').translations).toEqual([{ ref: 'history/fixture', basis: '3386a49712479879', title: 'काल्पनिक लेख', summary: expect.stringContaining('काल्पनिक लेख'), review: expect.objectContaining({ status: 'draft' }) }]);
     // A translation holds text only: no field of the export repeats a fact of the English record.
-    expect(Object.keys(translations.hi.entities[0]).sort()).toEqual(['basis', 'claims', 'id', 'name', 'review', 'summaries', 'summary']);
-    expect(JSON.parse(contents('schema.json')).properties.translations.type).toBe('object');
-    expect(() => verifyDataExport(temp, graph, known)).not.toThrow();
+    expect(Object.keys(read(PERSON).translations[0]).sort()).toEqual(['basis', 'claims', 'id', 'name', 'review', 'summaries', 'summary']);
+
+    // archive.json holds none of it, and says where it is; the manifest lists every file with its checksum and size.
+    const archive = read('archive.json');
+    expect(archive).not.toHaveProperty('translations');
+    expect(archive.translationFiles.map((f: { file: string }) => f.file).sort()).toEqual(FILES);
+    for (const ref of archive.translationFiles) {
+      expect(ref).toEqual({ language: 'hi', records: read(ref.file).records, file: ref.file, count: read(ref.file).translations.length, bytes: Buffer.byteLength(contents(ref.file)), sha256: digest(contents(ref.file)) });
+    }
+    for (const [file, text] of Object.entries(snapshot())) {
+      if (file === 'manifest.json') continue;
+      expect([manifest.sha256[file], manifest.bytes[file]], file).toEqual([digest(text), Buffer.byteLength(text)]);
+    }
+    expect(readManifest(temp)).toEqual(manifest);
+    expect(verifyDataExport(temp, graph, known)).toEqual(manifest);
   });
 
-  it('is an empty object when nothing is translated, and rejects a translation of a record that is not in the archive', () => {
-    writeDataExport(temp, fixtureGraph(), known);
-    expect(JSON.parse(contents('archive.json')).translations).toEqual({});
-
+  it('holds, over all files, exactly the usable translations of the content', () => {
     const graph = translatedGraph();
     writeDataExport(temp, graph, known);
-    replaceArchive((archive) => {
-      archive.translations.hi.entities[0].id = 'person.nobody';
-    });
-    expect(() => verifyDataExport(temp, graph, known)).toThrow(/translates unknown entity person\.nobody/);
+    const refs = JSON.parse(contents('archive.json')).translationFiles as { file: string }[];
+    const exported = refs.flatMap(({ file }) => JSON.parse(contents(file)).translations as { id?: string; ref?: string; basis: string }[]);
+    const set = graph.translations.get('hi')!;
+    const authored = [...set.entities.values(), ...set.sources.values(), ...set.learningPaths.values(), ...set.articles.values()].map(({ data }) => data as { id?: string; ref?: string; basis: string });
+    const keys = (list: typeof exported) => list.map((t) => `${t.id ?? t.ref} ${t.basis}`).sort();
+    expect(keys(exported)).toEqual(keys(authored));
+  });
+
+  it('describes a translation file in schema.json beside archive.json', () => {
+    writeDataExport(temp, translatedGraph(), known);
+    const schema = JSON.parse(contents('schema.json'));
+    expect(schema.properties).not.toHaveProperty('translations');
+    expect(schema.required).toContain('translationFiles');
+    expect(schema.properties.translationFiles.items.required.sort()).toEqual(['bytes', 'count', 'file', 'language', 'records', 'sha256']);
+    const kinds = schema.$defs.translationFile.oneOf as { properties: Record<string, { const?: string; enum?: string[]; items?: { properties: object } }> }[];
+    expect(kinds.flatMap((k) => k.properties.records.enum ?? [k.properties.records.const])).toEqual([...TRANSLATED_RECORDS]);
+    expect(Object.keys(kinds[0].properties.translations.items!.properties)).toEqual(expect.arrayContaining(['id', 'basis', 'name', 'summary']));
+  });
+
+  it('is byte-stable, and written without padding', () => {
+    writeDataExport(temp, translatedGraph(), known);
+    const first = snapshot();
+    writeDataExport(temp, translatedGraph(), known);
+    expect(snapshot()).toEqual(first);
+    for (const file of FILES) expect(contents(file)).toBe(`${JSON.stringify(JSON.parse(contents(file)))}\n`);
+  });
+
+  it('writes no file where nothing is translated, and removes those of an earlier export', () => {
+    writeDataExport(temp, translatedGraph(), known);
+    writeDataExport(temp, fixtureGraph(), known);
+    expect(JSON.parse(contents('archive.json')).translationFiles).toEqual([]);
+    expect(Object.keys(snapshot()).sort()).toEqual([...DATA_FILES, 'manifest.json'].sort());
+    expect(() => verifyDataExport(temp, fixtureGraph(), known)).not.toThrow();
+  });
+
+  it('verifies each translation file against the manifest, archive.json, its schema and the records it translates', () => {
+    const graph = translatedGraph();
+    const verify = () => verifyDataExport(temp, graph, known);
+    const fresh = () => writeDataExport(temp, graph, known);
+
+    fresh();
+    fs.appendFileSync(path.join(temp, PERSON), ' ');
+    expect(verify).toThrow(`${PERSON} does not match the manifest SHA-256`);
+    fresh();
+    fs.rmSync(path.join(temp, PERSON));
+    expect(verify).toThrow(`${PERSON} is missing`);
+    // The manifest agrees with the file, archive.json does not.
+    fresh();
+    replaceFile(PERSON, (file) => { file.translations[0].name = 'कोई और'; });
+    expect(verify).toThrow(`${PERSON} is not the file archive.json lists`);
+    fresh();
+    replaceArchive((archive) => { archive.translationFiles = archive.translationFiles.filter((f: { file: string }) => f.file !== PERSON); });
+    expect(verify).toThrow(`archive.json does not list ${PERSON}`);
+    fresh();
+    replaceArchive((archive) => { archive.translationFiles.find((f: { file: string }) => f.file === PERSON).count = 2; });
+    expect(verify).toThrow(`${PERSON} holds other translations than archive.json says`);
+    fresh();
+    replaceArchive((archive) => { archive.translationFiles.find((f: { file: string }) => f.file === PERSON).file = 'translations/hi/event.json'; });
+    expect(verify).toThrow('named by its language and record type');
+    // Both agree with the file; its content is wrong.
+    fresh();
+    replaceTranslations(PERSON, (file) => { file.translations[0].id = 'person.nobody'; });
+    expect(verify).toThrow(/translates unknown entity person\.nobody/);
+    fresh();
+    replaceTranslations(PERSON, (file) => { file.translations[0].grade = 'A'; });
+    expect(verify).toThrow(/grade/);
+    fresh();
+    replaceTranslations(PERSON, (file) => { file.translations[0].name = 'कोई और'; });
+    // archive.json lists the file's digest, so it is the first to differ.
+    expect(verify).toThrow('archive.json differs from the current validated content');
+    // A file nothing lists would be deployed all the same.
+    fresh();
+    fs.writeFileSync(path.join(temp, 'translations/hi/text.json'), '{}');
+    expect(verify).toThrow('manifest.json does not list translations/hi/text.json');
   });
 });
 
@@ -105,7 +208,7 @@ describe('open data export', () => {
     expect(fs.readdirSync(temp).sort()).toEqual([...DATA_FILES, 'manifest.json'].sort());
 
     const archive = JSON.parse(contents('archive.json'));
-    expect(archive).toMatchObject({ schemaVersion: 6, license: 'CC BY-SA 4.0', corrections: [] });
+    expect(archive).toMatchObject({ schemaVersion: 7, license: 'CC BY-SA 4.0', corrections: [] });
     expect(archive.entities.map((e: { id: string }) => e.id)).toEqual(['event.thing', 'person.someone']);
     expect(archive.articles[0]).not.toHaveProperty('body');
     expect(archive.articles[0].inlineCitations).toEqual([{ id: 'src.doe-2001-a-book', locator: 'p. 12' }, { id: 'src.doe-2001-a-book' }]);

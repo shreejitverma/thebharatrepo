@@ -51,10 +51,19 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.34-44" }
+  - text: >-
+      In the Ghata Jataka the ten brothers' people kill one another with reeds that turn to clubs at a river
+      mouth. Vasudeva, his brother, their sister Anjanadevi and a priest drive away, and the hunter Jara, taking
+      Vasudeva for a boar, wounds him in the foot. He has the wound bound, comforts the hunter and dies.
+    grade: D
+    telling: ghata-jataka
+    sources:
+      - { id: src.fausboll-1887-jataka-volume-4, locator: "4.87-89" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.2.2" }
+  - { telling: ghata-jataka, source: src.fausboll-1887-jataka-volume-4, locator: "4.87" }
 sequence: { corpus: mahabharata, book: 16, order: 2, epicYear: 36 }
 relations:
   - { kind: related-to, target: text.mahabharata }

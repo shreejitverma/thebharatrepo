@@ -13,8 +13,8 @@ names:
 summary: >-
   Hidimba is a rakshasi of the forest, sister of the rakshasa Hidimba, whom he sends to find the sleeping
   Pandavas after their escape from the house of lac. She falls in love with Bhima instead; after Bhima kills her
-  brother, Yudhishthira allows her to be with Bhima by day until a son is born, and she bears Ghatotkacha before
-  going her own way.
+  brother, Yudhishthira allows her to be with Bhima by day if she brings him back each night. She bears
+  Ghatotkacha, and when their time of living together is over she goes her own way.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -38,9 +38,9 @@ bonds:
   - bond: spouse-of
     target: person.bhima
     telling: mbh-ce
-    marriage: by Yudhishthira's leave, by day until a son was born
+    marriage: by Yudhishthira's leave, by day only, for a time
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.16-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.16-36" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.88" }
 tags:
   - mahabharata

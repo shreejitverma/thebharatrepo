@@ -1,0 +1,77 @@
+row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
+1,Draupadi,"draupadī, pāñcālī, yājñasenī",being,human,1.11,,person.draupadi,1,exists,
+2,Bhima,"bhīmasena, vṛkodara",being,human,1.8-9,,person.bhima,1,exists,
+3,Yudhishthira,yudhiṣṭhira,being,human,1.24,,person.yudhishthira,1,exists,Named by his title from 1.9.
+4,Sahadeva,sahadeva,being,human,1.8-9,,person.sahadeva,2,exists,
+5,Arjuna,"kirīṭin, arjuna",being,human,1.10,,person.arjuna,1,exists,
+6,Nakula,nakula,being,human,2.9-10,,person.nakula,3,exists,"Drawn in through the pun on nakula, mongoose."
+7,Krishna,"vāsudeva, cakrapāṇi",being,human,1.5-6,,person.krishna,1,exists,
+8,Radha,rādhikā,being,human,1.2,,node:radha-gopi,2,new,In the benediction only: she leaves the rasa dance in anger and Krishna follows.
+9,Kamsa,kaṃsa,being,human,1.2,,person.kamsa,3,exists,In an epithet of Krishna.
+10,Vyasa,kṛṣṇadvaipāyana,being,rishi,1.4,,person.vyasa,3,exists,
+11,Narada,nārada,being,rishi,1.5-6,,person.narada,3,exists,
+12,Parashurama,"jāmadagnya, rāma",being,rishi,1.5-6,,person.parashurama,2,exists,
+13,Duryodhana,"duryodhana, suyodhana",being,human,1.5-6,,person.duryodhana,1,exists,
+14,Bhanumati,bhānumatī,being,human,1.19-20,,node:bhanumati-wife-of-duryodhana,1,new,Duryodhana's queen; the critical text gives no wife of his this name.
+15,Suvadana,suvadanā,being,human,2.2-3,,node:suvadana-friend-of-bhanumati,3,new,
+16,Duhshasana,duḥśāsana,being,human,1.15,,person.duhshasana,2,exists,
+17,Karna,"karṇa, rādheya",being,human,1.8-9,,person.karna,1,exists,
+18,"Radha, foster mother of Karna",rādhā,being,human,3.34-35,,person.radha-foster-mother-of-karna,3,exists,In insults to Karna.
+19,Kripa,kṛpa,being,human,2.24-25,,person.kripa,2,exists,
+20,Ashvatthaman,aśvatthāman,being,human,3.2-3,,person.ashvatthaman,1,exists,
+21,Drona,droṇa,being,human,2.3-4,,person.drona,2,exists,
+22,Bhishma,bhīṣma,being,human,2.2,,person.bhishma,3,exists,
+23,Shikhandi,śikhaṇḍin,being,human,2.4,,person.shikhandi,3,exists,
+24,Dhritarashtra,dhṛtarāṣṭra,being,human,1.9,,person.dhritarashtra,1,exists,
+25,Gandhari,gāndhārī,being,human,1.19-20,,person.gandhari,1,exists,
+26,Sanjaya,saṃjaya,being,human,4.14-15,,person.sanjaya,2,exists,
+27,Vidura,vidura,being,human,1.5-6,,person.vidura,3,exists,
+28,Shakuni,saubala,being,human,3.46-47,,person.shakuni,3,exists,
+29,Jayadratha,"jayadratha, sindhurāja",being,human,2.0-1,,person.jayadratha,2,exists,
+30,Duhshala,duḥśalā,being,human,2.23-24,,person.duhshala,2,exists,
+31,Mother of Jayadratha,jayadrathamātṛ,being,human,2.23-24,,node:mother-of-jayadratha,3,new,
+32,Abhimanyu,abhimanyu,being,human,2.3-4,,person.abhimanyu,2,exists,
+33,Subhadra,subhadrā,being,human,1.19-20,,person.subhadra,3,exists,
+34,"Uttara, daughter of Virata",uttarā,being,human,6.25-26,,person.uttara-daughter-of-virata,3,exists,Four months with child.
+35,Kunti,"pṛthā, kuntī",being,human,1.8-9,,person.kunti,3,exists,
+36,Madri,mādrī,being,human,2.9-10,,person.madri,3,exists,
+37,Pandu,pāṇḍu,being,human,1.7,,person.pandu,3,exists,
+38,Dhrishtadyumna,dhṛṣṭadyumna,being,human,3.2-3,,person.dhrishtadyumna,2,exists,
+39,Drupada,drupada,being,human,1.23-24,,person.drupada,3,exists,
+40,Virata,virāṭa,being,human,1.11,,person.virata,3,exists,
+41,Satyaki,sātyaki,being,human,3.4-5,,person.satyaki,3,exists,
+42,Kritavarman,kṛtavarman,being,human,4.9-10,,person.kritavarman,3,exists,
+43,Vrishasena,vṛṣasena,being,human,4.9-10,,person.vrishasena,2,exists,
+44,Shalya,śalya,being,human,4.1,,person.shalya,2,exists,
+45,Bhagadatta,bhagadatta,being,human,3.2-3,,person.bhagadatta,3,exists,
+46,Somadatta,somadatta,being,human,3.2-3,,person.somadatta,3,exists,
+47,Bhurishravas,bhūriśravas,being,human,3.2-3,,person.bhurishravas,3,exists,
+48,Sundaraka,sundaraka,being,human,4.9-10,,node:sundaraka-servant-of-karna,3,new,
+49,Hidimba,hiḍimbā,being,rakshasa,3.2-3,,person.hidimba,3,exists,
+50,Ghatotkacha,ghaṭotkaca,being,rakshasa,3.2-3,,person.ghatotkacha,3,exists,
+51,Rudhirapriya,rudhirapriya,being,rakshasa,3.1-2,,node:rudhirapriya,3,new,"Hidimba's servant, sent to drink with Bhima."
+52,Vasagandha,vasāgandhā,being,rakshasa,3.2-3,,node:vasagandha,3,new,
+53,Charvaka,cārvāka,being,rakshasa,6.13-14,,person.charvaka-rakshasa,1,exists,"Friend of Duryodhana, disguised as a sage."
+54,Balarama,"halin, baladeva",being,human,6.16,,person.balarama,2,exists,
+55,Jarasandha,jarāsaṃdha,being,human,1.10,,person.jarasandha,3,exists,
+56,Kichaka,kīcaka,being,human,6.16-17,,person.kichaka,3,exists,
+57,Kirmira,kirmīra,being,rakshasa,6.16-17,,person.kirmira,3,exists,
+58,Jatasura,jaṭāsura,being,rakshasa,6.16-17,,person.jatasura,3,exists,
+59,Baka,baka,being,rakshasa,6.18,,person.baka,3,exists,
+60,Indraprastha,indraprastha,place,city,1.16,,site.indraprastha,3,exists,One of the five places asked for.
+61,Vrikaprastha,vṛkaprastha,place,city,1.16,,node:vrikaprastha,3,new,
+62,Jayanta,jayanta,place,city,1.16,,node:jayanta-village,3,new,
+63,Varanavata,vāraṇāvata,place,city,1.16,,site.varanavata,3,exists,
+64,Samantapanchaka,samantapañcaka,place,field,6.1-2,,site.samantapanchaka,2,exists,
+65,Gandiva,gāṇḍīva,object,weapon,2.23-24,,artifact.gandiva,3,exists,
+66,Bhima's mace,gadā,object,weapon,1.12,,artifact.bhima-mace,2,exists,
+67,Bhima swears to bind the braid,,event,episode,1.21,,node:bhima-swears-to-bind-the-braid,1,new,In the epic Bhima swears to drink Duhshasana's blood and break Duryodhana's thigh (2.61.44-46; 2.63.14); no vow about her hair was found in the critical text.
+68,Krishna's embassy fails,,event,episode,1.22-24,,event.krishna-peace-mission,1,exists,
+69,Bhanumati's dream of the mongoose,,event,episode,2.9-14,,node:bhanumati-dream,1,new,Not in the epic.
+70,Karna and Ashvatthaman quarrel,,event,episode,3.34-46,,node:karna-ashvatthaman-quarrel,1,new,"The epic has a quarrel of the two before Drona's death, over Karna's boasts (7.133-134)."
+71,Bhima drinks Duhshasana's blood,,event,episode,3.47-49,,event.kurukshetra-war-day-17,1,exists,
+72,Death of Vrishasena,,event,episode,4.9-14,,event.kurukshetra-war-day-17,2,exists,
+73,Dhritarashtra and Gandhari beg Duryodhana to make peace,,event,episode,5.1-9,,node:parents-beg-duryodhana,1,new,They come to the field; in the epic they stay at Hastinapura.
+74,Duryodhana is found in the lake,,event,episode,6.6-12,,event.kurukshetra-war-day-18,1,exists,
+75,Charvaka's false report,,event,episode,6.13-36,,node:charvaka-false-report,1,new,In the epic Charvaka reviles Yudhishthira at his entry into Hastinapura (12.39).
+76,The binding of Draupadi's hair,,event,episode,6.40-42,,node:binding-of-the-braid,1,new,Not in the epic.

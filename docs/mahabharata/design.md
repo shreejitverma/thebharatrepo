@@ -2,6 +2,7 @@
 
 Status: approved by the owner on 2026-12-15, who delegated every open decision.
 Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, Phase 4 has begun with the houses `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu` and `house.nagas`, then Panchala, the allied houses and the teachers (`house.panchala`, `house.matsya`, `house.gandhara`, `house.madra`, `house.sindhu`, `house.bharadvaja` and `house.sharadvata`), then the Yadavas (`house.yadava`, rooted at Yadu), Phases 5 and 6 have begun with the frame-story events, the Adi and Sabha Parvan events, the events of the Vana, Virata and Udyoga Parvans (books 3 to 5) and those from the end of the Sauptika Parvan to the Svargarohana Parvan (books 10 to 18), the existing Mahabharata events rewired to the profile `mbh-war` and to their participants, the Adi Parvan sub-tales (the Pauloma, Ruru, Uttanka and Astika tales), the eighteen days of the war with their slain and the war's order of battle, tales told inside the epic (Nala, Savitri, Rishyashringa and others), places, journeys and campaigns, weapons and objects, and the Bhagavad Gita's concepts and the teaching books, Phase 7 has begun with the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings), and Phase 8 has begun with three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made) and with Hindi for every record; the rest of each phase is planned here.
+The comparison layer of Phase 7 has begun with seven sweeps of later tellings and the sources of the motifs the contract lists; see [`tellings/sources.md`](tellings/sources.md).
 `house.lunar` was drafted from a reviewed ledger of the critical edition's 1.1-1.123 that is not yet committed at the Phase 3 path below.
 The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 28, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
@@ -135,7 +136,7 @@ A star passage is checked against its book's highest star number and its anchor 
 
 ### Machine reach
 
-- `archive.json` is schema version 6, described by the generated `schema.json`.
+- `archive.json` is schema version 7, described by the generated `schema.json`.
 - The Family section of a Markdown page shows an origin, the derived groups, the other bonds, and the asserted and qualified bonds under headings of their own.
 - `get_family` returns the same, with `ancestry` when a telling is asked for; `get_lineage` takes a house id and returns catalogues beside recitations.
 
@@ -153,7 +154,7 @@ A star passage is checked against its book's highest star number and its anchor 
 | Order of battle rules | `src/lib/content/order-of-battle.ts` |
 | Reading the registries and shapes, expanding profile lines, cross-reference checks | `src/lib/content/load.ts` |
 | Translatable text (qualifier, marriage, origin and battle notes) | `src/lib/content/translations.ts` |
-| Open data export, schema version 6 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Open data export, schema version 7 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
 | Staging merge of lineages, shapes and registry rows | `scripts/content-merge-staging.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
 | MCP tools and A2A skills | `src/lib/mcp/tools.ts`, `src/lib/mcp/archive.ts`, `src/lib/a2a/server.ts` |
@@ -225,7 +226,7 @@ Choices made while building:
 - A hub lists the tellings its records cite, the registry rows of its corpus, and the rows with no corpus whose text is one of its texts.
   The Ramopakhyana, a telling of the Ramayana inside the Mahabharata, now names the `ramayana` corpus, so the Ramayana hub lists it and the Mahabharata hub does not.
 - A hub whose corpus has nothing of its own to show (no episode, character, tree, lineage, war or telling) is `noindex`, names no other language and is left out of the sitemap; so is a war view with neither a day nor an order of battle.
-  A deployment build lists the seven registered Mahabharata tellings, its texts and its debates, so `/mahabharata` is indexed, names its other language and is in the sitemap.
+  A deployment build lists the registered Mahabharata tellings, its texts and its debates, so `/mahabharata` is indexed, names its other language and is in the sitemap.
   `/mahabharata/war` holds the order of battle and the eighteen days, so it is indexed too.
 - A section of a hub with nothing to show is left out, with its place in the hub's menu; the story always lists its books.
   The hub links its texts and the learning paths that step on its texts or its corpus.
@@ -276,7 +277,7 @@ Choices made while building:
 
 Tiers:
 
-- Tier 1 is about 120 principals: a full entity, three summaries, three or four claims, complete kinship, a verified image and Hindi.
+- Tier 1 is about 120 principals: a full entity, three summaries, three or four claims besides those on other tellings, complete kinship, a verified image and Hindi.
 - Tier 2 is every other named figure with a role: a summary, key claims and kinship.
 - Tier 3 is the list-only names, which become lineage or catalogue nodes.
 

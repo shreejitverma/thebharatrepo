@@ -4,7 +4,7 @@ import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadPublicContent, writeDataExport } from '../../../scripts/data-export';
 import { agentCard } from '../agents/discovery';
-import { Archive, type ArchiveExport } from '../mcp/archive';
+import { exportFiles, isolateArchive } from '../mcp/__fixtures__/export';
 import type { ToolContext } from '../mcp/tools';
 import { A2A_ERRORS, A2A_SKILLS, createA2AServer, interpret, requestedVersion } from './server';
 
@@ -15,8 +15,7 @@ beforeAll(() => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bharat-a2a-'));
   try {
     writeDataExport(dir, loadPublicContent() as Parameters<typeof writeDataExport>[1], { date: '2026-12-01T00:00:00.000Z', note: null });
-    const archive = new Archive(JSON.parse(fs.readFileSync(path.join(dir, 'archive.json'), 'utf8')) as ArchiveExport);
-    ctx = { archive, markdown: async () => null, today: () => '2026-12-06' };
+    ctx = { archive: isolateArchive(exportFiles(dir)), markdown: async () => null, today: () => '2026-12-06' };
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

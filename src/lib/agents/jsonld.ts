@@ -31,7 +31,7 @@ import { entityHref, sourceHref } from '../content/hrefs';
 import { learnHref, pathPlacement, resolveSteps } from '../content/learning';
 import { placementLabel } from '../content/debates';
 import { sourceIdentifiers, verifiedImage } from '../content/verification';
-import { DATA_FILES, DATA_LICENSE_URL, type DataFile, type Manifest } from '../content/open-data';
+import { DATA_FILES, DATA_LICENSE_URL, TRANSLATION_FILES_DESCRIPTION, translationFilesByLanguage, type DataFile, type Manifest } from '../content/open-data';
 import { SITE_NAME, SITE_URL } from '../content/site-url';
 import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from '../../i18n/locales';
 import { getMessages, timeFormat } from '../../i18n/messages';
@@ -465,18 +465,17 @@ const ENCODING: Record<DataFile | 'manifest.json', string> = {
 
 /**
  * The open data, described on the /data page of a language. The Dataset is one, whatever the page's language: its
- * description is English like its records, and `inLanguage` lists English and every language whose translations
- * archive.json carries (`translations.<code>`).
+ * description is English like its records, and `inLanguage` lists English and every language the translation files are in.
  */
 export function datasetJsonLd(
   manifest: Manifest,
-  { sizes = {}, locale = DEFAULT_LOCALE, languages = [DEFAULT_LOCALE] }: { sizes?: Partial<Record<DataFile | 'manifest.json', number>>; locale?: Locale; languages?: readonly Locale[] } = {},
+  { sizes = {}, locale = DEFAULT_LOCALE, languages = [DEFAULT_LOCALE] }: { sizes?: Partial<Record<string, number>>; locale?: Locale; languages?: readonly Locale[] } = {},
 ): JsonLd {
-  const file = (name: DataFile | 'manifest.json', label: string, description: string) => ({
+  const file = (name: string, label: string, description: string, encodingFormat: string) => ({
     '@type': 'DataDownload',
     name: `${label} (${name})`,
     description,
-    encodingFormat: ENCODING[name],
+    encodingFormat,
     contentUrl: `${SITE_URL}/data/${name}`,
     contentSize: sizes[name] !== undefined ? `${sizes[name]} bytes` : undefined,
   });
@@ -499,8 +498,11 @@ export function datasetJsonLd(
     keywords: ['India', 'Bharat', 'history', 'chronology', 'archaeology', 'Sanatana Dharma', 'evidence grades', 'open data'],
     variableMeasured: ['dating method', 'evidence grade', 'earliest year', 'latest year', 'precision'],
     distribution: [
-      ...(Object.keys(DATA_FILES) as DataFile[]).map((name) => file(name, DATA_FILES[name].label, DATA_FILES[name].description)),
-      file('manifest.json', 'Manifest', 'The schema version, licence, record counts, content date and the SHA-256 checksum of every other file.'),
+      ...(Object.keys(DATA_FILES) as DataFile[]).map((name) => file(name, DATA_FILES[name].label, DATA_FILES[name].description, ENCODING[name])),
+      ...[...translationFilesByLanguage(manifest)].flatMap(([language, files]) =>
+        files.map(({ file: name, records }) => file(name, `Translations, ${LOCALES[language as Locale].htmlLang}, ${records}`, TRANSLATION_FILES_DESCRIPTION, 'application/json')),
+      ),
+      file('manifest.json', 'Manifest', 'The schema version, licence, record counts, content date, and the size and SHA-256 checksum of every other file.', ENCODING['manifest.json']),
     ],
   });
 }

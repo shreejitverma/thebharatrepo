@@ -10,14 +10,15 @@
 
 import { DATA_LICENSE, DATA_LICENSE_URL } from '../content/site-url';
 import {
-  Archive, CATEGORIES, ENTITY_TYPES, GRADES, KINDS, LANGS, LENS_FILTERS, RECORD_TYPES, astronomicalYear, gradeLabel, historicalYear, lensOf, timeFormat,
+  Archive, CATEGORIES, ENTITY_TYPES, GRADES, KINDS, LANGS, LENS_FILTERS, RECORD_TYPES, astronomicalYear, gradeLabel, historicalYear, lensOf, searchLang, timeFormat,
   type ExportEntity, type Lang, type LensFilter, type RecordRef, type RecordType,
 } from './archive';
 import type { EntityType, Kind } from '../content/labels';
 import { formatRange } from '../time';
 
 export interface ToolContext {
-  archive: Archive;
+  /** The archive, with the text of `lang` read. A tool asks for the language it answers in (searchLang for a search). */
+  archive(lang: Lang): Promise<Archive>;
   /** A Markdown rendition by its site path ("/archive/person/ashoka.md"), or null when there is none. */
   markdown(path: string): Promise<string | null>;
   /** Today's date, YYYY-MM-DD, for "accessed" in citations. */
@@ -87,8 +88,8 @@ function tool(def: Omit<ToolDefinition, 'annotations'>): ToolDefinition {
 
 /* ---------- Shared pieces of results ---------- */
 
-function resolveAs(ctx: ToolContext, input: string, kind: RecordRef['kind'], what: string): RecordRef {
-  const ref = ctx.archive.resolve(input);
+function resolveAs(archive: Archive, input: string, kind: RecordRef['kind'], what: string): RecordRef {
+  const ref = archive.resolve(input);
   if (!ref) throw new ToolError(`no ${what} found for "${input}". Use the search tool to find its id.`);
   if (ref.kind !== kind) {
     const tool = ref.kind === 'learning-path' ? 'cite (or read its Markdown URL)' : `get_${ref.kind}`;
@@ -97,14 +98,13 @@ function resolveAs(ctx: ToolContext, input: string, kind: RecordRef['kind'], wha
   return ref;
 }
 
-async function markdownOf(ctx: ToolContext, ref: RecordRef, include: unknown): Promise<{ markdown?: string }> {
+async function markdownOf(ctx: ToolContext, archive: Archive, ref: RecordRef, include: unknown): Promise<{ markdown?: string }> {
   if (include === false) return {};
-  const text = await ctx.markdown(`${ctx.archive.pagePath(ref)}.md`);
+  const text = await ctx.markdown(`${archive.pagePath(ref)}.md`);
   return text === null ? {} : { markdown: text };
 }
 
-function summaryLine(ctx: ToolContext, ref: RecordRef, lang: Lang) {
-  const a = ctx.archive;
+function summaryLine(a: Archive, ref: RecordRef, lang: Lang) {
   const base = { id: ref.id, name: a.name(ref, lang), url: a.url(ref, lang), markdownUrl: a.markdownUrl(ref) };
   switch (ref.kind) {
     case 'entity': {
@@ -128,8 +128,7 @@ function summaryLine(ctx: ToolContext, ref: RecordRef, lang: Lang) {
   }
 }
 
-function entityRecord(ctx: ToolContext, e: ExportEntity, lang: Lang) {
-  const a = ctx.archive;
+function entityRecord(a: Archive, e: ExportEntity, lang: Lang) {
   const ref: RecordRef = { kind: 'entity', id: e.id };
   const hi = lang === 'hi' ? a.hiEntities.get(e.id) : undefined;
   const ranked = a.ranked(e.datings);
@@ -199,8 +198,10 @@ export const TOOLS: readonly ToolDefinition[] = [
     async handler(args, ctx) {
       const lang = args.lang as Lang;
       const limit = args.limit as number;
-      const hits = ctx.archive.search(args.query as string, { type: args.type as RecordType | undefined, kind: args.kind as Kind | undefined, lens: args.lens as LensFilter | undefined });
-      return { query: args.query, total: hits.length, results: hits.slice(0, limit).map((h) => ({ ...summaryLine(ctx, h.ref, lang), score: Math.round(h.score * 10) / 10 })) };
+      const query = args.query as string;
+      const a = await ctx.archive(searchLang(query, lang));
+      const hits = a.search(query, { type: args.type as RecordType | undefined, kind: args.kind as Kind | undefined, lens: args.lens as LensFilter | undefined }, lang);
+      return { query, total: hits.length, results: hits.slice(0, limit).map((h) => ({ ...summaryLine(a, h.ref, lang), score: Math.round(h.score * 10) / 10 })) };
     },
   }),
   tool({
@@ -211,9 +212,10 @@ export const TOOLS: readonly ToolDefinition[] = [
       'relations to other entities, the canonical URL, and the page as Markdown.',
     inputSchema: object({ id: ID('The entity', 'person.ashoka'), lang: LANG, include_markdown: INCLUDE_MARKDOWN }, ['id']),
     async handler(args, ctx) {
-      const ref = resolveAs(ctx, args.id as string, 'entity', 'entity');
-      const e = ctx.archive.entities.get(ref.id)!;
-      return { ...entityRecord(ctx, e, args.lang as Lang), ...(await markdownOf(ctx, ref, args.include_markdown)) };
+      const lang = args.lang as Lang;
+      const a = await ctx.archive(lang);
+      const ref = resolveAs(a, args.id as string, 'entity', 'entity');
+      return { ...entityRecord(a, a.entities.get(ref.id)!, lang), ...(await markdownOf(ctx, a, ref, args.include_markdown)) };
     },
   }),
   tool({
@@ -223,8 +225,8 @@ export const TOOLS: readonly ToolDefinition[] = [
     inputSchema: object({ id: ID('The article', `category/slug, such as history/maurya-empire; categories: ${CATEGORIES.join(', ')}`), lang: LANG, include_markdown: INCLUDE_MARKDOWN }, ['id']),
     async handler(args, ctx) {
       const lang = args.lang as Lang;
-      const ref = resolveAs(ctx, args.id as string, 'article', 'article');
-      const a = ctx.archive;
+      const a = await ctx.archive(lang);
+      const ref = resolveAs(a, args.id as string, 'article', 'article');
       const x = a.articles.get(ref.id)!;
       const hi = lang === 'hi' ? a.hiArticles.get(ref.id) : undefined;
       return {
@@ -241,12 +243,12 @@ export const TOOLS: readonly ToolDefinition[] = [
         readingLevel: x.readingLevel,
         dating: a.datingLine(x.datings, lang),
         datings: a.ranked(x.datings).map((d) => a.dating(d, lang)),
-        entities: x.entities.filter((id) => a.entities.has(id)).map((id) => summaryLine(ctx, { kind: 'entity', id }, lang)),
+        entities: x.entities.filter((id) => a.entities.has(id)).map((id) => summaryLine(a, { kind: 'entity', id }, lang)),
         sources: a.citations([...new Map(x.inlineCitations.map((c) => [c.id, c.id])).keys()]),
         tags: x.tags,
         review: x.review,
         license: DATA_LICENSE,
-        ...(await markdownOf(ctx, ref, args.include_markdown)),
+        ...(await markdownOf(ctx, a, ref, args.include_markdown)),
       };
     },
   }),
@@ -259,8 +261,8 @@ export const TOOLS: readonly ToolDefinition[] = [
     inputSchema: object({ id: ID('The source', 'src.thapar-2002-early-india'), lang: LANG }, ['id']),
     async handler(args, ctx) {
       const lang = args.lang as Lang;
-      const ref = resolveAs(ctx, args.id as string, 'source', 'source');
-      const a = ctx.archive;
+      const a = await ctx.archive(lang);
+      const ref = resolveAs(a, args.id as string, 'source', 'source');
       const s = a.sources.get(ref.id)!;
       const cited = a.citedBy.get(ref.id);
       const MAX = 50;
@@ -286,7 +288,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'Every published debate: a contested question (such as the date of the Rigveda) with its positions, each position\'s lens and evidence grade. Use get_debate for the evidence and citations.',
     inputSchema: object({}),
     async handler(_args, ctx) {
-      const a = ctx.archive;
+      const a = await ctx.archive('en');
       return {
         total: a.debates.size,
         debates: [...a.debates.values()].map((d) => ({
@@ -306,8 +308,8 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'One debate in full: the question, the common ground, every position with its evidence (graded and cited), proponents and objections, what would change the picture, related entries, and the page as Markdown.',
     inputSchema: object({ id: ID('The debate', 'debate.date-of-the-rigveda'), include_markdown: INCLUDE_MARKDOWN }, ['id']),
     async handler(args, ctx) {
-      const ref = resolveAs(ctx, args.id as string, 'debate', 'debate');
-      const a = ctx.archive;
+      const a = await ctx.archive('en');
+      const ref = resolveAs(a, args.id as string, 'debate', 'debate');
       const d = a.debates.get(ref.id)!;
       return {
         id: d.id,
@@ -328,11 +330,11 @@ export const TOOLS: readonly ToolDefinition[] = [
           objections: p.objections ?? [],
         })),
         whatWouldChangeThis: d.whatWouldChangeThis,
-        relatedEntities: d.relatedEntities.filter((id) => a.entities.has(id)).map((id) => summaryLine(ctx, { kind: 'entity', id }, 'en')),
-        relatedArticles: d.relatedArticles.filter((id) => a.articles.has(id)).map((id) => summaryLine(ctx, { kind: 'article', id }, 'en')),
+        relatedEntities: d.relatedEntities.filter((id) => a.entities.has(id)).map((id) => summaryLine(a, { kind: 'entity', id }, 'en')),
+        relatedArticles: d.relatedArticles.filter((id) => a.articles.has(id)).map((id) => summaryLine(a, { kind: 'article', id }, 'en')),
         review: d.review,
         license: DATA_LICENSE,
-        ...(await markdownOf(ctx, ref, args.include_markdown)),
+        ...(await markdownOf(ctx, a, ref, args.include_markdown)),
       };
     },
   }),
@@ -348,7 +350,7 @@ export const TOOLS: readonly ToolDefinition[] = [
       const [from, to] = [args.from as number, args.to as number];
       if (from === 0 || to === 0) throw new ToolError('there is no year 0: 1 BCE is -1 and 1 CE is 1');
       if (from > to) throw new ToolError('"from" must not be later than "to"');
-      const a = ctx.archive;
+      const a = await ctx.archive(lang);
       const all = a.timeline(astronomicalYear(from), astronomicalYear(to), {
         type: args.type as EntityType | undefined,
         kind: args.kind as Kind | undefined,
@@ -383,14 +385,15 @@ export const TOOLS: readonly ToolDefinition[] = [
     inputSchema: object({ id: ID('The record', 'person.ashoka, history/maurya-empire, src.thapar-2002-early-india'), lang: LANG }, ['id']),
     async handler(args, ctx) {
       const lang = args.lang as Lang;
-      const ref = ctx.archive.resolve(args.id as string);
+      const a = await ctx.archive(lang);
+      const ref = a.resolve(args.id as string);
       if (!ref) throw new ToolError(`no record found for "${args.id}". Use the search tool to find its id.`);
-      const page = ctx.archive.citeRecord(ref, ctx.today(), lang);
+      const page = a.citeRecord(ref, ctx.today(), lang);
       return {
         id: ref.id,
         kind: ref.kind,
         ...page,
-        ...(ref.kind === 'source' ? { work: ctx.archive.citations([ref.id])[0].citation } : {}),
+        ...(ref.kind === 'source' ? { work: a.citations([ref.id])[0].citation } : {}),
         attribution: `Content from ${page.url} is licensed ${DATA_LICENSE} (${DATA_LICENSE_URL}); credit The Bharat Repo with a link to the page and share adaptations under the same licence.`,
       };
     },
@@ -414,8 +417,8 @@ export const TOOLS: readonly ToolDefinition[] = [
     ),
     async handler(args, ctx) {
       const lang = args.lang as Lang;
-      const a = ctx.archive;
-      const ref = resolveAs(ctx, args.focus as string, 'entity', 'entity');
+      const a = await ctx.archive(lang);
+      const ref = resolveAs(a, args.focus as string, 'entity', 'entity');
       const telling = args.telling as string | undefined;
       if (telling !== undefined && !a.tellings.has(telling)) throw new ToolError(`unknown telling "${telling}". Tellings: ${[...a.tellings.keys()].join(', ') || '(none)'}.`);
       const people = a.family(ref.id, { telling, depth: args.depth as number }, lang);
@@ -443,7 +446,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     inputSchema: object({ id: { type: 'string', minLength: 1, maxLength: 500, description: 'A lineage id (lineage.<slug>) or the id of the house recited (house.<slug>, or an entity id). Omit to list every lineage.' }, lang: LANG }),
     async handler(args, ctx) {
       const lang = args.lang as Lang;
-      const a = ctx.archive;
+      const a = await ctx.archive(lang);
       const id = (args.id as string | undefined)?.trim();
       if (!id) {
         return {
@@ -452,7 +455,7 @@ export const TOOLS: readonly ToolDefinition[] = [
         };
       }
       const lineage = a.lineages.get(id);
-      const house = lineage ? lineage.house : a.houses.has(id) ? id : resolveAs(ctx, id, 'entity', 'lineage or house').id;
+      const house = lineage ? lineage.house : a.houses.has(id) ? id : resolveAs(a, id, 'entity', 'lineage or house').id;
       const result = a.house(house, lang);
       if (!result.lineages.length) throw new ToolError(`no lineage is recorded for the house ${house}. Call get_lineage without an id to list every lineage.`);
       return { ...(lineage ? { requested: lineage.id } : {}), ...result, license: DATA_LICENSE };

@@ -1,8 +1,13 @@
 /**
- * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 6, the
+ * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 7, the
  * same file anyone can download) indexed in memory for lookups, search and timelines, plus the one fact the export
  * does not carry, which identifiers of each source passed the verification gate (build/cloudflare/mcp.json, written
  * by scripts/build-cloudflare.ts from content/verification.json).
+ *
+ * The Hindi text is in files of its own (public/data/translations/hi/), read only when a request needs it and added
+ * with addHindi. Whether a request needs it depends on the request alone (its language, and for a search the words:
+ * searchLang), and an answer that needs it before it is there throws. So no answer depends on what an earlier request
+ * happened to load, and none passes English off as "not translated".
  *
  * No node or Next.js imports: this module is bundled into the Cloudflare Worker. Building the index from the real
  * export takes tens of milliseconds and is done once per Worker isolate (src/lib/mcp/worker.ts).
@@ -19,6 +24,7 @@ import {
   type Category, type DatingMethod, type EntityType, type Grade, type Kind, type OriginMode, type RelationKind,
 } from '../content/labels';
 import { rankDatings } from '../content/lens';
+import type { TranslatedRecords, TranslationFileRef } from '../content/translation-files';
 import { ancestryPaths, catalogueHolders, deriveKinship, familyAround, parseNodeRef, type AncestorRef, type AuthoredBond, type Family, type KinLink, type QualifiedLink, type SetApartLink, type TieLink } from '../content/kinship';
 import { alignLineages, alignmentKey, lineagesByHouse, type LineageMemberLike, type SharedBondLike } from '../content/lineages';
 import type { LineageKind } from '../content/labels';
@@ -140,14 +146,24 @@ export interface ExportLearningPath {
   steps: { entity?: string; article?: string; title: string; note?: string }[];
 }
 
-export interface ExportEntityTranslation { id: string; name: string; summary: string; claims?: string[]; datings?: { label?: string; note?: string }[]; bonds?: { note?: string; marriage?: string }[]; originNote?: string; region?: string; place?: string }
+/** The fields of an entity's translation the server answers with; the file has more (EntityTranslationSchema). */
+export interface ExportEntityTranslation {
+  id: string;
+  name: string;
+  summary: string;
+  claims?: string[];
+  datings?: { label?: string }[];
+  bonds?: { note?: string; marriage?: string }[];
+  originNote?: string;
+  region?: string;
+}
 export interface ExportArticleTranslation { ref: string; title: string; summary: string }
 
 /**
  * The archive.json schema version this module reads: DATA_SCHEMA_VERSION of src/lib/content/open-data.ts, repeated
  * here because that module is not bundled into the Worker. A test holds the two together.
  */
-export const ARCHIVE_SCHEMA_VERSION = 6;
+export const ARCHIVE_SCHEMA_VERSION = 7;
 
 export interface ArchiveExport {
   schemaVersion: number;
@@ -160,7 +176,32 @@ export interface ArchiveExport {
   tellings: ExportTelling[];
   lineages: ExportLineage[];
   houses: ExportHouse[];
-  translations: Partial<Record<string, { entities: ExportEntityTranslation[]; articles: ExportArticleTranslation[] }>>;
+  translationFiles: TranslationFileRef[];
+}
+
+/** A translation file (src/lib/content/translation-files.ts), of a record type the server reads. */
+export interface TranslationFileExport {
+  schemaVersion: number;
+  language: string;
+  records: TranslatedRecords;
+  translations: (ExportEntityTranslation | ExportArticleTranslation)[];
+}
+
+/**
+ * A translation file with only the fields the server reads, so the text for children, image texts and notes do not
+ * stay in memory.
+ */
+export function trimTranslationFile(file: TranslationFileExport): TranslationFileExport {
+  return {
+    schemaVersion: file.schemaVersion,
+    language: file.language,
+    records: file.records,
+    translations: file.translations.map((t) =>
+      'ref' in t
+        ? { ref: t.ref, title: t.title, summary: t.summary }
+        : { id: t.id, name: t.name, summary: t.summary, claims: t.claims, datings: t.datings?.map(({ label }) => ({ label })), bonds: t.bonds, originNote: t.originNote, region: t.region },
+    ),
+  };
 }
 
 /** The identifier kinds of each source that passed the verification gate (sourceIdentifiers in verification.ts). */
@@ -207,6 +248,15 @@ interface Field {
   tokens: readonly string[];
 }
 
+/**
+ * The language whose text a search needs: Hindi when the results are in Hindi, or when a word of the query could be
+ * found in a Hindi name or summary only. A word of Latin letters (with digits after them) is not: names in Latin
+ * script are in the English record. A number is: a Hindi summary may write out a year the English one gives as a range.
+ */
+export function searchLang(query: string, lang: Lang): Lang {
+  return lang === 'hi' || tokenize(query).some((word) => !/^[a-z]+[0-9]*$/.test(word)) ? 'hi' : 'en';
+}
+
 /* ---------- The index ---------- */
 
 export type RecordKind = 'entity' | 'article' | 'source' | 'learning-path' | 'debate';
@@ -222,6 +272,8 @@ interface SearchDoc {
   /** Normalized names, for phrase bonuses. */
   names: readonly string[];
   fields: readonly Field[];
+  /** The same of the record's Hindi text, once it is added; read only by a search that needs it (searchLang). */
+  hindi?: { name: string; fields: readonly Field[] };
 }
 
 export interface RecordRef {
@@ -239,8 +291,7 @@ export class Archive {
   readonly learningPaths = new Map<string, ExportLearningPath>();
   /** Former ids of merged entities and renamed sources, to their current ids. */
   readonly aliases = new Map<string, string>();
-  readonly hiEntities = new Map<string, ExportEntityTranslation>();
-  readonly hiArticles = new Map<string, ExportArticleTranslation>();
+  private hindi: { entities: Map<string, ExportEntityTranslation>; articles: Map<string, ExportArticleTranslation> } | null = null;
   /** Entity id -> relations pointing at it from other entities. */
   readonly inbound = new Map<string, { kind: RelationKind; source: string }[]>();
   /** Source id -> ids of the entities, "category/slug" of the articles and ids of the debates citing it. */
@@ -275,8 +326,6 @@ export class Archive {
     for (const p of data.learningPaths) this.learningPaths.set(p.id, p);
     for (const e of data.entities) for (const old of e.aliases) this.aliases.set(old, e.id);
     for (const s of data.sources) for (const old of s.aliases ?? []) this.aliases.set(old, s.id);
-    for (const t of data.translations.hi?.entities ?? []) this.hiEntities.set(t.id, t);
-    for (const t of data.translations.hi?.articles ?? []) this.hiArticles.set(t.ref, t);
 
     const cite = (refs: readonly CitationRef[], add: (c: { entities: Set<string>; articles: Set<string>; debates: Set<string> }) => void) => {
       for (const ref of refs) {
@@ -305,6 +354,55 @@ export class Archive {
     }
 
     this.buildSearch();
+  }
+
+  /* ----- Hindi ----- */
+
+  /** The files that hold the Hindi text the server answers with: names, summaries and notes of entities and articles. */
+  hindiFiles(): TranslationFileRef[] {
+    return this.data.translationFiles.filter((f) => f.language === 'hi' && f.records !== 'source' && f.records !== 'learning-path');
+  }
+
+  get hasHindi(): boolean {
+    return this.hindi !== null;
+  }
+
+  /** Adds the Hindi text: every file of hindiFiles, whose digests the caller has checked. */
+  addHindi(files: readonly TranslationFileExport[]): void {
+    const wanted = this.hindiFiles().map((f) => f.records).sort().join();
+    const given = files.map((f) => f.records).sort().join();
+    if (wanted !== given || files.some((f) => f.language !== 'hi' || f.schemaVersion !== ARCHIVE_SCHEMA_VERSION)) {
+      throw new Error(`the Hindi translation files are not those archive.json lists (${wanted || 'none'}): ${given || 'none'}`);
+    }
+    const entities = new Map<string, ExportEntityTranslation>();
+    const articles = new Map<string, ExportArticleTranslation>();
+    for (const file of files) {
+      for (const t of file.translations) {
+        if ('ref' in t) articles.set(t.ref, t);
+        else entities.set(t.id, t);
+      }
+    }
+    for (const doc of this.docs) {
+      const [name, summary, weight] = doc.kind === 'entity' ? [entities.get(doc.id)?.name, entities.get(doc.id)?.summary, 8] : doc.kind === 'article' ? [articles.get(doc.id)?.title, articles.get(doc.id)?.summary, 10] : [];
+      if (name === undefined || summary === undefined || weight === undefined) continue;
+      doc.hindi = { name: normalizeText(name), fields: [{ weight, tokens: tokenize(name) }, { weight: 1, tokens: tokenize(summary) }] };
+    }
+    this.hindi = { entities, articles };
+  }
+
+  private requireHindi() {
+    if (!this.hindi) throw new Error('the Hindi text was asked for before its files were read');
+    return this.hindi;
+  }
+
+  /** Entity id -> its Hindi text. Throws while the Hindi files are not read. */
+  get hiEntities(): ReadonlyMap<string, ExportEntityTranslation> {
+    return this.requireHindi().entities;
+  }
+
+  /** "category/slug" -> the article's Hindi title and summary. Throws while the Hindi files are not read. */
+  get hiArticles(): ReadonlyMap<string, ExportArticleTranslation> {
+    return this.requireHindi().articles;
   }
 
   /* ----- Addresses ----- */
@@ -690,8 +788,7 @@ export class Archive {
   private buildSearch(): void {
     const datingLenses = (datings: readonly ExportDating[]) => new Set(datings.map((d) => lensOf(d.method)));
     for (const e of this.data.entities) {
-      const hi = this.hiEntities.get(e.id);
-      const names = [e.names.en, e.names.iast, e.names.native, hi?.name].filter((n): n is string => Boolean(n));
+      const names = [e.names.en, e.names.iast, e.names.native].filter((n): n is string => Boolean(n));
       this.docs.push({
         kind: 'entity',
         id: e.id,
@@ -701,26 +798,25 @@ export class Archive {
         names: names.map(normalizeText),
         fields: [
           { weight: 10, tokens: tokenize(e.names.en) },
-          { weight: 8, tokens: tokenize([e.names.iast, e.names.native, hi?.name, ...e.aliases.map((a) => a.split('.')[1] ?? a)].filter(Boolean).join(' ')) },
+          { weight: 8, tokens: tokenize([e.names.iast, e.names.native, ...e.aliases.map((a) => a.split('.')[1] ?? a)].filter(Boolean).join(' ')) },
           // A shared name finds everyone who bears it and is the exact name of nobody, so it is not in `names`.
           { weight: 6, tokens: tokenize([...(e.names.shared ?? []), e.names.qualifier ?? ''].join(' ')) },
           { weight: 4, tokens: tokenize([...e.tags, e.region ?? '', e.location?.name ?? ''].join(' ')) },
-          { weight: 1, tokens: tokenize(`${e.summary} ${hi?.summary ?? ''}`) },
+          { weight: 1, tokens: tokenize(e.summary) },
         ],
       });
     }
     for (const [ref, a] of this.articles) {
-      const hi = this.hiArticles.get(ref);
       this.docs.push({
         kind: 'article',
         id: ref,
         type: 'article',
         lenses: datingLenses(a.datings),
-        names: [a.title, hi?.title].filter((n): n is string => Boolean(n)).map(normalizeText),
+        names: [normalizeText(a.title)],
         fields: [
-          { weight: 10, tokens: tokenize(`${a.title} ${hi?.title ?? ''}`) },
+          { weight: 10, tokens: tokenize(a.title) },
           { weight: 4, tokens: tokenize([...a.tags, a.category].join(' ')) },
-          { weight: 1, tokens: tokenize(`${a.summary} ${hi?.summary ?? ''}`) },
+          { weight: 1, tokens: tokenize(a.summary) },
         ],
       });
     }
@@ -772,22 +868,28 @@ export class Archive {
   /**
    * Records matching every word of the query (a word matches a whole word of the record, or the start of one when it
    * has three letters or more), best first: names weigh most, then alternative names, tags and places, then summaries;
-   * a name that is the whole query, or holds it, ranks higher still.
+   * a name that is the whole query, or holds it, ranks higher still. Hindi names and summaries are searched when
+   * searchLang says so, whatever has been read, so a query always has the same results.
    */
-  search(query: string, filter: { type?: RecordType; kind?: Kind; lens?: LensFilter } = {}): { ref: RecordRef; score: number }[] {
+  search(query: string, filter: { type?: RecordType; kind?: Kind; lens?: LensFilter } = {}, lang: Lang = 'en'): { ref: RecordRef; score: number }[] {
     const words = [...new Set(tokenize(query))];
     if (!words.length) return [];
+    const withHindi = searchLang(query, lang) === 'hi';
+    if (withHindi) this.requireHindi();
     const phrase = normalizeText(query.trim());
     const hits: { ref: RecordRef; score: number; name: string }[] = [];
     for (const doc of this.docs) {
       if (filter.type && doc.type !== filter.type) continue;
       if (filter.kind && doc.entityKind !== filter.kind) continue;
       if (filter.lens && !doc.lenses.has(filter.lens)) continue;
+      const hindi = withHindi ? doc.hindi : undefined;
+      const fields = hindi ? [...doc.fields, ...hindi.fields] : doc.fields;
+      const names = hindi ? [...doc.names, hindi.name] : doc.names;
       let score = 0;
       let all = true;
       for (const w of words) {
         let best = 0;
-        for (const f of doc.fields) {
+        for (const f of fields) {
           if (f.weight <= best) continue;
           for (const t of f.tokens) {
             if (t === w) {
@@ -804,8 +906,8 @@ export class Archive {
         score += best;
       }
       if (!all) continue;
-      if (doc.names.some((n) => n === phrase)) score += 30;
-      else if (doc.names.some((n) => n.includes(phrase))) score += 10;
+      if (names.some((n) => n === phrase)) score += 30;
+      else if (names.some((n) => n.includes(phrase))) score += 10;
       if (doc.id === query.trim()) score += 100;
       hits.push({ ref: { kind: doc.kind, id: doc.id }, score, name: doc.names[0] ?? doc.id });
     }

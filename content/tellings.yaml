@@ -154,6 +154,7 @@
     - src.vaidya-1969-harivamsa-critical-edition
 - id: jinasena-harivamshapurana
   label: Harivamshapurana of Jinasena
+  text: text.jinasena-harivamshapurana
   family: jain
   corpus: mahabharata
   editions:
@@ -170,3 +171,124 @@
   corpus: mahabharata
   editions:
     - src.robson-2008-arjunawiwaha
+- id: bhasa-urubhanga
+  label: Urubhanga, ascribed to Bhasa
+  text: text.bhasa-mahabharata-plays
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.devadhar-1962-plays-ascribed-to-bhasa
+- id: bhasa-karnabhara
+  label: Karnabhara, ascribed to Bhasa
+  text: text.bhasa-mahabharata-plays
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.devadhar-1962-plays-ascribed-to-bhasa
+- id: bhasa-dutavakya
+  label: Dutavakya, ascribed to Bhasa
+  text: text.bhasa-mahabharata-plays
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.devadhar-1962-plays-ascribed-to-bhasa
+- id: bhasa-dutaghatotkacha
+  label: Dutaghatotkacha, ascribed to Bhasa
+  text: text.bhasa-mahabharata-plays
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.devadhar-1962-plays-ascribed-to-bhasa
+- id: bhasa-madhyamavyayoga
+  label: Madhyamavyayoga, ascribed to Bhasa
+  text: text.bhasa-mahabharata-plays
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.devadhar-1962-plays-ascribed-to-bhasa
+- id: bhasa-pancharatra
+  label: Pancharatra, ascribed to Bhasa
+  text: text.bhasa-mahabharata-plays
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.devadhar-1962-plays-ascribed-to-bhasa
+- id: venisamhara
+  label: Venisamhara of Bhatta Narayana
+  text: text.venisamhara
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.kale-1936-venisamhara
+- id: kiratarjuniya
+  label: Kiratarjuniya of Bharavi
+  text: text.kiratarjuniya
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.cappeller-1912-kiratarjuniya
+- id: shishupalavadha
+  label: Shishupalavadha of Magha
+  text: text.shishupalavadha
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.durgaprasad-1905-sisupalavadha
+- id: abhijnanashakuntala
+  label: Abhijnanashakuntala of Kalidasa
+  text: text.abhijnanashakuntala
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.kale-1969-abhijnanasakuntalam
+- id: ghata-jataka
+  label: Ghata Jataka
+  text: text.jataka-tales
+  family: buddhist
+  corpus: mahabharata
+  editions:
+    - src.fausboll-1887-jataka-volume-4
+- id: jaimini-ashvamedhika
+  label: Jaimini's Ashvamedhika Parvan
+  family: sanskrit-later
+  corpus: mahabharata
+  editions:
+    - src.shastri-1995-jaiminiya-ashvamedha-parva
+- id: bharata-venba
+  label: Tamil Bharata Venba, ascribed to Perundevanar
+  family: regional
+  corpus: mahabharata
+  editions:
+    - src.gopalaiyan-1924-bharata-venba-udyoga
+- id: villiputturar-bharatam
+  label: Tamil Bharatam of Villiputturar
+  family: regional
+  corpus: mahabharata
+  editions:
+    - src.subrahmanya-kavirayar-1907-villiputturar-mahabharatam
+- id: sarala-mahabharata
+  label: Odia Mahabharata of Sarala Das
+  family: regional
+  corpus: mahabharata
+  editions:
+    - src.mohanty-1965-sarala-mahabharata-adi
+- id: kashidasi-mahabharata
+  label: Bengali Mahabharata of Kashiram Das
+  text: text.kashidasi-mahabharata
+  family: regional
+  corpus: mahabharata
+  editions:
+    - src.chattopadhyay-1925-kashidasi-mahabharata
+- id: skanda-purana-kaumarika
+  label: Skanda Purana, Kaumarika Khanda
+  text: text.skanda-purana
+  # A Purana serves several corpora, so it has no corpus.
+  family: purana
+  editions:
+    - src.khemraj-1909-skanda-purana-kaumarika
+- id: bhagavata-purana
+  label: Bhagavata Purana
+  text: text.bhagavata-purana
+  family: purana
+  editions:
+    - src.gretil-bhagavata-purana-10

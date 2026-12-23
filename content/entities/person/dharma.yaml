@@ -23,9 +23,11 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.1-3" }
   - text: >-
       The seer Animandavya, impaled on a stake for a theft he did not commit, learns from Dharma that it was for
-      piercing insects as a child and curses him to be born of a shudra woman; Dharma is born as Vidura.
+      putting a reed into the tails of insects, and curses him to be born of a shudra woman; Dharma is born as
+      Vidura.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.101.4-12" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.101.22-27" }
   - text: >-
       As a yaksha at a lake he questions Yudhishthira and then reveals himself as his father; at the end of the
@@ -33,8 +35,9 @@ claims:
       appears in his own form, recalls the test at the lake and praises him.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.11-65" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.298.6-10" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.16-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.7-21" }
 corpus:
   - mahabharata
 attested:

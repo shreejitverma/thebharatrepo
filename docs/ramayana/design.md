@@ -173,7 +173,7 @@ Scholarly dated items (texts, the Ramlila, the Ayodhya dispute, retelling events
 
 Tiers:
 
-- Tier 1 is about 60 principals: a full entity, three summaries, three or four claims, full kinship, a verified image and Hindi.
+- Tier 1 is about 60 principals: a full entity, three summaries, three or four claims besides those on other tellings, full kinship, a verified image and Hindi.
 - Tier 2 is every other named figure with a role: a summary, key claims and kinship.
 - Tier 3 is the list-only names, which become lineage nodes.
 
@@ -196,7 +196,7 @@ Where the code lives:
 | Loading and cross-reference checks | `src/lib/content/load.ts` |
 | Synthetic group item of the Kaalchakra index | `src/lib/content/kaalchakra.ts`, `src/lib/content/kaalchakra-files.ts` |
 | Bond notes in translations | `src/lib/content/translations.ts` |
-| Open data export, schema version 6 (version 3 when this phase shipped) | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Open data export, schema version 7 (version 3 when this phase shipped) | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
 | Corpora, houses, dating profiles and names (added by the single model) | `src/lib/content/corpus-rules.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
 | MCP tools and A2A skills | `src/lib/mcp/tools.ts`, `src/lib/mcp/archive.ts`, `src/lib/a2a/server.ts` |

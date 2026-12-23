@@ -130,7 +130,7 @@ async function runSkill(skill: SkillId, args: Record<string, unknown>, ctx: Tool
   if (skill === 'search') {
     // A plain text that names a record is a request for that record.
     const query = typeof args.query === 'string' ? args.query : '';
-    if (ctx.archive.resolve(query)) return runSkill('get_entry', { id: query }, ctx);
+    if ((await ctx.archive('en')).resolve(query)) return runSkill('get_entry', { id: query }, ctx);
     const t = tool('search');
     const data = await t.handler(checkArguments(t.inputSchema, { query, ...args }), ctx);
     const results = data.results as { name: string; dating: string | null; url: string; id: string }[];
@@ -139,7 +139,7 @@ async function runSkill(skill: SkillId, args: Record<string, unknown>, ctx: Tool
   }
   if (skill === 'get_entry') {
     const id = typeof args.id === 'string' ? args.id : '';
-    const ref = ctx.archive.resolve(id);
+    const ref = (await ctx.archive('en')).resolve(id);
     if (!ref) throw new ToolError(`no record found for "${id}"; search for it first`);
     const name = ref.kind === 'entity' ? 'get_entity' : ref.kind === 'article' ? 'get_article' : ref.kind === 'source' ? 'get_source' : ref.kind === 'debate' ? 'get_debate' : 'cite';
     const t = tool(name);

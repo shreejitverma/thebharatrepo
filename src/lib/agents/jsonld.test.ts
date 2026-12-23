@@ -167,18 +167,19 @@ describe('JSON-LD', () => {
 
   it('describes the open data as a Dataset with a download per file and its licence', () => {
     const manifest: Manifest = {
-      schemaVersion: 6,
+      schemaVersion: 7,
       license: 'CC BY-SA 4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       contentCommitDate: '2026-12-01T00:00:00.000Z',
       contentCommitDateNote: null,
       counts: { entities: 2, sources: 1, articles: 1, corrections: 0, datings: 2, debates: 1, learningPaths: 1 },
-      sha256: { 'archive.json': 'a'.repeat(64), 'entities.csv': 'b'.repeat(64), 'datings.csv': 'c'.repeat(64), 'schema.json': 'd'.repeat(64) },
+      sha256: { 'archive.json': 'a'.repeat(64), 'entities.csv': 'b'.repeat(64), 'datings.csv': 'c'.repeat(64), 'schema.json': 'd'.repeat(64), 'translations/hi/event.json': 'e'.repeat(64) },
+      bytes: { 'archive.json': 100, 'entities.csv': 1, 'datings.csv': 1, 'schema.json': 1, 'translations/hi/event.json': 200 },
     };
-    const data = datasetJsonLd(manifest, { sizes: { 'archive.json': 100 } });
+    const data = datasetJsonLd(manifest, { sizes: { 'archive.json': 100, 'translations/hi/event.json': 200 } });
     expectNoEmptyValues(data);
     expect(data).toMatchObject({ '@type': 'Dataset', url: `${SITE}/data`, inLanguage: ['en'], license: 'https://creativecommons.org/licenses/by-sa/4.0/', dateModified: '2026-12-01T00:00:00.000Z', isAccessibleForFree: true });
-    // On the Hindi page: the same Dataset, at that page's URL, in every language archive.json carries.
+    // On the Hindi page: the same Dataset, at that page's URL, in every language the export has translations in.
     expect(datasetJsonLd(manifest, { locale: 'hi', languages: ['en', 'hi'] })).toMatchObject({ '@id': `${SITE}/data#dataset`, url: `${SITE}/hi/data`, inLanguage: ['en', 'hi'] });
     expect(String(data.description).length).toBeGreaterThanOrEqual(50);
     const downloads = data.distribution as JsonLd[];
@@ -187,9 +188,11 @@ describe('JSON-LD', () => {
       [`${SITE}/data/entities.csv`, 'text/csv'],
       [`${SITE}/data/datings.csv`, 'text/csv'],
       [`${SITE}/data/schema.json`, 'application/schema+json'],
+      [`${SITE}/data/translations/hi/event.json`, 'application/json'],
       [`${SITE}/data/manifest.json`, 'application/json'],
     ]);
     expect(downloads[0].contentSize).toBe('100 bytes');
+    expect(downloads[4]).toMatchObject({ name: 'Translations, hi, event (translations/hi/event.json)', contentSize: '200 bytes' });
     expect(datasetJsonLd({ ...manifest, contentCommitDate: null, contentCommitDateNote: 'unknown' }).dateModified).toBeUndefined();
   });
 
@@ -283,7 +286,7 @@ describe('JSON-LD', () => {
   });
 
   it('names the Organization behind the open data and the learning paths, not only its @id', () => {
-    const manifest = { schemaVersion: 6, contentCommitDate: null, contentCommitDateNote: 'unknown', counts: {}, files: {} } as unknown as Manifest;
+    const manifest = { schemaVersion: 7, contentCommitDate: null, contentCommitDateNote: 'unknown', counts: {}, sha256: {}, bytes: {} } as unknown as Manifest;
     const data = datasetJsonLd(manifest);
     expect(data.creator).toMatchObject({ '@type': 'Organization', name: 'The Bharat Repo' });
     expect(learningJsonLd(g, g.learningPaths[0]).provider).toMatchObject({ '@type': 'Organization', name: 'The Bharat Repo', url: `${SITE}/` });

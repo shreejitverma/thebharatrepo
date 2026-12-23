@@ -65,6 +65,11 @@
         "one": "{filters} के साथ “{q}” के लिए {count} परिणाम।",
         "other": "{filters} के साथ “{q}” के लिए {count} परिणाम।"
       },
+      "similar": "“{q}” का सटीक मिलान नहीं मिला। मिलती-जुलती वर्तनियाँ दिखाई जा रही हैं।",
+      "resultsSimilar": {
+        "one": "{count} परिणाम।",
+        "other": "{count} परिणाम।"
+      },
       "filterCount": {
         "one": "{count} फ़िल्टर",
         "other": "{count} फ़िल्टर"

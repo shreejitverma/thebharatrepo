@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { ROOT } from '../src/lib/content/load';
+import { fileSizeCheck } from '../src/lib/hosting/cloudflare';
 import { contentCommitDate } from './content-commit-date';
 import { loadPublicContent, verifyDataExport, writeDataExport } from './data-export';
 
@@ -21,6 +22,10 @@ async function main() {
   const manifest = mode === 'verify' ? verifyDataExport(dir, graph, commit) : writeDataExport(dir, graph, commit);
   const counts = Object.entries(manifest.counts).map(([name, count]) => `${count} ${name}`).join(', ');
   console.log(`${command} ok: ${counts} (content commit date ${commit.date ?? 'unknown'})`);
+  for (const [name, bytes] of Object.entries(manifest.bytes)) {
+    const check = fileSizeCheck(`data/${name}`, bytes);
+    if (check) console.log(`${check.level}: ${check.message}`);
+  }
   if (commit.note) console.log(`warning: ${commit.note} The manifest records the date as null with this note.`);
 }
 

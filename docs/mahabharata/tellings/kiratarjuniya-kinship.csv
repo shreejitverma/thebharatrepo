@@ -1,0 +1,7 @@
+stmt,subject_row,subject,bond,role,parentage,target_row,target,locator,speaker,ce_stmt,relation_to_ce,notes
+KA001,5,Draupadi,spouse-of,,,1,Yudhishthira,1.39,person.draupadi,1.190.11-13,same,She speaks as his queen.
+KA002,7,Arjuna,child-of,father,divine,14,Indra,3.30,,1.57.97; 1.90.69; 1.114.27,same,Mahendrasunu; also 6.1 and 11.2.
+KA003,7,Arjuna,child-of,father,legal,21,Pandu,11.45,person.arjuna,1.57.96; 1.90.68-69,same,
+KA004,12,Karna,pupil-of,,,10,Parashurama,3.21,person.vyasa,5.61.2-3; 8.29.4-6; 12.2.14-18,same,
+KA005,7,Arjuna,boon-from,,,17,Shiva,18.44,,3.41.13-19,same,The weapon.
+KA006,19,Skanda,child-of,father,unstated,17,Shiva,15.29-30,,3.218.27-30,same,Commander of his host.

@@ -31,10 +31,22 @@ claims:
     grade: B
     sources:
       - { id: src.malinar-2007-bhagavadgita-doctrines-contexts, locator: "Chapter 2" }
+  - text: >-
+      In the one-act play Dutavakya Duryodhana threatens to fine any king who rises for Krishna and keeps his
+      own eyes on a painting of Draupadi being dragged by the hair. When he tries to bind the envoy, Krishna's
+      discus Sudarshana appears in person, ready to kill him, and is sent back, and Dhritarashtra comes to lay
+      his head at Krishna's feet.
+    grade: D
+    telling: bhasa-dutavakya
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Dutavakya.6-13" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Dutavakya.39-46" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Dutavakya.55" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.81" }
+  - { telling: bhasa-dutavakya, source: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Dutavakya.5-6" }
 sequence: { corpus: mahabharata, book: 5, order: 81 }
 relations:
   - { kind: related-to, target: text.mahabharata }

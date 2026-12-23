@@ -1,0 +1,48 @@
+row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
+1,Krishna,"hari, śauri, murāri",being,human,1.1,,person.krishna,1,exists,
+2,Vasudeva,vasudeva,being,human,1.1,,person.vasudeva-son-of-shura,3,exists,
+3,Narada,"hiraṇyagarbhāṅgabhū, nārada",being,rishi,1.1,,person.narada,1,exists,
+4,Indra,"indra, purandara",being,deity,1.41,,person.indra,2,exists,
+5,Hiranyakashipu,hiraṇyakaśipu,being,asura,1.42,,person.hiranyakashipu,2,exists,
+6,Ravana,rāvaṇa,being,rakshasa,1.48,,person.ravana,2,exists,
+7,Rama,dāśarathi,being,human,1.68,,person.rama,3,exists,
+8,Sita,jānakī,being,human,1.67,,person.sita,3,exists,
+9,Shishupala,"śiśupāla, caidya",being,human,1.69,,person.shishupala,1,exists,
+10,Yudhishthira,"pārtha, dharmarāja",being,human,2.1,,person.yudhishthira,1,exists,
+11,Balarama,"bala, musalapāṇi",being,human,2.2,,person.balarama,1,exists,
+12,Uddhava,uddhava,being,human,2.2,,person.uddhava,1,exists,
+13,Rukmini,rukmiṇī,being,human,2.38,,person.rukmini,2,exists,
+14,Jarasandha,dvaimātura,being,human,2.60,,person.jarasandha,2,exists,Called the son of two mothers.
+15,Damaghosha,damaghoṣa,being,human,2.60,,node:damaghosha,3,new,
+16,Bhima,hiḍimbaripu,being,human,2.60,,person.bhima,3,exists,
+17,Kalayavana,kālayavana,being,human,2.98,,node:kalayavana,3,new,
+18,Shalva,śālva,being,human,2.98,,node:shalva,3,new,
+19,Rukmin,rukmin,being,human,2.98,,person.rukmin,3,exists,
+20,Druma,druma,being,human,2.98,,node:druma-of-kimpurushas,3,new,
+21,Arjuna,"arjuna, jiṣṇu",being,human,13.21,,person.arjuna,3,exists,
+22,Bhishma,"bhīṣma, śantanoḥ suta",being,human,14.53,,person.bhishma,1,exists,
+23,Shantanu,śantanu,being,human,14.53,,person.shantanu,3,exists,
+24,Putana,pūtanā,being,rakshasa,15.36,,node:putana,3,new,
+25,Kamsa,ugrasenatanaya,being,human,15.38,,person.kamsa,3,exists,
+26,Mucukunda,mucukunda,being,human,15.24,,node:mucukunda,3,new,
+27,Venudari,veṇudārin,being,human,15.39,,node:venudari,3,new,
+28,Satyaki,sātyaki,being,human,16.16,,person.satyaki,2,exists,
+29,Pradyumna,kārṣṇi,being,human,19.10,,person.pradyumna,2,exists,
+30,Rahu,rāhu,being,asura,20.78,,person.rahu,3,exists,
+31,Shishupala's mother,pitṛṣvasṛ,being,human,2.108,,node:shrutashrava,3,new,"Krishna's father's sister, unnamed here."
+32,Dvaraka,dvāravatī,place,city,3.69,,site.dvaraka,2,exists,
+33,Raivataka,raivataka,place,mountain,4.1,,site.raivataka,2,exists,
+34,Yamuna,yamunā,place,river,12.66,,node:yamuna-river,3,new,
+35,Indraprastha,indraprastha,place,city,2.63,,site.indraprastha,2,exists,
+36,Mahishmati,māhiṣmatī,place,city,2.64,,site.mahishmati,3,exists,Shishupala's city here.
+37,Sudarshana,cakra,object,weapon,20.78,,artifact.sudarshana-chakra,1,exists,
+38,Narada brings Indra's request,,event,episode,1.1-75,,node:narada-brings-indras-request,1,new,Not in the epic.
+39,"Krishna, Balarama and Uddhava take counsel",,event,episode,2.1-118,,node:council-of-krishna-balarama-uddhava,1,new,"Not in the epic, where he debates the Rajasuya with Yudhishthira (2.13-16)."
+40,Journey to Indraprastha,,event,episode,3.1-13.69,,node:krishna-travels-to-indraprastha,2,new,
+41,The Rajasuya,,event,episode,14.1-52,,event.yudhishthira-rajasuya,1,exists,
+42,The guest-gift to Krishna,,event,episode,14.53-88,,event.shishupala-slain,1,exists,
+43,Shishupala's speech,,event,episode,15.14-38,,event.shishupala-slain,1,exists,
+44,Shishupala leaves and arms,,event,episode,15.67-96,,node:shishupala-arms-his-allies,1,new,In the epic he leaves the hall and is brought back into the quarrel (2.35-42).
+45,Two envoy speeches with double meaning,,event,episode,16.1-85,,node:envoy-of-shishupala,2,new,
+46,The battle,,event,episode,18.1-20.77,,node:battle-with-shishupala,1,new,Not in the epic.
+47,Death of Shishupala,,event,episode,20.78-79,,event.shishupala-slain,1,exists,
