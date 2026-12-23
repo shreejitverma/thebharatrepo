@@ -1,0 +1,55 @@
+id: event.maitreya-curses-duryodhana
+type: event
+kind: event
+names:
+  en: Maitreya curses Duryodhana
+  iast: Maitreyaśāpa
+  native: मैत्रेयशाप
+  alternates:
+    - Maitreya's curse
+summary: >-
+  In the Vana Parvan of the Mahabharata, the seer Maitreya comes to Hastinapura from the Pandavas' forest and urges
+  Duryodhana to make peace with them. Duryodhana smiles, slaps his thigh and scratches the ground with his foot
+  without answering. The seer curses him: in the war his enmity will cause, Bhima will break that thigh with his mace.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Maitreya, who has met Yudhishthira in Kamyaka on a pilgrimage, tells Dhritarashtra that the quarrel should not
+      have arisen while he and Bhishma live, and gently asks Duryodhana to give up his hostility to the Pandavas, for
+      his own good and the world's.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.11.11-20" }
+  - text: >-
+      While the seer speaks, Duryodhana slaps his own thigh, smiles, draws on the ground with his foot and says
+      nothing; Maitreya touches water and curses him that in a great war born of his malice Bhima will break his thigh
+      with blows of the mace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.11.28-34" }
+  - text: >-
+      Dhritarashtra begs him to undo it; Maitreya answers that the curse will not take effect if Duryodhana makes
+      peace, and will if he does not. He leaves the tale of Kirmira's death for Vidura to tell.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.11.35-39" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.11.8" }
+sequence: { corpus: mahabharata, book: 3, order: 11 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.bhima }
+  - { kind: located-at, target: site.hastinapura, note: "The Kuru court in the Vana Parvan." }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - curse
+review:
+  status: draft
+  author: claude-opus-5-6

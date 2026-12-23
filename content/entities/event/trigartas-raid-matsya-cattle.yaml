@@ -1,0 +1,65 @@
+id: event.trigartas-raid-matsya-cattle
+type: event
+kind: event
+names:
+  en: The Trigartas raid the cattle of Matsya
+  iast: Dakṣiṇagograhaṇa
+  native: दक्षिणगोग्रहण
+  alternates:
+    - Dakshina-gograhana
+    - Southern cattle raid
+    - Susharman's raid on Matsya
+summary: >-
+  In the Virata Parvan of the Mahabharata, Duryodhana's spies cannot find the Pandavas but report that Kichaka is
+  dead. Susharman of Trigarta, whom Kichaka had often beaten, proposes a joint raid on Matsya, now weakened. He seizes
+  Virata's cattle and takes the king prisoner in a night battle, until Yudhishthira, Bhima and the twins, still in
+  disguise, free him and capture Susharman.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Duryodhana's spies report that the Pandavas have vanished and that Virata's general Kichaka has been killed at
+      night by gandharvas; Susharman and Karna advise an attack, the Trigartas first and the Kurus a day later by
+      another side.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.24.5-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.29.1-28" }
+  - text: >-
+      When the thirteenth year has run out the Trigartas drive off the cattle; Virata has chariots and armour given to
+      Kanka, Ballava, the cowherd and the groom, whom he judges fit to fight, and the four Pandavas ride behind him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.1-25" }
+  - text: >-
+      By moonlight Susharman captures Virata; Yudhishthira tells Bhima to repay a year of kindness, but not with an
+      uprooted tree, which would give him away. Bhima takes Susharman captive, and the grateful king offers
+      Yudhishthira the kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.32.1-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.32.28-46" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.29.1" }
+sequence: { corpus: mahabharata, book: 4, order: 29 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.virata }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: polity.matsya }
+  - { kind: succeeded, target: event.bhima-kills-kichaka }
+tags:
+  - mahabharata
+  - virata
+  - exile
+  - battle
+review:
+  status: draft
+  author: claude-opus-5-6

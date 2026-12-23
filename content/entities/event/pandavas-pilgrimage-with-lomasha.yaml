@@ -1,0 +1,88 @@
+id: event.pandavas-pilgrimage-with-lomasha
+type: event
+kind: event
+names:
+  en: The pilgrimage of the Pandavas with Lomasha
+  iast: Pāṇḍavānāṃ tīrthayātrā
+  native: पाण्डवानां तीर्थयात्रा
+  alternates:
+    - Tirthayatra of the Pandavas
+    - Pandavas on pilgrimage
+summary: >-
+  In the Vana Parvan of the Mahabharata, the seer Lomasha brings news of Arjuna from Indra's heaven and leads
+  Yudhishthira, his brothers and Draupadi round the sacred fords while Arjuna is away. They go east to Naimisha,
+  Prayaga and Gaya, down to the sea and the south, to Prabhasa in the west, where the Vrishnis meet them, and at last
+  on foot into the Himalaya, where Ghatotkacha and his rakshasas carry them to the hermitage of Nara and Narayana.
+summaries:
+  kids: >-
+    While Arjuna was in heaven, the wise man Lomasha took the other Pandavas on a long journey to holy rivers and
+    places all over the land. In the high mountains Draupadi was too tired to walk. Bhima called his son Ghatotkacha,
+    and he and his friends carried everyone through the air.
+  teen: >-
+    The pilgrimage turns waiting into travel. Seers tell the travellers that a clear mind matters more than bathing,
+    and Lomasha tells the story of each place. The route circles the land before it climbs to the Himalaya, where a
+    storm and Draupadi's collapse make the hardship real.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Lomasha tells Yudhishthira that Arjuna has won Shiva's weapon and learned the arts of heaven, and that Indra and
+      Arjuna have both asked him to lead the brothers to the fords and protect them; Yudhishthira sends most of his
+      followers home and travels light.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.89.4-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.90.1-24" }
+  - text: >-
+      Vyasa, Narada and Parvata tell the travellers that purity of mind is the divine vow and bodily restraint the
+      human one; the party sets out eastward after the full moon of Margashirsha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.91.17-28" }
+  - text: >-
+      They bathe at Naimisha, Prayaga and Gaya, reach the mouth of the Ganga and go along the coast by Kalinga, then
+      to the Godavari, the Dravida country and Shurparaka; at Prabhasa Balarama and Krishna find Yudhishthira doing
+      penance, and the Vrishnis weep to see him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.93.1-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.114.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.118.3-23" }
+  - text: >-
+      On Gandhamadana a storm scatters the party and Draupadi faints from exhaustion; Bhima calls to mind his son
+      Ghatotkacha, who comes with other rakshasas and carries them to the great jujube tree and the hermitage of Nara
+      and Narayana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.143.6-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.144.1-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.145.1-24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.89.1" }
+sequence: { corpus: mahabharata, book: 3, order: 89 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.ghatotkacha }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.balarama }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: site.naimisharanya }
+  - { kind: related-to, target: site.prayaga }
+  - { kind: related-to, target: site.himalaya }
+  - { kind: succeeded, target: event.arjuna-in-indras-heaven }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - pilgrimage
+review:
+  status: draft
+  author: claude-opus-5-6
