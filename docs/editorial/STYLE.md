@@ -177,7 +177,10 @@ Rules:
 
 - `summary` is 1 to 3 sentences, at most 600 characters, factual, no superlatives without evidence.
 - `summaries.kids` (ages 8 to 12, at most 400 characters) and `summaries.teen` (ages 13 to 17, at most 500 characters) follow the same evidence standard; simpler is never looser.
-- `claims` are the 1 to 4 most important checkable statements, each graded and sourced.
+- `claims` are the most important checkable statements, each graded and sourced.
+  A person, place or object has 1 to 4.
+  A concept, a text or an event of several scenes may have more, up to 9, when each claim is a separate checkable statement.
+  A few records of persons, places and objects already have more than 4; do not add to them.
 - `relations` target only entity ids that exist.
   A relation always reads as a sentence with this entity as the subject: `<this entity> <kind> <target>`.
   For example, on `text.aitareya-brahmana` write `{ kind: commented-on, target: text.rigveda }` (the Brahmana comments on the Rigveda), and on `person.ashoka` write `{ kind: ruled, target: polity.maurya-empire }`.

@@ -51,7 +51,6 @@ bonds:
     telling: mbh-ce
     speaker: person.markandeya
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.278.9-10" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.282.2" }
   - bond: spouse-of
     target: person.savitri

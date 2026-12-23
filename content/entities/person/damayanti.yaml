@@ -57,7 +57,9 @@ claims:
   - text: >-
       She sends brahmins through the kingdoms with words only Nala could answer. When a reply comes from Rituparna's
       charioteer, she has a second svayamvara announced for the very next day, because only Nala could drive so far
-      so fast. She has him watched, tastes his cooking, sends him his children, and then questions him herself.
+      so fast. She has him watched, tastes his cooking, sends him his children, and then questions
+      him herself. Before the war Shalya consoles Yudhishthira by saying that Draupadi has met with
+      all this misfortune as Damayanti did.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.67.8-19" }
@@ -65,11 +67,6 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.73.1-28" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.74.7-13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.75.1-5" }
-  - text: >-
-      Consoling Yudhishthira before the war, Shalya says that Draupadi has met with all this misfortune as Damayanti
-      did.
-    grade: D
-    sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.33-34" }
 corpus:
   - mahabharata

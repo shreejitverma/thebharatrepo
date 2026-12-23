@@ -91,7 +91,7 @@ claims:
       Parvan with the didactic books added to an older poem.
     grade: B
     sources:
-      - { id: src.belvalkar-1966-santiparvan-introduction, locator: "Introduction, first page" }
+      - { id: src.belvalkar-1966-santiparvan-introduction, locator: "p. ix" }
       - { id: src.hopkins-1901-great-epic-of-india, locator: "p. 381" }
 corpus:
   - mahabharata
