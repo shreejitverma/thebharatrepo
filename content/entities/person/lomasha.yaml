@@ -20,18 +20,22 @@ claims:
       Yudhishthira on his journey to the holy places.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.45.9-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.45.9-37" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.89.1-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.90.1-8" }
   - text: >-
-      Yudhishthira's questions set him telling: why Agastya destroyed Vatapi, how Vindhya grew, how a seer was born
-      of a doe, how Chyavana stopped Indra's arm. Each answer ends by pointing to the place itself and its bathing
-      place.
+      Yudhishthira's questions set him telling: why Agastya destroyed Vatapi, how Vindhya grew, how a seer was born of
+      a doe, how Chyavana stopped Indra's arm. Three of these answers end by pointing to the place itself and telling
+      the king to bathe or make offerings there.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.94.2-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.97.26-27" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.102.1-2" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.6-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.25" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.121.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.125.11" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.1-4" }
 corpus:
   - mahabharata
