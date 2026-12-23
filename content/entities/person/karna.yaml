@@ -131,6 +131,7 @@ bonds:
   - bond: slain-by
     target: person.arjuna
     telling: mbh-ce
+    event: event.kurukshetra-war-day-17
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.67.19-26" }
   - bond: pupil-of

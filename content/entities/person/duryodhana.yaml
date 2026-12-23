@@ -87,6 +87,7 @@ bonds:
   - bond: slain-by
     target: person.bhima
     telling: mbh-ce
+    event: event.kurukshetra-war-day-18
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.40-45" }
     note: Bhima breaks his thighs with his mace; he lies dying on the field.

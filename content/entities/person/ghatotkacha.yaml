@@ -56,6 +56,7 @@ bonds:
   - bond: slain-by
     target: person.karna
     telling: mbh-ce
+    event: event.kurukshetra-war-day-14
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.154.51-60" }
 tags:

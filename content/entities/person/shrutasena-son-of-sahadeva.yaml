@@ -62,6 +62,7 @@ bonds:
   - bond: slain-by
     target: person.ashvatthaman
     telling: mbh-ce
+    event: event.ashvatthama-attacks-camp
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.55-56" }
     note: The account of the night raid names this brother Shrutakarman.

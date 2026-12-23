@@ -43,6 +43,7 @@ bonds:
   - bond: slain-by
     target: person.bhishma
     telling: mbh-ce-apparatus
+    event: event.kurukshetra-war-day-01
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.4.271-280" }
 tags:

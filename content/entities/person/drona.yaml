@@ -109,6 +109,7 @@ bonds:
   - bond: slain-by
     target: person.dhrishtadyumna
     telling: mbh-ce
+    event: event.kurukshetra-war-day-15
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.165.46-53" }
 tags:
