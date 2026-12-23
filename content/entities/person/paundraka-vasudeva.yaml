@@ -30,9 +30,9 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.12" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.31.11" }
   - text: >-
-      In the Harivamsha he marches with Jarasandha on Mathura, and when Shishupala is to be married, Jarasandha
-      calls up his son Sudeva, who leads an akshauhini. Narada, praising Krishna, says that he killed the kings
-      of Pandya, Pundra, Matsya and Kalinga together, and the king of Vanga as well.
+      In the Harivamsha he marches with Jarasandha on Mathura, and when Shishupala is to be married,
+      Jarasandha calls up Paundraka's son Sudeva, who leads an akshauhini. Narada, praising Krishna, says that
+      he killed the kings of Pandya, Pundra, Matsya and Kalinga together, and the king of Vanga as well.
     grade: D
     telling: harivamsha-ce
     sources:
@@ -54,6 +54,7 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.12" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.10" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.1355-1388" }
 bonds:
   - bond: ally-of
     target: person.jarasandha

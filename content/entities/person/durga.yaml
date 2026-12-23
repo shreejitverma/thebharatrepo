@@ -55,6 +55,7 @@ corpus:
 attested:
   - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.5.29-31" }
   - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.1.4" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.12" }
 relations:
   - { kind: related-to, target: event.durga-kills-mahishasura, note: "The story as the Devi Mahatmya tells it." }
   - { kind: related-to, target: event.devi-defeats-shumbha, note: "The Harivamsha promises her this victory (HV 47.49)." }
