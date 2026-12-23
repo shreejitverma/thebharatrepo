@@ -1,0 +1,72 @@
+id: event.shakuntala-at-dushyantas-court
+type: event
+kind: event
+names:
+  en: "Shakuntala claims her son's right at Dushyanta's court"
+  iast: "Śakuntalopākhyāna"
+  native: "शकुन्तलोपाख्यान"
+summary: >-
+  Vaishampayana tells Janamejaya how King Dushyanta meets Shakuntala at Kanva's hermitage and marries her by the
+  gandharva rite on her condition that her son succeed him. Years later she brings the boy to court. The king,
+  remembering, denies her, and she answers him at length until a voice from the sky declares the child his. He
+  accepts them both and names the boy Bharata.
+summaries:
+  kids: >-
+    King Dushyanta married Shakuntala in a forest hermitage and promised that her son would be the next king. When
+    she came to his palace he said he did not know her. She spoke up bravely, and a voice from the sky told everyone
+    she was right.
+  teen: >-
+    This is a courtroom scene more than a romance. Shakuntala has no witness and no token, only an argument about
+    truth, marriage and what a son is. The epic says plainly that the king remembers her while he denies it. The
+    lost ring that explains his behaviour in Kalidasa's play is not in this version.
+region: "The Malini river and Hastinapura in epic geography"
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      In Kanva's absence Shakuntala receives the king and tells him how she was born of Vishvamitra and Menaka and
+      found among birds, as she once heard Kanva tell a visiting seer. She will marry him only if he promises that
+      her son shall be his heir, and he agrees without stopping to think.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.65.3-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.65.18-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.66.8-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.15-19" }
+  - text: >-
+      She carries the child for three years. At six the boy ties up lions and tigers around the hermitage, and Kanva
+      says it is time for him to be made heir and sends mother and son to Hastinapura.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.1-12" }
+  - text: >-
+      The narrator says that the king remembers her and tells her that he does not. After her speeches a bodiless
+      voice bids him support his son and not scorn Shakuntala. He explains that if he had taken the boy on her word
+      alone the world would have doubted his birth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.13-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.26-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.62-69" }
+sequence: { corpus: mahabharata, book: 1, order: 62 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.shakuntala }
+  - { kind: related-to, target: person.dushyanta }
+  - { kind: related-to, target: person.bharata-son-of-dushyanta }
+  - { kind: related-to, target: person.kanva }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.menaka }
+  - { kind: related-to, target: person.vaishampayana, note: "Tells the story" }
+  - { kind: related-to, target: person.janamejaya-son-of-parikshit, note: "To whom it is told" }
+  - { kind: related-to, target: event.kalidasa-writes-shakuntala-play, note: "A later play on the same story" }
+tags:
+  - mahabharata
+  - sub-tale
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-6

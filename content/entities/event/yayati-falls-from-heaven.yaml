@@ -1,0 +1,82 @@
+id: event.yayati-falls-from-heaven
+type: event
+kind: event
+names:
+  en: "Yayati falls from heaven and is raised by his daughter's sons"
+  iast: "Yayātipatana"
+  native: "ययातिपतन"
+summary: >-
+  Yayati reaches heaven by his austerities and falls from it through pride. He asks to fall among good people and
+  comes down among his daughter's four sons, Ashtaka, Pratardana, Vasumanas and Shibi, whose merit raises him again.
+  Vaishampayana tells it to Janamejaya in the Adi Parvan, and Narada tells it to Duryodhana, with differences, in
+  the Udyoga Parvan.
+summaries:
+  kids: >-
+    King Yayati went to heaven but became so proud that he fell out of it. He landed among his four grandsons, who
+    were good and generous kings. They shared their good deeds with him, and he went up to heaven again.
+  teen: >-
+    The epic tells this story twice. In the first telling Yayati refuses his grandsons' gifts and they all rise
+    together. In the second he is saved by what they and his daughter give him, and Narada uses it to warn
+    Duryodhana against pride. Both keep the same point: merit does not survive contempt for others.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      In the Adi Parvan Indra asks Yayati who equals him in austerity, and he says that he sees no one among gods,
+      men or seers. For scorning others he loses his worlds, and Indra grants that he fall among the good. Hanging
+      in the air, he answers Ashtaka's questions about heaven, rebirth and conduct.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.82.3-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.83.1-13" }
+  - text: >-
+      Ashtaka, Pratardana, Vasumanas and Shibi each offer him the worlds they have earned, and he declines to take
+      what he has not won himself. Five golden chariots then appear and all of them rise to heaven, Shibi going
+      ahead because he gave away all he had.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.87.13-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.88.1-26" }
+  - text: >-
+      In Narada's account the dwellers in heaven no longer recognize the king who despised them. He falls among his
+      grandsons as they sacrifice in the Naimisha forest. Their mother Madhavi, who lives among the deer, tells them
+      who he is, and she, her sons and the seer Galava give him shares of their merit.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.118.12-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.119.1-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.120.1-18" }
+  - text: >-
+      Brahma tells Yayati that pride alone used up merit gathered over thousands of years. Narada turns the lesson
+      on Duryodhana: give up pride and anger and make peace with the Pandavas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.121.10-20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.81-88" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.118-121" }
+sequence: { corpus: mahabharata, book: 1, order: 81 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.yayati }
+  - { kind: related-to, target: person.ashtaka }
+  - { kind: related-to, target: person.pratardana }
+  - { kind: related-to, target: person.vasumanas }
+  - { kind: related-to, target: person.shibi }
+  - { kind: related-to, target: person.madhavi }
+  - { kind: related-to, target: person.galava }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.brahma }
+  - { kind: related-to, target: person.narada, note: "Tells it to Duryodhana (5.118-121)" }
+  - { kind: related-to, target: person.duryodhana, note: "To whom Narada tells it" }
+  - { kind: related-to, target: person.vaishampayana, note: "Tells it to Janamejaya (1.81-88)" }
+  - { kind: related-to, target: event.galava-and-madhavi, note: "How the four grandsons were born" }
+tags:
+  - mahabharata
+  - sub-tale
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-6

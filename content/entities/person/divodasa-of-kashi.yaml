@@ -1,0 +1,40 @@
+id: person.divodasa-of-kashi
+type: person
+kind: person
+names:
+  en: "Divodasa (king of Kashi)"
+  iast: "Divodāsa Kāśīrāja"
+  native: "दिवोदास"
+  shared:
+    - "Divodasa"
+  qualifier: "king of Kashi, father of Pratardana"
+summary: >-
+  Divodasa is the king of Kashi who, already knowing of Galava's quest, takes Madhavi for two hundred horses and has
+  one son by her, Pratardana. The Anushasana Parvan tells of him otherwise, as the founder of Varanasi whom the
+  Haihayas defeat and to whom the seer Bharadvaja gives Pratardana through a rite.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He tells Galava that he has long hoped for this and is honoured to be asked after others were passed over.
+      Like the king before him he has two hundred such horses, and he returns Madhavi when her son is born.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.115.1-18" }
+  - text: >-
+      Bhishma tells Yudhishthira that Divodasa built Varanasi at Indra's command, lost a war of a thousand days to
+      the sons of Vitahavya, and took refuge with Bharadvaja, whose sacrifice brought him his son Pratardana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.15-28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.11" }
+tags:
+  - mahabharata
+  - sub-tale
+  - kashi
+review:
+  status: draft
+  author: claude-opus-5-6
