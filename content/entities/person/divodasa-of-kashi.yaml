@@ -24,13 +24,15 @@ claims:
   - text: >-
       Bhishma tells Yudhishthira that Divodasa built Varanasi at Indra's command, lost a war of a thousand days to
       the sons of Vitahavya, and took refuge with Bharadvaja, whose sacrifice brought him his son Pratardana.
+      There he is the son of Sudeva, while Galava calls the king of Kashi the son of Bhimasena.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.15-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.115.1" }
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.11" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.115.1" }
 tags:
   - mahabharata
   - sub-tale

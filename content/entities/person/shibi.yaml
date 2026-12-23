@@ -31,11 +31,12 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.120.8-11" }
   - text: >-
       The Adi Parvan's summary says that Indra, Agni and Dharma tested King Shibi in the story of the hawk and the
-      dove. In the Aranyaka Parvan's telling only Indra and Agni come, and the king is Ushinara, ruler of the
-      Shibis.
+      dove, and Bhishma, recalling Lomasha's words, says that Shibi gave his life for a dove. In the Aranyaka
+      Parvan's telling only Indra and Agni come, and the king is Ushinara, ruler of the Shibis.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.115" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.66.9" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.130.17-19" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.131.20-28" }
 corpus:

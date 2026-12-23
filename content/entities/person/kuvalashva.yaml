@@ -33,16 +33,6 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.192.4" }
-bonds:
-  - bond: boon-from
-    target: person.vishnu
-    telling: mbh-ce
-    speaker: person.markandeya
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.192.25-28" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.195.12" }
-    note: >-
-      Vishnu promises that a king will slay Dhundhu by his power, and enters Kuvalashva as he marches.
 tags:
   - mahabharata
   - sub-tale
