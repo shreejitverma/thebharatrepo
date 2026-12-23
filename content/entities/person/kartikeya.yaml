@@ -53,10 +53,22 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.36.10-17" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.36.23-30" }
+  - text: >-
+      In Markandeya's account in the Mahabharata Agni is his father and Svaha his mother, who took the forms of six
+      seers' wives. He is born six-headed on the White Mountain, splits it with his spear, defeats Indra, is made
+      general, marries Devasena and kills the buffalo asura Mahisha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.214.1-35" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.216.3-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.218.22-47" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.221.52-66" }
+    telling: mbh-ce
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.35.18" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.213.1" }
 bonds:
   - bond: child-of
     target: person.agni
@@ -86,11 +98,40 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.36.23-25" }
     note: >-
       They nurse him on the condition that he be the son of all of them.
+  - bond: child-of
+    target: person.agni
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.214.7-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.215.19" }
+  - bond: child-of
+    target: person.svaha
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.214.7-17" }
+  - bond: child-of
+    target: person.shiva
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.218.27-30" }
+    note: >-
+      Markandeya explains that brahmins call the fire Rudra and that Rudra had entered it, so the child is also
+      Rudra's son.
 relations:
   - { kind: related-to, target: event.kartikeya-born }
 tags:
   - ramayana
   - deity
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

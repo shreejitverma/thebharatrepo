@@ -1,0 +1,70 @@
+id: event.damayanti-chooses-nala
+type: event
+kind: event
+names:
+  en: "Damayanti chooses Nala before the gods"
+  iast: "Damayantīsvayaṃvara"
+  native: "दमयन्तीस्वयंवर"
+summary: >-
+  In the story Brihadashva tells Yudhishthira, a wild goose carries word of love between Nala of Nishadha and
+  Damayanti of Vidarbha, who have never met. Four gods want her too and make Nala their messenger. At her svayamvara
+  they stand beside him in his shape, and she calls on truth so that they show themselves, and chooses Nala.
+summaries:
+  kids: >-
+    Princess Damayanti loved King Nala, but four gods wanted to marry her too, and they made themselves look just
+    like him. She asked them kindly and truthfully to show who they really were. They did, and she chose Nala.
+  teen: >-
+    Damayanti faces a puzzle at her own svayamvara: five identical Nalas, four of them gods. She has no trick to
+    use, so she appeals to the gods by the truth of what she feels, and they give way. The gods are not offended.
+    They bless the marriage, and the trouble comes from Kali, who arrives late.
+region: "Vidarbha and Nishadha in epic geography"
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Nala catches a golden goose, which offers in return for its life to speak of him to Damayanti. It tells her
+      that Nala has no equal among men, and she sends it back with the same praise of her for him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.50.18-31" }
+  - text: >-
+      Hearing of the svayamvara from Narada, Indra, Agni, Varuna and Yama set out for it. They bind Nala by his
+      promise to plead for them. Damayanti answers that she will choose him in the gods' presence, so that no blame
+      can fall on him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.51.11-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.52.1-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.53.1-21" }
+  - text: >-
+      Faced with five men of the same appearance, Damayanti asks the gods by the truth of her love to resume their
+      own marks, and they do. She lays the garland on Nala's shoulder, the kings cry out in dismay and the gods and
+      seers in praise, and the four gods give Nala eight boons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.54.10-33" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.50-54" }
+sequence: { corpus: mahabharata, book: 3, order: 50 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.nala-of-nishadha }
+  - { kind: related-to, target: person.damayanti }
+  - { kind: related-to, target: person.brihadashva-seer, note: "Tells the story (3.49.38-3.78.17)" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told in the forest" }
+  - { kind: related-to, target: person.bhima-of-vidarbha }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.agni }
+  - { kind: related-to, target: person.varuna }
+  - { kind: related-to, target: person.yama }
+  - { kind: related-to, target: event.nala-regains-damayanti, note: "The same story, from the dice game to the reunion" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+review:
+  status: draft
+  author: claude-opus-5-6

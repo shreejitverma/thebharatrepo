@@ -1,0 +1,59 @@
+id: person.raibhya
+type: person
+kind: person
+names:
+  en: "Raibhya"
+  iast: "Raibhya"
+  native: "रैभ्य"
+  qualifier: "seer, friend of Bharadvaja, father of Arvavasu and Paravasu"
+summary: >-
+  Raibhya is a learned seer who lives beside his friend Bharadvaja with his sons Arvavasu and Paravasu. He destroys
+  Yavakrita for assaulting his daughter-in-law, is cursed by the grieving Bharadvaja to be killed by his elder son,
+  and dies when Paravasu mistakes him for a deer. The gods restore him.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He throws two locks of his hair into the fire, and from them come a woman like his daughter-in-law, who steals
+      Yavakrita's water pot, and a rakshasa with a spear, who hunts him down.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.137.6-20" }
+  - text: >-
+      Bharadvaja curses him and then repents of having cursed a dear and guiltless friend, and burns himself with
+      his son's body.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.138.9-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135.9" }
+bonds:
+  - bond: friend-of
+    target: person.bharadvaja
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135.12-14" }
+  - bond: cursed-by
+    target: person.bharadvaja
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.138.15" }
+  - bond: slain-by
+    target: person.paravasu
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.139.4-7" }
+    note: >-
+      By mistake, in the dark, taking his deerskin for a deer. The gods later restore him.
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -46,6 +46,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.8.16" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.5" }
 bonds:
   - bond: child-of
     target: person.lomapada
@@ -63,8 +64,26 @@ bonds:
     speaker: person.sumantra
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.31-32" }
+  - bond: child-of
+    target: person.lomapada
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.11" }
+  - bond: spouse-of
+    target: person.rishyashringa
+    telling: mbh-ce
+    speaker: person.lomasha
+    marriage: given by her father when the rain came
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.22-24" }
 tags:
   - ramayana
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

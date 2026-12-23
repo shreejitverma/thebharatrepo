@@ -1,0 +1,46 @@
+id: person.paravasu
+type: person
+kind: person
+names:
+  en: "Paravasu"
+  iast: "Parāvasu"
+  native: "परावसु"
+  qualifier: "elder son of Raibhya, who kills his father by mistake"
+summary: >-
+  Paravasu is the son of Raibhya who kills his father in the forest at night, taking him for a deer. He has his
+  brother Arvavasu do the penance for him and then accuses him of the crime before the king. In the Shanti Parvan a
+  Paravasu, Raibhya's son, taunts Rama Jamadagnya into a second slaughter of the kshatriyas.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Saying that he alone can carry on the king's sacrifice, he sends Arvavasu to perform the vow for killing a
+      brahmin. When Arvavasu comes back, he has the king's servants drive him out as the killer.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.139.4-16" }
+  - text: >-
+      Krishna tells Yudhishthira that Paravasu, Raibhya's son and Vishvamitra's grandson, mocked Rama in public for
+      leaving kshatriyas alive.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.49-50" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135.13" }
+bonds:
+  - bond: child-of
+    target: person.raibhya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135.13" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

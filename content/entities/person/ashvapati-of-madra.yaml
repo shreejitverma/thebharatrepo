@@ -1,0 +1,48 @@
+id: person.ashvapati-of-madra
+type: person
+kind: person
+names:
+  en: "Ashvapati (king of Madra)"
+  iast: "Aśvapati Mādra"
+  native: "अश्वपति"
+  shared:
+    - "Ashvapati"
+  qualifier: "king of Madra, father of Savitri"
+summary: >-
+  Ashvapati, a just and childless king of the Madras, makes offerings to the goddess Savitri for eighteen years. She
+  appears and tells him that by Brahma's will he shall have a daughter, and he names the child after her. When no
+  suitor dares to ask for the girl, he tells her to find a husband herself.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He asks the goddess for many sons. She replies that she had already spoken of his wish to Brahma, that a
+      radiant daughter will be born to him, and that he should make no objection.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.8-24" }
+  - text: >-
+      Learning from Narada that Satyavan will die within a year, he urges Savitri to choose another. She answers
+      that a daughter is given once and that she has chosen once, and he gives way.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.278.22-32" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.6" }
+bonds:
+  - bond: spouse-of
+    target: person.malavi
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.21-22" }
+tags:
+  - mahabharata
+  - sub-tale
+  - savitri-and-satyavan
+  - madra
+review:
+  status: draft
+  author: claude-opus-5-6

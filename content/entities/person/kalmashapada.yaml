@@ -50,10 +50,20 @@ claims:
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.57.10" }
       - { id: src.shah-1975-uttarakanda, locator: "7.57.24-34" }
+  - text: >-
+      In the Mahabharata it is Vasishtha's son Shakti who curses Kalmashapada, for whipping him on a narrow path.
+      Possessed by a rakshasa, the king eats Shakti and his brothers and wanders for twelve years until Vasishtha
+      frees him and, at his request, gives his queen Madayanti a son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.1-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.168.1-25" }
+    telling: mbh-ce
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.27" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.1" }
 bonds:
   - bond: child-of
     target: person.raghu
@@ -70,9 +80,16 @@ bonds:
     speaker: person.valmiki
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.57.26-28" }
+  - bond: cursed-by
+    target: person.shakti-son-of-vasishtha
+    telling: mbh-ce
+    speaker: person.angaraparna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.8-10" }
 tags:
   - ramayana
   - ikshvaku
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

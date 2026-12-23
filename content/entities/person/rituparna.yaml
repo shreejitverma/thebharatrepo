@@ -1,0 +1,43 @@
+id: person.rituparna
+type: person
+kind: person
+names:
+  en: "Rituparna"
+  iast: "Ṛtuparṇa"
+  native: "ऋतुपर्ण"
+  alternates:
+    - "Bhangasvari"
+  qualifier: "Ikshvaku king of Ayodhya, master of the dice"
+summary: >-
+  Rituparna, son of Bhangasvara and king of Ayodhya in the Ikshvaku line, employs Nala, whom he knows only as the
+  charioteer Bahuka. Hurrying to Damayanti's supposed second svayamvara, he shows his driver how he can count the
+  leaves and nuts of a tree at a glance, and trades the secret of the dice for the secret of horses.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He counts at a glance the leaves and nuts of a vibhitaka tree. Bahuka stops to check, finds the number exact,
+      and asks for the knowledge. Rituparna, anxious to arrive in time, gives him the heart of the dice and leaves
+      the heart of horses with him as a deposit.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.70.7-26" }
+  - text: >-
+      When he learns who his charioteer was, he rejoices and asks pardon for anything he did in ignorance. Nala says
+      there is nothing to forgive and teaches him the lore of horses before he goes home.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.76.8-18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.57.23" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - ikshvaku
+  - ayodhya
+review:
+  status: draft
+  author: claude-opus-5-6

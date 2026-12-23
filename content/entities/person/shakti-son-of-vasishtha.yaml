@@ -1,0 +1,57 @@
+id: person.shakti-son-of-vasishtha
+type: person
+kind: person
+names:
+  en: "Shakti (son of Vasishtha)"
+  iast: "Śakti Vāsiṣṭha"
+  native: "शक्ति"
+  shared:
+    - "Shakti"
+  qualifier: "eldest son of Vasishtha, father of Parashara"
+summary: >-
+  Shakti is the eldest of Vasishtha's hundred sons. Meeting King Kalmashapada on a narrow forest path, he will not
+  step aside, is struck with a whip, and curses the king to eat human flesh. The king, possessed by a rakshasa,
+  makes him his first victim. His son Parashara is born afterwards.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The king wants the path and Shakti holds to what is right for a brahmin. Struck, he says that since the king
+      has hurt an ascetic like a rakshasa, he will wander the earth as a man-eater.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.3-10" }
+  - text: >-
+      The king tells him that because of this unequal curse he will begin with him, and kills and devours him as a
+      tiger does its prey.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.34-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.4" }
+bonds:
+  - bond: child-of
+    target: person.vasishtha
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.angaraparna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.4" }
+  - bond: slain-by
+    target: person.kalmashapada
+    telling: mbh-ce
+    speaker: person.angaraparna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.36" }
+    note: >-
+      The king is possessed by a rakshasa that Vishvamitra has set on him.
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

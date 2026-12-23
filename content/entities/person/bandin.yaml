@@ -1,0 +1,43 @@
+id: person.bandin
+type: person
+kind: person
+names:
+  en: "Bandin"
+  iast: "Bandin"
+  native: "बन्दिन्"
+  alternates:
+    - "Bandi"
+  qualifier: "debater at Janaka's court, son of Varuna"
+summary: >-
+  Bandin is the undefeated debater at King Janaka's sacrifice, who has the brahmins he beats sunk in the water. When
+  Ashtavakra defeats him, he says that he is Varuna's son and that the drowned men have been attending his father's
+  sacrifice. They return, and he goes into the sea.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Ashtavakra demands that he suffer what he did to others. Bandin answers that water holds no fear for Varuna's
+      son, and greets the men as they rise again beside the king.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.134.20-37" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.120" }
+bonds:
+  - bond: child-of
+    target: person.varuna
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.bandin
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.134.24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.134.31" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

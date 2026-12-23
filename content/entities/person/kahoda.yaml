@@ -1,0 +1,51 @@
+id: person.kahoda
+type: person
+kind: person
+names:
+  en: "Kahoda"
+  iast: "Kahoḍa"
+  native: "कहोड"
+  alternates:
+    - "Kahola"
+  qualifier: "pupil of Uddalaka, father of Ashtavakra"
+summary: >-
+  Kahoda is the devoted pupil to whom Uddalaka gives both his learning and his daughter Sujata. Poor, he goes to
+  King Janaka for money when their child is due, loses a debate to Bandin and is sunk in the water, and comes back
+  when his son Ashtavakra defeats the same man.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Returned from the water before King Janaka, he says that this is why people wish for sons, for his son has
+      done what he could not do.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.134.32-34" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.3" }
+bonds:
+  - bond: pupil-of
+    target: person.aruni-panchalya
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.6-7" }
+    note: >-
+      Lomasha calls the teacher Uddalaka. The Adi Parvan gives that name to Aruni Panchalya (1.3.29); this story
+      does not say that he is meant.
+  - bond: spouse-of
+    target: person.sujata-mother-of-ashtavakra
+    telling: mbh-ce
+    speaker: person.lomasha
+    marriage: given to him by her father, his teacher Uddalaka
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.7" }
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

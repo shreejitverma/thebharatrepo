@@ -1,0 +1,49 @@
+id: person.akritavrana
+type: person
+kind: person
+names:
+  en: "Akritavrana"
+  iast: "Akṛtavraṇa"
+  native: "अकृतव्रण"
+  qualifier: "companion of Rama Jamadagnya, who tells his story"
+summary: >-
+  Akritavrana is the devoted companion of Rama Jamadagnya, who has seen all his deeds with his own eyes. On Mount
+  Mahendra he tells Yudhishthira how Rama's family began, how his father was killed, and why he fought the
+  kshatriyas. He appears again in the Udyoga Parvan, when Amba seeks Rama's help.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      He tells the Pandavas that Rama already knows they have come and appears to ascetics on the eighth and
+      fourteenth days of the fortnight, and passes the time until then with Rama's story.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.3-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.117.16-18" }
+  - text: >-
+      He is present when Hotravahana brings the case of his granddaughter Amba before the hermits, and is asked
+      where Rama can be found.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.175.6-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.3" }
+bonds:
+  - bond: friend-of
+    target: person.parashurama
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.175.6" }
+    note: >-
+      Called Rama's dear companion (anucara).
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+  - narrator
+review:
+  status: draft
+  author: claude-opus-5-6

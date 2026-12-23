@@ -1,0 +1,73 @@
+id: person.yavakrita
+type: person
+kind: person
+names:
+  en: "Yavakrita"
+  iast: "Yavakrīta"
+  native: "यवक्रीत"
+  alternates:
+    - "Yavakri"
+    - "Yavakrida"
+  qualifier: "son of Bharadvaja, who wants the Vedas without a teacher"
+summary: >-
+  Yavakrita, son of the seer Bharadvaja, resents the honour shown to his father's learned friend Raibhya and tries
+  to win knowledge of the Vedas by austerity alone. Indra grants it. Proud of his gift, he forces himself on
+  Raibhya's daughter-in-law, is killed by a rakshasa that Raibhya makes, and is later brought back to life.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Indra twice tells him to learn from a teacher. Then, as an old brahmin, he throws handfuls of sand into the
+      Ganga to dam it. Yavakrita laughs, and is told that his own attempt is just as hopeless. He will not stop, and
+      Indra gives way.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135.15-42" }
+  - text: >-
+      Bharadvaja warns him that boons make the young arrogant and tells him to stay away from Raibhya. When he is
+      restored, the gods explain why Raibhya could kill him: Raibhya had earned the Vedas from his teachers through
+      long hardship, and he had not.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.136.1-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.137.1-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.139.19-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.130.14" }
+bonds:
+  - bond: child-of
+    target: person.bharadvaja
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135.13" }
+    note: >-
+      The story does not say whether this Bharadvaja, who lives beside his friend Raibhya, is the one who is Drona's
+      father.
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135.41-42" }
+    note: >-
+      That the Vedas be revealed to him and his father.
+  - bond: slain-by
+    target: person.raibhya
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.137.9-20" }
+    note: >-
+      By a rakshasa Raibhya makes from a lock of his hair. The gods later restore him.
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

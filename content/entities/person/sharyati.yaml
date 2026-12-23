@@ -1,0 +1,51 @@
+id: person.sharyati
+type: person
+kind: person
+names:
+  en: "Sharyati"
+  iast: "Śaryāti"
+  native: "शर्याति"
+  alternates:
+    - "Saryati"
+  qualifier: "king, father of Sukanya"
+summary: >-
+  Sharyati is a king whom the Adi Parvan lists among the sons of Manu. In the story Lomasha tells on the way to the
+  Yamuna, his daughter Sukanya blinds the seer Chyavana by mistake, and he gives her to him to save his army. When
+  Chyavana has been made young, Sharyati holds the sacrifice at which the Ashvins first receive Soma. The story of
+  Sukanya does not say that its king is the son of Manu.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      His soldiers can no longer pass urine or dung, and he questions them all until Sukanya tells him what she did.
+      He asks pardon for her ignorance, and when the seer demands her as his wife he gives her at once.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.122.5-25" }
+  - text: >-
+      Hearing that his son-in-law is young again, he comes with his army and his wife and is as happy as if he had
+      won the whole earth. Chyavana then officiates at his sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.124.1-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.125.9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.167" }
+bonds:
+  - bond: child-of
+    target: person.vaivasvata-manu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.13" }
+    note: >-
+      Named in the list of Manu's children. The story of Sukanya does not name his father.
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

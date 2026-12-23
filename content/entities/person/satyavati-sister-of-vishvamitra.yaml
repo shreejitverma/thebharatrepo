@@ -40,6 +40,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.33.7" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.17" }
 bonds:
   - bond: spouse-of
     target: person.richika
@@ -47,8 +48,33 @@ bonds:
     speaker: person.vishvamitra
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.33.7" }
+  - bond: child-of
+    target: person.gadhi
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.9-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.17" }
+  - bond: spouse-of
+    target: person.richika
+    telling: mbh-ce
+    speaker: person.akritavrana
+    marriage: given for a thousand white horses, each with one black ear
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.10-18" }
+  - bond: boon-from
+    target: person.bhrigu
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.21-28" }
+    note: >-
+      Sons for herself and for her mother.
 tags:
   - ramayana
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

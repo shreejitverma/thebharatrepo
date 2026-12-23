@@ -1,0 +1,60 @@
+id: person.indrasena-son-of-nala
+type: person
+kind: person
+names:
+  en: "Indrasena (son of Nala)"
+  iast: "Indrasena Naiṣadha"
+  native: "इन्द्रसेन"
+  shared:
+    - "Indrasena"
+  qualifier: "son of Nala and Damayanti"
+summary: >-
+  Indrasena is the son of Nala and Damayanti, who has a sister of almost the same name. Their mother sends the two
+  children to her family in Vidarbha before Nala has lost everything, and years later sends them to the charioteer
+  Bahuka to see whether he will know them.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Damayanti has Nala's charioteer take the two children to Kundina in Vidarbha while the dice game is still
+      going on.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.57.17-22" }
+  - text: >-
+      When Keshini brings the children to Bahuka, he runs to them, takes them in his arms and weeps aloud, and then
+      says only that they are very like his own.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.73.23-27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.57.21" }
+bonds:
+  - bond: child-of
+    target: person.nala-of-nishadha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.57.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.73.24-27" }
+  - bond: child-of
+    target: person.damayanti
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.57.17-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.73.23-24" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - nishadha
+review:
+  status: draft
+  author: claude-opus-5-6
