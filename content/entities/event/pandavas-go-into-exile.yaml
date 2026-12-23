@@ -88,7 +88,7 @@ relations:
   - { kind: related-to, target: person.duryodhana }
   - { kind: related-to, target: person.duhshasana }
   - { kind: related-to, target: person.karna }
-  - { kind: related-to, target: person.dhaumya, note: "Walks before them chanting funeral hymns, as Vidura describes it (2.71.7)" }
+  - { kind: related-to, target: person.dhaumya, note: "Walks before them chanting funeral hymns, as Vidura describes it (2.71.7; 2.71.21)" }
 tags:
   - mahabharata
   - sabha

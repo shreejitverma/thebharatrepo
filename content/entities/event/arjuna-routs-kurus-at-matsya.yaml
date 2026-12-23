@@ -82,7 +82,7 @@ relations:
   - { kind: related-to, target: polity.matsya }
   - { kind: related-to, target: polity.kuru-kingdom }
   - { kind: succeeded, target: event.trigartas-raid-matsya-cattle }
-  - { kind: related-to, target: artifact.gandiva, note: "Taken down from the shami tree (4.38.6)" }
+  - { kind: related-to, target: artifact.gandiva, note: "Taken down from the shami tree (4.38.4-6; 4.38.14-16)" }
 tags:
   - mahabharata
   - virata
