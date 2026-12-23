@@ -1,0 +1,96 @@
+id: person.uparichara-vasu
+type: person
+kind: person
+names:
+  en: Uparichara Vasu
+  iast: Uparicara Vasu
+  native: उपरिचर वसु
+  alternates:
+    - Uparichara
+    - Vasu Uparichara
+  shared:
+    - Vasu
+  qualifier: king of Chedi, friend of Indra, father of Satyavati
+summary: >-
+  Vasu, called Uparichara, "he who moves above", is a Paurava king who takes the land of Chedi at Indra's word.
+  Indra gives him a crystal chariot that travels in the sky, and he founds the festival of Indra's pole. His seed,
+  swallowed by a fish, becomes Satyavati and her twin brother. Later he falls to earth for siding with the gods in
+  a dispute over sacrifice.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Indra persuades him to leave his austerities and rule, and gives him the chariot, a garland that
+      protects him in battle, and a bamboo pole. Vasu sets the pole up in Indra's honour, as kings have done
+      since, and installs his five sons in kingdoms of their own; one of them is Brihadratha of Magadha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.1-31" }
+  - text: >-
+      His seed, sent by a hawk to his wife Girika, falls into the Yamuna and is swallowed by the apsaras
+      Adrika in the shape of a fish. Of the twins found in her he keeps the boy, who becomes King Matsya, and
+      gives the girl to a fisherman.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.39-54" }
+  - text: >-
+      Bhishma tells that no animal was killed at his own horse sacrifice. Yet when the seers, who hold that
+      offerings should be of grain, ask him to judge between them and the gods, he takes the gods' side for a
+      goat, and the seers curse him to fall from the sky into the earth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.323.5-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.324.3-16" }
+  - text: >-
+      In his hole in the ground he goes on worshipping Narayana, who sends Garuda to lift him out, and he goes
+      to the world of Brahma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.324.23-38" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.50" }
+relations:
+  - { kind: related-to, target: polity.chedi, note: "The epic makes him king of the Chedis (1.57.2)." }
+bonds:
+  - bond: friend-of
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.7" }
+  - bond: friend-of
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.322.17" }
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.31" }
+    note: >-
+      The bamboo pole and the crystal chariot of the sky.
+  - bond: pupil-of
+    target: person.brihaspati
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.323.3" }
+  - bond: devotee-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.322.17-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.324.27-31" }
+tags:
+  - mahabharata
+  - lunar-line
+  - chedi
+review:
+  status: draft
+  author: claude-opus-5-6

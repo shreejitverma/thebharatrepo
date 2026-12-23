@@ -1,0 +1,99 @@
+id: person.shuka-son-of-vyasa
+type: person
+kind: person
+names:
+  en: Shuka (son of Vyasa)
+  iast: Śuka Vaiyāsaki
+  native: शुक वैयासकि
+  alternates:
+    - Shukadeva
+    - Sukadeva
+    - Shuka Vaiyasaki
+  shared:
+    - Shuka
+  qualifier: son and pupil of Vyasa who attains release
+summary: >-
+  Shuka is the son and pupil of Vyasa, born from his father's seed on a fire-stick after Vyasa has won from Shiva
+  a son as pure as the elements. Sent to King Janaka to learn about release, he is told that he already has the
+  knowledge. He leaves his father, rises through the sky by yoga and becomes one with all things.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Bhishma tells that Vyasa did penance for a hundred years on Mount Meru until Shiva promised him such a
+      son. As he churned fire he saw the apsaras Ghritachi, who took the form of a parrot; his seed fell on
+      the fire-stick, and Shuka was born from it, blazing like the fire kindled at a sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.310.11-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.311.1-10" }
+  - text: >-
+      Vyasa sends him to Mithila on foot, though he could fly. King Janaka tells him that his understanding is
+      greater than he knows, and that only resolve is wanting for him to reach the goal.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.312.6-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.313.40-51" }
+  - text: >-
+      He passes through a mountain, which splits before him. When Vyasa follows and cries his name, Shuka
+      answers from everywhere with the one syllable bho, and since then mountain caves return the sounds
+      uttered in them. Bathing apsaras who took no notice of the son cover themselves before the father, who
+      is both glad and ashamed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.318.59-63" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.320.10-30" }
+  - text: >-
+      In the Harivamsha it is foretold that he will have four sons and a daughter, Kritvi, by Pivari, daughter
+      of the Fathers, before he goes to his final state. Kritvi becomes the mother of King Brahmadatta of
+      Kampilya.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 13.45-48" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.4" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.311.1-10" }
+  note: >-
+    As Bhishma tells it, he is born from Vyasa's seed on the block of wood from which his father is churning
+    fire; no mother is named.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.63" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 13.45" }
+relations:
+  - { kind: related-to, target: text.bhagavata-purana, note: "Its narrative frame has Shuka recite it to King Parikshit." }
+bonds:
+  - bond: child-of
+    target: person.vyasa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.74" }
+  - bond: pupil-of
+    target: person.vyasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.63" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.74" }
+    note: >-
+      Taught the Vedas and the Mahabharata; the first to whom Vyasa taught the epic.
+  - bond: pupil-of
+    target: person.brihaspati
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.311.23-25" }
+tags:
+  - mahabharata
+  - rishi
+  - moksha
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

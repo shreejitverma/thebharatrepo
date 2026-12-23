@@ -58,6 +58,11 @@ bonds:
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.63" }
+  - bond: incarnation-of
+    target: person.viprachitti
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.4" }
 tags:
   - mahabharata
   - magadha

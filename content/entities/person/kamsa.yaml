@@ -113,6 +113,11 @@ bonds:
     telling: mbh-ce-apparatus
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.61*559" }
+  - bond: incarnation-of
+    target: person.kalanemi
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.61*559" }
 tags:
   - mahabharata
   - yadava

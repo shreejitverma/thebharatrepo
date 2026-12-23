@@ -194,6 +194,13 @@ bonds:
     note: >-
       Refused by him as a foremother of his line, she curses him to live as a dancer among women. The critical
       text does not have the episode.
+  - bond: pupil-of
+    target: person.chitrasena-gandharva
+    telling: mbh-ce
+    speaker: person.arjuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.164.54" }
+    note: In the music of the gandharvas.
 tags:
   - mahabharata
   - kuru

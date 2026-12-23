@@ -1,0 +1,101 @@
+id: person.kalanemi
+type: person
+kind: person
+names:
+  en: Kalanemi
+  iast: Kālanemi
+  native: कालनेमि
+  qualifier: asura killed by Vishnu in the Tarakamaya war, reborn as Kamsa
+summary: >-
+  Kalanemi is the hundred-armed asura of the Harivamsha who, in the war called Tarakamaya, overpowers Indra,
+  Varuna, Kubera and Yama and takes over their work. Vishnu cuts off his arms and heads with the discus. He is
+  born again as Kamsa of Mathura, whom Krishna kills. The constituted text of the Mahabharata knows him only from
+  an epithet of Vishnu.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Harivamsha's setting in a Krita Yuga (Krita of the current mahayuga)
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 32.10" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      The Harivamsha sets the Tarakamaya war, in which he fights and dies, in a Krita Yuga after the killing
+      of Vritra. The text does not say which cycle of ages it means; this range is the Krita (Satya) Yuga of
+      the present, 28th mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story and
+      is not a date for the text.
+claims:
+  - text: >-
+      He appears when the demons are in fear of Wind and Fire, with a hundred arms and a hundred heads,
+      raising the fallen and striding like Vishnu himself. He binds Indra with arrows and divides his own body
+      to rule the four quarters in place of their guardians.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 36.47-60" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 37.45-52" }
+  - text: >-
+      Before the duel he recites what Vishnu has done to his people, down to the killing of Hiranyakashipu,
+      whom he calls his father. He wounds Garuda with a mace. When Vishnu has beheaded him the trunk still
+      stands, until Garuda throws it down with his breast.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 38.5-22" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 38.32-49" }
+  - text: >-
+      Narada tells Vishnu that the Kalanemi he killed has become the son of Ugrasena, named Kamsa.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.60-62" }
+  - text: >-
+      In the thousand names of Vishnu that Bhishma recites, one is "slayer of Kalanemi". The constituted text
+      does not tell the story.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.135.82" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.135.82" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.61*559" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 30.17" }
+bonds:
+  - bond: child-of
+    target: person.hiranyakashipu
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce
+    speaker: person.kalanemi
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 38.19" }
+    note: >-
+      The Harivamsha's own list of Hiranyakashipu's four sons does not name him (HV 3.59-60).
+  - bond: slain-by
+    target: person.vishnu
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 38.45-49" }
+  - bond: slain-by
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.135.82" }
+  - bond: reborn-as
+    target: person.kamsa
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.60-62" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6
