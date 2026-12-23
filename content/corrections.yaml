@@ -2943,3 +2943,10 @@
   reason: The narrator says that Bhishma protected the three like sons from their birth (1.102.15). The record left this out, and the claim is extended because a record has at most four claims. Nothing in the earlier text was wrong.
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.kuntibhoja
+  before: The claim on Pritha's adoption called Shura the son of Kuntibhoja's father's sister.
+  after: The claim calls Shura the son of Kuntibhoja's mother's brother.
+  reason: The verse says that Shura gave Pritha to his own father's sister's son (paitrishvaseya, 1.104.2), so Kuntibhoja is the aunt's son and Shura the uncle's. The records of Shura and Kunti already agreed with the verse.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
