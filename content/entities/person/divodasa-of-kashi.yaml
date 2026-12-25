@@ -3,7 +3,7 @@ type: person
 kind: person
 names:
   en: "Divodasa (king of Kashi)"
-  iast: "Divodāsa Kāśīrāja"
+  iast: "Divodāsa Kāśirāja"
   native: "दिवोदास"
   shared:
     - "Divodasa"
@@ -21,7 +21,7 @@ claims:
       born.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.115.1-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.8; 5.115.1-18" }
   - text: >-
       Bhishma tells Yudhishthira that Divodasa built Varanasi at Indra's command, lost a war of a thousand days to
       the sons of Vitahavya, and took refuge with Bharadvaja, whose sacrifice brought him his son Pratardana.

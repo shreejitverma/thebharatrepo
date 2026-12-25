@@ -1291,6 +1291,8 @@ describe('named locator schemes', () => {
     expect(part('mbh-ce', '12.3-5')).toEqual({ part: { kind: 'chapter', book: '12', chapter: 3, chapterEnd: 5 } });
     expect(part('mbh-ce', '1.2.3*7')).toEqual({ part: { kind: 'star', book: '1', chapter: 2, verse: 3, star: 7 } });
     expect(part('mbh-ce', '1 App.I.63')).toEqual({ part: { kind: 'appendix', book: '1', appendix: 'I', passage: 63 } });
+    expect(part('mbh-ce', '4 App.I.4D')).toEqual({ part: { kind: 'appendix', book: '4', appendix: 'I', passage: 4, letter: 'D' } });
+    expect(part('mbh-ce', '4 App.I.4D.55-69')).toEqual({ part: { kind: 'appendix', book: '4', appendix: 'I', passage: 4, letter: 'D', line: 55, lineEnd: 69 } });
     expect(part('mbh-ce', '1 App.II.2.12-20')).toEqual({ part: { kind: 'appendix', book: '1', appendix: 'II', passage: 2, line: 12, lineEnd: 20 } });
     expect(part('mbh-ce', '1.1.1ab-2cd')).toEqual({ part: { kind: 'verse', book: '1', chapter: 1, verse: 1, verseEnd: 2 } });
     // An opening invocation is numbered 0.
@@ -1346,11 +1348,11 @@ describe('locator shapes', () => {
     basis: 'Counted by hand for the test.',
     chapters: { '1.1': 10, '1.2': 5, '2.1': 8 },
     stars: { '1': 3 },
-    appendices: { '1.I.1': 20 },
+    appendices: { '1.I.1': 20, '2.I.4A': 8 },
   });
 
   it('passes a locator the edition has', () => {
-    for (const ok of ['1.1.10', '1.1.1-10', '1.1.0', '1.1-2', '2.1', '1.2.5*3', '1 App.I.1', '1 App.I.1.20', '1 App.I.1.3-20', '1.1.4; 2.1.8']) expect(shapeProblems('mbh-ce', ok, shape), ok).toEqual([]);
+    for (const ok of ['1.1.10', '1.1.1-10', '1.1.0', '1.1-2', '2.1', '1.2.5*3', '1 App.I.1', '1 App.I.1.20', '1 App.I.1.3-20', '2 App.I.4A.1-8', '1.1.4; 2.1.8']) expect(shapeProblems('mbh-ce', ok, shape), ok).toEqual([]);
   });
 
   it.each([
@@ -1365,6 +1367,9 @@ describe('locator shapes', () => {
     ['1 App.I.2', 'cites appendix I passage 2 of book 1, which the edition does not have'],
     ['1 App.I.1.21', 'cites line 21 of appendix I passage 1, which has 20 lines'],
     ['1 App.II.1', 'cites appendix II passage 1'],
+    ['2 App.I.4', 'cites appendix I passage 4 of book 2, which the edition does not have'],
+    ['2 App.I.4B', 'cites appendix I passage 4B of book 2, which the edition does not have'],
+    ['2 App.I.4A.9', 'cites line 9 of appendix I passage 4A, which has 8 lines'],
   ])('rejects "%s"', (locator, why) => {
     const problems = shapeProblems('mbh-ce', locator, shape);
     expect(problems).toHaveLength(1);

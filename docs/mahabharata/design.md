@@ -131,7 +131,7 @@ The export carries the expanded datings and `datingProfile`, so a re-import prov
 ### Locators
 
 A `locatorScheme` is a pattern, or one of the named schemes `mbh-ce`, `harivamsha-ce` and `ramayana-ce`.
-The named forms are `P.A.V`, `P.A.V-V`, `P.A`, `P.A.V*N` and `P App.I.N[.line]`, and for the Harivamsha `HV A.V` with the same star and appendix forms.
+The forms of the named schemes are in the [editorial standard](../editorial/STYLE.md), section 17.2.
 A shape lists `stars` and `appendices` only where the e-text has them.
 A star passage is checked against its book's highest star number and its anchor verse, so a passage printed at two anchors is accepted at either; the first is cited.
 

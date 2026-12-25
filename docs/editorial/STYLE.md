@@ -509,7 +509,7 @@ The forms below are written with letters, where P is the book (parvan or kanda),
 | `P.A.V-V` | a run of verses, which must run forwards |
 | `P.A` or `P.A-A` | a whole chapter, or a run of chapters |
 | `P.A.V*N` | star passage N of the apparatus, which the edition prints at verse `P.A.V` |
-| `P App.I.N`, `P App.I.N.L`, `P App.I.N.L-L` | passage N of appendix I of book P, with a line or a run of lines; `App.II` likewise |
+| `P App.I.N`, `P App.I.N.L`, `P App.I.N.L-L` | passage N of appendix I of book P, with a line or a run of lines; `App.II` likewise. A passage printed in several versions has a letter: `4 App.I.4D` |
 | `HV A.V`, `HV A`, `HV A.V*N`, `HV App.I.N.L` | the same forms in the Harivamsha, which has no book number |
 
 - The book number must be one the text has.
@@ -544,6 +544,7 @@ locatorShape: <shape id>
   For a text without books the book is the scheme's prefix, as in `HV.23`.
 - `stars` is optional and maps a book to its highest star passage number.
 - `appendices` is optional and maps `<book>.<I or II>.<passage>` to the number of lines of that passage.
+  A lettered passage has its letter in the key, as in `4.I.4D`.
 - An edition whose e-text has no star passages or appendices lists neither, and a citation of one is then checked by its form and its anchor verse only.
 - A star passage belongs to its book, not to one verse.
   Where the edition prints the same star passage at two anchors, the check accepts either anchor; cite the first.
