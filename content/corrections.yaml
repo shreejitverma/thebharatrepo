@@ -3707,15 +3707,15 @@
 - date: 2026-12-25
   target: person.akrura
   before: The claim said that Krishna gave Sutanu, daughter of Ahuka, to Akrura.
-  after: The claim says that the Bhoja elders gave her to him when they turned to the side of Krishna.
-  reason: The elders are the agent of the giving (2.13.31-32); what Krishna says of himself begins in the next verse (2.13.33).
+  after: The claim says that she was given to him, and does not name the giver.
+  reason: The verse names no giver (2.13.32). The giving may belong to the elders of the clause before it or to Krishna, who speaks of himself in the next verse (2.13.33).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-25
   target: person.alambusa
   before: The claim said that Duryodhana names the grudge of Alambusa over the killing of Baka.
-  after: The claim gives that enmity to Sanjaya, and says that Duryodhana reminds him of his enmity with Arjuna.
-  reason: The words on Baka are part of the narration (6.86.44-45); in his speech Duryodhana speaks only of the enmity with Partha (6.86.46-47).
+  after: The claim gives the words on Baka to the narration of Sanjaya, and says that Duryodhana reminds him of his enmity with "Partha".
+  reason: The words on Baka are part of the narration (6.86.44-45); in his speech Duryodhana speaks only of the enmity with Partha, a name that fits Bhima as well as Arjuna (6.86.46-47).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-25
@@ -3742,8 +3742,8 @@
 - date: 2026-12-25
   target: person.dadhicha
   before: The claim said that no other bones could kill the asuras.
-  after: The claim says that Indra cannot kill them without the bones of Dadhicha.
-  reason: The passage speaks of a weapon that Indra cannot find, and of no other bones (9.50.25-27).
+  after: The claim says that Indra cannot kill them without the bones of Dadhicha, and that the seer gives up his life.
+  reason: The passage speaks of a weapon that Indra cannot find, and of no other bones (9.50.25-27); the gods ask him to give up his life, and he does (9.50.29).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-25
@@ -3769,8 +3769,8 @@
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-25
   target: person.vivimshati
-  before: The summary and a claim counted this Vivimshati among the gamblers in the hall.
-  after: The claim says that Vidura names a Vivimshati, and what he had been asked. The summary no longer says it.
+  before: The summary, a claim and the qualifier of the name counted this Vivimshati among the gamblers in the hall.
+  after: The claim says that Vidura names a Vivimshati, and what he had been asked. The summary and the qualifier no longer say it.
   reason: Yudhishthira excepts the sons of Dhritarashtra in his question (2.52.12), so the name at 2.52.13 may be another man.
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
@@ -3779,5 +3779,12 @@
   before: The hymn of Yudhishthira was cited at the verses after which the edition places it, which do not mention her.
   after: It is cited at the lettered passages of the appendix that hold its versions.
   reason: The hymn stands in Book 4, Appendix I, No. 4A to 4G; the verses 4.5.29-31 tell of the secret names.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-25
+  target: person.charudeshna
+  before: The bond with Krishna as his father gave Krishna as the speaker of 13.14.16-17.
+  after: Separate bonds with Krishna and Rukmini as his parents give Jambavati as the speaker of those verses.
+  reason: Krishna reports her words, in which she asks him for a son like those of Rukmini (13.14.12-18).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
