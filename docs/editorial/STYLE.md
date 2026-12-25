@@ -544,6 +544,7 @@ locatorShape: <shape id>
   For a text without books the book is the scheme's prefix, as in `HV.23`.
 - `stars` is optional and maps a book to its highest star passage number.
 - `appendices` is optional and maps `<book>.<I or II>.<passage>` to the number of lines of that passage.
+  A lettered passage has its letter in the key, as in `4.I.4D`.
 - An edition whose e-text has no star passages or appendices lists neither, and a citation of one is then checked by its form and its anchor verse only.
 - A star passage belongs to its book, not to one verse.
   Where the edition prints the same star passage at two anchors, the check accepts either anchor; cite the first.

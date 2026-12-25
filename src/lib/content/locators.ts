@@ -189,8 +189,7 @@ export function parseNamedReference(scheme: NamedScheme, reference: string): { p
  * - `stars` (optional): "<book>" -> the highest star passage number of that book. Without it star numbers are not
  *   checked.
  * - `appendices` (optional): "<book>.<I|II>.<passage>", with the passage's letter if it has one ("4.I.4D") -> number
- *   of lines of that appendix passage. Without it
- *   appendix passages are not checked.
+ *   of lines of that appendix passage. Without it appendix passages are not checked.
  */
 export interface LocatorShape {
   id: string;
