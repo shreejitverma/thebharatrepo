@@ -15,9 +15,8 @@ datings:
   - { profile: mbh-war, phase: war }
 claims:
   - text: >-
-      Krishna recalls that the Bhoja elders, oppressed by Kamsa, turned to him to save their kin. He
-      gave Sutanu, daughter of Ahuka, to Akrura, and then with Samkarshana did the work of the
-      kinsmen and killed Kamsa.
+      Krishna recalls that the Bhoja elders, oppressed by Kamsa, turned to his side to save their kin and gave Ahuka's
+      daughter Sutanu to Akrura. Then, he says, he and Samkarshana did the work of the kinsmen and killed Kamsa.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.31-33" }
@@ -28,7 +27,7 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 70.7-10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 69.2; HV 70.4-10" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.2-4; HV 29.12-13" }
 corpus:
   - mahabharata

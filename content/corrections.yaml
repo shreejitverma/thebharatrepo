@@ -3704,3 +3704,24 @@
   reason: Each verse of questions in the passage holds four (3.297.26-36; 3.297.40), except one that holds a single question (3.297.38).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-25
+  target: person.akrura
+  before: The claim said that Krishna gave Sutanu, daughter of Ahuka, to Akrura.
+  after: The claim says that the Bhoja elders gave her to him when they turned to the side of Krishna.
+  reason: The elders are the agent of the giving (2.13.31-32); what Krishna says of himself begins in the next verse (2.13.33).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-25
+  target: person.alambusa
+  before: The claim said that Duryodhana names the grudge of Alambusa over the killing of Baka.
+  after: The claim gives that enmity to Sanjaya, and says that Duryodhana reminds him of his enmity with Arjuna.
+  reason: The words on Baka are part of the narration (6.86.44-45); in his speech Duryodhana speaks only of the enmity with Partha (6.86.46-47).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-25
+  target: person.ajamidha
+  before: The summary and a claim said that the epic uses the name of Ajamidha for his descendants, and that Sanjaya calls Yudhishthira by it.
+  after: They say that the descendants bear a patronymic made from the name, and that Sanjaya calls Yudhishthira by it.
+  reason: The word is Ājamīḍha, with a long first vowel, where the metre and sandhi show it (3.118.18; 5.22.6).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition

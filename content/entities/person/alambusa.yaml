@@ -18,11 +18,12 @@ datings:
   - { profile: mbh-war, phase: war }
 claims:
   - text: >-
-      Duryodhana sends him against Iravat, naming his grudge over the killing of Baka; he takes the form of Garuda,
-      eats the nagas who help Iravat, and beheads him.
+      Duryodhana sends him against Iravat, reminding him of his enmity with Arjuna; Sanjaya adds that he had been
+      Bhima's enemy since the killing of Baka. He takes the form of Garuda, eats the nagas who help Iravat, and
+      beheads him.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.45-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.44-49" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.64-71" }
   - text: >-
       On the fourteenth day, driven from Bhima, he fights Ghatotkacha illusion for illusion until Ghatotkacha seizes
@@ -49,7 +50,7 @@ bonds:
     target: person.duryodhana
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.45-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.44-49" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.96.21-25" }
   - bond: slain-by
     target: person.ghatotkacha
