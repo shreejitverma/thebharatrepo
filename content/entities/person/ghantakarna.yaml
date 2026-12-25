@@ -1,0 +1,80 @@
+id: person.ghantakarna
+type: person
+kind: person
+names:
+  en: Ghantakarna
+  iast: Ghaṇṭākarṇa
+  native: घण्टाकर्ण
+  qualifier: "pishacha with bells in his ears who becomes a devotee of Krishna"
+summary: >-
+  Ghantakarna is a flesh-eating pishacha who tied bells to his ears so as not to hear the name of Vishnu. Told
+  by Shiva that only Vishnu can give release, he goes to Badari to find him and meets Krishna. Ghantakarna's
+  story stands only in a passage that the edition of the Harivamsha prints in its appendix.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He introduces himself to a stranger at Badari, who is Krishna, as a pishacha in the train of Kubera, out
+      hunting with his brother and their dogs. He had reviled Vishnu and worshipped Shiva on Kailasa. Asked for
+      release, Shiva sent him to Badari to worship Vishnu, who alone gives it.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.475-495" }
+  - text: >-
+      He binds his body with a cord of gut, meditates with his mind fixed, and sees Krishna first within himself
+      and then before his eyes. Dancing for joy, he offers the best food his kind knows, a piece of a brahmin's
+      corpse.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.624-642" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.656-685" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.801-819" }
+  - text: >-
+      Krishna refuses the gift, saying that brahmins are never to be killed, but is pleased with the pure mind
+      behind it. His touch turns the pishacha into a handsome being. He grants him heaven for as long as Indra
+      lasts, and union with himself after that.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.820-862" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.475" }
+relations:
+  - { kind: related-to, target: site.badari, note: "He meets Krishna there." }
+bonds:
+  - bond: servant-of
+    target: person.kubera
+    telling: harivamsha-ce-apparatus
+    speaker: person.ghantakarna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.477" }
+  - bond: devotee-of
+    target: person.shiva
+    telling: harivamsha-ce-apparatus
+    speaker: person.ghantakarna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.485-486" }
+  - bond: devotee-of
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.624-625" }
+  - bond: boon-from
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.850-861" }
+    note: >-
+      Heaven as long as Indra lasts, then union with Krishna.
+tags:
+  - mahabharata
+  - pishacha
+  - harivamsha
+  - bhakti
+review:
+  status: draft
+  author: claude-opus-5-6

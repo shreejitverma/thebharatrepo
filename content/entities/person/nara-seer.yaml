@@ -1,0 +1,87 @@
+id: person.nara-seer
+type: person
+kind: person
+names:
+  en: Nara (the seer)
+  iast: Nara (Ṛṣi)
+  native: नर
+  shared:
+    - Nara
+  qualifier: "seer of Badari, companion of Narayana, born as Arjuna"
+summary: >-
+  Nara is an ancient seer, born in the house of Dharma with Narayana, with whom he practises austerity at
+  Badari. He fights for the gods against the asuras and humbles the boastful king Dambhodbhava with a handful
+  of reeds. The epic says that Nara was born as Arjuna.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      When gods and asuras fight over the drink of immortality, Nara and Narayana join the battle. The asuras
+      hurl mountains from the sky, and Nara fills the air with gold-tipped arrows and splits the peaks.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.17.18-27" }
+  - text: >-
+      Parashurama tells the Kuru court of Dambhodbhava, who asked every morning whether any warrior was his
+      equal and took his army against the two ascetics on Gandhamadana. They said that theirs was no place for
+      war, but he insisted. Nara took up a handful of reeds and with them filled the eyes, ears and noses of the
+      soldiers, until the king fell at his feet.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.94.5-35" }
+  - text: >-
+      In the Narayaniya, when Narayana fights Rudra, Nara charms a reed into a great axe and throws it, and it
+      breaks. Krishna says that this is why he himself is called Khandaparashu, he of the broken axe.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.330.47-49" }
+  - text: >-
+      Shiva tells Arjuna that in a former body Arjuna was Nara and did penance at Badari with Narayana for
+      tens of thousands of years. Bhishma says that the two are one being made into two, born again and again
+      when there is war, and Vyasa that Nara came into being by Narayana's austerity.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.41.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.20-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.80-81" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.17.18" }
+relations:
+  - { kind: related-to, target: site.badari, note: "The hermitage he shares with Narayana." }
+  - { kind: related-to, target: text.narayaniya, note: "Tells his birth in the house of Dharma (12.321)." }
+bonds:
+  - bond: child-of
+    target: person.dharma
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.8-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.17" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.8-9" }
+    note: >-
+      One of the four forms in which Narayana was born as Dharma's son.
+  - bond: friend-of
+    target: person.narayana-seer
+    telling: mbh-ce
+    speaker: person.parashurama
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.94.12-14" }
+    note: >-
+      Brahmins in Parashurama's tale speak of their friendship through many births.
+tags:
+  - mahabharata
+  - rishi
+  - badari
+  - vishnu
+review:
+  status: draft
+  author: claude-opus-5-6

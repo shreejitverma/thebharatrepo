@@ -47,6 +47,15 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.195.2-4" }
     note: >-
       That gods, danavas, yakshas, serpents, gandharvas and rakshasas be unable to kill him.
+  - bond: child-of
+    target: person.madhu-and-kaitabha
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.195.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.195.35" }
 tags:
   - mahabharata
   - sub-tale

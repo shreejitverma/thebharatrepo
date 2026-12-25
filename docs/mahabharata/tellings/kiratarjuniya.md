@@ -38,7 +38,7 @@ Cantos 4, 5 and 7 to 9, which describe landscape, bathing and evening, were read
 | event | 8 | 0 | 0 | 8 |
 | total | 17 | 9 | 9 | 35 |
 
-23 rows name an archive entity that exists, and 12 are name-only.
+25 rows name an archive entity that exists, and 10 are name-only.
 
 Statements: 3 `child-of`, 1 `spouse-of`, 1 `pupil-of`, 1 `boon-from`.
 Against the critical text: 6 `same`, 0 `differs`, 0 `absent-in-ce`.

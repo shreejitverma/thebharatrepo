@@ -78,6 +78,29 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.29.11-12" }
     note: >-
       From a brahmin's story that Krishna repeats to Arjuna.
+  - bond: child-of
+    target: person.kritavirya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.30" }
+  - bond: child-of
+    target: person.kritavirya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.137.6" }
+  - bond: child-of
+    target: person.kritavirya
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.137" }
 tags:
   - ramayana
   - mahabharata

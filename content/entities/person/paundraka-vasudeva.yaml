@@ -1,0 +1,84 @@
+id: person.paundraka-vasudeva
+type: person
+kind: person
+names:
+  en: Paundraka Vasudeva
+  iast: Pauṇḍraka Vāsudeva
+  native: पौण्ड्रक वासुदेव
+  alternates:
+    - Paundraka
+  qualifier: "king of the Pundras who claims Krishna's name and signs"
+summary: >-
+  Paundraka is a king of the eastern peoples who calls himself Vasudeva, takes himself for the Supreme Person
+  and wears Krishna's marks. Krishna names him among the followers of Jarasandha. The Harivamsha counts the king
+  of Pundra among those whom Krishna killed.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Krishna tells Yudhishthira that this man, whom he once left alive, has gone over to Jarasandha.
+      Paundraka is known among the Chedis as the Supreme Person, believes it himself and out of folly always
+      wears Krishna's sign; he is a strong king over Vanga, Pundra and the Kiratas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.17-19" }
+  - text: >-
+      Dhrishtadyumna names him among the kings at Draupadi's svayamvara, and he comes as a guest to
+      Yudhishthira's Rajasuya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.31.11" }
+  - text: >-
+      In the Harivamsha he marches with Jarasandha on Mathura, and when Shishupala is to be married,
+      Jarasandha calls up Paundraka's son Sudeva, who leads an akshauhini. Narada, praising Krishna, says that
+      Krishna killed the kings of Pandya, Pundra, Matsya and Kalinga together, and the king of Vanga as well.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.1-4" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.15" }
+  - text: >-
+      The full story of the false Vasudeva stands in an appendix of the edition, outside the constituted text.
+      He orders the kings to call him and not the cowherd Vasudeva, shows his own discus, conch, mace and bow,
+      and attacks Dvaraka by night, and Krishna kills him with the discus.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.1355-1388" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.1452-1475" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2035-2045" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.12" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.10" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.1355-1388" }
+bonds:
+  - bond: ally-of
+    target: person.jarasandha
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.17-19" }
+  - bond: ally-of
+    target: person.jarasandha
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.9-16" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.15" }
+    note: >-
+      Narada says only "the Pundra" and does not name him.
+tags:
+  - mahabharata
+  - pundra
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

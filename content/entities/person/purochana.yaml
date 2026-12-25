@@ -1,0 +1,68 @@
+id: person.purochana
+type: person
+kind: person
+names:
+  en: Purochana
+  iast: Purocana
+  native: पुरोचन
+  qualifier: "Duryodhana's minister, builder of the house of lac"
+summary: >-
+  Purochana is the minister whom Duryodhana trusts to build a house of lac at Varanavata and burn the Pandavas
+  in it. He lives with them at its door for a year, thinking that they suspect nothing. Bhima sets the fire
+  where Purochana sleeps, and he burns in his own trap.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Duryodhana takes him by the right hand and tells him that the earth is as much his as Duryodhana's, and
+      that he trusts no helper more. He is to hurry ahead in a cart drawn by asses, build the house of hemp,
+      resin, ghee and lac, treat the Pandavas well and set fire to the door when they sleep without fear.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.132.2-19" }
+  - text: >-
+      After ten days he shows the Pandavas the house, which he calls Shiva, "auspicious". Yudhishthira smells
+      the fat and lac in the walls and tells Bhima that Purochana fears neither blame nor wrong, since he does
+      as Duryodhana wants.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.134.11-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.134.21" }
+  - text: >-
+      He is glad when a year has passed and they seem to trust him, and Yudhishthira takes that as the sign to
+      leave. The townspeople find Purochana in the ashes, and Bhishma, hearing that the Pandavas live, says
+      that the world blames Duryodhana more than Purochana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.136.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.137.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.195.13-15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.132.2" }
+relations:
+  - { kind: related-to, target: event.house-of-lac, note: "He builds the house and dies in it (1.132.8-19; 1.136.9)." }
+  - { kind: related-to, target: site.varanavata, note: "Where he builds it (1.132.7-8)." }
+bonds:
+  - bond: minister-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.132.2-19" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.house-of-lac
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.136.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.137.2" }
+    note: >-
+      Bhima lights the fire where Purochana sleeps.
+tags:
+  - mahabharata
+  - house-of-lac
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

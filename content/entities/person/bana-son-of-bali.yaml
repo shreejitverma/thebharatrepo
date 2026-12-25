@@ -1,0 +1,107 @@
+id: person.bana-son-of-bali
+type: person
+kind: person
+names:
+  en: Bana (son of Bali)
+  iast: Bāṇa
+  native: बाण
+  alternates:
+    - Banasura
+  shared:
+    - Bana
+  qualifier: "thousand-armed asura of Shonitapura, father of Usha"
+summary: >-
+  Bana is the eldest son of the asura king Bali, a thousand-armed favourite of Shiva who rules at Shonitapura.
+  He asks Shiva for a battle and gets one when Krishna comes to free his grandson Aniruddha, whom Bana has
+  bound for his union with Usha, Bana's daughter. Krishna cuts off all but two of Bana's arms and lets him
+  live.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The list of births calls him the famous son of Bali. In the account of Skanda's battles he harries the
+      gods from Mount Krauncha, and when Skanda comes for him he hides in the mountain, which the god splits
+      with his spear.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.45.71-79" }
+  - text: >-
+      In the Harivamsha he complains to Shiva that, with the gods beaten, his thousand arms are a useless
+      weight. Shiva answers that a battle will come when Bana's banner falls. It falls while Bana is telling
+      the news to his minister Kumbhanda, who does not share his joy.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 106.7-16" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 106.33-40" }
+  - text: >-
+      He binds Aniruddha with arrows that turn into serpents. Krishna comes on Garuda with Balarama and
+      Pradyumna, holds off Shiva and Skanda, and cuts through Bana's arms with the discus until Shiva asks for
+      the asura's life. Shiva then frees Bana from death and grants his wish to stand first among Shiva's
+      hosts under the name Mahakala.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 108.82-86" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 112.29-48" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 112.102-128" }
+  - text: >-
+      Vidura, warning Duryodhana, counts Bana among those whom Krishna has killed in battle. In the Narayaniya
+      the god foretells only that he will defeat him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.47" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.86-87" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.20" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.61" }
+relations:
+  - { kind: related-to, target: person.kartikeya, note: "Drives Bana into Mount Krauncha (9.45.71-73) and later fights Krishna on Bana's side (HV 112.33-46)." }
+  - { kind: related-to, target: text.harivamsha, note: "Tells his war with Krishna (HV 106-113)." }
+bonds:
+  - bond: child-of
+    target: person.mahabali
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.20" }
+  - bond: child-of
+    target: person.mahabali
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.61" }
+  - bond: devotee-of
+    target: person.shiva
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.62-63" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 106.7" }
+  - bond: boon-from
+    target: person.shiva
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 112.117-128" }
+    note: >-
+      Freedom from death, healing of his wounds and the first place among Shiva's hosts.
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.vidura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.47" }
+    note: >-
+      The Harivamsha says that Krishna let him live (HV 112.111).
+tags:
+  - mahabharata
+  - asura
+  - daitya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

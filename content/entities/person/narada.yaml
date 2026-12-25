@@ -61,6 +61,16 @@ corpus:
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.1.1" }
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.64" }
+bonds:
+  - bond: cursed-by
+    target: person.parvata-seer
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.18-24" }
+    note: >-
+      To look like a monkey from his wedding on, for hiding his love; the two later withdraw their curses
+      (12.30.37).
 tags:
   - ramayana
   - rishi

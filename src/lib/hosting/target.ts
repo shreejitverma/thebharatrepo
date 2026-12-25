@@ -1,7 +1,8 @@
 /**
  * Where a build is going. Dependency-free, so next.config.ts, the content guards and the build scripts share it.
  *
- * The site has two hosts while it moves from Vercel to Cloudflare Workers static assets (docs/deploy/cloudflare.md):
+ * A build can be deployed to either of two hosts (docs/deploy/cloudflare.md). Production is Cloudflare Workers static
+ * assets; the Vercel project that served the site before still builds, and serves no production host.
  *
  * - Vercel builds with `npm run build` and sets VERCEL and VERCEL_ENV itself.
  * - Cloudflare is served a static export. BUILD_TARGET=cloudflare switches `next build` to `output: 'export'` and

@@ -106,6 +106,12 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.38" }
+  - bond: purohita-of
+    target: person.muchukunda
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.75.6-7" }
 tags:
   - ramayana
   - rishi

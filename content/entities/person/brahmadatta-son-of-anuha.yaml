@@ -1,0 +1,87 @@
+id: person.brahmadatta-son-of-anuha
+type: person
+kind: person
+names:
+  en: Brahmadatta (son of Anuha)
+  iast: Brahmadatta Aṇuhātmaja
+  native: ब्रह्मदत्त
+  shared:
+    - Brahmadatta
+  qualifier: "king of Kampilya who knows the speech of every creature"
+summary: >-
+  Brahmadatta is a king at Kampilya. In Bhishma's tale the bird Pujani, who has lived long in the king's
+  palace, blinds his son for killing her chick and will not trust the king again. The Harivamsha makes him one
+  of seven brothers reborn through several lives, a yogi who knows the speech of all creatures and at last
+  leaves his throne for the forest.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Pujani brings fruit from the seashore for her own chick and for the prince born at the same time. The
+      prince kills the chick, and she puts out his eyes. The king says that they are now even and asks her to
+      stay. She answers that no one should trust where there has been injury, and flies away.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.137.5-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.137.108" }
+  - text: >-
+      In the Harivamsha he laughs aloud at the quarrel of two ants in love. His wife Samnati thinks that he is
+      laughing at her and refuses to believe that a man can understand ants. He turns to Narayana, who promises
+      him good fortune in the morning.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 19.2-12" }
+  - text: >-
+      That morning a brahmin recites a verse about seven hunters who were reborn as deer and as wild ducks. The
+      king and two of his ministers faint, for they are three of the seven and remember. He gives the throne to
+      his son Vishvaksena and goes to the forest with his wife, who says that she had only pretended anger to
+      rouse him.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 19.13-27" }
+  - text: >-
+      Bhishma makes him a contemporary of his own grandfather Pratipa. The Ramayana also has a King
+      Brahmadatta at Kampilya, the son of the sage Chuli; the two works do not connect them.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.32.11-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.137.4" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 13.47" }
+relations:
+  - { kind: related-to, target: site.kampilya, note: "His capital (12.137.5; HV 15.4)." }
+  - { kind: related-to, target: person.brahmadatta, note: "The Ramayana's king of the same name and city, with another father." }
+bonds:
+  - bond: kin-of
+    target: person.shuka-son-of-vyasa
+    relation: grandparent
+    telling: harivamsha-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.3-4" }
+    note: >-
+      His mother Kritvi is Shuka's daughter.
+  - bond: kin-of
+    target: person.devala
+    relation: parent-in-law
+    telling: harivamsha-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 18.22-23" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 19.24" }
+    note: >-
+      His wife Samnati is a daughter of Asita Devala.
+tags:
+  - mahabharata
+  - panchala
+  - yoga
+  - sub-tale
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

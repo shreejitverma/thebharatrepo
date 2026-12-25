@@ -14,7 +14,9 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 fail=0
 
-get() { curl -s --retry 2 --retry-delay 3 --max-time 30 "${@:2}" "$BASE$1"; }
+# --retry-max-time: curl obeys Retry-After, and the OAuth 503 (no signing key) sends 3600 seconds. Without the cap the
+# check waited for hours, so a deploy would be cancelled before its rollback.
+get() { curl -s --retry 2 --retry-delay 3 --retry-max-time 30 --max-time 30 "${@:2}" "$BASE$1"; }
 bad() { echo "FAIL $*"; fail=1; }
 
 # A page for a browser: 200, text/html, a full document with a stylesheet.

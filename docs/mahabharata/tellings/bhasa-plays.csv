@@ -47,7 +47,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 46,"Uttara, son of Virata",uttara,being,human,Pancharatra.2.14,,person.uttara-son-of-virata,2,exists,
 47,Bhurishravas,bhūriśravas,being,human,Pancharatra.1.27-28,,person.bhurishravas,3,exists,
 48,Bhishmaka,bhīṣmaka,being,human,Pancharatra.1.27-28,,person.bhishmaka,3,exists,
-49,"Sahadeva, son of Jarasandha",sahadeva,being,human,Pancharatra.1.27-28,,node:sahadeva-son-of-jarasandha,3,new,
+49,"Sahadeva, son of Jarasandha",sahadeva,being,human,Pancharatra.1.27-28,,person.sahadeva-of-magadha,3,exists,
 50,Subhadra,subhadrā,being,human,Pancharatra.2.25,,person.subhadra,3,exists,
 51,Samantapanchaka,samantapañcaka,place,field,Urubhanga.2-3,,site.samantapanchaka,1,exists,
 52,Hastinapura,hastināpura,place,city,Dutavakya.43-44,,site.hastinapura,3,exists,
@@ -57,7 +57,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 56,Gandiva,gāṇḍīva,object,weapon,Urubhanga.21,,artifact.gandiva,2,exists,
 57,Kaumodaki,kaumodakī,object,weapon,Dutavakya.48,,artifact.kaumodaki,2,exists,
 58,Panchajanya,pāñcajanya,object,conch,Dutavakya.49,,artifact.panchajanya,2,exists,
-59,Sharnga,śārṅga,object,weapon,Dutavakya.47,,node:sharnga,3,new,
+59,Sharnga,śārṅga,object,weapon,Dutavakya.47,,artifact.sharnga,3,exists,
 60,Nandaka,nandaka,object,weapon,Dutavakya.50,,node:nandaka,3,new,
 61,Bhima fells Duryodhana with the mace at Krishna's sign,,event,episode,Urubhanga.15-25,,event.kurukshetra-war-day-18,1,exists,
 62,"Duryodhana takes leave of his parents, wives and son",,event,episode,Urubhanga.36-53,,event.kurukshetra-war-day-18,1,exists,"Not in the epic, where his parents are at Hastinapura."

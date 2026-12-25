@@ -1,0 +1,77 @@
+id: person.brihadratha-of-magadha
+type: person
+kind: person
+names:
+  en: Brihadratha (king of Magadha)
+  iast: Bṛhadratha Māgadha
+  native: बृहद्रथ
+  shared:
+    - Brihadratha
+  qualifier: "son of Vasu of Chedi and father of Jarasandha"
+summary: >-
+  Brihadratha, a son of Uparichara Vasu, is the king whom his father sets over Magadha. As Krishna tells it, he
+  has two queens and no son until a seer gives him a mango. Each queen bears half a child, and the rakshasi Jara
+  brings him the boy she has joined, Jarasandha.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Vasu of Chedi installs his five sons in kingdoms of their own, and Brihadratha, a great chariot-warrior,
+      is king of Magadha. The Harivamsha says that he built Girivraja there, and it sets Jarasandha in his line
+      without calling him his son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.28-30" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.18-19" }
+  - text: >-
+      In Krishna's story Brihadratha marries twin daughters of the king of Kashi and promises never to slight
+      either. Growing old without a son, he honours the seer Chandakaushika, who gives him a mango, and
+      because of his promise he gives it to both queens.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.16-32" }
+  - text: >-
+      He names the boy, orders a festival for the rakshasi in Magadha and hears the seer foretell his son's
+      power. Then he puts Jarasandha on the throne and goes with his two wives to live as an ascetic in the
+      forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.17.5-24" }
+  - text: >-
+      At Girivraja stood three drums that he had made with the hide of a bean-eating bull he killed there. The
+      chariot in which Krishna leaves the city came from Indra to Vasu and from Vasu to Brihadratha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.19.14-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.22.26-27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.29" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 22.13" }
+relations:
+  - { kind: related-to, target: polity.magadha, note: "His kingdom in the epic (1.57.29)." }
+  - { kind: related-to, target: site.girivraja, note: "His city; the Harivamsha says that he built it (HV 87.18)." }
+  - { kind: related-to, target: person.jara-the-rakshasi, note: "She lives honoured in his house and brings him the child (2.16.47-48; 2.17.1-3)." }
+bonds:
+  - bond: child-of
+    target: person.uparichara-vasu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.28-30" }
+  - bond: child-of
+    target: person.uparichara-vasu
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.18" }
+tags:
+  - mahabharata
+  - magadha
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

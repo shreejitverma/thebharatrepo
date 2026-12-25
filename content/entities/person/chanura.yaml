@@ -1,0 +1,76 @@
+id: person.chanura
+type: person
+kind: person
+names:
+  en: Chanura
+  iast: Cāṇūra
+  native: चाणूर
+  alternates:
+    - Canura
+  qualifier: "Kamsa's wrestler, killed by Krishna in the arena at Mathura"
+summary: >-
+  Chanura is the wrestler whom Kamsa sets against Krishna in the arena at Mathura, with orders to kill him.
+  After a long bout Krishna bends him down, strikes him on the head with his fist and kills him.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      In the Harivamsha Kamsa sends for his two famous wrestlers, Chanura and Mushtika, and tells them to kill
+      the two cowherd boys in the ring and not to take them lightly. They answer that the boys are as good as
+      dead.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 72.13-25" }
+  - text: >-
+      The Yadavas in the crowd object to matching a boy with the big man of Andhra. Krishna accepts, saying that
+      Chanura, born among the Karushas, has broken the rules of the ring by killing many wrestlers. The gods
+      play music in the sky while they fight, and Chanura falls with his eyes started from his head.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 75.9-27" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 75.36-45" }
+  - text: >-
+      Narada says that Chanura and Mushtika are the danavas Varaha and Kishora in a new birth. In the
+      Mahabharata Vidura names Chanura among those whom Krishna killed, and one of Vishnu's thousand names is
+      slayer of Chanura the Andhra.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.135.101" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.73" }
+relations:
+  - { kind: related-to, target: event.kamsa-slain, note: "He dies in the arena just before Kamsa." }
+  - { kind: related-to, target: text.vishnu-sahasranama, note: "One of the names recalls Chanura's death (13.135.101)." }
+bonds:
+  - bond: servant-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 72.13-22" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 75.7" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 75.40-44" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.vidura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - mathura
+review:
+  status: draft
+  author: claude-opus-5-6

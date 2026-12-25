@@ -22,7 +22,7 @@
  * redeemed twice. With a KV namespace bound as OAUTH_KV, codes are single-use. The tokens grant nothing an anonymous
  * caller lacks, so the risk is only to rate-limit attribution.
  *
- * Every endpoint answers 503 while OAUTH_SIGNING_KEY is not set (docs/deploy/cloudflare.md, "OAuth").
+ * Every endpoint answers 503 while OAUTH_SIGNING_KEY is not set (docs/deploy/cloudflare.md, "Secrets and owner steps").
  *
  * The issuer is the request's origin, so the same Worker is correct on www.thebharatrepo.com, a workers.dev preview
  * and localhost; a token is only accepted by the origin that issued it.

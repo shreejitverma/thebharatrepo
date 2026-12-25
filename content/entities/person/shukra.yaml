@@ -53,6 +53,13 @@ corpus:
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.58.54" }
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.35" }
+bonds:
+  - bond: purohita-of
+    target: person.prithu-son-of-vena
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.116" }
 tags:
   - ramayana
   - deity

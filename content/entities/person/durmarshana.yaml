@@ -1,0 +1,94 @@
+id: person.durmarshana
+type: person
+kind: person
+names:
+  en: Durmarshana
+  iast: Durmarṣaṇa
+  native: दुर्मर्षण
+  alternates:
+    - Durmarsana
+  shared:
+    - Dhartarashtra
+    - Kaurava
+  qualifier: "son of Dhritarashtra who stands first against Arjuna on day fourteen"
+summary: >-
+  Durmarshana is the son of Dhritarashtra who stands in front of the whole army on the fourteenth day and boasts
+  that he will hold Arjuna back. Arjuna drives straight at him and breaks his division. The text has Bhima kill
+  him twice, on that day and again on the eighteenth.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Fifteen hundred bow-lengths ahead of the army, he says that he will stop Arjuna as the shore stops the
+      sea. Arjuna tells Krishna to drive to where Durmarshana stands, cuts through the elephants there, and the
+      front of the army runs.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.64.10-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.64.29-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.64.53-60" }
+  - text: >-
+      Two days before, he throws himself at Bhima with a shower of arrows because he wants to keep Drona alive.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.5-6" }
+  - text: >-
+      On the fourteenth day he falls to Bhima with four brothers, and Dhritarashtra and Sanjaya both count him
+      dead when they speak after Karna's death. On the eighteenth he leads the last brothers against Bhima, who
+      cuts off his head with a razor-edged arrow.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.110.28-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.5.88" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.3-7" }
+  - text: >-
+      His house is finer than Duhshasana's, like the palace of Kubera. After the war Yudhishthira gives it to
+      Nakula, worn thin by the years in the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.44.10-11" }
+origin:
+  mode: pot
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.18-24" }
+  note: >-
+    One of the hundred born from the embryos that Vyasa has kept in jars of ghee.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.3" }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.3" }
+  - bond: child-of
+    target: person.gandhari
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.110.28-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.4-7" }
+    note: >-
+      He dies twice in the text at Bhima's hands, on the fourteenth day with four brothers (7.110.35-36) and
+      again on the eighteenth (9.25.7).
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-6

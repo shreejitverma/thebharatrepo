@@ -66,13 +66,13 @@
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.1-3" }]
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }] }
-        - name: { en: "Sahadeva of Magadha", iast: "Sahadeva Māgadha", native: "मगध के सहदेव" }
+        - person: person.sahadeva-of-magadha
           realm: { en: "Magadha", iast: "Magadha", native: "मगध" }
           telling: mbh-ce
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }] }
           note: >-
             A Magadhan, and not the Pandava of the same name.
-        - name: { en: "Jayatsena of Magadha", iast: "Jayatsena", native: "जयत्सेन" }
+        - person: person.jayatsena-of-magadha
           realm: { en: "Magadha", iast: "Magadha", native: "मगध" }
           telling: mbh-ce
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.8" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.8" }] }

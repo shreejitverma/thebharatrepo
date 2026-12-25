@@ -208,8 +208,7 @@ members:
     parent: bhumanyu
     mother: { name: { en: "Pushkarini", iast: "Puṣkariṇī" } }
     locator: "1.89.21"
-  - node: ajamidha
-    name: { en: "Ajamidha", iast: "Ajamīḍha" }
+  - entity: person.ajamidha
     link: child
     parent: suhotra-bhumanyu-son
     mother: { name: { en: "Aikshvaki", iast: "Aikṣvākī" } }
@@ -229,37 +228,36 @@ members:
   - node: riksha-ajamidha-son
     name: { en: "Riksha", iast: "Ṛkṣa" }
     link: child
-    parent: ajamidha
+    parent: person.ajamidha
     mother: { name: { en: "Dhumini", iast: "Dhūminī" } }
     locator: "1.89.27-28"
   - node: dushyanta-ajamidha-son
     name: { en: "Dushyanta", iast: "Duḥṣanta" }
     link: child
-    parent: ajamidha
+    parent: person.ajamidha
     mother: { name: { en: "Nili", iast: "Nīlī" } }
     locator: "1.89.27-28"
   - node: parameshthin
     name: { en: "Parameshthin", iast: "Parameṣṭhin" }
     link: child
-    parent: ajamidha
+    parent: person.ajamidha
     mother: { name: { en: "Nili", iast: "Nīlī" } }
     locator: "1.89.27-28"
-  - node: jahnu
-    name: { en: "Jahnu", iast: "Jahnu" }
+  - entity: person.jahnu
     link: child
-    parent: ajamidha
+    parent: person.ajamidha
     mother: { name: { en: "Keshini", iast: "Keśinī" } }
     locator: "1.89.27-28"
   - node: jana-ajamidha-son
     name: { en: "Jana", iast: "Jana" }
     link: child
-    parent: ajamidha
+    parent: person.ajamidha
     mother: { name: { en: "Keshini", iast: "Keśinī" } }
     locator: "1.89.27-28"
   - node: rupin
     name: { en: "Rupin", iast: "Rūpin" }
     link: child
-    parent: ajamidha
+    parent: person.ajamidha
     mother: { name: { en: "Keshini", iast: "Keśinī" } }
     locator: "1.89.27-28"
   - entity: person.samvarana
@@ -463,8 +461,7 @@ members:
     link: descendant
     parent: person.puru
     locator: "1.89.52; 1.89.54"
-  - node: devapi
-    name: { en: "Devapi", iast: "Devāpi" }
+  - entity: person.devapi
     link: child
     locator: "1.89.52"
   - entity: person.shantanu

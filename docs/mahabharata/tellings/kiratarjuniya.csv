@@ -21,9 +21,9 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 20,The guardians of the world,lokapāla,being,deity,18.46,,node:lokapalas,3,new,
 21,Pandu,pāṇḍu,being,human,11.45,,person.pandu,3,exists,
 22,Dvaitavana,dvaitavana,place,forest,1.1,,site.dvaita-forest,2,exists,
-23,Himalaya,himācala,place,mountain,5.1,,node:himalaya,2,new,
+23,Himalaya,himācala,place,mountain,5.1,,site.himalaya,2,exists,
 24,Indrakila,indrakīla,place,mountain,7.17,,node:indrakila,1,new,
-25,Ganga,tripathagā,place,river,6.1,,node:ganga-river,3,new,
+25,Ganga,tripathagā,place,river,6.1,,site.ganga,3,exists,
 26,Gandiva,gāṇḍiva,object,weapon,13.16,,artifact.gandiva,2,exists,
 27,Pashupata,raudra astra,object,weapon,18.44,,artifact.pashupata,1,exists,"Called the weapon of Rudra, given with the science of the bow."
 28,The spy reports,,event,episode,1.1-25,,node:spy-reports-on-duryodhana,1,new,Not in the epic.

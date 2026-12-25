@@ -105,7 +105,7 @@ Rows by kind and tier:
 | event | 1 | 37 | 13 | 51 |
 | total | 65 | 194 | 135 | 394 |
 
-255 rows map to a ledger row (203 beings, 43 places, 8 objects, 1 event); 139 are figures, places, objects or episodes the critical text does not have.
+257 rows map to a ledger row (205 beings, 43 places, 8 objects, 1 event); 137 are figures, places, objects or episodes the critical text does not have.
 By kanda of first occurrence: Bala 128, Ayodhya 54, Aranya 18, Kishkindha 18, Sundara 22, Yuddha 62 and Uttara 92.
 
 Statements: 132, of which 78 are the same as a statement of the critical text, 7 differ and 47 are absent from it.

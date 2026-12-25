@@ -1,7 +1,7 @@
 /**
  * Permanent redirects for entities merged into another one and for renamed sources. The single source of truth
- * is the `aliases` field on the surviving entity or source; next.config.ts turns these into 308 redirects, which
- * Vercel serves at the edge.
+ * is the `aliases` field on the surviving entity or source; next.config.ts turns these into 308 redirects for
+ * `next start` and Vercel, and src/lib/hosting/cloudflare.ts into `_redirects` and the Worker's routes for production.
  */
 
 import { entityHref, sourceHref } from './kaalchakra';

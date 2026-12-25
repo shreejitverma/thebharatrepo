@@ -1,0 +1,71 @@
+id: person.dhenuka
+type: person
+kind: person
+names:
+  en: Dhenuka
+  iast: Dhenuka
+  native: धेनुक
+  alternates:
+    - Dhenukasura
+  qualifier: "danava in the shape of an ass who holds the palm grove"
+summary: >-
+  Dhenuka is a danava in the shape of an ass who, with his herd, keeps men and animals out of a grove of palms.
+  The Harivamsha tells how Balarama throws him to the top of a palm tree and kills him. Elsewhere the same text,
+  and the Mahabharata, credit Krishna.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Balarama shakes the trees until the ripe fruit falls, and the ass comes at the noise. He bites Balarama
+      and kicks him on the chest with his hind legs. Balarama seizes him by those legs and hurls him into the
+      crown of a palm; he falls dead among the fruit, and his kin are thrown after him. The cows can graze in
+      the grove again.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 57.10-24" }
+  - text: >-
+      Later in the Harivamsha, Narada tells the Yadavas that Krishna killed the danava Dhenuka to protect the
+      cows. In the Mahabharata Vidura also names him among those killed by Krishna.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.72" }
+bonds:
+  - bond: servant-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.25-26" }
+  - bond: slain-by
+    target: person.balarama
+    telling: harivamsha-ce
+    status: contested
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 57.19-21" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.39" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.vidura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - balarama
+review:
+  status: draft
+  author: claude-opus-5-6

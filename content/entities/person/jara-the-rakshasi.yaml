@@ -1,0 +1,53 @@
+id: person.jara-the-rakshasi
+type: person
+kind: person
+names:
+  en: Jara (rakshasi)
+  iast: Jarā Rākṣasī
+  native: जरा
+  shared:
+    - Jara
+  qualifier: "rakshasi of Magadha who joins the halves of Jarasandha"
+summary: >-
+  Jara is a rakshasi who lives in King Brihadratha's house in Magadha. She picks up two halves of a child thrown
+  out at a crossroads and puts them together to carry them more easily, and they become one living boy. She
+  gives him to the king, who names him Jarasandha, "joined by Jara".
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Krishna tells Yudhishthira that she eats flesh and blood, and takes the halves up for that. When the
+      joined child proves too heavy for her to lift and his cry brings out the king and the two queens, she
+      thinks it wrong to take the son of a king who longs for one, puts on human form and hands him over.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.38-49" }
+  - text: >-
+      Asked who she is, she tells the king that she takes any shape she likes, has lived happily and honoured in
+      his house and wished to repay him, and that his own good fortune made the child, she being only the
+      instrument. Then she vanishes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.50-51" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.17.1-4" }
+  - text: >-
+      In the Drona Parvan Krishna tells Arjuna how she died. Jarasandha hurled his mace at the Yadavas, Balarama
+      met it with a weapon and it fell, and mace and weapon together killed Jara, who was there on the ground,
+      with her sons and kin. Without the mace Jarasandha could be killed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.156.8-16" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.38" }
+relations:
+  - { kind: related-to, target: person.jarasandha, note: "She joins the two halves in which he is born, and he is named after her (2.16.38-40; 2.17.6)." }
+  - { kind: related-to, target: person.balarama, note: "His weapon and Jarasandha's mace kill her (7.156.10-14)." }
+tags:
+  - mahabharata
+  - magadha
+  - rakshasi
+review:
+  status: draft
+  author: claude-opus-5-6

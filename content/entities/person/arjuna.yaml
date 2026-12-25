@@ -68,6 +68,7 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.66" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.74" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.1.33-39" }
 bonds:
   - bond: child-of
     target: person.pandu
@@ -209,6 +210,24 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.7" }
     note: >-
       He calls himself Krishna's pupil and asks to be taught, on the field before the battle.
+  - bond: incarnation-of
+    target: person.nara-seer
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.210.5" }
+  - bond: incarnation-of
+    target: person.nara-seer
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.39" }
+  - bond: boon-from
+    target: person.durga
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.1.33-39" }
+    note: >-
+      Victory over his enemies, promised in a hymn that stands outside the constituted text.
 tags:
   - mahabharata
   - kuru

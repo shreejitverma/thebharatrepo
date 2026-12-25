@@ -1,12 +1,12 @@
 row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
-1,Janamejaya,janamejaya,being,human,3.257.1,,person.janamejaya,3,new,"Frame listener; named only in the speaker line before 3.257.1, where he asks Vaishampayana what the Pandavas did after Draupadi's rescue."
-2,Draupadi,kṛṣṇā,being,human,3.257.1,,person.draupadi,2,new,Frame: her abduction by Jayadratha and rescue occasion the telling; named Krishna (3.257.1) and Draupadi (3.257.6); recalled at 3.276.9.
+1,Janamejaya,janamejaya,being,human,3.257.1,,person.janamejaya-son-of-parikshit,3,exists,"Frame listener; named only in the speaker line before 3.257.1, where he asks Vaishampayana what the Pandavas did after Draupadi's rescue."
+2,Draupadi,kṛṣṇā,being,human,3.257.1,,person.draupadi,2,exists,Frame: her abduction by Jayadratha and rescue occasion the telling; named Krishna (3.257.1) and Draupadi (3.257.6); recalled at 3.276.9.
 3,Pandavas,pāṇḍava,being,group,3.257.1,,node:pandavas,3,new,Frame: the five brothers as a group (3.257.1).
 4,Yudhishthira asks Markandeya whether any man was more unfortunate,,event,episode,3.257.1-10,,event.yudhishthira-asks-markandeya,2,new,"Frame. The edition's running heads place 3.257 in the Draupadiharana sub-parvan, before the Ramopakhyana proper."
-5,Vaishampayana,vaiśaṃpāyana,being,human,3.257.2,,person.vaishampayana,3,new,Frame narrator; named only in the speaker lines before 3.257.2 and 3.276.13.
-6,Jayadratha,jayadratha,being,human,3.257.2,,person.jayadratha,2,new,"Frame: abductor of Draupadi, defeated (3.257.2, 3.257.7); called Saindhava (3.257.8, 3.276.8)."
-7,Yudhishthira,yudhiṣṭhira,being,human,3.257.2,,person.yudhishthira,1,new,"Frame listener: asks Markandeya whether any man was ever more unfortunate (3.257.10) and about Rama's line (3.258.4); epithets dharmarāja, pāṇḍunandana; addressed as pārtha."
-8,Markandeya,mārkaṇḍeya,being,rishi,3.257.3,,person.markandeya,1,exists,Narrator of the whole telling (speaker lines from 3.258.1) and consoler of Yudhishthira (3.276.1-12).
+5,Vaishampayana,vaiśaṃpāyana,being,human,3.257.2,,person.vaishampayana,3,exists,Frame narrator; named only in the speaker lines before 3.257.2 and 3.276.13.
+6,Jayadratha,jayadratha,being,human,3.257.2,,person.jayadratha,2,exists,"Frame: abductor of Draupadi, defeated (3.257.2, 3.257.7); called Saindhava (3.257.8, 3.276.8)."
+7,Yudhishthira,yudhiṣṭhira,being,human,3.257.2,,person.yudhishthira,1,exists,"Frame listener: asks Markandeya whether any man was ever more unfortunate (3.257.10) and about Rama's line (3.258.4); epithets dharmarāja, pāṇḍunandana; addressed as pārtha."
+8,Markandeya,mārkaṇḍeya,being,rishi,3.257.3,352,person.markandeya,1,exists,Narrator of the whole telling (speaker lines from 3.258.1) and consoler of Yudhishthira (3.276.1-12).
 9,Rama,rāma,being,human,3.258.1,68,person.rama,1,exists,"Hero; epithets rāghava, kākutstha, dāśarathi, raghunandana, ikṣvākunandana, kosalendra (3.268.10)."
 10,Sita,sītā,being,human,3.258.1,347,person.sita,1,exists,"First as Janaki (3.258.1), so the checker finds no sītā there; named Sita at 3.258.9; also vaidehī, maithilī, janakātmajā. Here Janaka's own daughter, made by Tvashtr to be Rama's queen (3.258.9)."
 11,Markandeya's summary of Rama's loss and recovery of Sita,,event,episode,3.258.1-3,,event.markandeya-summary-of-rama,3,new,"A three-verse summary by Markandeya to Yudhishthira. Not matched to ledger row 1 (Narada's summary to Valmiki): another narrator, listener and frame; the two are alike only in form. Review: ledger_row 1 removed."
@@ -28,7 +28,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 27,Sumitra,sumitrā,being,human,3.258.8,61,person.sumitra,2,exists,Mother of Lakshmana and Shatrughna (3.258.8).
 28,Videha,videha,place,region,3.258.9,350,polity.videha,2,exists,Janaka is king of Videha (3.258.9).
 29,Janaka,janaka,being,human,3.258.9,44,person.janaka,1,exists,"Sita is called his own daughter (ātmajā, 3.258.9); the telling has no furrow birth."
-30,Tvashtr,tvaṣṭṛ,being,deity,3.258.9,575,node:tvashtri,2,new,"Fashions Sita to be Rama's beloved queen (3.258.9). The Ocean calls Nala the son of the god Tvashtr Vishvakarman (3.267.41), joining the two names; see Vishvakarman."
+30,Tvashtr,tvaṣṭṛ,being,deity,3.258.9,575,person.tvashtri,2,exists,"Fashions Sita to be Rama's beloved queen (3.258.9). The Ocean calls Nala the son of the god Tvashtr Vishvakarman (3.267.41), joining the two names; see Vishvakarman."
 31,Brahma,brahman,being,deity,3.258.11,54,person.brahma,1,exists,"First as prajāpati, svayaṃbhū and pitāmaha of Ravana (3.258.11), named brahman at 3.259.15; grants the boons (3.259.21-31), sends Vishnu (3.260.4-5), attests Sita (3.275.29-34)."
 32,Origin of Vaishravana and of Vishravas,,event,episode,3.258.11-16,1338,event.vishrava-born,2,exists,"Vaishravana is Pulastya's son by a cow; he turns to Brahma, and Pulastya in anger makes Vishravas from half of himself. The critical text has Vishravas born of Pulastya and Kubera born of Vishravas (7.2-3)."
 33,Pulastya,pulastya,being,rishi,3.258.12,675,person.pulastya,2,exists,"Mind-born son of Brahma; father of Vaishravana by a cow, and creates Vishravas from half of himself in anger (3.258.12-14)."
@@ -44,7 +44,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 43,Vibhishana,vibhīṣaṇa,being,rakshasa,3.259.8,717,person.vibhishana,1,exists,Brahma grants him immortality (3.259.31); he follows Kubera and is made general of the yaksha and rakshasa armies (3.259.36-37); joins Rama with four ministers (3.267.46); kills Prahasta (3.270.3-4).
 44,Khara,khara,being,rakshasa,3.259.8,624,person.khara,1,exists,Twin of Shurpanakha by Raka (3.259.8); killed with Dushana at Janasthana (3.261.41-43).
 45,Shurpanakha,śūrpaṇakhā,being,rakshasa,3.259.8,714,person.shurpanakha,1,exists,Goes to Lanka with nose and lips cut (3.261.44); the telling does not say who cut them.
-46,Gandhamadana (mountain),gandhamādana,place,mountain,3.259.13,496,node:gandhamadana,2,new,Vishravas and his children live there (3.259.13); Kubera withdraws there from Lanka (3.259.33).
+46,Gandhamadana (mountain),gandhamādana,place,mountain,3.259.13,496,site.gandhamadana-mountain,2,exists,Vishravas and his children live there (3.259.13); Kubera withdraws there from Lanka (3.259.33).
 47,Austerities of the brothers and Brahma's boons,,event,episode,3.259.15-31,1378,event.ravana-boon-from-brahma,1,exists,Ravana is immune to all but men; Kumbhakarna chooses sleep; Vibhishana asks for righteousness and the Brahma weapon and is given immortality.
 48,Ravana takes Lanka and Pushpaka; Kubera's curse,,event,episode,3.259.32-35,1392,event.ravana-seizes-pushpaka,1,exists,Kubera curses that Pushpaka will carry only Ravana's slayer. Also covers ledger row 1380.
 49,Pushpaka,puṣpaka,object,vimana,3.259.34,356,artifact.pushpaka,1,exists,"Ravana takes it from Kubera, who curses that it will carry only Ravana's slayer (3.259.34-35); Rama returns in it and gives it back to Vaishravana (3.275.52, 3.275.68)."
@@ -187,7 +187,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 186,Prahasta slain by Vibhishana,,event,episode,3.270.1-4,1212,event.death-of-prahasta,2,exists,In the critical text Nila kills him.
 187,Dhumraksha,dhūmrākṣa,being,rakshasa,3.270.5,1033,person.dhumraksha,2,exists,Killed by Hanuman (3.270.14).
 188,Dhumraksha slain by Hanuman,,event,episode,3.270.5-17,1209,event.death-of-dhumraksha,2,exists,
-189,Prahlada,prahlāda,being,asura,3.270.12,,node:prahlada,3,new,"Similes of Indra fighting Prahlada (3.270.12, 3.273.18)."
+189,Prahlada,prahlāda,being,asura,3.270.12,1267,person.prahlada,3,exists,"Similes of Indra fighting Prahlada (3.270.12, 3.273.18)."
 190,Kumbhakarna awakened,,event,episode,3.270.18-29,1223,event.death-of-kumbhakarna,2,exists,
 191,Vajravega,vajravega,being,rakshasa,3.270.27,,node:vajravega,3,new,Younger brother of Dushana; goes out with Kumbhakarna (3.270.27-29); killed by Hanuman (3.271.24).
 192,Pramathin (rakshasa),pramāthin,being,rakshasa,3.270.27,733,node:pramathin-rakshasa,3,new,Younger brother of Dushana (3.270.27-29); killed by Nila (3.271.25). The critical text's Pramathin is Dushana's rear guard at Janasthana.
@@ -225,9 +225,9 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 224,Gomati,gomatī,place,river,3.275.69,482,site.gomati,2,exists,Rama performs ten horse sacrifices along it (3.275.69).
 225,Ten horse sacrifices on the Gomati,,event,episode,3.275.69,,event.rama-ten-ashvamedhas,2,new,Not mapped: the critical text's sacrifices on the Gomati are in the Uttara Kanda and are not ten in one place.
 226,Markandeya consoles Yudhishthira,,event,episode,3.276.1-13,,event.markandeya-consoles-yudhishthira,2,new,Frame: Rama won back Sita with animals for allies; Yudhishthira has his brothers.
-227,Namuci,namuci,being,asura,3.276.4,736,node:namuchi,3,new,"Frame: killed by Indra, in Markandeya's consolation (3.276.4)."
+227,Namuci,namuci,being,asura,3.276.4,736,person.namuci,3,exists,"Frame: killed by Indra, in Markandeya's consolation (3.276.4)."
 228,Dirghajihva,dīrghajihvā,being,rakshasa,3.276.4,,node:dirghajihva,3,new,Frame: a rakshasi killed by Indra (3.276.4).
 229,Maruts,marut,being,deity,3.276.4,286,person.maruts,3,exists,Frame: Indra's companions against Vritra (3.276.4).
-230,Arjuna,dhanaṃjaya,being,human,3.276.5,,person.arjuna,3,new,"Frame: named as Dhananjaya, Yudhishthira's brother (3.276.5)."
-231,Bhima,bhīma,being,human,3.276.6,,person.bhima,3,new,Frame (3.276.6).
-232,Madri,mādravatī,being,human,3.276.6,,person.madri,3,new,"Frame: the twins are called sons of Madravati, without their names (3.276.6)."
+230,Arjuna,dhanaṃjaya,being,human,3.276.5,,person.arjuna,3,exists,"Frame: named as Dhananjaya, Yudhishthira's brother (3.276.5)."
+231,Bhima,bhīma,being,human,3.276.6,,person.bhima,3,exists,Frame (3.276.6).
+232,Madri,mādravatī,being,human,3.276.6,,person.madri,3,exists,"Frame: the twins are called sons of Madravati, without their names (3.276.6)."

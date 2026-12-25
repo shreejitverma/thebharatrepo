@@ -64,6 +64,13 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.5.2" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 10.25" }
+bonds:
+  - bond: pupil-of
+    target: person.aurva
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 10.36" }
 tags:
   - ramayana
   - ikshvaku

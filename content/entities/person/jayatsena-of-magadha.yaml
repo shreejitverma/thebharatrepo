@@ -1,0 +1,81 @@
+id: person.jayatsena-of-magadha
+type: person
+kind: person
+names:
+  en: Jayatsena (king of Magadha)
+  iast: Jayatsena Māgadha
+  native: जयत्सेन
+  shared:
+    - Jayatsena
+  qualifier: "son of Jarasandha, named on both sides in the war"
+summary: >-
+  Jayatsena of Magadha, called a son of Jarasandha, brings Yudhishthira an akshauhini before the war. Yet the
+  books of the war show a king of Magadha with that name in Duryodhana's army, and count him among those whom
+  Abhimanyu killed. The text does not explain the two accounts.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The account of the portions says that the first of the eight Kaleya asuras was born as Jayatsena, king in
+      Magadha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.46" }
+  - text: >-
+      He comes to Yudhishthira with an akshauhini and marches with the middle of the Pandava army to
+      Kurukshetra. One list names Jarasandha's son Sahadeva and Jayatsena side by side as two men.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.49.44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.197.14" }
+  - text: >-
+      On the tenth day Jayatsena of Magadha marches in Bhishma's array. Duryodhana sends him with Drona
+      against Bhima, who shoots down Jayatsena's driver, and his horses bolt with him before the whole army.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.104.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.110.29-33" }
+  - text: >-
+      Two passages of the Karna Parvan say that Abhimanyu killed him, one calling him Jarasandha's son. Gandhari
+      sees the women of Magadha weeping round his body.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.51.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.25.7-9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.46" }
+relations:
+  - { kind: related-to, target: polity.magadha, note: "He is called its king (1.61.46; 11.25.7)." }
+bonds:
+  - bond: child-of
+    target: person.jarasandha
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.31" }
+  - bond: ally-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.8" }
+  - bond: slain-by
+    target: person.abhimanyu
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.51.23" }
+    note: >-
+      The Karna Parvan reports it; the books of the days themselves do not tell the fight.
+tags:
+  - mahabharata
+  - magadha
+review:
+  status: draft
+  author: claude-opus-5-6

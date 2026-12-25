@@ -82,7 +82,7 @@ A play has no narrator: every statement is a character's, and `speaker` names th
 | event | 8 | 6 | 0 | 14 |
 | total | 32 | 51 | 55 | 138 |
 
-109 rows name an archive entity that exists, and 29 propose one.
+110 rows name an archive entity that exists, and 28 propose one.
 
 Statements: 30 `child-of`, 6 `spouse-of`, 6 `friend-of`, 5 `pupil-of`, 5 `slain-by`, 3 `kin-of`, 1 `charioteer-of`.
 Against the critical text: 31 `same`, 1 `differs`, 24 `absent-in-ce`.

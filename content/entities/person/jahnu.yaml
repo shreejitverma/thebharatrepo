@@ -1,0 +1,80 @@
+id: person.jahnu
+type: person
+kind: person
+names:
+  en: Jahnu
+  iast: Jahnu
+  native: जह्नु
+  qualifier: "son of Ajamidha, king whose daughter the river Ganga became"
+summary: >-
+  Jahnu, son of King Ajamidha and Keshini, is the ancestor of the Kushikas and so of Vishvamitra. The
+  Harivamsha tells how Ganga floods Jahnu's great sacrifice and he drinks her up; the seers then make her his
+  daughter, and she is called Jahnavi. The Mahabharata knows the river as his daughter without telling why.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The verse genealogy names him among the six sons of Ajamidha and says that the Kushikas descend from
+      Jahnu. Telling how Vishvamitra became a brahmin, Bhishma traces the line from Ajamidha through Jahnu to
+      Kushika.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.27-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.4.1-5" }
+  - text: >-
+      In the Harivamsha Ganga comes to his sarvamedha sacrifice wanting him for a husband. When he refuses she
+      floods the ground, and he says that he will gather up her waters and drink them. The great seers, seeing
+      her drunk, bring her to him as his daughter.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.75-79" }
+  - text: >-
+      He marries Kaveri, a daughter of Yuvanashva, half of whose body Ganga's curse later turned into a river.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.80" }
+  - text: >-
+      When Ganga leaves Shantanu she tells him that she is Ganga, Jahnu's daughter, whom the great seers
+      attend. Bhishma, her son, says only that she became Jahnu's daughter.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.92.49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.4.3" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.28" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.75" }
+bonds:
+  - bond: child-of
+    target: person.ajamidha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.27-28" }
+  - bond: child-of
+    target: person.ajamidha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.4.2-3" }
+  - bond: child-of
+    target: person.ajamidha
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.75" }
+tags:
+  - mahabharata
+  - puru
+  - ganga
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

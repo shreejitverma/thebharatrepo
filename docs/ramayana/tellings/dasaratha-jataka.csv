@@ -1,10 +1,10 @@
 row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
 1,The Teacher (the Buddha),satthā,being,human,4.123,,person.gautama-buddha,1,exists,Frame: tells the story at Jetavana; Fausboll abbreviates satthā as S. At the end he says he was Rama the wise (4.130).
 2,Jetavana,jetavana,place,monastery,4.123,,site.jetavana,3,new,"Frame: where the Teacher stays; Fausboll prints the formula abbreviated (S. J. v.), the e-text spells it out."
-3,Savatthi,sāvatthi,place,city,4.123,,site.shravasti,3,exists,Frame: the Teacher goes for alms in Savatthi and visits the grieving landowner.
+3,Savatthi,sāvatthi,place,city,4.123,1555,site.shravasti,3,exists,Frame: the Teacher goes for alms in Savatthi and visits the grieving landowner.
 4,The Teacher consoles a landowner grieving for his father,,event,episode,4.123-124,,event.dasaratha-jataka-frame,2,new,"Story of the present (paccuppannavatthu), told at Jetavana."
 5,Dasaratha,dasaratha,being,human,4.124,11,person.dasharatha,1,exists,"Great king of Baranasi, not of Ayodhya; father of Rama, Lakkhana and Sita by his first queen and of Bharata by the second; dies of grief for his sons in the ninth year (4.125)."
-6,Baranasi,bārāṇasī,place,city,4.124,,site.varanasi,1,exists,Dasaratha's city. At 4.124 Fausboll prints the opening formula abbreviated (A. B.); the name is spelled out at 4.129 and 4.130. Ayodhya does not occur.
+6,Baranasi,bārāṇasī,place,city,4.124,1451,site.varanasi,1,exists,Dasaratha's city. At 4.124 Fausboll prints the opening formula abbreviated (A. B.); the name is spelled out at 4.129 and 4.130. Ayodhya does not occur.
 7,First chief queen of Dasaratha,aggamahesī,being,human,4.124,,node:dasaratha-jataka-first-queen,2,new,"Unnamed eldest of sixteen thousand wives; mother of Rama, Lakkhana and Sita; dies young (4.124). Not identified with Kausalya, since she is also mother of Lakkhana and Sita."
 8,Rama,rāmapaṇḍita,being,human,4.124,68,person.rama,1,exists,"Rama the wise, eldest son; the Bodhisatta. Teaches that grief is useless (4.126-127) and reigns sixteen thousand years (4.130)."
 9,Lakkhana,lakkhaṇa,being,human,4.124,71,person.lakshmana,1,exists,"Second son, Rama's full brother here (lakkhaṇakumāra, lakkhaṇapaṇḍita)."
