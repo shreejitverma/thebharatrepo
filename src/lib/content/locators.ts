@@ -118,13 +118,16 @@ export type LocatorPart =
   | { kind: 'verse'; book: string; chapter: number; verse: number; verseEnd?: number }
   /** A star passage of the apparatus: passage `star`, which the edition prints at `chapter.verse`. */
   | { kind: 'star'; book: string; chapter: number; verse: number; star: number }
-  /** A passage of an appendix, by its number, with a line or a run of lines when one is cited. */
-  | { kind: 'appendix'; book: string; appendix: 'I' | 'II'; passage: number; line?: number; lineEnd?: number };
+  /**
+   * A passage of an appendix, by its number, with a line or a run of lines when one is cited. An edition that prints
+   * several versions of one passage tells them apart by a letter: "4 App.I.4D".
+   */
+  | { kind: 'appendix'; book: string; appendix: 'I' | 'II'; passage: number; letter?: string; line?: number; lineEnd?: number };
 
 const VERSE = new RegExp(`^(\\d+)\\.(\\d+)${PADAS}(?:-(\\d+)${PADAS})?$`);
 const STAR = /^(\d+)\.(\d+)\*(\d+)$/;
 const CHAPTER = /^(\d+)(?:-(\d+))?$/;
-const APPENDIX = /^App\.(I{1,2})\.(\d+)(?:\.(\d+)(?:-(\d+))?)?$/;
+const APPENDIX = /^App\.(I{1,2})\.(\d+)([A-Z])?(?:\.(\d+)(?:-(\d+))?)?$/;
 
 /**
  * Parses one reference of a named scheme: the passage, or why it is none. A verse may carry quarter-verse letters
@@ -153,9 +156,9 @@ export function parseNamedReference(scheme: NamedScheme, reference: string): { p
 
   let m: RegExpExecArray | null;
   if ((m = APPENDIX.exec(rest))) {
-    if (zero(m[2], m[3], m[4])) return { problem: ZERO };
-    if (backwards(m[3], m[4])) return { problem: 'gives a line range that does not run forwards' };
-    return { part: { kind: 'appendix', book, appendix: m[1] as 'I' | 'II', passage: Number(m[2]), ...(m[3] ? { line: Number(m[3]) } : {}), ...(m[4] ? { lineEnd: Number(m[4]) } : {}) } };
+    if (zero(m[2], m[4], m[5])) return { problem: ZERO };
+    if (backwards(m[4], m[5])) return { problem: 'gives a line range that does not run forwards' };
+    return { part: { kind: 'appendix', book, appendix: m[1] as 'I' | 'II', passage: Number(m[2]), ...(m[3] ? { letter: m[3] } : {}), ...(m[4] ? { line: Number(m[4]) } : {}), ...(m[5] ? { lineEnd: Number(m[5]) } : {}) } };
   }
   if ((m = STAR.exec(rest))) {
     if (zero(m[1], m[3])) return { problem: ZERO };
@@ -185,7 +188,8 @@ export function parseNamedReference(scheme: NamedScheme, reference: string): { p
  *   a chapter that is not a key does not exist. For a text without books the book is the scheme's prefix ("HV.23").
  * - `stars` (optional): "<book>" -> the highest star passage number of that book. Without it star numbers are not
  *   checked.
- * - `appendices` (optional): "<book>.<I|II>.<passage>" -> number of lines of that appendix passage. Without it
+ * - `appendices` (optional): "<book>.<I|II>.<passage>", with the passage's letter if it has one ("4.I.4D") -> number
+ *   of lines of that appendix passage. Without it
  *   appendix passages are not checked.
  */
 export interface LocatorShape {
@@ -225,10 +229,11 @@ export function shapeProblems(scheme: NamedScheme, locator: string, shape: Locat
         else if (p.star > max) out.push(`"${locator}" cites star passage ${p.star}, and book ${p.book} has ${max}`);
       }
     } else if (shape.appendices) {
-      const lines = shape.appendices[`${p.book}.${p.appendix}.${p.passage}`];
+      const passage = `${p.passage}${p.letter ?? ''}`;
+      const lines = shape.appendices[`${p.book}.${p.appendix}.${passage}`];
       const last = p.lineEnd ?? p.line;
-      if (lines === undefined) out.push(`"${locator}" cites appendix ${p.appendix} passage ${p.passage} of book ${p.book}, which the edition does not have`);
-      else if (last !== undefined && last > lines) out.push(`"${locator}" cites line ${last} of appendix ${p.appendix} passage ${p.passage}, which has ${lines} lines`);
+      if (lines === undefined) out.push(`"${locator}" cites appendix ${p.appendix} passage ${passage} of book ${p.book}, which the edition does not have`);
+      else if (last !== undefined && last > lines) out.push(`"${locator}" cites line ${last} of appendix ${p.appendix} passage ${passage}, which has ${lines} lines`);
     }
   }
   return out;
