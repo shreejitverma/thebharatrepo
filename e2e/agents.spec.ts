@@ -85,6 +85,22 @@ test.describe('Worker endpoints', () => {
     expect(read.result.content[0].text).toContain('Ashoka');
   });
 
+  test('the MCP search finds a figure only a lineage names, and get_lineage opens the lineage it gives', async ({ request }) => {
+    const tool = async (name: string, args: object) => (await rpcBody(await request.post('/mcp', mcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, { 'MCP-Protocol-Version': '2025-06-18' })))).result;
+    // The fixture's lineages are in the index of an end-to-end build, and never in the export get_lineage reads.
+    const { results } = JSON.parse((await tool('browse_archive', { type: 'lineage-name', limit: 200 })).content[0].text) as { results: { title: string; url: string; lineage: string }[] };
+    const figure = results.find((r) => !r.lineage.includes('fixture'));
+    test.skip(!figure, 'no lineage of the archive has a figure without a record');
+    const found = JSON.parse((await tool('search_archive', { query: figure!.title, limit: 50 })).content[0].text);
+    expect(found.results.map((r: { url: string }) => r.url)).toContain(figure!.url);
+    const { structuredContent } = await tool('get_lineage', { id: figure!.lineage });
+    expect(structuredContent.requested).toBe(figure!.lineage);
+    expect(JSON.stringify(structuredContent.lineages)).toContain(figure!.title);
+    // The address opens the figure's line on the site.
+    const url = new URL(figure!.url);
+    expect(await (await request.get(url.pathname)).text()).toContain(`id="${url.hash.slice(1)}"`);
+  });
+
   test('the A2A agent answers a message with records and citations', async ({ request }) => {
     const res = await request.post('/a2a', { headers: { 'Content-Type': 'application/json', 'A2A-Version': '1.0' }, data: { jsonrpc: '2.0', id: 1, method: 'SendMessage', params: { message: { messageId: 'm1', role: 'ROLE_USER', parts: [{ text: 'Harappa' }] } } } });
     expect(res.status()).toBe(200);

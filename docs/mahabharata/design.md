@@ -264,7 +264,18 @@ Choices made while building:
 - The trees give every couple a marriage line and a drop of their own, and no line runs through a box (`src/lib/epics/routing.ts`), so a child's line leads to one couple only.
 - `llms.txt` has a section on the epics, which links each hub with content and the pages under it that the sitemap lists.
 - Every page of a hub, the war view included, already shares the hub's Open Graph image (`hubOg`), one per language.
-- Not done: the cards of a hub and the trees do not show qualifiers, the notes of the order of battle have no Hindi, and the Worker's search (`/mcp`) does not hold name-only lineage members, which `get_lineage` returns.
+- The cards of a hub, the boxes and the list of a tree, and the small drawing on a person's page show `names.qualifier`, in Hindi the sidecar's `qualifier`.
+  A box of a tree holds three lines: the name, then as much of the qualifier as fits, cut after a whole word (`boxText` in `src/lib/epics/text.ts`).
+  There the qualifier stands in for the parenthesis of a title such as "Lakshmana (son of Duryodhana)".
+  The box's `<title>`, and so its accessible name, has the full title and the full qualifier.
+  Every box is 64 units high, whether it has a qualifier or not, so the layout and the routing do not depend on the language.
+  A unit test holds every two namesakes of a tree apart by what their boxes show, and an end-to-end test holds every line of text inside its box, both in both languages.
+- The notes of the order of battle have a translation file of their own (`content/i18n/hi/orders-of-battle/kurukshetra-war.yaml`; `docs/i18n.md`, Order of battle).
+  The war view reads its wars from the graph of the page's language, so the notes of the days and of the deaths are translated there too.
+  The Markdown page of a war gives the order of battle, each note in English and under it in Hindi.
+- The search of the MCP server (`/mcp`, `search_archive`) holds the figures only a lineage names, as records of the type `lineage-name` whose `lineage` is the id to call `get_lineage` with.
+  It ranks a name as the site's own search does (`src/lib/agents/agent-search.ts`), and its results carry the qualifier.
+- Not done: the A2A agent and Search for Agents (`/.well-known/search`) search the open data export with a ranking of their own (`src/lib/mcp/archive.ts`), which does not hold name-only lineage members.
 
 ### What characters tell, in the trees
 

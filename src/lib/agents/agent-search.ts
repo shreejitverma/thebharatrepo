@@ -7,23 +7,29 @@
  *
  * Ranking, by design simple and explainable: every query term must match somewhere in a record (a term is a word of
  * the query, accents and case ignored, so "asoka" finds Aśoka). A record then scores by where its terms match: the
- * title above other names, other names above the summary, and a whole-word match above a prefix. A query that is a
- * record's whole title or one of its names puts that record first. Ties keep the index order (kind, then title).
+ * title above other names, other names above the summary, and a whole-word match above a prefix. A query that is a whole
+ * name comes before any score, in the order of the site's own search (lookupValues in ../search/normalise.ts): the
+ * records titled with it, those that have it as another name of their own, those that share it with others, then the
+ * figures only a lineage names. A source is titled with the name of the work it records, so its title counts as another
+ * name. Names are compared as the site compares them (exactKey). Ties keep the index order (kind, then title).
  * A Devanagari namesake (NAMESAKES in ../search/normalise.ts) is searched as typed, and in its other spelling only when
  * no record has the word as typed; that is never a match of a whole title or name.
  */
 
-import { NAMESAKES, foldNasals, foldWord, nasalSpellings } from '../search/normalise';
+import { NAMESAKES, exactKey, foldNasals, foldWord, nasalSpellings } from '../search/normalise';
 
 /** Where the build publishes the index (scripts/build-agent-files.ts). */
 export const AGENT_INDEX_PATH = '/agents/index.json';
 
-/** The kinds of page the index holds, in the order an agent would usually want them. */
-export const AGENT_RECORD_TYPES = ['entity', 'article', 'learning', 'debate', 'source'] as const;
+/** The kinds of content page the index holds, in the order an agent would usually want them. */
+export const AGENT_PAGE_TYPES = ['entity', 'article', 'learning', 'debate', 'source'] as const;
+/** A figure only a lineage names: it has no page, so its record opens its line on the page of the lineage. */
+export const LINEAGE_NAME_TYPE = 'lineage-name' as const;
+export const AGENT_RECORD_TYPES = [...AGENT_PAGE_TYPES, LINEAGE_NAME_TYPE] as const;
 export type AgentRecordType = (typeof AGENT_RECORD_TYPES)[number];
 
 export interface AgentRecord {
-  /** Site-relative page path, such as /archive/person/ashoka. Its Markdown is at path + ".md". */
+  /** Site-relative page path, such as /archive/person/ashoka, whose Markdown is at path + ".md"; of a lineage-name, its line on the lineage's page. */
   path: string;
   type: AgentRecordType;
   title: string;
@@ -33,6 +39,14 @@ export interface AgentRecord {
   summary: string;
   /** Other names a reader searches by: IAST and native-script names, alternates. */
   names?: string[];
+  /** Names it shares with other records (sharedNames): an exact match ranks after the records the name means alone. */
+  shared?: string[];
+  /** An article's tags: words it is found by, and no names of it. */
+  tags?: string[];
+  /** The few words that tell it from its namesakes (names.qualifier). */
+  qualifier?: string;
+  /** Of a lineage-name: the lineage to open, for get_lineage. */
+  lineage?: string;
   /** The dating that stands for the record, as the site writes it, such as "c. 273 BCE to 232 BCE". */
   when?: string;
 }
@@ -54,10 +68,14 @@ export interface AgentSearchResult {
   title: string;
   type: AgentRecordType;
   label: string;
+  qualifier?: string;
   when?: string;
   summary: string;
   url: string;
-  markdownUrl: string;
+  /** Absent for a lineage-name, which has no Markdown page. */
+  markdownUrl?: string;
+  /** Of a lineage-name: the id to call get_lineage with. */
+  lineage?: string;
 }
 
 const MAX_LIMIT = 50;
@@ -86,7 +104,27 @@ interface Prepared {
   title: string[];
   names: string[];
   summary: string[];
-  exact: Set<string>;
+  /** How a query that is a whole name of the record ranks it, by the name's key: see RANK. */
+  exact: Map<string, number>;
+}
+
+/** The order of records for a query that is one of their names, lowest first; any other match comes after them all. */
+const RANK = { title: 0, name: 1, shared: 2, lineage: 3, none: 4 } as const;
+
+function exactNames(r: AgentRecord): Map<string, number> {
+  const own = r.type === LINEAGE_NAME_TYPE ? RANK.lineage : RANK.name;
+  const ranked: [name: string, rank: number][] = [
+    [r.title, r.type === LINEAGE_NAME_TYPE || r.type === 'source' ? own : RANK.title],
+    ...(r.names ?? []).map((n): [string, number] => [n, own]),
+    ...(r.shared ?? []).map((n): [string, number] => [n, RANK.shared]),
+  ];
+  const out = new Map<string, number>();
+  for (const [name, rank] of ranked) {
+    const key = exactKey(name);
+    // A name given twice ranks as the better of the two, which comes first here.
+    if (key && !out.has(key)) out.set(key, rank);
+  }
+  return out;
 }
 
 const WEIGHT = { title: 8, names: 5, label: 2, summary: 1 } as const;
@@ -107,14 +145,15 @@ function termMatch(term: string, fieldWords: readonly string[]): number {
 
 export function createAgentSearch(index: AgentIndex) {
   const prepared: Prepared[] = index.records.map((record, order) => {
-    const names = record.names ?? [];
+    const names = [...(record.names ?? []), ...(record.shared ?? []), ...(record.tags ?? [])];
     return {
       record,
       order,
       title: words(record.title),
-      names: [...names.flatMap(words), ...words(record.label)],
-      summary: words(`${record.summary} ${record.when ?? ''}`),
-      exact: new Set([record.title, ...names].map((n) => words(n).join(' '))),
+      names: [...names.flatMap(words), ...(record.type === LINEAGE_NAME_TYPE ? [] : words(record.label))],
+      // What a lineage-name says is the same of each: only its names are searched.
+      summary: record.type === LINEAGE_NAME_TYPE ? [] : words(`${record.summary} ${record.qualifier ?? ''} ${record.when ?? ''}`),
+      exact: exactNames(record),
     };
   });
 
@@ -122,10 +161,11 @@ export function createAgentSearch(index: AgentIndex) {
     title: r.title,
     type: r.type,
     label: r.label,
+    ...(r.qualifier ? { qualifier: r.qualifier } : {}),
     ...(r.when ? { when: r.when } : {}),
     summary: r.summary,
     url: `${index.site}${r.path}`,
-    markdownUrl: `${index.site}${r.path}.md`,
+    ...(r.type === LINEAGE_NAME_TYPE ? { lineage: r.lineage } : { markdownUrl: `${index.site}${r.path}.md` }),
   });
 
   /** A namesake in the spelling some record has, the typed one first; any other word as it is. */
@@ -139,9 +179,9 @@ export function createAgentSearch(index: AgentIndex) {
     const limit = Math.min(Math.max(Math.trunc(options.limit ?? 10), 1), MAX_LIMIT);
     const terms = [...new Set(words(query))].slice(0, MAX_TERMS);
     if (terms.length === 0) return [];
-    const phrase = terms.join(' ');
+    const key = exactKey(query);
     const indexed = terms.map(indexedSpelling);
-    const scored: { p: Prepared; score: number }[] = [];
+    const scored: { p: Prepared; rank: number; score: number }[] = [];
     for (const p of prepared) {
       if (options.type && p.record.type !== options.type) continue;
       let score = 0;
@@ -158,10 +198,9 @@ export function createAgentSearch(index: AgentIndex) {
         score += best;
       }
       if (!all) continue;
-      if (p.exact.has(phrase)) score += 1000;
-      scored.push({ p, score });
+      scored.push({ p, rank: p.exact.get(key) ?? RANK.none, score });
     }
-    scored.sort((a, b) => b.score - a.score || a.p.order - b.p.order);
+    scored.sort((a, b) => a.rank - b.rank || b.score - a.score || a.p.order - b.p.order);
     return scored.slice(0, limit).map(({ p }) => toResult(p.record));
   }
 
@@ -191,7 +230,12 @@ export function createAgentSearch(index: AgentIndex) {
     return index.records.find((r) => r.path === path);
   }
 
-  return { search, browse, counts, find };
+  /** The lineage on a page, if the index has a figure of it: such a page has no Markdown, and get_lineage reads it. */
+  function lineageOn(path: string): string | undefined {
+    return index.records.find((r) => r.lineage !== undefined && r.path.startsWith(`${path}#`))?.lineage;
+  }
+
+  return { search, browse, counts, find, lineageOn };
 }
 
 export type AgentSearch = ReturnType<typeof createAgentSearch>;

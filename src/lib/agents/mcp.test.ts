@@ -15,6 +15,7 @@ const index: AgentIndex = {
   site: SITE,
   records: [
     { path: '/archive/person/ashoka', type: 'entity', title: 'Ashoka', label: 'People', summary: 'The third Maurya emperor.', when: 'c. 273 to 232 BCE' },
+    { path: '/mahabharata/lineages/line#member-abhaya', type: 'lineage-name', title: 'Abhaya', label: 'Name in a lineage', summary: 'Named only in a lineage.', lineage: 'lineage.line' },
     { path: '/sources/thapar-2012', type: 'source', title: 'Asoka and the Decline of the Mauryas', label: 'Source', summary: 'Romila Thapar. 2012' },
   ],
 };
@@ -80,11 +81,20 @@ describe('MCP endpoint', () => {
     expect(foreign.isError).toBe(true);
   });
 
+  it('finds a figure only a lineage names, and says to open the lineage with get_lineage', async () => {
+    const { results } = JSON.parse((await call('search_archive', { query: 'abhaya' })).content[0].text);
+    expect(results).toEqual([{ title: 'Abhaya', type: 'lineage-name', label: 'Name in a lineage', summary: 'Named only in a lineage.', url: `${SITE}/mahabharata/lineages/line#member-abhaya`, lineage: 'lineage.line' }]);
+    const page = await call('read_page', { path: results[0].url });
+    expect(page.isError).toBe(true);
+    expect(page.content[0].text).toBe('/mahabharata/lineages/line has no Markdown version. Call get_lineage with id lineage.line to read this lineage.');
+  });
+
   it('browses and gives an overview with counts and the reading guide', async () => {
     const browse = JSON.parse((await call('browse_archive', { type: 'entity' })).content[0].text);
     expect(browse).toMatchObject({ type: 'entity', total: 1, nextOffset: null });
     const overview = (await call('get_overview')).content[0].text;
-    expect(overview).toContain('entity 1');
+    // A name in a lineage is no page.
+    expect(overview).toContain('Pages by type: entity 1, article 0, learning 0, debate 0, source 1. Figures only a lineage names, without a page: 1.');
     expect(overview).toContain('Evidence-based archive.');
   });
 

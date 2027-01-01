@@ -17,7 +17,7 @@
 
 import { createMcpHandler, McpServer, type CallToolResult } from '@modelcontextprotocol/server';
 import * as z from 'zod';
-import { AGENT_RECORD_TYPES, createAgentSearch, pagePath, type AgentIndex, type AgentSearch } from './agent-search';
+import { AGENT_PAGE_TYPES, AGENT_RECORD_TYPES, LINEAGE_NAME_TYPE, createAgentSearch, pagePath, type AgentIndex, type AgentSearch } from './agent-search';
 import { MCP_SERVER_NAME, MCP_SERVER_VERSION } from './mcp-constants';
 import type { Archive, Lang } from '../mcp/archive';
 import { TOOLS, ToolError, checkArguments, type ToolContext, type ToolDefinition } from '../mcp/tools';
@@ -74,7 +74,7 @@ const failure = (message: string): CallToolResult => ({ content: [{ type: 'text'
 const TYPE = z.enum(AGENT_RECORD_TYPES);
 const TYPE_HELP =
   '"entity" for archive records (people, events, texts, sites, polities, artifacts, traditions, concepts, cosmology), ' +
-  '"article", "learning" for learning paths, "debate", "source" for bibliography entries';
+  '"article", "learning" for learning paths, "debate", "source" for bibliography entries, "lineage-name" for figures only a recited lineage names, which have no page';
 
 export const MCP_INSTRUCTIONS =
   'Read-only access to The Bharat Repo, an evidence-based archive of the history, knowledge and living traditions of ' +
@@ -99,7 +99,9 @@ function buildServer(sources: McpSources, search: () => Promise<AgentSearch>): M
       description:
         'Keyword search across every archive record, article, learning path, debate and source. Accents and case are ignored ' +
         '("asoka" finds Aśoka) and Devanagari works. Returns ranked pages with a summary, the dating that stands for each ' +
-        '(marked "(tradition)" for traditional reckonings), the page URL and its Markdown URL. Read a result with read_page.',
+        '(marked "(tradition)" for traditional reckonings), the page URL and its Markdown URL. Read a result with read_page. ' +
+        'A name lists first the records titled with it, then those that have it as another name, those that share it (told apart by their qualifier) and last the figures only a lineage names: ' +
+        'type "lineage-name", with no page of their own and a lineage id to call get_lineage with.',
       inputSchema: z.object({
         query: z.string().min(1).max(200).describe('Keywords, such as "Ashoka edicts" or "Indus script"'),
         type: TYPE.optional().describe(`Only pages of one type: ${TYPE_HELP}`),
@@ -127,7 +129,10 @@ function buildServer(sources: McpSources, search: () => Promise<AgentSearch>): M
     async ({ path }) => {
       const page = pagePath(path, sources.site);
       if (page === null) return failure(`"${path}" is not a page of ${sources.site}. Use a path from search_archive, such as /archive/person/ashoka.`);
-      if (page !== '/' && !(await search()).find(page)) {
+      const s = await search();
+      const lineage = s.lineageOn(page);
+      if (lineage) return failure(`${page} has no Markdown version. Call get_lineage with id ${lineage} to read this lineage.`);
+      if (page !== '/' && !s.find(page)) {
         return failure(`There is no page at ${page}, or it has no Markdown version. Pages in other languages and index pages are HTML only; use search_archive to find the record.`);
       }
       const markdown = await sources.readText(page === '/' ? '/home.md' : `${page}.md`);
@@ -139,7 +144,7 @@ function buildServer(sources: McpSources, search: () => Promise<AgentSearch>): M
     'browse_archive',
     {
       title: 'List pages of one type',
-      description: 'Every page of one type in alphabetical order, a page of results at a time, with the same fields as search_archive. Use nextOffset to continue.',
+      description: 'Every page (or name in a lineage) of one type in alphabetical order, a page of results at a time, with the same fields as search_archive. Use nextOffset to continue.',
       inputSchema: z.object({
         type: TYPE.describe(TYPE_HELP),
         offset: z.number().int().min(0).optional().describe('Start of the page, default 0'),
@@ -160,7 +165,9 @@ function buildServer(sources: McpSources, search: () => Promise<AgentSearch>): M
     },
     async () => {
       const [guide, s] = await Promise.all([sources.readText('/llms.txt'), search()]);
-      return text(`Pages by type: ${Object.entries(s.counts()).map(([t, n]) => `${t} ${n}`).join(', ')}.\n\n${guide ?? `The reading guide is at ${sources.site}/llms.txt.`}`);
+      const counts = s.counts();
+      const lineageNames = counts[LINEAGE_NAME_TYPE];
+      return text(`Pages by type: ${AGENT_PAGE_TYPES.map((t) => `${t} ${counts[t]}`).join(', ')}.${lineageNames ? ` Figures only a lineage names, without a page: ${lineageNames}.` : ''}\n\n${guide ?? `The reading guide is at ${sources.site}/llms.txt.`}`);
     },
   );
 
