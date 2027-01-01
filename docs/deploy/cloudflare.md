@@ -252,7 +252,7 @@ The archive is written outside the repository and never published.
 | Memory of an agents' isolate, both languages and the page index | 25 MB | 59 MB | 86 MB |
 | The whole build, on a Mac busy with other work | 110 s | 305 s | 10 to 20 min |
 | First search result, `/search?q=Harappa`: LCP in Lighthouse's simulation | 2.8 to 3.0 s | 2.9 s | not measured |
-| The same on a real line of 1.6 Mbit/s with a CPU four times slower | 4.5 s | about 5.3 s | not measured |
+| The same on a real line of 1.6 Mbit/s with a CPU four times slower | 4.5 s | 5.5 s | not measured |
 | Pages over the weight budget | 0 | 1 in two languages | 1 in two languages |
 
 The budget is 90,000 files a deployment; the site passes 80%, where the build begins to warn, just under 15,000 records.
@@ -263,7 +263,7 @@ What needs attention as the archive grows, in order:
 2. **`languageWorkers` before 9,000 records.** One deployment passes the budget of 90,000 files at about 9,200.
 3. **The record of a text that everything cites**, such as `/archive/text/valmiki-ramayana`, shows each of its connections and passes 6,000 elements. The build for deployment stops there. Its connections need a page of their own, or the first of each kind with a link to the rest.
 4. **The Kaalchakra's core file**, read before its first paint, grows with every record: 146 KB compressed now and 275 KB at 10,000, 0.6 s more on slow 4G. The filter's text in Hindi is 1.3 MB compressed there.
-5. **Search** downloads more with every record: the list of pages and the filters of the facets. At 10,000 records the first result comes about 0.8 s later on a slow phone. Sources could have an index of their own, read when asked for.
+5. **Search** downloads more with every record: the list of pages and the filters of the facets. At 10,000 records the first result comes 1.0 s later on a slow phone. Sources could have an index of their own, read when asked for.
 6. **The jobs that each build the site for themselves.** A build takes 5 to 6 minutes in CI now and would take about 16 at 10,000 records, in every browser shard. Their time limits leave room for that; after it they should share one build.
 7. **English at about 16,500 records** reaches 90,000 files. Then give the sources, or the Markdown renditions, a Worker of their own in the same way.
 8. **The agents at about 20,000 records** reach 115 MB. Then keep the page index of `search_archive` in an isolate apart.
