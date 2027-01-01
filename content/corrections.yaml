@@ -4147,3 +4147,38 @@
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
     - src.vaidya-1969-harivamsa-critical-edition
+- date: 2027-01-01
+  target: lineage.kishkindha-valmiki-ce-angada
+  before: The context called Riksharajas a righteous vanara king.
+  after: The context calls him a mighty king, and his two sons righteous.
+  reason: In the words of Angada the king is mighty, and the word righteous is in the dual and belongs to Sugriva and Vali (4.56.5-6).
+  sources:
+    - src.bhatt-1960-valmiki-ramayana
+- date: 2027-01-01
+  target: person.riksharajas
+  before: The claim on the words of Angada called Riksharajas a righteous vanara king.
+  after: The claim calls him a mighty king, and his two sons righteous.
+  reason: In the words of Angada the king is mighty, and the word righteous is in the dual and belongs to Sugriva and Vali (4.56.5-6).
+  sources:
+    - src.bhatt-1960-valmiki-ramayana
+- date: 2027-01-01
+  target: lineage.sukesha-valmiki-ce-agastya
+  before: The context said that Vishnu drove the three sons of Sukesha, Mali among them, to Patala.
+  after: The context says only that the three won the boon of Brahma and settled in Lanka.
+  reason: Vishnu cuts off the head of Mali in the battle (7.7.38-41), and the rakshasas leave Lanka for Patala after that (7.8.20-21).
+  sources:
+    - src.shah-1975-uttarakanda
+- date: 2027-01-01
+  target: event.origin-of-rakshasas
+  before: The summary said that Vishnu drove the sons of Sukesha into the underworld.
+  after: The summary says that he drove the rakshasas there.
+  reason: One of the three sons, Mali, is killed in the battle (7.7.38-41) before the rakshasas leave Lanka for Patala (7.8.20-21).
+  sources:
+    - src.shah-1975-uttarakanda
+- date: 2027-01-01
+  target: lineage.yadava-mbh-ce-vrishnis-at-the-svayamvara
+  before: The context said that Samkarshana and Vasudeva led the Vrishni heroes at the svayamvara.
+  after: The context says that the list of the Vrishnis begins with the two.
+  reason: Dhrishtadyumna names them first and says nothing of a leader (1.177.16-18).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
