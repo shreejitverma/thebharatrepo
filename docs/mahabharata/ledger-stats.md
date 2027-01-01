@@ -26,7 +26,7 @@
 | Undecided: pairs of keys that may be one being | 0 (0 strong) |
 | Beings whose first place belongs to a telling that does not name them | 0 |
 | Rows whose notes hold an unquoted comma (read as notes) | 0 |
-| Input digest | 400c81c630847879 |
+| Input digest | 3c5c7f17a86bffca |
 
 ## Open questions of identity
 

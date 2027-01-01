@@ -303,7 +303,7 @@ suhotra~list,Suhotra,suhotra,,person,royal catalogue in Sanjaya’s speech,,1.1.
 ushij,Ushij,uśij,auśija,person,,,1.1.166,Parent behind auśija,0,mbh-ce,3,,none,,,3,m000;m012;m169,reviewed
 vena~prithu-father,Vena,vena,vainya,person,father in Vainya,,1.1.166,"Son of Sunitha; lawless and ruled by love and hate, slain by the seers with mantra-purified kusha",6,harivamsha-ce;harivamsha-ce-apparatus;mbh-ce;mbh-ce-apparatus,2,person.vena,exists,,,29,h000;h015;m000;m012;m016;m018;m025;m033;m064;m065;m082;m124;m126;m136;m168;m169,reviewed
 ajita~list,Ajita,ajita,,person,royal catalogue in Sanjaya’s speech,,1.1.167,King cited in Sanjaya's consolation,0,mbh-ce,3,,none,,,1,m000,reviewed
-ambarisha,Ambarisha,ambarīṣa,,person,,,1.1.167,"Son of Nabhaga; having ruled the sea-girt earth by dharma, reached heaven, saw his former general Sudeva carried above him in a radiant car, asked Indra why, ...",3,harivamsha-ce;mbh-ce;mbh-ce-apparatus,2,,none,,,24,h001;m000;m012;m028;m039;m055;m064;m082;m122;m124;m130;m141;m164;m166;m167;m169;m173;pilot,reviewed
+ambarisha,Ambarisha,ambarīṣa,,person,,,1.1.167,"Son of Nabhaga; having ruled the sea-girt earth by dharma, reached heaven, saw his former general Sudeva carried above him in a radiant car, asked Indra why, ...",3,harivamsha-ce;mbh-ce;mbh-ce-apparatus,2,person.ambarisha-son-of-nabhaga,exists,,,24,h001;m000;m012;m028;m039;m055;m064;m082;m122;m124;m130;m141;m164;m166;m167;m169;m173;pilot,reviewed
 bahlika~list,Bahlika,bāhlīka,,person,royal catalogue in Sanjaya’s speech,,1.1.167,King cited in Sanjaya's consolation,0,mbh-ce,3,,none,,,1,m000,reviewed
 damana~list,Damana,damana,,person,royal catalogue in Sanjaya’s speech,,1.1.167,King cited in Sanjaya's consolation,0,mbh-ce,3,,none,,,1,m000,reviewed
 jita~list,Jita,jita,,person,royal catalogue in Sanjaya’s speech,,1.1.167,King cited in Sanjaya's consolation,0,mbh-ce,3,,none,,,1,m000,reviewed
@@ -315,7 +315,7 @@ dasharatha,Dasharatha,daśaratha,dāśaratha;dāśarathi,person,,,1.1.168,Name i
 gaya,Gaya,gaya,,person,,,1.1.168,Royal exemplum whose sacrificial display is recalled,6,mbh-ce;mbh-ce-apparatus,2,person.gaya-son-of-amurtarayas,exists,,,20,m000;m004;m009;m012;m026;m028;m047;m082;m113;m124;m136;m141;m166;m169,reviewed
 marutta,Marutta,marutta,,person,,,1.1.168,Royal exemplum and figure paired with Samvarta,13,harivamsha-ce;mbh-ce;mbh-ce-apparatus,2,person.marutta,exists,,,44,h002;m000;m012;m013;m026;m028;m057;m062;m082;m123;m124;m126;m136;m141;m167;m169;m171;m175;m177,reviewed
 rama~dasharatha-son,Rama,rāma,dāśarathi;rāghava;rāmacandra,person,dasharatha son,,1.1.168,"Example Markandeya recalls: exiled by his father's order, seen by Markandeya on Rishyamuka",41,harivamsha-ce;harivamsha-ce-apparatus;mbh-ce;mbh-ce-apparatus,2,person.rama,exists,,,199,h001;h003;h005;h006;h008;h010;h011;h013;h014;m000;m004;m008;m009;m010;m012;m014;m017;m020;m025;m026;m027;m029;m030;m033;m039;m040;m041;m044;m045;m057;m065;m082;m083;m085;m086;m090;m092;m096;m097;m099;m104;m107;m112;m113;m115;m124;m125;m130;m135;m151;m153;m162;m167;m169;m171,reviewed
-shashabindu,Shashabindu,śaśabindu,,person,,,1.1.168,"Prajapati with ten thousand wives and a thousand sons by each, a hundred hundred-thousands of sons who want no other Prajapati",3,harivamsha-ce;mbh-ce;mbh-ce-apparatus,2,,none,,,15,h001;h003;m000;m004;m012;m082;m124;m139;m163;m166;m169,reviewed
+shashabindu,Shashabindu,śaśabindu,,person,,,1.1.168,"Prajapati with ten thousand wives and a thousand sons by each, a hundred hundred-thousands of sons who want no other Prajapati",3,harivamsha-ce;mbh-ce;mbh-ce-apparatus,2,person.shashabindu-son-of-chitraratha,exists,,,15,h001;h003;m000;m004;m012;m082;m124;m139;m163;m166;m169,reviewed
 janamejaya~list,Janamejaya,janamejaya,,person,royal catalogue in Sanjaya’s speech,,1.1.168*60.1,King cited in Sanjaya's consolation,0,mbh-ce-apparatus,3,,none,,,1,m000,reviewed
 shaibya~bereaved,Shaibya,śaibya,,person,bereaved,,1.1.170,King addressed by Narada,0,mbh-ce,2,,none,,,1,m000,reviewed
 tale-narada-consoles,Narada consoles Shaibya with royal examples,,,tale,,,1.1.170,Narada consoles Shaibya with royal examples,0,mbh-ce,2,,none,,,1,m000,reviewed
@@ -390,6 +390,7 @@ vidhatri~ordainer,Ordainer,vidhātṛ,daiva,deity,ordainer,,1.1.187,Ordainer of 
 calm-restored,Sanjaya restores Dhritarashtra's composure,,,event,,,1.1.190*63.1-2,Sanjaya restores Dhritarashtra's composure,0,mbh-ce-apparatus,2,,none,,,1,m000,reviewed
 devarshis,Divine seers,devarṣi,surarṣi,group,,,1.1.192,Divine seers honour Vyasa,1,harivamsha-ce;harivamsha-ce-apparatus;mbh-ce;mbh-ce-apparatus,2,,none,,,73,h003;h004;h005;h011;h015;m000;m004;m007;m008;m010;m012;m024;m026;m029;m030;m031;m032;m041;m043;m047;m049;m050;m055;m057;m064;m066;m067;m070;m071;m082;m090;m093;m100;m107;m114;m120;m125;m129;m132;m138;m139;m141;m145;m147;m149;m150;m151;m153;m154;m156;m164;m165;m166;m171;m172;m176;m177;m178;m179;m180;m182,reviewed
 nagas,Nagas,nāga,bhogin;bhujaga;bhujagendra;bhujaṅga;mahoraga;pannaga;sarpa;uraga,group,,,1.1.192,Great serpents and their origin,18,harivamsha-ce;harivamsha-ce-apparatus;mbh-ce;mbh-ce-apparatus,2,,none,,,128,h000;h001;h002;h003;h006;h007;h008;h010;h011;h012;h013;h014;h015;m000;m001;m002;m003;m004;m007;m008;m009;m010;m011;m012;m013;m014;m020;m021;m022;m025;m027;m029;m031;m032;m033;m034;m037;m044;m046;m048;m053;m054;m056;m057;m058;m064;m066;m068;m072;m074;m079;m092;m093;m095;m097;m102;m104;m107;m109;m113;m114;m119;m122;m126;m127;m137;m138;m139;m141;m147;m149;m150;m152;m153;m154;m155;m156;m157;m161;m162;m164;m167;m168;m173;m174;m175;m176;m177;m178;m181;m183;pilot,reviewed
+adhyatma,Study of the self,adhyātma,,other,,,1.1.196,Topic of instruction,0,mbh-ce;mbh-ce-apparatus,2,,none,,,2,m000,reviewed
 cows,cows,go,gaur;gāṃ;saurabheya,group,,,1.1.202,"Part of the counteroffer, also praised in star 495",13,harivamsha-ce;mbh-ce;mbh-ce-apparatus,2,,none,,,46,h000;h005;h007;m000;m002;m003;m004;m018;m035;m036;m056;m060;m078;m126;m152;m156;m159;m161;m162;m167;m168;pilot,reviewed
 salt-sea,Sea,sāgara,lavaṇāmbhas;lāvaṇa,place,,,1.1.202,Water from which the seer's father returns,0,harivamsha-ce;mbh-ce;mbh-ce-apparatus,2,,none,,,6,h015;m000;m002;m064,reviewed
 epic-balance,Balance,tulā,,object,,,1.1.208,Used by the seers to weigh the epic,0,mbh-ce,2,,none,,,1,m000,reviewed
@@ -836,7 +837,7 @@ satras,Sattras,satra,,other,,,1.3.1,"Sacrificial sessions, including the long on
 shrutasena~janamejaya-brother,Shrutasena,śrutasena,,person,janamejaya brother,,1.3.1,One of three brothers at the session,1,mbh-ce,2,,none,,,1,m001,reviewed
 ugrasena~janamejaya-brother,Ugrasena,ugrasena,,person,janamejaya brother,,1.3.1,One of three brothers at the session,1,mbh-ce,2,,none,,,1,m001,reviewed
 beating-of-sarameya,The king's brothers strike the dog,,,event,,,1.3.2,The king's brothers strike the dog,0,mbh-ce,2,,none,,,1,m001,reviewed
-sarama,Sarama,saramā,,deity,,,1.3.2,Divine dog who demands an explanation and warns the king,0,mbh-ce;mbh-ce-apparatus,2,,none,,,8,m001;m012;m036,reviewed
+sarama,Sarama,saramā,,deity,,,1.3.2,Divine dog who demands an explanation and warns the king,0,mbh-ce;mbh-ce-apparatus,2,person.sarama-dog-of-the-gods,exists,,,8,m001;m012;m036,reviewed
 sarameya,Sarameya,sārameya,,other,,,1.3.2,Dog struck at the session,1,mbh-ce,2,,none,,,6,m001,reviewed
 tale-sarama,Sarama seeks redress for her son,,,tale,,,1.3.2,The dog denies looking at or licking the offerings. His mother asks why he was beaten.,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m001,reviewed
 sarama-curse,Sarama predicts unseen danger for the king,,,event,,,1.3.8,Star 192 inserts the brothers' silence.,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m001,reviewed
@@ -1217,12 +1218,12 @@ vinata-servitude,Kadru makes Vinata her servant after the inspection,,,event,,,1
 garuda-radiance,The terrified creatures mistake Garuda's brilliance for fire and Agni corrects them,,,event,,,1.20.5,The terrified creatures mistake Garuda's brilliance for fire and Agni corrects them,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 agni-garuda-forecast,Agni describes the son of Kashyapa as the future destroyer of nagas and a helper of the gods,,,event,,,1.20.8*298.1-2,Agni describes the son of Kashyapa as the future destroyer of nagas and a helper of the gods,0,mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 garuda-hymn,Gods and seers seek protection from the bird,,,event,,,1.20.9,Gods and seers seek protection from the bird,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
+gods-and-seers,Gods and seers,deva,,group,,,1.20.9,Joint petitioners and speakers of the hymn to Garuda,0,mbh-ce;mbh-ce-apparatus,2,,none,,,2,m002,reviewed
 garuda-identifications,Additional identifications in the praise of Garuda,,,event,,,1.20.10*299.1,Additional identifications in the praise of Garuda,0,mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 hayamukha,Hayamukha,hayamukha,,deity,,,1.20.10*299.2,Horse-faced power in the litany,0,mbh-ce-apparatus,3,,none,,,1,m002,reviewed
 shara~hymn,Shara,śara,,other,hymn,,1.20.10*299.2,Term following Hayamukha,0,mbh-ce-apparatus,3,,none,,,1,m002,reviewed
 pralaya,Pralaya,pralaya,,other,,,1.20.13,Dissolution evoked by the image of fire,0,mbh-ce,3,cosmology.pralaya,by name,,,1,m002,reviewed
 yuga-cycle,Yuga Cycle,yugaparyaya,yuga,other,,,1.20.13,Change of ages in comparisons to destructive fire,0,mbh-ce;mbh-ce-apparatus,3,,none,,,2,m000;m002,reviewed
-gods-and-seers,Gods and seers,deva,,group,,,1.20.14*301.5-6,Joint petitioners and speakers of the hymn to Garuda,0,mbh-ce;mbh-ce-apparatus,2,,none,,,2,m002,reviewed
 garuda-dims,Garuda draws in his radiance,,,event,,,1.20.15,Garuda draws in his radiance,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 garuda-reunion,Garuda comes to his mother across the sea,,,event,,,1.21.1,Garuda comes to his mother across the sea,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 island-command,Kadru orders Vinata to carry her to the island,,,event,,,1.21.4,Kadru orders Vinata to carry her to the island,0,mbh-ce,2,,none,,,1,m002,reviewed
@@ -1249,7 +1250,7 @@ oblations,Oblations,havis,,object,,,1.21.16,Oblations in the blessing and in Kad
 indra-rain,Indra covers the sky with clouds and rain revives the serpents,,,event,,,1.22.1,Indra covers the sky with clouds and rain revives the serpents,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 indra-steeds,Indra's steeds,hari,haryaśva;haya,group,,,1.22.1,Steeds implicit in Harivahana,0,mbh-ce;mbh-ce-apparatus,3,,none,,,7,m002;m021;m031;m032;m052;m057;m141,reviewed
 indra-cloud-command,Indra orders the clouds to pour down water,,,event,,,1.22.1*303,Indra orders the clouds to pour down water,0,mbh-ce-apparatus,2,,none,,,1,m002,reviewed
-ramaniyaka-arrival,The serpents reach the island and delight in its grove,,,event,,,1.22.5*305.3,The serpents reach the island and delight in its grove,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
+ramaniyaka-arrival,The serpents reach the island and delight in its grove,,,event,,,1.23.1,The serpents reach the island and delight in its grove,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 island-making,Vishvakarman's making of the island is recalled,,,event,,,1.23.1*307.1,Vishvakarman's making of the island is recalled,0,mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 malaya,Malaya,malaya,,place,,,1.23.4,Mountain where Nahusha sports,0,harivamsha-ce-apparatus;mbh-ce;mbh-ce-apparatus,2,site.malaya,exists,,,20,h011;h015;m002;m012;m014;m025;m033;m040;m043;m049;m064;m082;m098;m100;m150;m152;m169;pilot,reviewed
 second-island,The serpents order Garuda to find another island,,,event,,,1.23.6,The serpents order Garuda to find another island,0,mbh-ce,2,,none,,,1,m002,reviewed
@@ -1272,12 +1273,12 @@ garuda-consultation,Garuda meets his father and asks for more food,,,event,,,1.2
 supratika~seer,Supratika,supratīka,gaja,person,seer,,1.25.10,Younger brother who becomes the elephant,9,mbh-ce;mbh-ce-apparatus,2,person.vibhavasu-and-supratika,exists,,,14,m002;m057,reviewed
 tale-elephant-tortoise,Kashyapa's story of Vibhavasu and Supratika,,,tale,,,1.25.10,Kashyapa's story of Vibhavasu and Supratika,0,mbh-ce;mbh-ce-apparatus,2,,none,,,2,m002;m057,reviewed
 vibhavasu~seer,Vibhavasu,vibhāvasu,kacchapa,person,seer,,1.25.10,Elder brother who becomes the tortoise,7,mbh-ce;mbh-ce-apparatus,2,person.vibhavasu-and-supratika,exists,,,13,m002;m057,reviewed
-brothers-lake,Lake of the elephant and tortoise,saras,,place,,,1.25.10*329.1,Lake where the transformed brothers fight,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 unnamed~brothers-father,Father of the two seers,pitṛ,,person,brothers father,true,1.25.10*330.2,One of the parents whose property divides the brothers,0,mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 unnamed~brothers-mother,Mother of the two seers,pitṛ,,person,brothers mother,true,1.25.10*330.2,One of the parents whose property divides the brothers,0,mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 property-dispute,The younger brother insists on a division and the elder warns against it,,,event,,,1.25.11,The younger brother insists on a division and the elder warns against it,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 brothers-curses,The brothers curse one another into animal forms,,,event,,,1.25.16,The brothers curse one another into animal forms,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 brothers-transformed,Supratika becomes an elephant and Vibhavasu a tortoise,,,event,,,1.25.18,Supratika becomes an elephant and Vibhavasu a tortoise,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
+brothers-lake,Lake of the elephant and tortoise,saras,,place,,,1.25.20,Lake where the transformed brothers fight,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 lake-fight,The brothers continue their feud in the lake,,,event,,,1.25.20,The brothers continue their feud in the lake,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m002,reviewed
 animal-capture,Garuda takes one animal in each claw,,,event,,,1.25.26,Garuda takes one animal in each claw,0,mbh-ce,2,,none,,,1,m002,reviewed
 kashyapa-blessing,The father invokes auspicious things and sacred texts for the fight,,,event,,,1.25.26*335.1,The father invokes auspicious things and sacred texts for the fight,0,mbh-ce-apparatus,2,,none,,,1,m002,reviewed
@@ -1678,7 +1679,7 @@ jaratkaru-dilemma,She weighs his anger against missing the twilight duty,,,event
 sandhya,Sandhya,saṃdhyā,,other,,,1.43.17,Twilight observance the wife fears her husband will miss,0,harivamsha-ce;harivamsha-ce-apparatus;mbh-ce,2,,none,,,5,h006;m003;m057;m152,reviewed
 jaratkaru-waking,She wakes her husband for the evening observance,,,event,,,1.43.18,She wakes her husband for the evening observance,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m003,reviewed
 jaratkaru-protest,The sage treats the awakening as disrespect,,,event,,,1.43.22,The sage treats the awakening as disrespect,0,mbh-ce,2,,none,,,1,m003,reviewed
-wife-denies-disrespect,The wife explains that the passing day led her to act,,,event,,,1.43.24*420,The wife explains that the passing day led her to act,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m003,reviewed
+wife-denies-disrespect,"The wife says that she woke him so that his duty should not lapse, not from disrespect",,,event,,,1.43.26,"The wife says that she woke him so that his duty should not lapse, not from disrespect",0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m003,reviewed
 jaratkaru-plea,His wife invokes the purpose of the marriage,,,event,,,1.43.32,His wife invokes the purpose of the marriage,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m003,reviewed
 astika-assurance,The sage affirms that the child exists,,,event,,,1.43.38,The sage affirms that the child exists,0,mbh-ce,2,,none,,,1,m003,reviewed
 jaratkaru-departure,The sage leaves to resume his austerities,,,event,,,1.43.39,The sage leaves to resume his austerities,0,mbh-ce,2,,none,,,1,m003,reviewed
@@ -1797,13 +1798,13 @@ trita,Trita,trita,,person,,,1.50.16,One of three seer brothers and the best of t
 astika-boon-debate,The king seeks consent to grant a boon and the hotri delays,,,event,,,1.51.1,The king seeks consent to grant a boon and the hotri delays,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m004,reviewed
 takshaka-location,The priests locate Takshaka and the Suta confirms their report,,,event,,,1.51.5,The priests locate Takshaka and the Suta confirms their report,0,mbh-ce,2,,none,,,1,m004,reviewed
 indra-arrival,Indra comes with the serpent concealed in his garment,,,event,,,1.51.8,Indra comes with the serpent concealed in his garment,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m004,reviewed
-joint-summons,The king orders Takshaka drawn down with Indra,,,event,,,1.51.8*442.1,The king orders Takshaka drawn down with Indra,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m004,reviewed
 indra-air-car,Indra's aerial car,vimāna,,object,,,1.51.9,Vehicle of Indra's arrival,0,mbh-ce,2,,none,,,1,m004,reviewed
 vidyadharas,Vidyadharas,vidyādhara,,group,,,1.51.9,Follow Indra,2,harivamsha-ce;harivamsha-ce-apparatus;mbh-ce;mbh-ce-apparatus,2,,none,,,37,h004;h007;h009;h010;h011;h013;h014;h015;m004;m011;m012;m014;m015;m018;m024;m027;m029;m030;m031;m044;m085;m090;m091;m093;m113;m114;m141;m145;m149;m150;m155;m168;m177,reviewed
 indra-fears-fire,Indra anticipates destruction for himself and the serpent,,,event,,,1.51.9*444,Indra anticipates destruction for himself and the serpent,0,mbh-ce-apparatus,2,,none,,,1,m004,reviewed
 indra-upper-garment,Indra's upper garment,uttarīya,,object,,,1.51.10,Hiding place of Takshaka,0,mbh-ce,2,,none,,,1,m004,reviewed
-indra-releases-takshaka,The priests infer Indra has let go,,,event,,,1.51.11*446.6,Indra abandons Takshaka and returns home,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m004,reviewed
-takshaka-approaches-fire,Takshaka approaches the flames after Indra releases him,,,event,,,1.51.11*446.6-8,Takshaka approaches the flames after Indra releases him,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m004,reviewed
+joint-summons,The king orders Takshaka drawn down with Indra,,,event,,,1.51.11,The king orders Takshaka drawn down with Indra,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m004,reviewed
+takshaka-approaches-fire,Takshaka approaches the flames after Indra releases him,,,event,,,1.51.12,Takshaka approaches the flames after Indra releases him,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m004,reviewed
+indra-releases-takshaka,The priests infer Indra has let go,,,event,,,1.51.13,Takshaka falls from Indra's hold,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m004,reviewed
 astika-boon,Astika chooses cessation over wealth,,,event,,,1.51.15,Astika chooses cessation over wealth,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m004,reviewed
 gold,Gold,hiraṇya,hema;kāñcana;suvarṇa,object,,,1.51.19,Alternative to stopping the sacrifice,0,mbh-ce;mbh-ce-apparatus,2,,none,,,7,m002;m003;m004;m066;m162;m163,reviewed
 silver,Silver,rajata,,object,,,1.51.19,Offered to Astika,0,mbh-ce,2,,none,,,2,m004,reviewed
@@ -1972,7 +1973,6 @@ unnamed~baka-brahmin,Brahmin at Ekachakra,brāhmaṇa,,person,,true,1.55.21,Brah
 lac-fire-476,The fugitives ignite the lac house and burn Purochana,,,event,,,1.55.21*476.10-12,The fugitives ignite the lac house and burn Purochana,0,mbh-ce-apparatus,2,,none,,,1,m004,reviewed
 purochana-death,Purochana burns in the house,,,event,,,1.55.21*476.11,Purochana burns in the house,0,mbh-ce-apparatus,2,,none,,,1,m004,reviewed
 unnamed~forest-stream,Forest cascade at the meeting with Hidimba,,,place,,true,1.55.21*476.13,Vananirjhare in the longer version,0,mbh-ce-apparatus,2,,none,,,1,m004,reviewed
-ekachakra-studies,The Pandavas live as students at Ekachakra,,,event,,,1.55.21*476.16-19,Vedic study in the variant and continued study at 1.153.2,0,mbh-ce;mbh-ce-apparatus,2,,none,,,2,m004;m006,reviewed
 bhima-calms-ekachakra,Bhima reassures the townspeople after killing Baka,,,event,,,1.55.21*476.23,Bhima reassures the townspeople after killing Baka,0,mbh-ce-apparatus,2,,none,,,1,m004,reviewed
 hastinapura-return,After a year the brothers return to Hastinapura,,,event,,,1.55.22,After a year the brothers return to Hastinapura,0,mbh-ce,2,,none,,,1,m004,reviewed
 pandavas-recognized,The brothers become known before the return to Hastinapura,,,event,,,1.55.22,The brothers become known before the return to Hastinapura,0,mbh-ce,2,,none,,,1,m004,reviewed
@@ -2567,7 +2567,7 @@ lokayatikas,Lokayatikas,lokāyatika,,group,,,1.64.37,materialist disputants hear
 shakuntala,Shakuntala,śakuntalā,śākuntala;śākuntali,person,,,1.65.9,"daughter of Vishvamitra and Menaka, raised by Kanva; wife of Duhshanta; mother of Bharata; mother of Bharata; daughter of Vishvamitra (1.90.30)",15,harivamsha-ce;mbh-ce;mbh-ce-apparatus,1,person.shakuntala,exists,,,79,h002;m000;m057;m082;m124;m171;pilot,reviewed
 menaka-tempts-vishvamitra,Menaka disturbs Vishvamitra's austerity,,,event,,,1.65.25,Indra's plan to break Vishvamitra's penance; leads to Shakuntala's birth,0,mbh-ce,2,,none,,,1,pilot,reviewed
 kaushiki,Kaushiki,kauśikī,,place,,,1.65.30,river Vishvamitra made for his ablutions,0,harivamsha-ce;harivamsha-ce-apparatus;mbh-ce;mbh-ce-apparatus,2,,none,,,23,h002;h015;m010;m012;m025;m026;m027;m028;m033;m036;m064;m082;m143;m154;m164;m168;m169;pilot,reviewed
-matanga,Matanga,mataṅga,,person,,,1.65.31,royal seer turned hunter who fed Vishvamitra's wife in a famine; Vishvamitra sacrificed for him,0,mbh-ce,2,,none,,,4,m012;m026;m146;pilot,reviewed
+matanga,Matanga,mataṅga,,person,,,1.65.31,royal seer turned hunter who fed Vishvamitra's wife in a famine; Vishvamitra sacrificed for him,0,mbh-ce,2,person.matanga-royal-seer,exists,,,4,m012;m026;m146;pilot,reviewed
 event-matanga-sacrifice,Vishvamitra officiates for Matanga,,,event,,,1.65.31-33,Menaka tells Indra of the rite following the famine.,0,mbh-ce,2,,none,,,1,pilot,reviewed
 para,Para,pārā,,place,,,1.65.32,river the sage renamed Para after the famine,0,mbh-ce,3,,none,,,2,m026;pilot,reviewed
 event-vishvamitra-stars,Vishvamitra creates another set of stars,,,event,,,1.65.34,Menaka recalls the creation of stars beginning with Shravana.,0,mbh-ce,2,,none,,,1,pilot,reviewed
@@ -3020,6 +3020,7 @@ dirgha~kaurava,Dirgha,dīrgha,,person,kaurava,,1.108.13*1156.1,son of Dhritarash
 chitraja~kaurava,Chitraja,citraja,,person,kaurava,,1.108.13*1157.1,son of Dhritarashtra (apparatus catalogue addition),1,mbh-ce-apparatus,3,,none,,,1,pilot,reviewed
 kunda~kaurava,Kunda,kuṇḍa,,person,kaurava,,1.108.13*1157.1,son of Dhritarashtra (apparatus catalogue addition),1,mbh-ce-apparatus,3,,none,,,1,pilot,reviewed
 mahakunda~kaurava,Mahakunda,mahākuṇḍa,,person,kaurava,,1.108.13*1157.1,son of Dhritarashtra (apparatus catalogue addition),1,mbh-ce-apparatus,3,,none,,,1,pilot,reviewed
+marriage-of-duhshala,Duhshala's marriage to Jayadratha,,,event,,,1.108.18,Dhritarashtra gives Duhshala to Jayadratha with Saubala's consent,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,pilot,reviewed
 sindhu~kingdom,Sindhu (kingdom),sindhu,saindhava;sindhurāṣṭra,polity,kingdom,,1.108.18,Polity indicated by saindhava,0,mbh-ce;mbh-ce-apparatus,3,,none,,,54,m000;m008;m009;m010;m023;m039;m041;m050;m053;m054;m059;m060;m061;m063;m064;m065;m067;m068;m069;m070;m071;m072;m073;m074;m075;m076;m078;m079;m081;m082;m083;m084;m085;m086;m087;m089;m090;m091;m093;m095;m098;m099;m102;m103;m106;m121;m130;pilot,reviewed
 unnamed~kindama-wife,Kindama’s wife,bhāryā,,person,,true,1.109.6-7,The doe is wounded alongside the ascetic. The narrative specifies his death only.,2,mbh-ce;mbh-ce-apparatus,3,,none,,,2,pilot,reviewed
 unnamed~kindama-father,Kindama’s father,ṛṣi,,person,,true,1.109.7,Kindama is called a sage’s son.,0,mbh-ce,3,,none,,,1,pilot,reviewed
@@ -3043,9 +3044,9 @@ unnamed~sharadandayani-brahmin,Brahmin chosen by Sharadandayani,dvija,,person,,t
 durjaya~sharadandayani-son,Durjaya (son of Sharadandayani),durjaya,,person,son of sharadandayani,,1.111.35,first of the three sons of Sharadandayani by a brahmin,2,mbh-ce,3,,none,,,3,pilot,reviewed
 unnamed~sharadandayani-other-sons,Two brothers of Durjaya,mahāratha,,group,,true,1.111.35,Three sons are reported but Durjaya alone is named.,2,mbh-ce,3,,none,,,2,pilot,reviewed
 tale-of-vyushitashva,Vyushitashva and Bhadra,,,tale,,,1.112.6-7,told by Kunti: a dead king begets seven sons on his widow,0,mbh-ce,2,,none,,,1,pilot,reviewed
-vyushitashva,Vyushitashva,vyuṣitāśva,,person,,,1.112.7,Puru-line king; dies of consumption; begets sons on Bhadra after death,1,mbh-ce,2,,none,,,4,pilot,reviewed
+vyushitashva,Vyushitashva,vyuṣitāśva,,person,,,1.112.7,Puru-line king; dies of consumption; begets sons on Bhadra after death,1,mbh-ce,2,person.vyushitashva,exists,,,4,pilot,reviewed
 event-vyushitashva-ashvamedha,Vyushitashva’s horse sacrifice,,,event,,,1.112.11-14,Kunti recounts the king’s conquests and rites.,0,mbh-ce,2,,none,,,1,pilot,reviewed
-bhadra-kakshivati,Bhadra Kakshivati,bhadrā,,person,,,1.112.15,wife of Vyushitashva; bears seven sons by his corpse,3,mbh-ce,2,,none,,,3,pilot,reviewed
+bhadra-kakshivati,Bhadra Kakshivati,bhadrā,,person,,,1.112.15,wife of Vyushitashva; bears seven sons by his corpse,3,mbh-ce,2,person.bhadra-kakshivati,exists,,,3,pilot,reviewed
 kakshivat~bhadra-father,Kakshivat,kākṣīvat,,person,,,1.112.15,Known only from Bhadra’s patronymic Kākṣīvatī. Identification with the son of Dirghatamas is uncertain.,0,mbh-ce,3,,none,,,1,pilot,reviewed
 madras~bhadra-sons,The four Madras (sons of Bhadra),madra,,group,sons of bhadra,,1.112.33,four sons of Bhadra by the dead Vyushitashva,2,mbh-ce,3,,none,other,1.112.33,1,pilot,reviewed
 shalvas~bhadra-sons,The three Shalvas (sons of Bhadra),śālva,,group,sons of bhadra,,1.112.33,three sons of Bhadra by the dead Vyushitashva,2,mbh-ce,3,,none,other,1.112.33,1,pilot,reviewed
@@ -3192,7 +3193,7 @@ event-bird-test,the bird test,,,event,,,1.123.46,only Arjuna sees nothing but th
 event-drona-and-the-crocodile,Drona and the crocodile,,,event,,,1.123.69,Arjuna kills the crocodile that seizes Drona and is given brahmashiras,0,mbh-ce,2,,none,,,1,pilot,reviewed
 unnamed~ganga-crocodile,Aquatic animal that seized Drona,grāha,,other,,true,1.123.69,The Ganga incident distinguishes the living animal from the clay figure in Appendix 77.,1,mbh-ce,3,,none,,,2,pilot,reviewed
 event-weapon-exhibition,Weapon exhibition,,,event,,,1.124.3,Drona shows the trained princes,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m005,reviewed
-prekshagara,Viewing hall,prekṣāgāra,,object,,,1.124.8*1406.1,Weapon-equipped hall built for the king and the women,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m005,reviewed
+prekshagara,Viewing hall,prekṣāgāra,,object,,,1.124.10,Weapon-equipped hall built for the king and the women,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m005,reviewed
 unnamed~arena-crowd,Arena crowd,,,group,,true,1.124.15,"Crowd that splits between the Kuru king in the arena and Bhima, and that names Partha",0,mbh-ce;mbh-ce-apparatus,2,,none,,,3,m005,reviewed
 angaraka~planet,Angaraka,aṅgāraka,bhauma;dharāputra;lohitāṅga,other,planet,,1.124.18,Mars beside the sun in the comparison for teacher and son.,2,harivamsha-ce;harivamsha-ce-apparatus;mbh-ce;mbh-ce-apparatus,3,,none,,,9,h008;h013;h015;m005;m067;m082;m110;m115;m169,reviewed
 event-arena-mace-bout,Bhima and Duryodhana in the arena,,,event,,,1.124.30,Mace display stopped by the teacher’s son at 1.125.3-5.,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m005,reviewed
@@ -3262,6 +3263,7 @@ event-ghatotkaca-ordained,Ghatotkaca ordained against Karna,,,event,,,1.143.38,M
 kichakas,Kichakas,kīcaka,,group,,,1.144.2,One of the peoples they pass between,1,mbh-ce,2,,none,,,3,m006;m048;m099,reviewed
 matsyas,Matsyas,matsya,,polity,,,1.144.2,One of the peoples they pass between,6,mbh-ce;mbh-ce-apparatus,2,polity.matsya,exists,,,72,m006;m009;m013;m014;m015;m016;m044;m045;m046;m047;m048;m064;m065;m068;m069;m070;m071;m074;m076;m078;m079;m080;m081;m082;m083;m085;m086;m088;m091;m092;m093;m095;m096;m097;m099;m101;m103;m104;m106;m110;m111;m118;m119;m175;m177;m180,reviewed
 trigartas,Trigartas,trigarta,,polity,,,1.144.2,One of the peoples they pass between,9,harivamsha-ce;harivamsha-ce-apparatus;mbh-ce;mbh-ce-apparatus,2,,none,,,67,h003;h011;m000;m006;m014;m015;m039;m044;m045;m046;m048;m051;m053;m061;m063;m064;m065;m068;m069;m070;m071;m072;m073;m074;m075;m076;m078;m079;m080;m082;m084;m086;m087;m088;m090;m092;m093;m099;m101;m105;m109;m110;m112;m121;m176,reviewed
+event-vyasa-meets-fugitives,Meeting with Vyasa,,,event,,,1.144.5-6,Vyasa meets the Pandavas and Kunti on the road and sends them to Ekachakra,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m006,reviewed
 event-vyasa-prophecy,Vyasa's prophecy at Ekachakra,,,event,,,1.144.13,"The reign, the rites, and the sons of Kunti and of Madri",0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m006,reviewed
 unnamed~kunti-sons,Kunti's sons in the prophecy,,,group,,true,1.144.15,"The sons Vyasa calls hers, beside Madri's sons",1,mbh-ce,2,,none,,,1,m006,reviewed
 unnamed~madri-sons,Madri's sons in the prophecy,,,group,,true,1.144.15,The sons Vyasa calls Madri's,1,mbh-ce,2,,none,,,1,m006,reviewed
@@ -3300,6 +3302,7 @@ unnamed~mantra-siddha-brahmin,mantra-siddha brahmin,,,person,,true,1.152.14,The 
 unnamed~ekachakra-informant,town informant,,,person,,true,1.152.14*1672.2,Had told the brahmin the day before that the turn was his,0,mbh-ce-apparatus,3,,none,,,1,m006,reviewed
 bakavana,Baka’s forest,bakavana,,place,,,1.152.17,Destination in the host’s account,0,mbh-ce,2,,none,,,1,m006,reviewed
 event-brahmamaha,Brahmamaha after Baka,,,event,,,1.152.18,The four classes hold the festival,0,mbh-ce,2,,none,,,1,m006,reviewed
+ekachakra-studies,The Pandavas live as students at Ekachakra,,,event,,,1.153.2,Vedic study in the variant and continued study at 1.153.2,0,mbh-ce;mbh-ce-apparatus,2,,none,,,2,m004;m006,reviewed
 unnamed~guest-brahmin,guest brahmin,,,person,,true,1.153.3,The severe guest who tells the births and the Drona-Drupada tale,0,mbh-ce;mbh-ce-apparatus,2,,none,,,28,m006;m007,reviewed
 event-ekachakra-guest,The travelling brahmin arrives,,,event,,,1.153.3-5,The host receives a guest whose reports prompt the questions about Panchala,0,mbh-ce,2,,none,,,1,m006,reviewed
 event-drupada-mahamakha,Drupada's great rite,,,event,,,1.153.8,Drupada’s rite associated with Krishna’s womb-free birth,0,mbh-ce;mbh-ce-apparatus,2,,none,,,3,m006;m007;m009,reviewed
@@ -3721,7 +3724,6 @@ tale-arundhati-suspicion,Arundhati's suspicion of Vasishtha,,,tale,,,1.224.27,"A
 saptarshis,the Seven Seers,saptarṣi,,group,,,1.224.28,Wander the earth in austerity (13.94.6); in the famine cook their sacrificer's dead son (13.94.8-11); refuse Vrishadarbhi's gifts and figs (13.94.17-36),3,harivamsha-ce;harivamsha-ce-apparatus;mbh-ce;mbh-ce-apparatus,2,,none,,,32,h003;h009;h014;h015;m011;m012;m014;m016;m025;m041;m047;m082;m096;m102;m130;m132;m146;m147;m148;m153;m156;m163;m165;m166;m167;m168;m177,reviewed
 event-indra-boons,Indra's boons after the burning,,,event,,,1.225.7,"Indra descends with the Maruts and offers boons: Arjuna asks for all weapons, Krishna for lasting friendship with Arjuna",0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m011,reviewed
 brahma-visits-vyasa,Brahma visits Vyasa and praises the poem,,,event,,,1 App.I.1.1-60,Brahma visits Vyasa and praises the poem,0,mbh-ce-apparatus,2,,none,,,1,m000,reviewed
-adhyatma,Study of the self,adhyātma,,other,,,1 App.I.1.23,Topic of instruction,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m000,reviewed
 priest-dispute,The king quarrels with his officiants,,,event,,,1 App.I.4.12,The king quarrels with his officiants,0,mbh-ce-apparatus,2,,none,,,1,m000,reviewed
 reign-resumed,The king rules again,,,event,,,1 App.I.4.13,The king rules again,0,mbh-ce-apparatus,2,,none,,,1,m000,reviewed
 disciples-transmit,The students make the work known to brahmins,,,event,,,1 App.I.5.10-12,The students make the work known to brahmins,0,mbh-ce-apparatus,2,,none,,,1,m000,reviewed
@@ -3823,7 +3825,6 @@ bhimashara,Bhimashara,bhīmaśara,,person,,,1 App.I.41.16,son of Dhritarashtra i
 sahasravac,Sahasravach,sahasravāc,,person,,,1 App.I.41.18,son of Dhritarashtra in the apparatus list of the hundred,2,mbh-ce-apparatus,3,,none,,,1,pilot,reviewed
 ugrasena~dhritarashtra-son,Ugrasena,ugrasena,,person,son of dhritarashtra,,1 App.I.41.19,son of Dhritarashtra in the apparatus list of the hundred,2,mbh-ce-apparatus,3,,none,,,1,pilot,reviewed
 duradhara,Duradhara,durādhara,,person,,,1 App.I.41.20,son of Dhritarashtra in the apparatus list of the hundred,2,mbh-ce-apparatus,3,,none,,,1,pilot,reviewed
-marriage-of-duhshala,Duhshala's marriage to Jayadratha,,,event,,,1 App.I.41.36-37,Dhritarashtra gives Duhshala to Jayadratha with Saubala's consent,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,pilot,reviewed
 event-soma-sets-term,Soma limits his son’s stay on earth,,,event,,,1 App.I.42.1-10,Soma agrees to send his son for sixteen years.,0,mbh-ce-apparatus,2,,none,,,1,pilot,reviewed
 event-abhimanyu-enters-array,Prediction of Abhimanyu’s entry into the circular formation,,,event,,,1 App.I.42.12-20,Soma describes his son entering the formation and returning to him at day’s end.,0,mbh-ce-apparatus,2,,none,,,1,pilot,reviewed
 city-of-the-dead,City of the lord of the dead,pretarājapura,,place,,,1 App.I.42.18,Destination of those who fall in Soma’s prophecy.,0,mbh-ce-apparatus,3,,none,,,1,pilot,reviewed
@@ -3902,7 +3903,6 @@ shalihotra~ashram,Shalihotra,śālihotra,,person,ashram,,1 App.I.87.11,The seer 
 event-shalihotra-stay,Stay at Shalihotra’s retreat,,,event,,,1 App.I.88.8-16,Hidimba prepares shelters and Shalihotra thinks of food and water,0,mbh-ce-apparatus,2,,none,,,1,m006,reviewed
 unnamed~kunti-royal-father,King in Kunti’s designation as a royal daughter,,,person,,true,1 App.I.88.20,Unnamed king implied by rājasutā,0,mbh-ce-apparatus,2,,none,,,1,m006,reviewed
 unnamed~hidimba-requested-son,Son requested for Bhima and Hidimba,,,person,,true,1 App.I.88.29-31,Kunti asks Bhima to give a son for dharma,2,mbh-ce-apparatus,2,,none,,,1,m006,reviewed
-event-vyasa-meets-fugitives,Meeting with Vyasa,,,event,,,1 App.I.89.12-15,The daughter-in-law is present in this account. Compare the road meeting in 1.144.5-6,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m006,reviewed
 event-baka-tribute-compact,The town’s agreement with Baka,,,event,,,1 App.I.91.8-10,The brahmins offer regular tribute and the rakshasa accepts in lines 19-22,0,mbh-ce-apparatus,2,,none,,,1,m006,reviewed
 unnamed~baka-cart,Tribute cart,,,object,,true,1 App.I.92.19,Cart used to carry the offering to Baka,0,mbh-ce-apparatus,2,,none,,,1,m006,reviewed
 vasuprada,Vasuprada,vasuprada,,person,,,1 App.I.94.7,Drupada's minister who says the Pandavas were burned,1,mbh-ce-apparatus,2,,none,,,3,m007,reviewed
@@ -4686,7 +4686,7 @@ keralas,Keralas,kerala,,group,,,2.28.48,Named among the peoples of Bharatavarsha
 oshtrakarnikas,Oshtrakarnikas,oṣṭrakarṇika,,polity,,,2.28.48,peoples conquered by Sahadeva,0,mbh-ce,3,,none,,,1,m014,reviewed
 talavanas,Talavanas,talavana,,polity,,,2.28.48,peoples conquered by Sahadeva,0,mbh-ce,3,,none,,,1,m014,reviewed
 udras,Udras,uḍra,,polity,,,2.28.48,peoples conquered by Sahadeva,0,mbh-ce,3,,none,,,1,m014,reviewed
-simhaladvipa,Simhaladvipa,siṃhaladvīpa,,place,,,2.28.48*309.1,places conquered by Sahadeva (S),0,mbh-ce;mbh-ce-apparatus,3,,none,,,1,m014,reviewed
+simhaladvipa,Simhaladvipa,siṃhaladvīpa,,place,,,2.28.48*309.1,places conquered by Sahadeva (S),0,mbh-ce-apparatus,3,,none,,,1,m014,reviewed
 antakhi,Antakhi,antākhī,,place,,,2.28.49,places conquered by Sahadeva,0,mbh-ce,3,,none,,,1,m014,reviewed
 roma,Roma,romā,,place,,,2.28.49,places conquered by Sahadeva,0,mbh-ce;mbh-ce-apparatus,3,,none,,,2,m014,reviewed
 yavana-pura,Yavana Pura,yavanapura,,place,,,2.28.49,places conquered by Sahadeva,0,mbh-ce;mbh-ce-apparatus,3,,none,,,2,m014,reviewed
@@ -6305,7 +6305,6 @@ brahmas-mind-born-sons,the mind-born sons of Brahma,mānasa,,group,,,3.160.14,"B
 vishnu-abode,Vishnu's abode,sthāna,bhavana;viṣṇoḥ kṣaya,place,,,3.160.18,Self-luminous seat beyond Brahma's hall reached by ascetics,0,mbh-ce;mbh-ce-apparatus,3,,none,,,3,m031;m049;m127,reviewed
 kalachakra~time,Wheel of time,kālacakra,,other,time,,3.160.35,The sun keeps the cycle of time moving,0,mbh-ce;mbh-ce-apparatus,3,,none,,,6,m031;m093;m100;m142;m173;m174,reviewed
 event-arjuna-leaves-kamyaka,Arjuna leaves Kamyaka for austerities,,,event,,,3.161.14-15,The brothers remember the departure with Dhaumya’s consent and Yudhishthira’s order,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m031,reviewed
-vaishnava-weapons,Vaishnava weapons,vaiṣṇava,,weapon,,,3.161.16*832.3,Weapons of Vishnu among those Indra bids Arjuna learn,0,mbh-ce;mbh-ce-apparatus,3,,none,,,1,m031,reviewed
 indra-ornaments,Indra’s ornaments,ābharaṇa,,object,,,3.161.19,Indra gives them to Arjuna who passes them to Sutasoma’s mother,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m031,reviewed
 event-indra-seven-troops,Indra kills seven companies of Diti’s sons,,,event,,,3.161.23,Indra kills seven companies of Diti’s sons,0,mbh-ce,2,,none,,,1,m031,reviewed
 event-arjuna-ascent,Matali takes Arjuna to heaven,,,event,,,3.161.29,Arjuna first summarises his entry into heaven,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m031,reviewed
@@ -6331,6 +6330,7 @@ event-indra-tests-arjuna,Indra tests Arjuna’s intentions for the weapons,,,eve
 nairrita-astra,Nairrita weapons,nairṛta,,weapon,,,3.164.30,Weapon category among those Indra bids Arjuna study,0,harivamsha-ce-apparatus;mbh-ce,3,,none,,,2,h011;m031,reviewed
 paitamaha-astra,Paitamaha weapon,paitāmaha,,weapon,,,3.164.30,Weapon category among those Indra bids Arjuna study,0,mbh-ce,3,,none,,,1,m031,reviewed
 sadhya-astra,Sadhya weapon,sādhya,,weapon,,,3.164.30,Weapon category among those Indra bids Arjuna study,0,mbh-ce,3,,none,,,1,m031,reviewed
+vaishnava-weapons,Vaishnava weapons,vaiṣṇava,,weapon,,,3.164.30,Weapons of Vishnu among those Indra bids Arjuna learn,0,mbh-ce;mbh-ce-apparatus,3,,none,,,1,m031,reviewed
 event-arjuna-indra-seat,Indra shares his seat with Arjuna,,,event,,,3.164.51-52,Indra welcomes Arjuna in Amaravati,0,mbh-ce,2,,none,,,1,m031,reviewed
 event-arjuna-chitrasena,Chitrasena teaches Arjuna the Gandharva art,,,event,,,3.164.54,Friendship and instruction in Indra’s city,0,mbh-ce,2,,none,,,1,m031,reviewed
 gandharva-art,Gandharva art,gāndharva,,other,,,3.164.54,Chitrasena teaches Arjuna this art,0,mbh-ce,2,,none,,,1,m031,reviewed
@@ -8704,7 +8704,7 @@ unnamed~bhishma-charioteer-day2,Bhishma's charioteer,sūta,sārathi,person,bhish
 event-drona-dhrishtadyumna-duel,Drona and Dhrishtadyumna duel,,,event,,,6.48.70,Drona kills Dhrishtadyumna's charioteer and horses and cuts his bows,0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m068,reviewed
 unnamed~dhrishtadyumna-charioteer-day2,Dhrishtadyumna's charioteer (second day),sārathi,,person,dhrishtadyumna charioteer day2,true,6.49.5,Drona knocks him from the chariot box with a broad arrow (6.49.5),2,mbh-ce,3,,none,,,1,m068,reviewed
 event-bhima-kalinga-battle,Bhima destroys the Kalinga host,,,event,,,6.49.37,"Sent to protect Drona, the Kalingas under Shrutayus surround Bhima",0,mbh-ce;mbh-ce-apparatus,2,,none,,,1,m068,reviewed
-shrutayus~kalinga,Shrutayus (of Kalinga),śrutāyus,,person,kalinga,,6.49.37,"Sent by Duryodhana to protect Drona, leads the Kalinga host against Bhima (6.49.37-38, 6.50.3-7); with his son Shakradeva shoots Bhima (6.50.18)",1,mbh-ce;mbh-ce-apparatus,2,,none,,,6,m015;m068,reviewed
+shrutayus~kalinga,Shrutayus (of Kalinga),śrutāyus,,person,kalinga,,6.49.37,"Sent by Duryodhana to protect Drona, leads the Kalinga host against Bhima (6.49.37-38, 6.50.3-7); with his son Shakradeva shoots Bhima (6.50.18)",1,mbh-ce;mbh-ce-apparatus,2,person.shrutayus-of-kalinga,exists,,,6,m015;m068,reviewed
 unnamed~ketumat-father,Ketumat's Nishada father,niṣāda,,person,ketumat father,true,6.50.5,Known only from Ketumat's patronymic naiṣādi (6.50.5),0,mbh-ce,3,,none,,,1,m068,reviewed
 shakradeva~kalinga-son,Shakradeva,śakradeva,,person,kalinga son,,6.50.18,Son of the Kalinga king; shoots Bhima and kills his horses; killed with his charioteer by Bhima's mace (6.50.18-22),2,mbh-ce;mbh-ce-apparatus,2,,none,,,4,m068,reviewed
 unnamed~shakradeva-charioteer,Shakradeva's charioteer,sūta,,person,shakradeva charioteer,true,6.50.22,Goes down with Shakradeva under Bhima's mace (6.50.22),2,mbh-ce,3,,none,,,2,m068,reviewed
