@@ -62,6 +62,14 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.8" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.37-38" }
+  - bond: child-of
+    target: person.gandini
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.7-8" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.37-38" }
 tags:
   - mahabharata
   - yadava

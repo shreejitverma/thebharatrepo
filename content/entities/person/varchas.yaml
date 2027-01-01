@@ -1,0 +1,99 @@
+id: person.varchas
+type: person
+kind: person
+names:
+  en: Varchas
+  iast: Varcas
+  native: वर्चस्
+  qualifier: "son of the Moon, born on earth as Abhimanyu"
+summary: >-
+  Varchas is the dearly loved son of Soma, the Moon, who is born on earth as Abhimanyu. The account of the
+  births calls him Suvarchas; the end of the epic calls him Varchas and has him go back into the Moon when he
+  has fallen. Most northern manuscripts add that Soma would lend his son to the earth for sixteen years only.
+summaries:
+  kids: >-
+    The Moon had a son called Varchas whom he loved more than his own life. The gods needed brave helpers on
+    earth, so they asked for him. The Moon said: he may go, but only for sixteen years, because I cannot be
+    without him for longer. So Varchas was born as the hero Abhimanyu. When his time was over, he came home to
+    the Moon.
+  teen: >-
+    Why does Abhimanyu have to die so young? The added passage answers with a father's bargain. The Moon will
+    not part with his boy for good, and he already knows the day: the wheel array, a battle without Krishna and
+    Arjuna, half a day of glory. A death that the war tells as a crime becomes here a son coming home at
+    evening.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Vaishampayana tells that the Moon's splendid son became Arjuna's son Abhimanyu. After the war he says that
+      Varchas fought by the warrior's law as no other man has and, his work done, entered the Moon.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.86" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.5.16-17" }
+  - text: >-
+      In the added passage Soma tells the gods his terms. His son will stay sixteen years. In a battle away from
+      Nara and Narayana he will enter the array that cannot be broken, send a quarter of the enemy to death in
+      half a day, and come back to his father at sunset, leaving one son to carry on the line of Bharata.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.42.1-24" }
+  - text: >-
+      Lists of the Vasus name Varchas as the son of the Vasu Soma, by whom a man becomes radiant. They do not
+      mention Abhimanyu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.21" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.34" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.21" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.34" }
+bonds:
+  - bond: child-of
+    target: person.soma
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.86" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.5.16" }
+  - bond: child-of
+    target: person.soma
+    role: father
+    parentage: unstated
+    telling: mbh-ce-apparatus
+    speaker: person.soma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.42.1-5" }
+  - bond: child-of
+    target: person.soma
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.34" }
+  - bond: child-of
+    target: person.soma
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.410" }
+  - bond: child-of
+    target: person.rohini-wife-of-soma
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.410" }
+tags:
+  - mahabharata
+  - deity
+  - abhimanyu
+review:
+  status: draft
+  author: claude-opus-5-6

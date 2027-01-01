@@ -114,115 +114,110 @@ members:
     parent: raudrashva
     mother: { name: { en: "an unnamed apsaras", native: "एक अनाम अप्सरा" } }
     locator: "1.89.8; 1.89.10"
-  - node: matinara
-    name: { en: "Matinara", iast: "Matināra", native: "मतिनार" }
+  - entity: person.matinara
     link: child
     parent: richepu
     locator: "1.89.11"
-  - node: tamsu
-    name: { en: "Tamsu", iast: "Taṃsu", native: "तंसु" }
+  - entity: person.tamsu
     link: child
     locator: "1.89.11"
   - node: mahat-matinara-son
     name: { en: "Mahat", iast: "Mahat", native: "महत" }
     link: child
-    parent: matinara
+    parent: person.matinara
     locator: "1.89.11"
   - node: atiratha-matinara-son
     name: { en: "Atiratha", iast: "Atiratha", native: "अतिरथ" }
     link: child
-    parent: matinara
+    parent: person.matinara
     locator: "1.89.11"
   - node: druhyu-matinara-son
     name: { en: "Druhyu", iast: "Druhyu", native: "द्रुह्यु" }
     link: child
-    parent: matinara
+    parent: person.matinara
     locator: "1.89.11"
-  - node: ilina
-    name: { en: "Ilina", iast: "Ilina", native: "इलिन" }
+  - entity: person.ilina
     link: child
-    parent: tamsu
+    parent: person.tamsu
     locator: "1.89.13"
   - entity: person.dushyanta
     link: child
-    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī", native: "रथंतरी" } }
+    mother: { entity: person.rathantari }
     locator: "1.89.14-15"
   - node: shura-ilina-son
     name: { en: "Shura", iast: "Śūra", native: "शूर" }
     link: child
-    parent: ilina
-    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī", native: "रथंतरी" } }
+    parent: person.ilina
+    mother: { entity: person.rathantari }
     locator: "1.89.14-15"
   - node: bhima-ilina-son
     name: { en: "Bhima", iast: "Bhīma", native: "भीम" }
     link: child
-    parent: ilina
-    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī", native: "रथंतरी" } }
+    parent: person.ilina
+    mother: { entity: person.rathantari }
     locator: "1.89.14-15"
   - node: pravasu
     name: { en: "Pravasu", iast: "Pravasu", native: "प्रवसु" }
     link: child
-    parent: ilina
-    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī", native: "रथंतरी" } }
+    parent: person.ilina
+    mother: { entity: person.rathantari }
     locator: "1.89.14-15"
   - node: vasu-ilina-son
     name: { en: "Vasu", iast: "Vasu", native: "वसु" }
     link: child
-    parent: ilina
-    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī", native: "रथंतरी" } }
+    parent: person.ilina
+    mother: { entity: person.rathantari }
     locator: "1.89.14-15"
   - entity: person.bharata-son-of-dushyanta
     link: child
     parent: person.dushyanta
     mother: { entity: person.shakuntala }
     locator: "1.89.16"
-  - node: bhumanyu
-    name: { en: "Bhumanyu", iast: "Bhumanyu", native: "भुमन्यु" }
+  - entity: person.bhumanyu
     link: child
     locator: "1.89.18"
   - node: vitatha
     name: { en: "Vitatha", iast: "Vitatha", native: "वितथ" }
     link: child
     locator: "1.89.20"
-  - node: suhotra-bhumanyu-son
-    name: { en: "Suhotra", iast: "Suhotra", native: "सुहोत्र" }
+  - entity: person.suhotra-son-of-bhumanyu
     link: child
-    parent: bhumanyu
+    parent: person.bhumanyu
     mother: { name: { en: "Pushkarini", iast: "Puṣkariṇī", native: "पुष्करिणी" } }
     locator: "1.89.21"
   - node: suhotri
     name: { en: "Suhotri", iast: "Suhotṛ", native: "सुहोता" }
     link: child
-    parent: bhumanyu
+    parent: person.bhumanyu
     mother: { name: { en: "Pushkarini", iast: "Puṣkariṇī", native: "पुष्करिणी" } }
     locator: "1.89.21"
   - node: suhavis
     name: { en: "Suhavis", iast: "Suhavis", native: "सुहवि" }
     link: child
-    parent: bhumanyu
+    parent: person.bhumanyu
     mother: { name: { en: "Pushkarini", iast: "Puṣkariṇī", native: "पुष्करिणी" } }
     locator: "1.89.21"
   - node: suyajus
     name: { en: "Suyajus", iast: "Suyajus", native: "सुयजु" }
     link: child
-    parent: bhumanyu
+    parent: person.bhumanyu
     mother: { name: { en: "Pushkarini", iast: "Puṣkariṇī", native: "पुष्करिणी" } }
     locator: "1.89.21"
   - entity: person.ajamidha
     link: child
-    parent: suhotra-bhumanyu-son
+    parent: person.suhotra-son-of-bhumanyu
     mother: { name: { en: "Aikshvaki", iast: "Aikṣvākī", native: "ऐक्ष्वाकी" } }
     locator: "1.89.26"
   - node: sumidha
     name: { en: "Sumidha", iast: "Sumīḍha", native: "सुमीढ" }
     link: child
-    parent: suhotra-bhumanyu-son
+    parent: person.suhotra-son-of-bhumanyu
     mother: { name: { en: "Aikshvaki", iast: "Aikṣvākī", native: "ऐक्ष्वाकी" } }
     locator: "1.89.26"
   - node: purumidha
     name: { en: "Purumidha", iast: "Purumīḍha", native: "पुरुमीढ" }
     link: child
-    parent: suhotra-bhumanyu-son
+    parent: person.suhotra-son-of-bhumanyu
     mother: { name: { en: "Aikshvaki", iast: "Aikṣvākī", native: "ऐक्ष्वाकी" } }
     locator: "1.89.26"
   - node: riksha-ajamidha-son

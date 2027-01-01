@@ -287,8 +287,7 @@ members:
     link: child
     parent: person.shura
     locator: "HV 24.19"
-  - node: shrutashrava
-    name: { en: "Shrutashrava", iast: "Śrutaśravā", native: "श्रुतश्रवा" }
+  - entity: person.shrutashrava
     link: child
     parent: person.shura
     locator: "HV 24.19"
@@ -305,8 +304,8 @@ members:
     locator: "HV 24.20"
   - entity: person.shishupala
     link: child
-    parent: shrutashrava
-    mother: { node: shrutashrava }
+    parent: person.shrutashrava
+    mother: { entity: person.shrutashrava }
     locator: "HV 24.20"
   - entity: person.dantavakra
     link: child

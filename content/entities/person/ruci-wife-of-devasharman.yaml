@@ -1,0 +1,53 @@
+id: person.ruci-wife-of-devasharman
+type: person
+kind: person
+names:
+  en: Ruci (wife of Devasharman)
+  iast: Ruci Devaśarmabhāryā
+  native: रुचि
+  shared:
+    - Ruci
+  qualifier: "woman whom Vipula guarded from Indra"
+summary: >-
+  Ruci is the wife of the seer Devasharman, so lovely that gods and demons lose their heads over her, Indra most
+  of all. While her husband is away his pupil Vipula enters her body by yoga and holds it still, so that when
+  Indra comes she can neither rise nor say what she wants to say. She does not notice that he is there.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Indra comes in his most winning form and tells her that he is there for her sake. She is struck by his
+      beauty and wants to get up and ask who he is, but cannot move. She tries to answer, and Vipula turns her
+      words, so that what she asks him in polished speech is what business he has there. She is ashamed, for the
+      words are not her own.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.16-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.55-58" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.41.1-15" }
+  - text: >-
+      Later she picks up flowers that have fallen from a heavenly woman in the sky and wears them to her sister
+      Prabhavati's house in Anga. Her sister wants some too, and so Devasharman sends Vipula for more.
+      Devasharman afterwards says that Ruci too knows what Vipula did; the tale does not say how.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.42.4-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.43.2" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.16" }
+bonds:
+  - bond: spouse-of
+    target: person.devasharman
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.16" }
+tags:
+  - mahabharata
+  - women
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

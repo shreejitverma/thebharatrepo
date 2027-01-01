@@ -1,0 +1,71 @@
+id: person.kubja
+type: person
+kind: person
+names:
+  en: Kubja
+  iast: Kubjā
+  native: कुब्जा
+  qualifier: "hunchbacked maker of unguents, straightened by Krishna"
+summary: >-
+  Kubja is the hunchbacked woman who carries unguents to Kamsa's bath house in the Harivamsha. Meeting Krishna
+  and Balarama on the royal road of Mathura, she gives them the king's own unguent, and Krishna gently
+  straightens her back with two fingers. Her name is simply the word for a hunchbacked woman. The constituted
+  Mahabharata does not mention her.
+summaries:
+  kids: >-
+    Kubja had a bent back. Her job was to carry sweet-smelling paste to the bath house of King Kamsa. One day
+    she met two boys on the road, Krishna and Balarama. She liked them so much that she gave them the king's own
+    paste. Krishna put two fingers to her and lifted her gently, and her back became straight. She laughed out
+    loud for joy.
+  teen: >-
+    On his way to face Kamsa, Krishna meets people who serve the king. The washerman insults him and dies for
+    it. The garland-maker and Kubja give freely what was made ready for others. She knows that the unguent is
+    fit for a king and hands it over all the same. The Harivamsha tells her healing in two verses, as something
+    Krishna does in play.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      She tells Krishna that she is dear to the great king, who has put her in charge of his unguents, and that
+      she is on her way to the bath house. Krishna says that he and his brother are wrestlers and guests in the
+      land, come to see the festival of the bow, and asks for an unguent that suits them. She says that it is
+      the finest, fit for a king, and lets them have it.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 71.22-30" }
+  - text: >-
+      With the tips of two fingers Krishna slowly raises her, and she becomes straight as a vine on a stake and
+      laughs aloud. She tries to keep him with her. The brothers laugh, Krishna sends her away with a smile, and
+      they go on to the king's hall.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 71.31-35" }
+  - text: >-
+      In the Bhagavata Purana she says that she is a servant valued by Kamsa and that her name is Trivakra, bent
+      in three places. Krishna presses down her feet with his, lifts her chin with two fingers and makes her
+      straight, and he promises to come to her house when his task is done.
+    grade: D
+    telling: bhagavata-purana
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.42.1-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 71.22" }
+bonds:
+  - bond: servant-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    speaker: person.kubja
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 71.25-26" }
+tags:
+  - mahabharata
+  - harivamsha
+  - women
+  - yadava
+review:
+  status: draft
+  author: claude-opus-5-6

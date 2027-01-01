@@ -1,0 +1,62 @@
+id: person.shrutayus-and-achyutayus
+type: person
+kind: person
+names:
+  en: Shrutayus and Achyutayus
+  iast: Śrutāyus, Acyutāyus
+  native: श्रुतायुस्, अच्युतायुस्
+  alternates:
+    - Achyutayus
+  shared:
+    - Shrutayus
+  qualifier: "pair of Kaurava bowmen who nearly kill Arjuna"
+summary: >-
+  Shrutayus and Achyutayus are two warriors of Duryodhana's side who attack Arjuna together on the fourteenth
+  day. One stuns him with a lance and the other drives in a spear, so that he clings to his banner staff and the
+  Kaurava army thinks him dead. Comforted by Krishna, he comes to himself and kills them both with Indra's
+  weapon.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      They come at him from right and left, eager for fame and for his death, and fill the air with arrows as
+      two clouds fill a pool. When the second wound follows the first, Sanjaya says, it was salt rubbed into it.
+      The Kaurava army roars, and Krishna speaks to his friend with gentle words while the two bury the chariot
+      in arrows.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.68.7-18" }
+  - text: >-
+      Arjuna comes back as if from the city of the dead. The weapon of Indra sends out thousands of arrows that
+      break theirs and cut off their arms and heads, and the sight amazes the world like the drying up of the
+      sea. Their sons Ayutayus and Dirghayus attack in grief and die in their turn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.68.19-29" }
+  - text: >-
+      The pair are remembered. Duryodhana throws their deaths at Drona, Krishna counts them among the foes whom
+      only Arjuna could have met and lived, and Dhritarashtra names them in his laments. The king of the
+      Ambashthas whom Arjuna kills later that day is another Shrutayus.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.69.30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.50.51-52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.2.19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.68.7" }
+bonds:
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.68.21-25" }
+tags:
+  - mahabharata
+  - kaurava-ally
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

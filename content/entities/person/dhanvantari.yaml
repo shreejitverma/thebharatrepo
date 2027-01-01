@@ -105,6 +105,14 @@ bonds:
     telling: harivamsha-ce-apparatus
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.53-54" }
+  - bond: child-of
+    target: person.dhanva
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.18" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.51" }
 tags:
   - mahabharata
   - deity

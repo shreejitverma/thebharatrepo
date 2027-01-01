@@ -1,0 +1,61 @@
+id: person.shaibya-ally-of-yudhishthira
+type: person
+kind: person
+names:
+  en: Shaibya (ally of the Pandavas)
+  iast: Śaibya Pāṇḍavamitra
+  native: शैब्य
+  shared:
+    - Shaibya
+  qualifier: "king of the Shibis who brings an army to Yudhishthira"
+summary: >-
+  Shaibya is a king of Shibi's line who comes with a whole army to Abhimanyu's wedding out of love for
+  Yudhishthira, and stays for the war. He is posted at the rear with the king of Kashi, is set against
+  Kritavarman and is among those Drona overwhelms. His own name is not given.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He and the king of Kashi come to Upaplavya, each with an akshauhini. Dhrishtadyumna sets him against
+      Kritavarman. On the second day the two kings help guard the hips of the great bird array, and he sounds
+      his conch with the other leaders.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.161.6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.46.54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.47.27" }
+  - text: >-
+      Asking who could have stopped him from reaching Drona, Dhritarashtra calls him the grandson of Shibi
+      Aushinara, whose path no man on earth can follow. He is in Sanjaya's list of those whom Drona crushed
+      before he died. In the Gita Duryodhana points him out to Drona as a bull among men.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.9.65-66" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.7.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.23.5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.16" }
+bonds:
+  - bond: ally-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.16" }
+  - bond: kin-of
+    target: person.shibi
+    relation: grandparent
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.9.65-66" }
+tags:
+  - mahabharata
+  - king
+  - pandava-ally
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

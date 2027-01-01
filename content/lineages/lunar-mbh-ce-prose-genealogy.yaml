@@ -131,41 +131,35 @@ members:
     link: child
     mother: { name: { en: "Sudeva", iast: "Sudevā", native: "सुदेवा" } }
     locator: "1.90.23"
-  - node: matinara
-    name: { en: "Matinara", iast: "Matināra", native: "मतिनार" }
+  - entity: person.matinara
     link: child
     mother: { name: { en: "Jvala", iast: "Jvālā", native: "ज्वाला" } }
     locator: "1.90.24"
-  - node: tamsu
-    name: { en: "Tamsu", iast: "Taṃsu", native: "तंसु" }
+  - entity: person.tamsu
     link: child
     mother: { name: { en: "Sarasvati", iast: "Sarasvatī", native: "सरस्वती" } }
     locator: "1.90.26; 1.90.28"
-  - node: ilina
-    name: { en: "Ilina", iast: "Ilina", native: "इलिन" }
+  - entity: person.ilina
     link: child
     mother: { name: { en: "Kalindi", iast: "Kālindī", native: "कालिन्दी" } }
     locator: "1.90.28"
   - entity: person.dushyanta
     link: child
-    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī", native: "रथंतरी" } }
+    mother: { entity: person.rathantari }
     locator: "1.90.29"
   - entity: person.bharata-son-of-dushyanta
     link: child
     mother: { entity: person.shakuntala }
     locator: "1.90.30"
-  - node: bhumanyu
-    name: { en: "Bhumanyu", iast: "Bhumanyu", native: "भुमन्यु" }
+  - entity: person.bhumanyu
     link: child
     mother: { name: { en: "Sunanda", iast: "Sunandā", native: "सुनंदा" } }
     locator: "1.90.34"
-  - node: suhotra-bhumanyu-son
-    name: { en: "Suhotra", iast: "Suhotra", native: "सुहोत्र" }
+  - entity: person.suhotra-son-of-bhumanyu
     link: child
     mother: { name: { en: "Jaya", iast: "Jayā", native: "जया" } }
     locator: "1.90.35"
-  - node: hastin
-    name: { en: "Hastin", iast: "Hastin", native: "हस्ती" }
+  - entity: person.hastin
     link: child
     mother: { name: { en: "Suvarna", iast: "Suvarṇā", native: "सुवर्णा" } }
     locator: "1.90.36"

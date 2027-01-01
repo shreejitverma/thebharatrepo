@@ -1,0 +1,90 @@
+id: person.rukmaratha-son-of-shalya
+type: person
+kind: person
+names:
+  en: Rukmaratha (son of Shalya)
+  iast: Rukmaratha Śalyaputra
+  native: रुक्मरथ
+  shared:
+    - Rukmaratha
+  qualifier: "prince of Madra killed by Abhimanyu"
+summary: >-
+  Rukmaratha is a son of Shalya, king of Madra. On the thirteenth day, when Abhimanyu has broken into Drona's
+  array and the army is shaking, he tells the men not to be afraid and promises to take the boy alive. Abhimanyu
+  kills him in moments. A later list of the dead says instead that Sahadeva killed him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He drives at Abhimanyu in a fine chariot, hits him with three arrows in the chest and three in each arm,
+      and shouts. Abhimanyu cuts his bow and then his two arms and his head. The young princes who were his
+      friends, drawing bows as tall as palm trees, close in on Abhimanyu from all sides.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.44.8-16" }
+  - text: >-
+      Counting the dead for Dhritarashtra after Drona's fall, Sanjaya says that Sahadeva killed Shalya's brave
+      son Rukmaratha, the son of his mother's brother. The two accounts are left side by side.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.27" }
+  - text: >-
+      Dhrishtadyumna points him out to Draupadi with his father and his brother Rukmangada among her suitors. In
+      a passage that some manuscripts add to the first day of the war he is one of seven who hurry to save
+      Shalya from Shveta. Shveta's arrow stuns him and his driver carries him away.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.4.5-35" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.13" }
+bonds:
+  - bond: child-of
+    target: person.shalya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.44.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.44.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.27" }
+  - bond: child-of
+    target: person.shalya
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.dhrishtadyumna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.13" }
+  - bond: slain-by
+    target: person.abhimanyu
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-13
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.44.13-14" }
+    note: >-
+      Sanjaya's list of the dead names Sahadeva as his killer (8.4.27).
+  - bond: slain-by
+    target: person.sahadeva
+    telling: mbh-ce
+    status: contested
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.27" }
+    note: >-
+      The account of the thirteenth day has him die by Abhimanyu's hand (7.44.13).
+  - bond: kin-of
+    target: person.sahadeva
+    relation: cousin
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.27" }
+tags:
+  - mahabharata
+  - madra
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

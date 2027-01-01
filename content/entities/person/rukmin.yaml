@@ -61,6 +61,19 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.42-49" }
+  - bond: pupil-of
+    target: person.druma-kimpurusha
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.3-7" }
+    note: >-
+      The bow Vijaya is from the same teacher.
+  - bond: pupil-of
+    target: person.druma-kimpurusha
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.13" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.50" }
 tags:
   - mahabharata
   - yadava

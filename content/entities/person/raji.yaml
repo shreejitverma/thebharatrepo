@@ -1,0 +1,80 @@
+id: person.raji
+type: person
+kind: person
+names:
+  en: Raji
+  iast: Raji
+  native: रजि
+  qualifier: "son of Ayu who won heaven for the gods"
+summary: >-
+  Raji is a son of Ayu and brother of Nahusha. In the Harivamsha Brahma foretells that the side he fights for
+  will win the war of gods and demons. He asks to be made Indra as his price. The demons refuse, the gods agree,
+  and when he has won, Indra keeps the throne by calling himself Raji's son. The Mahabharata only names him.
+summaries:
+  kids: >-
+    The gods and the demons were at war. Both sides wanted the hero Raji, because Brahma said that his side
+    would win. Raji said: I will help if I can be king of the gods. The demons said no and the gods said yes.
+    Raji won the war. Then clever Indra bowed and said, "You are my father!" Raji was so pleased that he let
+    Indra stay king.
+  teen: >-
+    The demons lose because they are honest: they already have an Indra, Prahlada, and say so. The gods win by a
+    promise they slip out of. The trick comes back on Indra, though. Once Raji is dead his five hundred sons
+    claim their father's share and take heaven, and Indra, starving, has to ask Brihaspati for an offering the
+    size of a jujube.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He is the son of Ayu and, through his mother Prabha, the grandson of Svarbhanu. Brahma says that where
+      Raji is there is firmness, and with it fortune, dharma and victory. Having the gods' word that he will be
+      Indra, he kills the demons who were Indra's to kill and brings back the gods' lost glory. The Mahabharata
+      lists him among Ayu's sons.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.11-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23" }
+  - text: >-
+      "You are Indra of all beings, and I shall be known as your son", says Indra, and Raji, taken in by the
+      trick, is pleased and consents. After his death his sons seize heaven. Brihaspati performs a rite that
+      strengthens Indra and clouds their minds; they turn to passion and hate the sacred word, and Indra kills
+      them all.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.24-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.11" }
+bonds:
+  - bond: child-of
+    target: person.ayu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23" }
+  - bond: child-of
+    target: person.ayu
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.11" }
+  - bond: kin-of
+    target: person.svarbhanu
+    relation: grandparent
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.18" }
+    note: >-
+      Through his mother Prabha.
+tags:
+  - mahabharata
+  - lunar-line
+  - king
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

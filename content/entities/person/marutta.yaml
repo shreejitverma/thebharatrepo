@@ -77,6 +77,16 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.124" }
+  - bond: child-of
+    target: person.karandhama
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.226.28" }
+    note: >-
+      Vyasa elsewhere makes him the son of Avikshit and grandson of Karandhama (14.5.11-12; 14.6.3).
 tags:
   - ramayana
 review:

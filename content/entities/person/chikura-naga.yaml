@@ -1,0 +1,57 @@
+id: person.chikura-naga
+type: person
+kind: person
+names:
+  en: Chikura
+  iast: Cikura
+  native: चिकुर
+  qualifier: "naga eaten by Garuda, father of Sumukha"
+summary: >-
+  Chikura is a naga of Airavata's line, son of Aryaka and father of Sumukha. Garuda has eaten him not long
+  before Matali comes to the naga world, and as he left he told Aryaka that he would be back in a month for
+  Sumukha. That threat is what Matali's search for a son-in-law sets aside.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Narada names him to Matali as the father of Sumukha, lately killed by Garuda. Aryaka, glad of the offer
+      and yet grieving, says that Garuda ate the son who gave Sumukha his body, and that Garuda's word about the
+      next month has taken away his joy.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.23-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.12-16" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.24" }
+bonds:
+  - bond: child-of
+    target: person.aryaka
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.aryaka
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.12-14" }
+    note: >-
+      Aryaka says "my son" and does not name him.
+  - bond: slain-by
+    target: person.garuda
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.24" }
+  - bond: slain-by
+    target: person.garuda
+    telling: mbh-ce
+    speaker: person.aryaka
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.14" }
+tags:
+  - mahabharata
+  - naga
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

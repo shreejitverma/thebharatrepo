@@ -1,0 +1,92 @@
+id: person.maheshvara-jvara
+type: person
+kind: person
+names:
+  en: Jvara
+  iast: Jvara
+  native: ज्वर
+  alternates:
+    - Maheshvara Jvara
+  qualifier: "Fever in person, who fights Krishna for Bana"
+summary: >-
+  Jvara is Fever in person, with three feet and three heads, who comes to the rescue when Bana's army breaks
+  before Krishna in the Harivamsha. He sets Balarama burning with a handful of ash and then enters Krishna's own
+  body. Krishna makes a second fever to drive him out, spares him at the bidding of a voice and lets him be the
+  only fever in the world.
+summaries:
+  kids: >-
+    Can you fight a fever? In this story Krishna does. Jvara means fever, and here he is a roaring giant with
+    three heads and three feet. He throws hot ash at Balarama, who yawns, shivers and burns until Krishna hugs
+    him well again. Then the fever slips into Krishna. Krishna drives him out, and the beaten fever thanks him
+    for his life and asks how he can help.
+  teen: >-
+    The poet describes an illness as a battle and gets the signs right: yawning, heavy sleep, hair on end,
+    wandering eyes, a burning body. Krishna himself staggers. He wins by making a fever of his own, but he does
+    not destroy his enemy. Whoever recites the fight with a steady mind, he says, will be free of fever.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He comes roaring like a thousand clouds, his weapon a handful of ash. Balarama wheels about so fast that
+      he is never seen to stand still, yet the ash reaches him and sets him alight. He yawns, grows drowsy,
+      rolls his eyes and begs Krishna for relief, and Krishna's embrace frees him of the burning.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 110.55-66" }
+  - text: >-
+      Krishna squeezes him, takes him for dead and throws him down, but the fever slips into him. Krishna makes
+      another fever that casts the first one out. A bodiless voice asks that he be spared. Jvara begs to be the
+      one fever on earth; Krishna agrees and takes his own fever back into himself.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 110.67-73" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 111.1-12" }
+  - text: >-
+      Only the added passages call the two fevers Shiva's and Vishnu's. In one the beaten fever says that Shiva
+      made him. In another Krishna shares him out among living things: in beasts, in trees as withered leaves,
+      in the earth as barren salt, in peacocks as the splitting of the crest, and in people as a fever that
+      returns on set days.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 111.5*1338" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 111.9*1345" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 111.9*1346" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 110.56" }
+bonds:
+  - bond: boon-from
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 111.8-9" }
+    note: >-
+      To be the only fever in the world.
+  - bond: child-of
+    target: person.shiva
+    role: father
+    parentage: emanation
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 110.56*1320" }
+    note: >-
+      A marginal passage in one manuscript: he comes forth from Shiva's angry breath.
+  - bond: child-of
+    target: person.shiva
+    role: father
+    parentage: emanation
+    telling: harivamsha-ce-apparatus
+    speaker: person.maheshvara-jvara
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 111.9*1346" }
+tags:
+  - mahabharata
+  - harivamsha
+  - personification
+review:
+  status: draft
+  author: claude-opus-5-6

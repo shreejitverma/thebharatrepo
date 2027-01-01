@@ -1,0 +1,49 @@
+id: person.damana-heir-of-paurava
+type: person
+kind: person
+names:
+  en: Damana (heir of Paurava)
+  iast: Damana Paurava
+  native: दमन
+  shared:
+    - Damana
+  qualifier: "young Kaurava ally killed by Dhrishtadyumna"
+summary: >-
+  Damana is the heir of Paurava, a king on Duryodhana's side. One verse tells of him: on the fourth day
+  Dhrishtadyumna, hurrying to Arjuna's help, kills him with a broad-headed iron arrow.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Dhrishtadyumna has just wounded Kripa, shot down men of Madra and killed one of Kritavarman's horses.
+      Damana is the last he fells before the son of Samyamani turns on him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.57.18-20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.57.20" }
+bonds:
+  - bond: child-of
+    target: person.paurava-ally-of-duryodhana
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.57.20" }
+    note: >-
+      The verse says heir of Paurava.
+  - bond: slain-by
+    target: person.dhrishtadyumna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-04
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.57.20" }
+tags:
+  - mahabharata
+  - kaurava-ally
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

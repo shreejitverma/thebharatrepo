@@ -1,0 +1,41 @@
+id: person.vadanya
+type: person
+kind: person
+names:
+  en: Vadanya
+  iast: Vadānya
+  native: वदान्य
+  qualifier: "seer who tests Ashtavakra before giving him his daughter"
+summary: >-
+  Vadanya is a seer whose daughter Suprabha Ashtavakra wants to marry. He agrees on one condition: the suitor
+  must first travel north, beyond Kubera's realm and Shiva's mountain, and find and honour an old woman there.
+  The woman is the North herself, and she tempts Ashtavakra at the father's request. When he comes back
+  unshaken, Vadanya gives him his daughter.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He describes the road: past the Himalaya, to the place where Shiva lives among dancing attendants and
+      where Uma did penance for him, and on to a dark blue wood. "When you have seen her and come back, you
+      shall take my daughter's hand", he promises.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.11-25" }
+  - text: >-
+      The woman tells Ashtavakra who she is, and that the girl's father had won her over to steady and instruct
+      him. Questioned by Vadanya on his return, Ashtavakra reports what he saw. Vadanya says that there is no
+      better man to receive her and has him take her under a lucky star.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.22.4-17" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.11" }
+tags:
+  - mahabharata
+  - seer
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

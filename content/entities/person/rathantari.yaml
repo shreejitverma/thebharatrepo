@@ -1,0 +1,42 @@
+id: person.rathantari
+type: person
+kind: person
+names:
+  en: Rathantari
+  iast: Rathaṃtarī
+  native: रथंतरी
+  qualifier: "mother of Dushyanta"
+summary: >-
+  Rathantari is the wife of King Ilina and the mother of Dushyanta and his four brothers. The genealogies give
+  only her name. Southern manuscripts add a scene in which Dushyanta brings Shakuntala and their son to her, and
+  she embraces them both with tears of joy and foretells that the boy will rule the world.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Both genealogies of the Adi Parvan say that Ilina had five sons by her, and the verses name them:
+      Dushyanta, Shura, Bhima, Pravasu and Vasu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.14-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.29" }
+  - text: >-
+      In the southern addition the king presents Shakuntala as Vishvamitra's daughter brought up by Kanva and
+      asks his mother to be gracious to her. Rathantari takes her grandson in her arms, lifts Shakuntala from
+      her feet, and tells her that she sees the marks of a world ruler on the boy.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.43*684" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.43*684" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.14" }
+tags:
+  - mahabharata
+  - lunar-line
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

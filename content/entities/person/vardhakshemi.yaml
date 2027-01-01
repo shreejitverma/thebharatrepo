@@ -1,0 +1,51 @@
+id: person.vardhakshemi
+type: person
+kind: person
+names:
+  en: Vardhakshemi
+  iast: Vārdhakṣemi
+  native: वार्धक्षेमि
+  qualifier: "Vrishni chariot fighter on the Pandava side"
+summary: >-
+  Vardhakshemi, "son of Vriddhakshema", is a Vrishni chariot fighter who takes the Pandavas' side. Bhishma calls
+  him a great fighter, Kripa holds him away from Drona in a duel that nobody can stop watching, and in the end
+  Bahlika kills him. His own name may be Anadhrishti.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      On the twelfth day horses the colour of straw draw him into the fight. He and Kripa are both masters of
+      the art, and those who watch them have eyes for nothing else. Sanjaya's list of the dead says that the
+      Kuru Bahlika brought him down after he had done great slaughter.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.22.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.49-50" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.79" }
+  - text: >-
+      Dhritarashtra asks who kept from Drona the Vardhakshemi who had carried off a Kalinga princess in battle,
+      and calls him Anadhrishti. The word is the name of a Vrishni commander but also means "unassailable", so
+      the verse does not settle whether the two are one. A Vardhakshemi is also among Draupadi's suitors.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.9.51" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.8" }
+bonds:
+  - bond: slain-by
+    target: person.bahlika-son-of-pratipa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.79" }
+tags:
+  - mahabharata
+  - yadava
+  - pandava-ally
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

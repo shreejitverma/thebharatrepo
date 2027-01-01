@@ -1,0 +1,53 @@
+id: person.nimi-son-of-dattatreya
+type: person
+kind: person
+names:
+  en: Nimi (son of Dattatreya)
+  iast: Nimi Dāttātreya
+  native: निमि
+  shared:
+    - Nimi
+  qualifier: "grieving father who performed the first shraddha"
+summary: >-
+  Nimi is an ascetic, the son of Dattatreya. When his own son Shriman dies, he lies awake with grief and thinks
+  of feeding brahmins with all the things his son had liked. Bhishma tells this as the beginning of the
+  shraddha, the offering to the dead. Nimi fears he has done what no seer did before, and Atri comes to reassure
+  him.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Shriman has practised hard austerity for a full thousand years when he dies. On the new-moon day his
+      father seats seven brahmins, gives them millet without salt, lays out darbha grass with its tips to the
+      south, and offers a ball of food to his son, saying his name and lineage.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.91.4-15" }
+  - text: >-
+      Then he is sorry, and is afraid that the brahmins will curse him. He thinks of Atri, founder of his line,
+      who comes at once and tells him that the Self-born himself had laid down this rite of old. Atri teaches
+      him the order of the offerings and goes back to Brahma's hall.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.91.16-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.91.45" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.91.5" }
+bonds:
+  - bond: child-of
+    target: person.dattatreya
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.91.5" }
+tags:
+  - mahabharata
+  - seer
+  - ritual
+review:
+  status: draft
+  author: claude-opus-5-6
