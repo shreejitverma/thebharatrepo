@@ -20,6 +20,7 @@ claims:
       from anyone. The pots, pans and dishes of his house were all of gold.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.1-12" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.113-114" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.118" }
   - text: >-
@@ -30,6 +31,8 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.115-119" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.5-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.199.1" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.199.7-8" }
   - text: >-
       Others remember plainer gifts. The god Dharma says that Rantideva, who owned nothing, gave water
@@ -37,6 +40,7 @@ claims:
       Parashara that he honoured the sages with fruit, leaves and roots.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.93.56" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.93.72" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.226.17" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.281.7" }

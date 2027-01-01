@@ -37,7 +37,7 @@ claims:
       all the same, and then brought the boy back to life with Indra's consent.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.12-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.12-21" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.32-41" }
   - text: >-
       A long passage that the critical edition prints in an appendix to the Drona Parvan has Vyasa tell
@@ -50,7 +50,7 @@ claims:
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.166" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.1.22" }
 bonds:
   - bond: boon-from
     target: person.parvata-seer

@@ -30,6 +30,7 @@ claims:
       torch than to smoke for a long time like a fire of husks.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.130.5" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.131.1-13" }
   - text: >-
       He asks what the whole earth would be to her if she no longer saw him, and calls her heart iron.
@@ -55,7 +56,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.134.15-17" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.22.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.22.18-20" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.23.13-18" }
 corpus:
   - mahabharata
