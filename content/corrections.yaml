@@ -4504,3 +4504,17 @@
   reason: Duryodhana orders hemp and resin, and walls plastered with clay mixed with ghee, oil and lac (1.132.9-11).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.kartikeya-born
+  before: The text for teenagers said that Agni and Ganga carry the divine seed in the Shalya Parvan.
+  after: It says that neither of them can bear it.
+  reason: Agni cannot hold it and places it in Ganga, and she cannot bear it either and leaves it on the Himalaya (9.43.6-9).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.kauravas-born
+  before: The summary and a claim said that Gandhari strikes her womb.
+  after: They say that she ends her pregnancy by force.
+  reason: The verses say that she brings her womb down with great effort, and name no blow (1.107.11, 1.107.15).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
