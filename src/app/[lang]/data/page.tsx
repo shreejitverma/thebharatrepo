@@ -4,7 +4,8 @@ import type { Metadata } from 'next';
 import { socialMetadata } from '@/lib/seo/metadata';
 import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
-import { DATA_DIR, DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, formatCount, readManifest, translationFilesByLanguage, type DataFile } from '@/lib/content/open-data';
+import { switches } from '@/lib/hosting/switches';
+import { DATA_DIR, DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, entityFilesOf, formatCount, readManifest, translationFilesByLanguage, type DataFile } from '@/lib/content/open-data';
 import { REPO_URL } from '@/lib/content/site-url';
 import JsonLd from '@/components/JsonLd';
 import { datasetJsonLd } from '@/lib/agents/jsonld';
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
  * exporter and its tests; the page shows the catalogue's, so a file added there without one fails `tsc`.
  */
 const FILE_KEYS: Record<DataFile, keyof Terms['files']> = {
-  'archive.json': 'archive',
+  'archive.json': switches().entityFiles ? 'archiveSplit' : 'archive',
   'entities.csv': 'entities',
   'datings.csv': 'datings',
   'schema.json': 'schema',
@@ -43,6 +44,22 @@ function formatBytes(bytes: number, x: Terms['size']): string {
   if (bytes < 1024) return fmt(x.bytes, { n: bytes });
   if (bytes < 1024 * 1024) return fmt(x.kb, { n: (bytes / 1024).toFixed(0) });
   return fmt(x.mb, { n: (bytes / (1024 * 1024)).toFixed(1) });
+}
+
+function FileList({ files, download }: { files: { file: string; size: string; sha256: string }[]; download: string }) {
+  return (
+    <ul className="data-file__list">
+      {files.map((f) => (
+        <li key={f.file}>
+          <a href={`/data/${f.file}`} download aria-label={fmt(download, { file: f.file })}>
+            {f.file}
+          </a>{' '}
+          <span className="muted">{f.size}</span>
+          <code>{f.sha256}</code>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default async function DataPage({ params }: { params: Params }) {
@@ -61,6 +78,8 @@ export default async function DataPage({ params }: { params: Params }) {
     size: formatBytes(list.reduce((sum, { file }) => sum + manifest.bytes[file], 0), x.size),
     files: list.map(({ file }) => ({ file, size: size(file), sha256: manifest.sha256[file] })),
   }));
+  // The entities by type, while they are not in archive.json (src/lib/content/entity-files.ts).
+  const entityFiles = entityFilesOf(manifest).map((file) => ({ file, size: size(file), sha256: manifest.sha256[file] }));
   const { counts } = manifest;
   const totals: [number, string][] = [
     [counts.entities, x.counts.entities],
@@ -137,6 +156,17 @@ export default async function DataPage({ params }: { params: Params }) {
             {fmt(x.download, { file: 'manifest.json' })}
           </a>
         </li>
+        {entityFiles.length ? (
+          <li className="data-file data-file--set">
+            <h2>{x.entityFiles.heading}</h2>
+            <p className="data-file__meta">
+              <span>JSON</span>
+              <span>{formatBytes(entityFiles.reduce((sum, { file }) => sum + manifest.bytes[file], 0), x.size)}</span>
+            </p>
+            <p>{rich(x.entityFiles.description, { field: <code>entityFiles</code> })}</p>
+            <FileList files={entityFiles} download={x.download} />
+          </li>
+        ) : null}
         {translations.map((l) => (
           <li key={l.language} className="data-file data-file--set">
             <h2>{fmt(x.translations.heading, { language: l.name })}</h2>
@@ -145,17 +175,7 @@ export default async function DataPage({ params }: { params: Params }) {
               <span>{l.size}</span>
             </p>
             <p>{rich(x.translations.description, { field: <code>translationFiles</code> })}</p>
-            <ul className="data-file__list">
-              {l.files.map((f) => (
-                <li key={f.file}>
-                  <a href={`/data/${f.file}`} download aria-label={fmt(x.download, { file: f.file })}>
-                    {f.file}
-                  </a>{' '}
-                  <span className="muted">{f.size}</span>
-                  <code>{f.sha256}</code>
-                </li>
-              ))}
-            </ul>
+            <FileList files={l.files} download={x.download} />
           </li>
         ))}
       </ul>

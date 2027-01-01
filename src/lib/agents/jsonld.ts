@@ -32,7 +32,8 @@ import { learnHref, pathPlacement, resolveSteps } from '../content/learning';
 import { placementLabel } from '../content/debates';
 import { commonsKey, servedPicture } from '../content/media';
 import { sourceIdentifiers, verifiedImage, type VerifiedImage } from '../content/verification';
-import { DATA_FILES, DATA_LICENSE_URL, TRANSLATION_FILES_DESCRIPTION, translationFilesByLanguage, type DataFile, type Manifest } from '../content/open-data';
+import { DATA_FILES, DATA_LICENSE_URL, TRANSLATION_FILES_DESCRIPTION, entityFilesOf, translationFilesByLanguage, type DataFile, type Manifest } from '../content/open-data';
+import { ENTITY_FILES_DESCRIPTION, parseEntityFileName } from '../content/entity-files';
 import { SITE_NAME, SITE_URL } from '../content/site-url';
 import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from '../../i18n/locales';
 import { getMessages, timeFormat } from '../../i18n/messages';
@@ -519,6 +520,7 @@ export function datasetJsonLd(
     variableMeasured: ['dating method', 'evidence grade', 'earliest year', 'latest year', 'precision'],
     distribution: [
       ...(Object.keys(DATA_FILES) as DataFile[]).map((name) => file(name, DATA_FILES[name].label, DATA_FILES[name].description, ENCODING[name])),
+      ...entityFilesOf(manifest).map((name) => file(name, `Entities, ${parseEntityFileName(name)}`, ENTITY_FILES_DESCRIPTION, 'application/json')),
       ...[...translationFilesByLanguage(manifest)].flatMap(([language, files]) =>
         files.map(({ file: name, records }) => file(name, `Translations, ${LOCALES[language as Locale].htmlLang}, ${records}`, TRANSLATION_FILES_DESCRIPTION, 'application/json')),
       ),

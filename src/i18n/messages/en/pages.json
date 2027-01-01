@@ -67,6 +67,10 @@
         "label": "Full archive",
         "description": "Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. Text is in English; the translations are in files of their own, which translationFiles lists."
       },
+      "archiveSplit": {
+        "label": "Full archive",
+        "description": "Every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. The entities are in files of their own, by type, which entityFiles lists. Text is in English; the translations are in files of their own, which translationFiles lists."
+      },
       "entities": {
         "label": "Entities",
         "description": "One row per entity: identifier, type, kind, English name, primary date, summary, region and review status."
@@ -79,6 +83,10 @@
         "label": "Archive schema",
         "description": "The structure of archive.json, and under $defs.translationFile that of a translation file, generated from the validators the files themselves are checked with."
       }
+    },
+    "entityFiles": {
+      "heading": "Entities by type",
+      "description": "The entities, one file for each type, with their datings, claims, relations and kinship bonds. archive.json has everything else and lists these files in {field}."
     },
     "translations": {
       "heading": "Translations: {language}",

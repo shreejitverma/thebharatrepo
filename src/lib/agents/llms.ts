@@ -13,7 +13,8 @@ import { kindListingHref, typeListingHref } from '../content/listing';
 import { CATEGORIES, CATEGORY_LABELS, GRADES, GRADE_LABELS, KINDS, KIND_LABELS, READING_LEVEL_LABELS } from '../content/labels';
 import { debateHref, publishedDebates } from '../content/debates';
 import { learnHref } from '../content/learning';
-import { DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, TRANSLATION_FILES_DESCRIPTION, translationFilesByLanguage, type DataFile, type Manifest } from '../content/open-data';
+import { DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, TRANSLATION_FILES_DESCRIPTION, entityFilesOf, translationFilesByLanguage, type DataFile, type Manifest } from '../content/open-data';
+import { ENTITY_FILES_DESCRIPTION, parseEntityFileName } from '../content/entity-files';
 import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import { entityHref } from '../content/hrefs';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
@@ -170,6 +171,7 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     `Regenerated from the validated content on every build and checked by re-importing it through the same validators. Schema version ${manifest.schemaVersion}${manifest.contentCommitDate ? `, content as of ${manifest.contentCommitDate.slice(0, 10)}` : ''}.`,
     '',
     ...(Object.keys(DATA_FILES) as DataFile[]).map((name) => `- [${name}](${site}/data/${name}): ${DATA_FILES[name].description} ${DATA_FILES[name].format}, ${size(dataSizes[name])}`),
+    ...(entityFilesOf(manifest).length ? [`- Entities by type: ${entityFilesOf(manifest).map((file) => `[${parseEntityFileName(file)}](${site}/data/${file})`).join(', ')}. ${ENTITY_FILES_DESCRIPTION} JSON, ${size(entityFilesOf(manifest).reduce((sum, file) => sum + manifest.bytes[file], 0))} together`] : []),
     ...[...translationFilesByLanguage(manifest)].map(
       ([language, files]) =>
         `- Translations into ${new Intl.DisplayNames(['en'], { type: 'language' }).of(LOCALES[language as Locale].htmlLang)}: ${files.map(({ file, records }) => `[${records}](${site}/data/${file})`).join(', ')}. ${TRANSLATION_FILES_DESCRIPTION} JSON, ${size(files.reduce((sum, { file }) => sum + manifest.bytes[file], 0))} together`,

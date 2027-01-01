@@ -4,11 +4,13 @@
  * present way stays on until the line here is changed, in a pull request of its own: CI then tests exactly what will be
  * deployed, and a revert is the way back. docs/deploy/cloudflare.md, "Switches", has the order and the owner's steps.
  *
- * SITE_SWITCHES=staticPages,... turns switches on for one local or test build. A build for deployment refuses it, so
+ * SITE_SWITCHES=staticPages,... turns switches on for one local or test build (languageWorkers: for every language but the default). A build for deployment refuses it, so
  * production is only ever what is committed here.
  *
- * Dependency-free: the build scripts, the tests and next.config.ts read it.
+ * Dependency-free but for the list of languages: the build scripts, the tests and next.config.ts read it.
  */
+
+import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '../../i18n/locales';
 
 export interface Switches {
   /**
@@ -22,11 +24,37 @@ export interface Switches {
    * as they are. Needs the bucket thebharatrepo-media connected to media.thebharatrepo.com.
    */
   pictures: boolean;
+  /**
+   * The agent endpoints (MCP, A2A, search for agents, OAuth, the bot key directory) are a Worker of their own behind the
+   * same addresses (./agents-binding.ts). Needs nothing first: the deploy creates it.
+   */
+  agentsWorker: boolean;
+  /**
+   * The languages whose pages are a Worker of their own, with its own limit on files (./deployments.ts): one entry a language, never the default one. Needs the routes
+   * that scripts/zone-rules.ts prints for the language.
+   */
+  languageWorkers: readonly Locale[];
+  /** A Worker that checks the live site every five minutes (src/lib/monitor/). Needs its secrets to be able to tell anyone (docs/deploy/incident-guide.md). */
+  monitorWorker: boolean;
+  /**
+   * The open data has its entities in a file for each type and no longer in archive.json (src/lib/content/entity-files.ts), which is another
+   * version of its schema. To be switched on before 9,000 records, when archive.json nears the 25 MiB a file may have.
+   */
+  entityFiles: boolean;
+}
+
+/** The names of the switches that are on, as the build stamp and the logs give them: "staticPages", "languageWorkers=hi". */
+export function switchedOn(on: Switches): string[] {
+  return Object.entries(on).flatMap(([name, value]) => (Array.isArray(value) ? (value.length ? [`${name}=${value.join('+')}`] : []) : value ? [name] : []));
 }
 
 export const SWITCHES: Readonly<Switches> = {
   staticPages: false,
   pictures: false,
+  agentsWorker: false,
+  languageWorkers: [],
+  monitorWorker: false,
+  entityFiles: false,
 };
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -39,5 +67,5 @@ export function switches(env: Env = process.env): Switches {
   }
   const unknown = named.filter((name) => !Object.hasOwn(SWITCHES, name));
   if (unknown.length) throw new Error(`SITE_SWITCHES names ${unknown.join(', ')}; the switches are ${Object.keys(SWITCHES).join(', ')}`);
-  return { ...SWITCHES, ...Object.fromEntries(named.map((name) => [name, true])) };
+  return { ...SWITCHES, ...Object.fromEntries(named.map((name) => [name, name === 'languageWorkers' ? LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE) : true])) };
 }

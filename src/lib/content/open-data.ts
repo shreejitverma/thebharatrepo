@@ -6,6 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import { switches } from '../hosting/switches';
+import { parseEntityFileName } from './entity-files';
 import { DATA_LICENSE, DATA_LICENSE_URL } from './site-url';
 import { parseTranslationFileName, type TranslatedRecords } from './translation-files';
 
@@ -44,7 +46,16 @@ import { parseTranslationFileName, type TranslatedRecords } from './translation-
  * article.json. manifest.json lists the files in `sha256`, and gained `bytes`, the size of every file. Every other field
  * of version 6 is unchanged.
  */
-export const DATA_SCHEMA_VERSION = 7;
+const WHOLE_ARCHIVE = 7;
+/**
+ * Version 9 (with the switch `entityFiles`; 8 is taken by the schema of deities and weapons, which is not released yet) moves the entities out of
+ * archive.json for the same reason: `entities` is gone from it, and `entityFiles` lists one file for each entity type
+ * (entity-files.ts), such as entities/person.json, which holds `schemaVersion`, `license`, `type` and `entities`.
+ * Every other field is unchanged.
+ */
+const SPLIT_ARCHIVE = 9;
+const split = switches().entityFiles;
+export const DATA_SCHEMA_VERSION = split ? SPLIT_ARCHIVE : WHOLE_ARCHIVE;
 export { DATA_LICENSE, DATA_LICENSE_URL };
 
 /** How the /data page writes a record count: Indian digit grouping, as in "1,027" and "1,02,700". */
@@ -57,7 +68,7 @@ export const DATA_FILES = {
   'archive.json': {
     label: 'Full archive',
     format: 'JSON',
-    description: 'Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. Text is in English; the translations are in files of their own, which translationFiles lists.',
+    description: split ? 'Every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. The entities are in files of their own, by type, which entityFiles lists. Text is in English; the translations are in files of their own, which translationFiles lists.' : 'Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. Text is in English; the translations are in files of their own, which translationFiles lists.',
   },
   'entities.csv': {
     label: 'Entities',
@@ -96,7 +107,7 @@ function perFile<T extends z.ZodType>(value: T) {
   return z
     .object(Object.fromEntries(Object.keys(DATA_FILES).map((name) => [name, value])) as Record<DataFile, T>)
     .catchall(value)
-    .refine((files) => Object.keys(files).every((name) => name in DATA_FILES || parseTranslationFileName(name)), 'lists a file the export does not write');
+    .refine((files) => Object.keys(files).every((name) => name in DATA_FILES || parseTranslationFileName(name) || parseEntityFileName(name)), 'lists a file the export does not write');
 }
 
 export const ManifestSchema = z.strictObject({
@@ -128,6 +139,11 @@ export function translationFilesByLanguage(manifest: Pick<Manifest, 'sha256'>): 
     out.set(parsed.language, files);
   }
   return out;
+}
+
+/** The entity files a manifest lists; none while the entities are in archive.json. */
+export function entityFilesOf(manifest: Pick<Manifest, 'sha256'>): string[] {
+  return Object.keys(manifest.sha256).filter((file) => parseEntityFileName(file));
 }
 
 export const DATA_DIR = path.join(process.cwd(), 'public', 'data');

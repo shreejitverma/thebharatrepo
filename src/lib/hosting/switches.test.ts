@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SWITCHES, switches } from './switches';
+import { SWITCHES, switchedOn, switches } from './switches';
 
 describe('the deployment switches', () => {
   it('are what is committed, and a test build may turn more on', () => {
@@ -7,6 +7,8 @@ describe('the deployment switches', () => {
     expect(switches({ SITE_SWITCHES: 'staticPages' })).toEqual({ ...SWITCHES, staticPages: true });
     expect(switches({ BUILD_TARGET: 'cloudflare', SITE_SWITCHES: ' staticPages , ' }).staticPages).toBe(true);
     expect(() => switches({ SITE_SWITCHES: 'staticpages' })).toThrow(/names staticpages; the switches are staticPages/);
+    expect(switches({ SITE_SWITCHES: 'languageWorkers' }).languageWorkers).toEqual(['hi']);
+    expect(switchedOn({ ...SWITCHES, staticPages: true, languageWorkers: ['hi'] })).toEqual(['staticPages', 'languageWorkers=hi']);
   });
 
   it('cannot be changed from the environment in a build for deployment', () => {

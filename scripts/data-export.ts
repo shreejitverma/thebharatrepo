@@ -25,6 +25,8 @@ import { ARTICLE_REF, ENTITY_TYPES } from '../src/lib/content/schema';
 import {
   TRANSLATED_RECORDS, TRANSLATIONS_DIR, translationFileName, type TranslatedRecords, type TranslationFileRef,
 } from '../src/lib/content/translation-files';
+import { ENTITY_FILES_DIR, entityFileName, parseEntityFileName, type EntityFileRef } from '../src/lib/content/entity-files';
+import { switches } from '../src/lib/hosting/switches';
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '../src/i18n/locales';
 import type { ContentCommitDate } from './content-commit-date';
 
@@ -121,14 +123,71 @@ const ArchiveSchema = z.strictObject({
   translationFiles: z.array(TranslationFileRefSchema),
 });
 
+/** Where the entities of one type are, when they are not in archive.json (src/lib/content/entity-files.ts). */
+const EntityFileRefSchema = z.strictObject({
+  type: z.enum(ENTITY_TYPES),
+  /** Path relative to archive.json. */
+  file: z.string(),
+  count: z.number().int().positive(),
+  bytes: z.number().int().positive(),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+}).refine((ref) => ref.file === entityFileName(ref.type), { path: ['file'], message: 'an entity file is named by its type' }) satisfies z.ZodType<EntityFileRef>;
+
+const EntityFileSchema = z.strictObject({
+  schemaVersion: z.literal(DATA_SCHEMA_VERSION),
+  license: z.literal(DATA_LICENSE),
+  type: z.enum(ENTITY_TYPES),
+  entities: z.array(EntitySchema).min(1),
+}).refine((f) => f.entities.every((e) => e.type === f.type), { path: ['entities'], message: 'an entity file holds the entities of its type' });
+
+/** archive.json without the entities, which are in the files `entityFiles` lists. */
+const SplitArchiveSchema = ArchiveSchema.omit({ entities: true }).extend({ entityFiles: z.array(EntityFileRefSchema) });
+
+/** archive.json and the entity files beside it: the whole archive as one file, or split by type with the switch `entityFiles`. */
+function archiveFiles(archive: z.infer<typeof ArchiveSchema>): Record<string, string> {
+  if (!switches().entityFiles) return { 'archive.json': json(archive) };
+  const { entities, ...rest } = archive;
+  const files: Record<string, string> = {};
+  const entityFiles: EntityFileRef[] = [];
+  for (const type of ENTITY_TYPES) {
+    const own = entities.filter((e) => e.type === type);
+    if (!own.length) continue;
+    const contents = json({ schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, type, entities: own });
+    files[entityFileName(type)] = contents;
+    entityFiles.push({ type, file: entityFileName(type), count: own.length, bytes: Buffer.byteLength(contents), sha256: sha256(contents) });
+  }
+  return { 'archive.json': json({ ...rest, entityFiles }), ...files };
+}
+
+/** The whole archive from archive.json and, where it lists them, its entity files, each checked against its entry there. */
+function importArchive(actual: ReadonlyMap<string, Buffer>): z.infer<typeof ArchiveSchema> {
+  const parsed = parseJson(actual.get('archive.json') as Buffer, 'archive.json');
+  if (!switches().entityFiles) return ArchiveSchema.parse(parsed);
+  const { entityFiles, ...rest } = SplitArchiveSchema.parse(parsed);
+  const unlisted = [...actual.keys()].filter((name) => parseEntityFileName(name) && !entityFiles.some((ref) => ref.file === name));
+  if (unlisted.length) throw new Error(`archive.json does not list ${unlisted.join(', ')}`);
+  const entities = entityFiles.flatMap((ref) => {
+    const contents = actual.get(ref.file);
+    if (!contents) throw new Error(`archive.json lists ${ref.file}, which manifest.json does not`);
+    if (contents.length !== ref.bytes || sha256(contents) !== ref.sha256) throw new Error(`${ref.file} is not the file archive.json lists`);
+    const file = EntityFileSchema.parse(parseJson(contents, ref.file));
+    if (file.type !== ref.type || file.entities.length !== ref.count) throw new Error(`${ref.file} holds other entities than archive.json says`);
+    return file.entities;
+  });
+  return { ...rest, entities: entities.sort(byId) };
+}
+
 /** The JSON Schema of archive.json, with that of a translation file under `$defs.translationFile`. */
 function jsonSchema() {
-  const archive = z.toJSONSchema(ArchiveSchema, { io: 'output' });
+  const split = switches().entityFiles;
+  const archive = z.toJSONSchema(split ? SplitArchiveSchema : ArchiveSchema, { io: 'output' });
+  const entityFile = split ? z.toJSONSchema(EntityFileSchema, { io: 'output' }) : null;
+  delete entityFile?.$schema;
   const translation = z.toJSONSchema(TranslationFileSchema, { io: 'output' });
   delete translation.$schema;
   // A "#/..." reference inside the nested schema would point at the archive's root instead.
-  if (archive.$defs || JSON.stringify(translation).includes('"$ref"')) throw new Error('schema.json: the generated schemas now share definitions; merge their $defs');
-  return { ...archive, $defs: { translationFile: translation } };
+  if (archive.$defs || JSON.stringify([translation, entityFile]).includes('"$ref"')) throw new Error('schema.json: the generated schemas now share definitions; merge their $defs');
+  return { ...archive, $defs: { translationFile: translation, ...(entityFile ? { entityFile } : {}) } };
 }
 
 /** Keys are sorted, so the bytes depend only on the content. `indent` is for the small files people open to read. */
@@ -238,9 +297,9 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
   const csvOptions = { header: true, record_delimiter: 'windows' } as const;
   const files: Record<DataFile, string> & Record<string, string> = {
     // Compact: indentation was a fifth of the file, which Cloudflare limits to 25 MiB.
-    'archive.json': json(ArchiveSchema.parse({
+    ...(archiveFiles(ArchiveSchema.parse({
       schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, ordersOfBattle, translationFiles: translationRefs,
-    })),
+    })) as Record<'archive.json', string>),
     'entities.csv': csv(entities.map((entity) => ({
       id: entity.id, type: entity.type, kind: entity.kind, name: entity.names.en, primaryDate: summarizeDatings(entity.datings),
       summary: entity.summary, region: entity.region, reviewStatus: entity.review.status,
@@ -265,11 +324,10 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
   return { manifest, files: { ...files, 'manifest.json': json(manifest, 2) } as Record<string, string> };
 }
 
-/** Every file under the export's translations directory, by its path in the bundle. */
-function translationFilesIn(dir: string): string[] {
-  const root = path.join(dir, TRANSLATIONS_DIR);
-  if (!fs.existsSync(root)) return [];
-  return fs.readdirSync(root, { recursive: true, withFileTypes: true })
+/** Every file under the directories the export owns (translations, entities by type), by its path in the bundle. */
+function ownedFilesIn(dir: string): string[] {
+  return [TRANSLATIONS_DIR, ENTITY_FILES_DIR].map((name) => path.join(dir, name)).filter((root) => fs.existsSync(root))
+    .flatMap((root) => fs.readdirSync(root, { recursive: true, withFileTypes: true }))
     .filter((entry) => !entry.isDirectory())
     .map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'))
     .sort();
@@ -297,8 +355,10 @@ export function writeDataExport(dir: string, graph: ContentGraph<ArticleMetadata
     fs.rmSync(staging, { recursive: true, force: true });
   }
   for (const name of RETIRED_DATA_FILES) fs.rmSync(path.join(dir, name), { force: true });
-  // A translation file whose last translation is gone.
-  for (const name of translationFilesIn(dir)) if (!(name in files)) fs.rmSync(path.join(dir, name));
+  // A translation file whose last translation is gone, or the entity files of an export made with them.
+  for (const name of ownedFilesIn(dir)) if (!(name in files)) fs.rmSync(path.join(dir, name));
+  const entityDir = path.join(dir, ENTITY_FILES_DIR);
+  if (fs.existsSync(entityDir) && !fs.readdirSync(entityDir).length) fs.rmdirSync(entityDir);
   return manifest;
 }
 
@@ -368,10 +428,10 @@ export function verifyDataExport(dir: string, current: ContentGraph<ArticleMetad
     if (contents.length !== manifest.bytes[name]) throw new Error(`${name} does not have the size the manifest gives`);
     actual.set(name, contents);
   }
-  const stray = translationFilesIn(dir).filter((name) => !actual.has(name));
+  const stray = ownedFilesIn(dir).filter((name) => !actual.has(name));
   if (stray.length) throw new Error(`manifest.json does not list ${stray.join(', ')}. Run npm run data:export to regenerate the bundle.`);
 
-  const imported = ArchiveSchema.parse(parseJson(actual.get('archive.json')!, 'archive.json'));
+  const imported = importArchive(actual);
   const reloaded = assembleContent({
     entities: imported.entities.map((data) => ({ data, file: `content/entities/${data.id.replace('.', '/')}.yaml` })),
     sources: imported.sources.map((data) => ({ data, file: `content/sources/${data.id.slice(4)}.yaml` })),
