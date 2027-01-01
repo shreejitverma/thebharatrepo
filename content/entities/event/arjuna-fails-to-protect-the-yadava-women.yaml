@@ -27,10 +27,9 @@ datings:
   - { profile: mbh-war, phase: yadava-end }
 claims:
   - text: >-
-      Vasudeva gives Arjuna Krishna's message and hands over the city, its women and its treasure; the next morning
-      he dies by yoga. Arjuna cremates him with the four wives who join him on the pyre, performs the rites for
-      those killed with the reed clubs, has the bodies of Balarama and Krishna burned, and sets out on the seventh
-      day.
+      Vasudeva gives Arjuna Krishna's message and hands over the kingdom, the women and the jewels; the next morning
+      he dies by yoga. Arjuna cremates him with the four wives who join him on the pyre, performs the rites for those
+      killed with the reed clubs, has the bodies of Balarama and Krishna burned, and sets out on the seventh day.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.7.12-22" }
@@ -50,6 +49,7 @@ claims:
       well.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.37" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.65-74" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.9.25-36" }
 corpus:
