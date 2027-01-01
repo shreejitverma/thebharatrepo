@@ -10,7 +10,7 @@
  */
 
 import { entityHref, sourceHref } from './hrefs';
-import { listPageHref, paginate } from './listing';
+import { listPageHref, paginate, shorten } from './listing';
 import type { Correction, Entity, Source } from './schema';
 
 /** 32-bit FNV-1a, hex. Stable across builds and platforms. */
@@ -132,4 +132,19 @@ export function correctionTarget(g: TargetGraph, target: string): TargetPart[] {
   }
   if (from < target.length) parts.push({ text: target.slice(from) });
   return parts;
+}
+
+/** A target's parts cut where `shorten` cuts the text they make together, so that each part keeps its own language. */
+export function shortenTarget(parts: readonly TargetPart[], length: number): TargetPart[] {
+  const text = parts.map((p) => p.text).join('');
+  const short = shorten(text, length);
+  if (short === text) return [...parts];
+  const end = short.length - '...'.length;
+  let next = 0;
+  return parts.flatMap((part) => {
+    const from = next;
+    next += part.text.length;
+    if (from >= end) return [];
+    return [next < end ? part : { ...part, text: `${part.text.slice(0, end - from)}...` }];
+  });
 }

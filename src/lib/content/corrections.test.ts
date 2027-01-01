@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CORRECTIONS_PAGE_SIZE, correctionAnchors, correctionDays, correctionHrefs, correctionTarget, correctionsHref } from './corrections';
+import { CORRECTIONS_PAGE_SIZE, correctionAnchors, correctionDays, correctionHrefs, correctionTarget, correctionsHref, shortenTarget } from './corrections';
 import { loadContentUncached } from './load';
 import type { Correction } from './schema';
 
@@ -45,5 +45,13 @@ describe('the target of a correction', () => {
   it('keeps the words between several, and whatever names no page', () => {
     expect(correctionTarget(g, 'person.ashoka and /history/maurya-empire').map((p) => p.text)).toEqual(['Ashoka', ' and ', 'The Maurya Empire']);
     for (const text of ['lineage.some-recitation', '/sources', 'person.nobody, in part', 'Relations on 2 entities']) expect(correctionTarget(g, text)).toEqual([{ text }]);
+  });
+
+  it('is cut at a word of the whole text, each part keeping what it names', () => {
+    const parts = [{ text: 'One two', key: 'a.b' }, { text: ' and ' }, { text: 'Three four', key: 'c.d' }];
+    expect(shortenTarget(parts, 22)).toEqual(parts);
+    expect(shortenTarget(parts, 21)).toEqual([parts[0], parts[1], { text: 'Three...', key: 'c.d' }]);
+    expect(shortenTarget(parts, 15)).toEqual([parts[0], { text: ' and...' }]);
+    expect(shortenTarget(parts, 10)).toEqual([{ text: 'One...', key: 'a.b' }]);
   });
 });

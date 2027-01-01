@@ -1279,12 +1279,14 @@ a.pager__page:hover {
   font-size: 0.82rem;
 }
 
-/* One group of an index page: a few of its entries, then the link to its full list. */
-.index-group {
+/* One group of an index page: a few of its entries, then the link to its full list. The rest: groups given as links only. */
+.index-group,
+.index-rest {
   margin-top: 36px;
 }
 
-.index-group > h2 {
+.index-group > h2,
+.index-rest > h2 {
   margin: 0 0 14px;
 }
 
@@ -1320,7 +1322,7 @@ a.pager__page:hover {
   font-weight: 600;
 }
 
-.correction-list span {
+.correction-list li > span {
   color: var(--ink-soft);
   font-size: 0.95rem;
 }

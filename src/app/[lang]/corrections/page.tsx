@@ -1,9 +1,10 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import { socialMetadata } from '@/lib/seo/metadata';
 import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import IndexSearch from '@/components/IndexSearch';
-import { correctionDays, correctionStarts, correctionTarget, correctionsHref } from '@/lib/content/corrections';
+import { correctionDays, correctionStarts, correctionTarget, correctionsHref, shortenTarget } from '@/lib/content/corrections';
 import { correctionFragmentScript } from '@/lib/content/fragment-links';
 import { shorten } from '@/lib/content/listing';
 import { getGraph } from '@/lib/content/site';
@@ -64,17 +65,17 @@ export default async function CorrectionsPage({ params }: { params: Params }) {
           <h2 id={`day-${day.date}`}>{fmt(x.dayCount, { date: longDate(locale, day.date), count: day.count })}</h2>
           <ul className="correction-list">
             {/* The first correction of each record: several of one record would fill the few places. */}
-            {day.pages[0].filter((e, i, all) => e.correction.target !== all[i - 1]?.correction.target).slice(0, ENTRIES_PER_DAY).map(({ correction: c, anchor }) => {
-              const target = correctionTarget(g, c.target);
-              return (
-                <li key={anchor}>
-                  <Link href={href(`${correctionsHref(day.date)}#${anchor}`)} prefetch={false} lang={target.length === 1 && target[0].key ? langAttr(g, target[0].key) : english}>
-                    {shorten(target.map((p) => p.text).join(''), 120)}
-                  </Link>
-                  <span lang={english}>{shorten(c.reason, 180)}</span>
-                </li>
-              );
-            })}
+            {day.pages[0].filter((e, i, all) => e.correction.target !== all[i - 1]?.correction.target).slice(0, ENTRIES_PER_DAY).map(({ correction: c, anchor }) => (
+              <li key={anchor}>
+                <Link href={href(`${correctionsHref(day.date)}#${anchor}`)} prefetch={false}>
+                  {shortenTarget(correctionTarget(g, c.target), 120).map((part, i) => {
+                    const lang = part.key ? langAttr(g, part.key) : english;
+                    return <Fragment key={i}>{lang ? <span lang={lang}>{part.text}</span> : part.text}</Fragment>;
+                  })}
+                </Link>
+                <span lang={english}>{shorten(c.reason, 180)}</span>
+              </li>
+            ))}
           </ul>
           <p className="index-group__all">
             <Link href={href(correctionsHref(day.date))} prefetch={false}>{plural(locale, day.count, x.dayAll, { date: longDate(locale, day.date) })}</Link>
@@ -82,7 +83,7 @@ export default async function CorrectionsPage({ params }: { params: Params }) {
         </section>
       ))}
       {days.length > DAYS_IN_FULL ? (
-        <section className="index-group" aria-labelledby="earlier-days">
+        <section className="index-rest" aria-labelledby="earlier-days">
           <h2 id="earlier-days">{x.earlier}</h2>
           <ul className="tag-list">{days.slice(DAYS_IN_FULL).map(dayLink)}</ul>
         </section>
