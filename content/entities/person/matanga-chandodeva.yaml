@@ -1,0 +1,83 @@
+id: person.matanga-chandodeva
+type: person
+kind: person
+names:
+  en: Matanga (Chandodeva)
+  iast: Mataṅga Chandodeva
+  native: मतङ्ग
+  alternates:
+    - Chandodeva
+  shared:
+    - Matanga
+  qualifier: "who seeks by austerity to become a brahmin and is refused"
+summary: >-
+  Matanga grows up as the son of a twice-born man until a she-ass, whose young one he is beating, tells
+  him that his real father was a barber and that he is by birth a chandala. He practises terrible
+  austerities to become a brahmin. Indra refuses him again and again, and at last grants that he will be
+  honoured under the name Chandodeva.
+summaries:
+  teen: >-
+    Is a person what he was born, or what he does? Matanga stands on one foot for a hundred years to
+    become a brahmin, yet Indra tells him that no effort in one life can change his birth. Matanga answers
+    that he pities those who are born brahmins and do not live like brahmins. Bhishma tells the story as
+    proof of the rule; Matanga's own words in it are an argument against it.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In Bhishma's story Matanga, sent by his father to perform a sacrifice, drives a cart drawn by asses
+      and strikes a young ass on the nose again and again. Its mother tells it not to grieve, for the
+      driver is a chandala and no brahmin would be so cruel. Questioned, she says that his mother, a
+      brahmin woman, bore him drunk to a Shudra barber.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.28.7-16" }
+  - text: >-
+      He tells his father what he has heard and leaves for the forest, where his austerity troubles the
+      gods. Indra says that what he wants cannot be reached by one born of a chandala womb. When Matanga
+      stands on one foot for a hundred years, Indra tells him that a being comes to brahminhood only after
+      passing many times through every lower birth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.28.17-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.29.1-16" }
+  - text: >-
+      At Gaya he stands on a toe for a hundred years until he is skin and bone and falls, and Indra
+      catches him. Matanga asks why he, who harms no one and controls himself, should not be a brahmin,
+      when those born to it do not keep to it. He then asks to go where he likes in any form and to have
+      honour and lasting fame. Indra tells him that women will worship him as Chandodeva, and he gives up
+      his life and reaches a high place.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.30.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.30.8-15" }
+  - text: >-
+      Yudhishthira names him when he asks how Vishvamitra, born a kshatriya, could become a brahmin in the
+      same body when Matanga could not.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.3.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.3.17-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.3.18" }
+relations:
+  - { kind: related-to, target: person.vishvamitra, note: "Yudhishthira sets the two cases side by side (13.3.17-19)." }
+bonds:
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.30.13-15" }
+    note: >-
+      Honour under the name Chandodeva, in place of the brahminhood he asked for.
+tags:
+  - mahabharata
+  - sub-tale
+  - austerity
+  - varna
+review:
+  status: draft
+  author: claude-opus-5-6

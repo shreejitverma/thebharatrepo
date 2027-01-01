@@ -1,0 +1,86 @@
+id: person.galava-babhravya
+type: person
+kind: person
+names:
+  en: Galava Babhravya
+  iast: Gālava Bābhravya
+  native: गालव बाभ्रव्य
+  alternates:
+    - Babhravya Panchala
+  shared:
+    - Galava
+  qualifier: "Panchala teacher who set out the krama recitation of the Veda"
+summary: >-
+  Galava, a man of the Babhravya family and of Panchala, is the teacher who won the krama, the
+  step-by-step way of reciting the Veda, as a gift of Narayana, and composed a Shiksha, a work on its
+  sounds. In the Harivamsha he is a friend and minister of King Brahmadatta, and one of seven companions
+  who have been reborn together through many lives.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Krishna tells Arjuna that by his grace, and by a path that Rama had taught, the Panchala of the
+      Babhravya family gained the krama and was the first to master it. A second account says that he won
+      it by worshipping the god's horse-headed form with fierce austerity. Neither passage says which Rama
+      is meant.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.330.36-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.335.71" }
+  - text: >-
+      In the Harivamsha Bhishma calls Galava, the friend of Brahmadatta, a famous teacher of yoga who
+      produced the Shiksha by austerity and set the krama going. Markandeya tells of the same companion as
+      Panchala, a brahmin of the Rigveda who acted as teacher, and credits him with the same two works.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.11-13" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 18.17-19" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 19.29" }
+  - text: >-
+      He is fanning the king in his golden chariot when a brahmin recites a verse about seven hunters
+      reborn as deer and as geese. He and his fellow minister Kandarika faint with the king, for they too
+      are of the seven. Coming to, they remember their yoga, and he ends as a master of it.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 19.15-22" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 19.29" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.330.37" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.12" }
+relations:
+  - { kind: related-to, target: person.galava, note: "Vishvamitra's pupil of the same name; no passage joins the two." }
+  - { kind: related-to, target: text.narayaniya, note: "Krishna names him there (12.330.37-38)." }
+bonds:
+  - bond: boon-from
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.330.37-38" }
+    note: >-
+      Narayana's gift of the krama recitation and of yoga.
+  - bond: friend-of
+    target: person.brahmadatta-son-of-anuha
+    telling: harivamsha-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.12" }
+  - bond: minister-of
+    target: person.brahmadatta-son-of-anuha
+    telling: harivamsha-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 19.17-19" }
+tags:
+  - mahabharata
+  - harivamsha
+  - veda
+  - yoga
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-6

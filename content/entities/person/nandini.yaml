@@ -1,0 +1,78 @@
+id: person.nandini
+type: person
+kind: person
+names:
+  en: Nandini
+  iast: Nandinī
+  native: नन्दिनी
+  shared:
+    - Nandi
+    - Kamadhenu
+  qualifier: "wish-granting cow of Vasishtha, whom Vishvamitra tries to seize"
+summary: >-
+  Nandini is the cow of the seer Vasishtha who gives whatever she is asked for. King Vishvamitra, feasted
+  with his army from her milk, offers a kingdom for her and then tries to drive her off with whips. She
+  will not leave. In her anger she brings forth armies from her own body that rout his men, and the king
+  gives up his throne for a life of austerity.
+summaries:
+  kids: >-
+    Nandini was a magic cow who lived with the seer Vasishtha. When a king and all his soldiers came to
+    visit, she gave them a wonderful feast. The king wanted her so much that his men tried to drag her
+    away. "Are you sending me away?" she asked Vasishtha. "Never," he said. "Stay, if you can." So she got
+    angry, called up an army of her own, and chased the soldiers for miles.
+  teen: >-
+    A king takes what he wants by force; a seer's strength is patience. Vasishtha will not fight, even
+    while his cow is beaten in front of him. It is Nandini who asks the sharp question: have you abandoned
+    me? He has not, and that is all she needs to hear. She wins without killing a single soldier, and
+    Vishvamitra decides that the power of arms is worth nothing beside the power of austerity.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The gandharva Chitraratha tells Arjuna that Vishvamitra, son of Gadhi, came to the hermitage tired
+      from hunting, and that the cow yielded food and drink of every kind for him and his men. He offered
+      countless cows, or his kingdom. Vasishtha answered that he needed her for gods, guests and ancestors
+      and would not part with her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.165.3-19" }
+  - text: >-
+      Beaten with whips and sticks, she runs back to Vasishtha and asks why he looks on. He says that
+      patience is a brahmin's strength and that she may go if she likes. She asks whether he has given her
+      up. No, he says, stay if you can; they are dragging off your calf with a strong rope.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.165.21-30" }
+  - text: >-
+      Her eyes red with rage, she drives the army back and sheds from her body Pahlavas, Shabaras, Shakas,
+      Yavanas, Pundras, Kiratas and other peoples, who chase it for three yojanas without taking a life.
+      Vishvamitra says that the only real strength is that of austerity, and leaves his kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.165.31-44" }
+  - text: >-
+      Two other passages give Vasishtha such a cow without naming her. In one he himself tells her to
+      bring forth fierce Shabaras against Vishvamitra's troops. In the other she is a daughter of Surabhi
+      and Kashyapa, and the Vasus steal her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.39.18-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.8-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.26-30" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.165.16" }
+relations:
+  - { kind: related-to, target: person.vasishtha, note: "She is his cow, and he will not give her away (1.165.9-30)." }
+  - { kind: related-to, target: person.vishvamitra, note: "He tries to take her by force (1.165.16-43)." }
+  - { kind: related-to, target: person.shabala, note: "Vasishtha's wish-cow in the Ramayana's telling of the same quarrel." }
+  - { kind: related-to, target: person.surabhi, note: "Surabhi is the mother of Vasishtha's unnamed cow in the story of the Vasus (1.93.8-9)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - animal
+  - vasishtha
+review:
+  status: draft
+  author: claude-opus-5-6

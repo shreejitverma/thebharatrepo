@@ -38,6 +38,15 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.68.4" }
+bonds:
+  - bond: pupil-of
+    target: person.nachiketa
+    telling: mbh-ce
+    speaker: person.upamanyu-devotee-of-shiva
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.17.168" }
+    note: >-
+      Nachiketa told him the hymn of Shiva's thousand names.
 tags:
   - ramayana
   - rishi

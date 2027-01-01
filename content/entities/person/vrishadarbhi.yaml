@@ -1,0 +1,88 @@
+id: person.vrishadarbhi
+type: person
+kind: person
+names:
+  en: Vrishadarbhi
+  iast: Vṛṣādarbhi
+  native: वृषादर्भि
+  qualifier: "king whose gifts the starving seven seers refuse"
+summary: >-
+  Vrishadarbhi, a king of Shibi's line, finds the seven seers starving in a famine and offers them cattle,
+  villages and jewels. They refuse, because a king's gift is honey to the taste and poison in its effect.
+  He has figs filled with gold put in their way, and when they will not touch those either he raises a
+  demoness from his fire to kill them.
+summaries:
+  kids: >-
+    In a terrible famine, King Vrishadarbhi offered seven hungry wise men cows, villages and jewels. They
+    said no thank you: a king's presents taste sweet but do harm. So he had figs filled with gold put
+    where they would find them. They felt that the figs were too heavy and walked away. That made the king
+    so angry that he sent a monster after them, but the god Indra kept them safe.
+  teen: >-
+    Can a gift do harm? The seers are so hungry that they have put a corpse in the pot, and still they
+    turn down a king's whole store of wealth. Want grows with having, they say, like a young deer's horn
+    with the deer. The king takes the refusal as an insult, and his generosity turns into murder. Bhishma
+    tells the story to show that the right conduct in every state is to be free from greed.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells that the seers, with Arundhati and two servants, were cooking the body of a patron's
+      son who had died, for want of any other food, when the king came by. He offered each of them a
+      thousand she-mules, and to all of them oxen, milch cows, villages, grain and gems. They told him to
+      give to those who ask, and left the flesh uncooked.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.94.4-21" }
+  - text: >-
+      His ministers laid out figs with gold inside. Atri noticed their weight and said that they were not
+      so dull as not to know gold. Told of this, the king went home in anger, made offerings in his fire,
+      and from it rose a witch whom he named Yatudhani. He ordered her to learn the names of the seers and
+      their two servants and destroy them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.94.22-44" }
+  - text: >-
+      The witch guards a lotus pool where the seers come for food. A stout wanderer named Shunahsakha, who
+      has joined them, kills her with his triple staff. He is Indra, and he tells them that Vrishadarbhi
+      sent her and that their freedom from greed has won them the worlds they wish for.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.95.2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.95.11-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.95.17-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.95.47-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.95.77-81" }
+  - text: >-
+      Elsewhere a Vrishadarbhi sits among the royal seers in Yama's hall, and Bhishma counts one among the
+      kings who reached heaven by putting an end to greed. Neither verse speaks of the seven seers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.153.13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.23" }
+relations:
+  - { kind: related-to, target: text.danadharma-parvan, note: "The story is told there (13.94-95)." }
+  - { kind: related-to, target: person.arundhati, note: "She is with the seers who refuse his gifts (13.94.4, 13.94.32)." }
+bonds:
+  - bond: child-of
+    target: person.shibi
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.94.12" }
+    note: >-
+      Bhishma calls him Shaibya, a man of Shibi's line, and does not name his father.
+tags:
+  - mahabharata
+  - sub-tale
+  - gift-giving
+  - greed
+review:
+  status: draft
+  author: claude-opus-5-6

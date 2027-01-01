@@ -5,54 +5,64 @@ names:
   en: Rajadharman
   iast: Rājadharman
   native: राजधर्मन्
-  alternates:
+  shared:
     - Nadijangha
-  qualifier: "king of the cranes, killed by the guest he fed"
+  qualifier: "king of cranes, killed by the guest he befriended"
 summary: >-
-  Rajadharman, also called Nadijangha, is a king of cranes decked in gold, son of Kashyapa and friend of Brahma.
-  He feeds and shelters the poor brahmin Gautama and sends him to a friend who makes him rich. On the way home
-  Gautama kills him in his sleep for meat. Brought back to life, he asks Indra to revive his killer too.
+  Rajadharman is the king of cranes, a son of Kashyapa and a dear friend of Brahma. He feeds and shelters
+  the lost brahmin Gautama, sends him to a friend who makes him rich, and is killed by him in his sleep
+  for food. Restored to life, he asks Indra to give Gautama his life back as well.
 summaries:
   kids: >-
-    Rajadharman was a golden crane who lived in a great banyan tree. A tired traveller came, and the crane fed
-    him, made him a bed of leaves and fanned him with his wings. He even helped him to become rich. The
-    traveller did something terrible in return: he killed the crane. But the crane came back to life, and the
-    first thing he asked for was that his friend should live again too.
+    Rajadharman was a great crane with golden ornaments. When a hungry stranger sat under his tree, he
+    brought him fish, fanned him with his wings and made him a bed of leaves. The stranger killed him
+    while he slept. But the bird came back to life, and then he asked the king of the gods to let his
+    friend live too.
   teen: >-
-    The crane does everything a host should do and more. He asks no awkward questions when his guest can name
-    only his clan, and says that one of the four ways to wealth is a friend. He dies trusting, asleep beside the
-    fire he lit for the man's safety. Bhishma tells it against ingratitude, but the crane's last request goes
-    beyond the lesson.
+    The crane Rajadharman gives a stranger food, rest, good advice and his friendship, and lights a fire
+    near him to keep him safe. The stranger kills him with a brand, for meat. In a story told to show that
+    ingratitude cannot be atoned for, the victim is the one person who does not think about punishment:
+    brought back to life, he calls his killer a dear friend and asks Indra to revive him.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
   - text: >-
-      At dusk he comes home from Brahma's world to the banyan where Gautama lies hungry and already thinking of
-      killing him. He makes his guest a seat of sal flowers, lights a fire, gives him fat fish from the Ganga
-      and fans him. Learning that the man wants money, he sends him to the rakshasa king Virupaksha.
+      Bhishma tells how the crane, shining with ornaments of gold, flies home at dusk from Brahma's world
+      and finds Gautama under his banyan. He tells him that Kashyapa is his father and a daughter of
+      Daksha his mother. He feeds him with big fish from the Ganga, fans him with his wings, makes him a
+      bed of leaves and says that he is now his friend.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.163.17-23" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.164.1-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.164.2-13" }
   - text: >-
-      Gautama comes back bent under his gold and is welcomed and fed again. He has nothing to eat on the road,
-      and the crane is a heap of meat beside him. He strikes him with a burning brand as he sleeps, plucks and
-      roasts him, takes the meat and the gold and hurries away.
+      He sends Gautama to the rakshasa king Virupaksha for wealth and welcomes him again when he comes
+      back with gold. He lights a fire close by to protect him and falls asleep, trusting. Gautama strikes
+      him dead with a burning brand, plucks him and roasts him.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.165.25-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.164.14-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.165.24-31" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.166.1-4" }
   - text: >-
-      On his pyre falls foam from the mouth of the divine cow Surabhi, and he flies up alive. Indra explains
-      that Brahma had doomed him for once staying away from his hall. The crane begs that his dear friend
-      Gautama be revived, embraces him, sends him off with his riches and goes to visit Brahma as before.
+      Virupaksha lays his body on a pyre. Foam mixed with milk drips from the mouth of the divine cow
+      Surabhi above it, and the crane flies up alive. Indra explains that Brahma had once cursed him to be
+      killed, because he had failed to come to Brahma's assembly.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.167.1-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.167.1-10" }
+  - text: >-
+      He bows to Indra and asks for the life of his dear friend Gautama. He embraces the man, sends him
+      off with his wealth, and goes as he always did to Brahma, who receives him as a guest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.167.11-15" }
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.163.18" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.163.19" }
+relations:
+  - { kind: related-to, target: person.surabhi, note: "The milky foam from her mouth brings him back to life (12.167.3-5)." }
 bonds:
   - bond: child-of
     target: person.kashyapa
@@ -65,7 +75,7 @@ bonds:
   - bond: child-of
     target: person.kashyapa
     role: father
-    parentage: unstated
+    parentage: birth
     telling: mbh-ce
     speaker: person.rajadharman
     sources:
@@ -77,32 +87,50 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.163.18" }
   - bond: friend-of
+    target: person.virupaksha-of-meruvraja
+    telling: mbh-ce
+    speaker: person.rajadharman
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.164.15" }
+  - bond: friend-of
+    target: person.virupaksha-of-meruvraja
+    telling: mbh-ce
+    speaker: person.virupaksha-of-meruvraja
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.165.7-8" }
+    note: >-
+      Virupaksha also calls the crane his brother and kinsman.
+  - bond: friend-of
     target: person.gautama-the-ungrateful
     telling: mbh-ce
     speaker: person.rajadharman
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.164.13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.167.11" }
+    note: >-
+      He offers the friendship, and still calls Gautama a dear friend after being killed by him.
   - bond: slain-by
     target: person.gautama-the-ungrateful
     telling: mbh-ce
     speaker: person.bhishma
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.166.2-4" }
+    note: >-
+      He is brought back to life on his pyre (12.167.3-5).
+  - bond: cursed-by
+    target: person.brahma
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.167.7-10" }
+    note: >-
+      To be killed, because he had not come to Brahma's assembly.
   - bond: slain-by
     target: person.gautama-the-ungrateful
     telling: mbh-ce
     speaker: person.indra
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.167.10" }
-  - bond: cursed-by
-    target: person.brahma
-    telling: mbh-ce
-    speaker: person.indra
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.167.7-9" }
-    note: >-
-      To be killed before long, for not coming to Brahma's hall.
   - bond: boon-from
     target: person.indra
     telling: mbh-ce
@@ -113,9 +141,10 @@ bonds:
       That Gautama live again.
 tags:
   - mahabharata
-  - animal
-  - bird
   - sub-tale
+  - animal
+  - friendship
+  - gratitude
 review:
   status: draft
   author: claude-opus-5-6

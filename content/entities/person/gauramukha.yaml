@@ -1,0 +1,61 @@
+id: person.gauramukha
+type: person
+kind: person
+names:
+  en: Gauramukha
+  iast: Gauramukha
+  native: गौरमुख
+  qualifier: "pupil of Shamika who carries the warning to Parikshit"
+summary: >-
+  Gauramukha is the well-behaved and steady pupil whom the sage Shamika sends to King Parikshit. Before
+  the ministers he tells the king that Shamika's son has cursed him, that the serpent Takshaka will kill
+  him within seven nights, and that Shamika himself has forgiven the insult and wants him to guard his
+  life.
+summaries:
+  kids: >-
+    Gauramukha had to carry very bad news. A king had been rude to his teacher, and the teacher's son had
+    put a curse on the king: in seven days a snake would bite him. The teacher was not angry, so he sent
+    Gauramukha to warn the king. Gauramukha told him everything, exactly as it was. The king was sorrier
+    about being rude than about dying.
+  teen: >-
+    A messenger with terrible news can soften it or hide it. Gauramukha does neither. He gives the king
+    the whole message in front of the court: who was wronged, who has forgiven it, who has not, and how
+    many days are left. The king's answer is unexpected. He asks the messenger to carry back an apology
+    before he thinks about his own safety.
+datings:
+  - { profile: mbh-war, phase: parikshit-reign }
+claims:
+  - text: >-
+      Shamika, full of pity, tells him to ask after the king's health and then to report what has
+      happened. Gauramukha is announced by the doorkeepers, honoured and allowed to rest, and then gives
+      his teacher's whole message: the father has forgiven the deed, but the son has not, and no one can
+      undo the curse.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.13-21" }
+  - text: >-
+      The king grieves, less for his coming death than for the wrong he has done to a man under a vow of
+      silence. He sends Gauramukha back with the request that the sage may be gracious to him once more,
+      and then sits down with his ministers to plan his defence.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.22-28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.14" }
+relations:
+  - { kind: related-to, target: person.parikshit-son-of-abhimanyu, note: "He brings him the news of the curse (1.38.15-26)." }
+bonds:
+  - bond: pupil-of
+    target: person.shamika
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.13-14" }
+tags:
+  - mahabharata
+  - frame-story
+  - messenger
+review:
+  status: draft
+  author: claude-opus-5-6

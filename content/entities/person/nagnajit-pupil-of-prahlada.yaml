@@ -1,0 +1,45 @@
+id: person.nagnajit-pupil-of-prahlada
+type: person
+kind: person
+names:
+  en: Nagnajit (pupil of Prahlada)
+  iast: Nagnajit Prahrādaśiṣya
+  native: नग्नजित्
+  shared:
+    - Nagnajit
+  qualifier: "asura's pupil in the list of births, joined with Subala"
+summary: >-
+  This Nagnajit appears in one verse of the Mahabharata's list of births, as a pupil of the asura
+  Prahlada. The verse joins his name to that of Subala, king of Gandhara, whose children were born
+  destroyers of dharma through the anger of the gods. The text does not connect him with the King Nagnajit
+  whom Krishna and Karna fight.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The verse can be taken in two ways: that Prahlada's pupil Nagnajit came into being and after him
+      Subala, or that Nagnajit became Subala. The next verse names Subala's children as Shakuni and the
+      mother of Duryodhana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.93-94" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.93" }
+relations:
+  - { kind: related-to, target: person.subala, note: "The same verse names them one after the other (1.57.93)." }
+  - { kind: related-to, target: person.nagnajit, note: "The king of the same name, kept apart because no verse joins the two." }
+bonds:
+  - bond: pupil-of
+    target: person.prahlada
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.93" }
+tags:
+  - mahabharata
+  - gandhara
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-6

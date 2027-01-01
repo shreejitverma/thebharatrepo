@@ -5,57 +5,68 @@ names:
   en: Chandakaushika
   iast: Caṇḍakauśika
   native: चण्डकौशिक
-  qualifier: "seer whose mango gave Jarasandha to Magadha"
+  qualifier: "seer whose mango gives King Brihadratha his son Jarasandha"
 summary: >-
-  Chandakaushika is a seer, son of Kakshivat of the Gautamas, in Krishna's story of Jarasandha's birth. Resting
-  under a mango tree, he is moved by the childless King Brihadratha. A mango drops into his lap, and he gives it
-  to the king. Two queens share it and bear half a child each. He comes again to foretell the boy's power.
+  Chandakaushika is a seer, son of Kakshivat, who stops under a mango tree in Magadha. Moved by the grief
+  of the childless King Brihadratha, he blesses a mango that falls into his lap and gives it to him. Each
+  of the king's two wives bears half a child from it, and the halves become Jarasandha. The seer comes
+  back to foretell the boy's power over all kings.
 summaries:
   kids: >-
-    A king named Brihadratha was sad because he had no children. He found a holy man, Chandakaushika, sitting
-    under a mango tree. The seer felt sorry for him and began to think hard. Plop! A perfect mango fell into his
-    lap. "Take this, and go home," he said. The king gave it to his two queens, who cut it in half and ate it.
-    That was the start of a strange story.
+    King Brihadratha had everything except a child. He brought gifts to the seer Chandakaushika, who was
+    resting under a mango tree. While the seer was thinking, a perfect mango dropped into his lap. He said
+    a blessing over it and gave it to the king. The king gave it to his two queens, and they shared it.
+    That is how the mighty Jarasandha came to be born, in two halves!
   teen: >-
-    Did the seer know what would happen? He gives one fruit to a man with two wives who has sworn to treat them
-    alike. The halves of the mango become halves of a child, joined only by the rakshasi Jara. When he returns
-    he says that he had seen it all with the eye of knowledge, and he praises the boy's future conquests without
-    a word of warning.
+    A seer gives one mango, a king has two wives, and he has promised to treat them alike. From that comes
+    a child born in halves. Chandakaushika visits again and says that he knew all this by the eye of
+    knowledge. He foretells a king whom no weapon hurts and in whose light the others fade like stars
+    before the sun. Krishna tells the story to explain the enemy whom the Pandavas must now face.
 datings:
-  - { profile: mbh-war, phase: pandava-generation }
+  - { profile: mbh-war, phase: lunar-line }
 claims:
   - text: >-
-      The king and his wives please him with every kind of treasure, and he offers a boon. Brihadratha weeps
-      that a man without a son has no use for boons or a kingdom and means to go to the forest. The seer sinks
-      into thought under the tree, a mango untouched by any parrot falls into his lap, and he speaks a charm
-      over it in his heart.
+      Krishna tells Yudhishthira that the king and his wives pleased the seer with gifts, and that
+      Brihadratha, offered a wish, said in tears that he was leaving for the forest and that a kingdom was
+      no use to a man without a son. The seer sank into thought, and the mango fell, untouched by wind or
+      parrot.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.22-30" }
   - text: >-
-      On his second visit he says that no king will match the boy, that weapons thrown even by gods will not
-      hurt him, that he will outshine all crowned heads as the sun does the stars, and that he will see Shiva
-      with his own eyes. Then, thinking of his own affairs, he lets the king go.
+      Some time later he comes to Magadha again and is given the kingdom and the boy as an offering. He
+      foretells that no king will match Jarasandha's strength, that those who attack him will perish like
+      moths in a fire, and that he will see Shiva with his own eyes.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.17.8-20" }
+  - text: >-
+      Southern manuscripts add that he gave eight gifts for the unborn son, among them victory in battle,
+      great strength, kindness to guests and the poor, and the love of his people.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.30*180" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.22" }
+relations:
+  - { kind: related-to, target: person.jarasandha, note: "His mango brings about the birth, and he foretells the boy's future (2.16.29-33, 2.17.11-19)." }
 bonds:
   - bond: child-of
     target: person.kakshivat
     role: father
-    parentage: unstated
+    parentage: birth
     telling: mbh-ce
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.22" }
 tags:
   - mahabharata
-  - seer
+  - rishi
   - magadha
+  - prophecy
 review:
   status: draft
   author: claude-opus-5-6

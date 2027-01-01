@@ -50,6 +50,29 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.57.17-21" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.73.23-24" }
+  - bond: boon-from
+    target: person.maudgalya-husband-of-indrasena
+    telling: mbh-ce-apparatus
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.100.15-29" }
+    note: >-
+      Her husband makes himself fivefold for her, as she asks.
+  - bond: cursed-by
+    target: person.maudgalya-husband-of-indrasena
+    telling: mbh-ce-apparatus
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.100.75-81" }
+    note: >-
+      To be born as Drupada's daughter, with five husbands.
+  - bond: reborn-as
+    target: person.draupadi
+    telling: mbh-ce-apparatus
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.100.53-54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.100.77-80" }
 tags:
   - mahabharata
   - sub-tale

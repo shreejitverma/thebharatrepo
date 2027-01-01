@@ -1,0 +1,76 @@
+id: person.chirakarin
+type: person
+kind: person
+names:
+  en: Chirakarin
+  iast: Cirakārin
+  native: चिरकारिन्
+  alternates:
+    - Chirakari
+    - Chirakarika
+  qualifier: "son of Gautama who thinks long before he acts"
+summary: >-
+  Chirakarin, "he who acts slowly", is a son of Gautama whom hasty people call lazy and dull. Ordered by
+  his angry father to kill his mother, he weighs what he owes to each of them for so long that his father
+  has time to repent and comes home to find her alive. Bhishma tells the story to praise slow judgement.
+summaries:
+  kids: >-
+    Chirakarin did everything slowly, and people laughed at him. One day his father, in a terrible rage,
+    ordered him to kill his own mother. Chirakarin did not rush. He thought about his father, and he
+    thought about his mother, and he went on thinking. By then his father was sorry and came running home
+    in tears. Nothing bad had happened, because Chirakarin was slow.
+  teen: >-
+    A father's command is sacred, and so is a mother's life. Chirakarin cannot honour both, so he does the
+    one thing he is good at: he takes his time. His long reflection ends by blaming men, not women, for
+    such quarrels, and it saves everyone in the story. His father blesses him and says that in anger,
+    pride and any unpleasant deed the slow person is to be praised.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells that Gautama, angered by some transgression, passes over his other sons and tells
+      Chirakarin to kill their mother. He says yes, slowly as always, and begins to think: how can he obey
+      his father and not kill his mother, and who could be happy after killing a woman and his mother, or
+      stand firm after slighting his father?
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.258.2-12" }
+  - text: >-
+      He sets out a father's claim, whose pleasure pleases all the gods, and then a mother's: she is the
+      source of the body, there is no shade and no refuge like her, and a man is old only when he has lost
+      her. He concludes that in such a matter it is the man who offends and not the woman.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.258.13-40" }
+  - text: >-
+      Gautama comes back weeping. Indra had come to the hermitage in a brahmin's form, he says, and he
+      himself had welcomed him; neither his wife nor he nor the god was to blame, and jealousy had swept
+      him into sin. He finds his son standing there with a weapon, which he drops to bow at his father's
+      feet, and his wife alive.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.258.41-59" }
+  - text: >-
+      The Kaumarika section of the Skanda Purana tells the story again in much the same words. It adds
+      that slowness is not to be praised when dharma calls, when an armed enemy is near, when a worthy
+      person stands waiting, in danger, or in honouring the good.
+    grade: D
+    telling: skanda-purana-kaumarika
+    sources:
+      - { id: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.6.80-130" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.258.2" }
+  - { telling: skanda-purana-kaumarika, source: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.6.80" }
+relations:
+  - { kind: related-to, target: person.ahalya, note: "Her husband in the Ramayana is also a Gautama whom Indra visits in disguise; this tale does not name the wife." }
+  - { kind: related-to, target: text.mokshadharma-parvan, note: "The story is told there (12.258)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - dharma
+  - judgement
+review:
+  status: draft
+  author: claude-opus-5-6

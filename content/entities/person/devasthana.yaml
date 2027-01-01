@@ -1,0 +1,53 @@
+id: person.devasthana
+type: person
+kind: person
+names:
+  en: Devasthana
+  iast: Devasthāna
+  native: देवस्थान
+  qualifier: "ascetic who urges Yudhishthira to keep the kingdom he won"
+summary: >-
+  Devasthana is one of the great seers who come to the grieving Yudhishthira after the war. When the king
+  wants to give up everything, Devasthana tells him not to throw away for nothing the earth he has won by
+  dharma, and to use its wealth for sacrifice and for the good of his people.
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      He takes up Arjuna's remark that nothing is better than wealth. Wealth, he says, was made for
+      sacrifice, and a man was made to guard it and to offer it. Indra became king of the gods by
+      sacrifice, Shiva offered up himself, and the mortals Marutta and Harishchandra outdid Indra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.20.1-14" }
+  - text: >-
+      He repeats what Brihaspati once told Indra: contentment is the highest heaven, and a man draws in
+      his desires as a tortoise its limbs. People praise different ways, he goes on, but the wise hold
+      that the best is to live without harm to any being. A king who protects his people and leaves the
+      throne to his son before going to the forest has both worlds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.21.1-16" }
+  - text: >-
+      He is there when the seers first visit Yudhishthira, who is keeping the month of mourning outside
+      the city, is named with Krishna and Vyasa among those who talk him out of his grief, and sits with
+      the seers around Bhishma on the bed of arrows.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.1.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.38.26-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.47.4-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.14.1-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.1.4" }
+relations:
+  - { kind: related-to, target: event.yudhishthira-wishes-to-renounce, note: "He is one of those who speak against it (12.20-21)." }
+tags:
+  - mahabharata
+  - rishi
+  - rajadharma
+review:
+  status: draft
+  author: claude-opus-5-6

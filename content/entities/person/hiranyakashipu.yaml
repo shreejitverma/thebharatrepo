@@ -132,6 +132,22 @@ bonds:
     speaker: person.narada
     sources:
       - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.42-48" }
+  - bond: pupil-of
+    target: person.urva
+    telling: harivamsha-ce
+    speaker: person.urva
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.68" }
+    note: >-
+      Urva is glad that Hiranyakashipu thinks of him as his teacher.
+  - bond: boon-from
+    target: person.urva
+    telling: harivamsha-ce
+    speaker: person.varuna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.68-71" }
+    note: >-
+      The magic of fire that needs no fuel.
 tags:
   - mahabharata
   - asura
