@@ -111,6 +111,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.10" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.24" }
+image:
+  commons: "File:Myths of the Hindus & Buddhists - Ekalavya.jpg"
+  alt: Plate by Nandalal Bose in a book of 1914 showing Ekalavya kneeling with his bow before the image he has made of Drona
+  credit: Nandalal Bose
+  license: Public domain
 tags:
   - mahabharata
   - nishada
