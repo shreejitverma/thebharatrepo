@@ -13,7 +13,8 @@
  *    /_not-found route is removed so that it is not a page. The whole-page segment copies no browser asks for
  *    (`__next._full.txt`, one per page) are removed too; see removeUnrequestedPayloadCopies. So are the segment files of
  *    the pages no link prefetches (UNPREFETCHED_SECTIONS); see removeUnprefetchedSegments.
- * 4. Routing: out/_redirects and out/_headers, and build/cloudflare/routes.json for the Worker; and
+ * 4. Routing: out/_redirects and out/_headers, build/cloudflare/routes.json for the Worker, and build/cloudflare/wrangler.json, the
+ *    configuration it is served and deployed with (wrangler.jsonc and the switches of src/lib/hosting/switches.ts); and
  *    build/cloudflare/mcp.json, the verified source identifiers its MCP server reports (src/lib/mcp/).
  * 5. Limits: every file is checked against Cloudflare's limit on a file, with a warning above 80% of it (fileSizeCheck in
  *    src/lib/hosting/cloudflare.ts), and the file count against the build's budget,
@@ -41,8 +42,11 @@ import { performance } from 'node:perf_hooks';
 import { DEFAULT_LOCALE, LOCALE_CODES } from '../src/i18n/locales';
 import { assertPreviewNotDeployed, debateHref, debatesPreview } from '../src/lib/content/debates';
 import { E2E_FIXTURE_ARTICLES, E2E_FIXTURE_ROOT, ROOT, assertFixturesNotDeployed, contentRoots, loadContentUncached } from '../src/lib/content/load';
-import { LIMITS, agentData, fileCountCheck, fileSizeCheck, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
+import { LIMITS, agentData, fileCountCheck, fileSizeCheck, headersFile, parseJsonc, redirectsFile, workerRoutes, wranglerConfig, type WranglerConfig } from '../src/lib/hosting/cloudflare';
+import { headerRules } from '../src/lib/hosting/headers-file';
+import { switches } from '../src/lib/hosting/switches';
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
+import { HOME_MARKDOWN_PATH } from '../src/lib/agents/discovery';
 import { MAX_RECORD_DEPTH } from '../src/lib/seo/click-depth';
 import { checkClickDepth } from './check-click-depth';
 import { checkPageWeight } from './check-page-weight';
@@ -51,6 +55,8 @@ import { reportLines, verifyExport } from './seo-verify';
 export const OUT_DIR = path.join(ROOT, 'out');
 export const BUILD_DIR = path.join(ROOT, 'build', 'cloudflare');
 export const STAMP_FILE = path.join(BUILD_DIR, 'build.json');
+/** The Wrangler configuration of this build: wrangler.jsonc with what the switches change (wranglerConfig in src/lib/hosting/cloudflare.ts). */
+export const WRANGLER_FILE = path.join(BUILD_DIR, 'wrangler.json');
 
 export interface BuildStamp {
   /** True only for a build made with DEPLOY_TARGET=cloudflare, the one the deploy guards ran for. */
@@ -60,6 +66,8 @@ export interface BuildStamp {
   /** The commit the build was made from, or null when the checkout cannot say. */
   commit: string | null;
   contentRoots: string[];
+  /** The switches that were on (src/lib/hosting/switches.ts). */
+  switches: string[];
   files: number;
   bytes: number;
   builtAt: string;
@@ -254,6 +262,25 @@ export function removeUnprefetchedSegments(outDir: string): number {
   return segments.length;
 }
 
+/**
+ * With `staticPages` on, a page's Link to its Markdown comes from a few `_headers` patterns and not from the Worker, which looked at the
+ * page. So every page of the export is checked against them: it must name its Markdown where that file exists, and name none where it does not.
+ */
+export function pageHeaderProblems(outDir: string, headers: string): string[] {
+  const headersOf = headerRules(headers);
+  const problems: string[] = [];
+  walk(outDir, (file) => {
+    if (!file.endsWith('.html')) return;
+    const page = `/${path.relative(outDir, file).split(path.sep).join('/').slice(0, -'.html'.length)}`;
+    const address = page === '/index' ? '/' : page;
+    const markdown = address === '/' ? HOME_MARKDOWN_PATH : `${address}.md`;
+    const named = /<([^>]+)>; rel="alternate"; type="text\/markdown"/.exec(headersOf(address).get('link') ?? '')?.[1] ?? null;
+    const exists = fs.existsSync(path.join(outDir, markdown));
+    if (named !== (exists ? markdown : null)) problems.push(`${address}: its Link header would name ${named ?? 'no Markdown'}, and ${markdown} ${exists ? 'exists' : 'does not exist'}`);
+  });
+  return problems;
+}
+
 function mib(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MiB`;
 }
@@ -274,7 +301,9 @@ function main() {
   if (g.errors.length) fail(`${g.errors.length} content problem(s); run npm run content:validate`);
   const aliases = { entities: g.aliases, sources: g.sourceAliases };
   const redirects = redirectsFile(aliases);
-  const headers = headersFile();
+  const on = switches();
+  const headers = headersFile(on);
+  const config = wranglerConfig(parseJsonc(fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8')) as WranglerConfig, on);
   const routes = workerRoutes(aliases);
   const agents = agentData(g.sources.values());
   const pagefind = path.join(ROOT, 'public', 'pagefind');
@@ -310,6 +339,12 @@ function main() {
   fs.mkdirSync(BUILD_DIR, { recursive: true });
   fs.writeFileSync(path.join(BUILD_DIR, 'routes.json'), `${JSON.stringify(routes, null, 2)}\n`);
   fs.writeFileSync(path.join(BUILD_DIR, 'mcp.json'), `${JSON.stringify(agents)}\n`);
+
+  fs.writeFileSync(WRANGLER_FILE, `${JSON.stringify(config, null, 2)}\n`);
+  if (on.staticPages) {
+    const wrong = pageHeaderProblems(OUT_DIR, headers);
+    if (wrong.length) fail(`${wrong.length} page(s) would not name their Markdown correctly (pageHeaderRules in src/lib/hosting/cloudflare.ts): ${wrong.slice(0, 5).join('; ')}`);
+  }
 
   // 5. Limits.
   let files = 0;
@@ -371,6 +406,7 @@ function main() {
     reason,
     commit: headCommit(),
     contentRoots: contentRoots().map((r) => path.relative(ROOT, r)),
+    switches: Object.entries(on).flatMap(([name, value]) => (value ? [name] : [])),
     files,
     bytes,
     builtAt: new Date().toISOString(),
@@ -385,7 +421,7 @@ function main() {
   const rules = redirects.split('\n').filter((l) => l && !l.startsWith('#')).length;
   console.log(
     `build-cloudflare: out/ has ${files} files, ${mib(bytes)} (${top}); largest ${largest.file} ${mib(largest.size)} of ${mib(LIMITS.fileBytes)}; ` +
-      `${unrequested} unrequested ${FULL_PAGE_SEGMENT} and ${unprefetched} unprefetched segment files removed; ${rules} redirects; ${stamp.deployable ? 'deployable' : `not deployable (${reason})`}; ${((performance.now() - started) / 1000).toFixed(1)} s`,
+      `${unrequested} unrequested ${FULL_PAGE_SEGMENT} and ${unprefetched} unprefetched segment files removed; ${rules} redirects; switched on: ${stamp.switches.join(', ') || 'nothing'}; ${stamp.deployable ? 'deployable' : `not deployable (${reason})`}; ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
 }
 

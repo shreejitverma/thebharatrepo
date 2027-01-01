@@ -15,6 +15,8 @@
  * 3. Markdown content negotiation: an English content page asked for with `Accept: text/markdown` is served its
  *    .md rendition (src/lib/agents/negotiation.ts). Pages in other languages have no rendition and no Worker path,
  *    so they are never served as Markdown.
+ *    The zone can do this instead, by rewriting the address before the Worker sees it (`staticPages` in ./switches.ts); then
+ *    pages are static assets, and only a rewritten request with no .md file to answer it arrives here (`rewritten`).
  * 4. The headers of those responses: the Markdown's content type, canonical Link, Content-Signal and Vary, and the
  *    HTML page's Link to its Markdown. `_headers` rules do not apply to responses a Worker builds.
  * 5. The home page asked for as Markdown, and the Link header of its HTML that names the agent discovery files
@@ -129,6 +131,19 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
     });
   }
 
+  /**
+   * A request for a page that asked for Markdown, after the zone's rules rewrote it to `<page>.md` (./zone-rules.ts), where there is no such file.
+   * It is answered as the page's own address would be: an old page redirects, a page without a Markdown rendition (a
+   * listing) is served as it is. Null when it is neither, or when the request never asked for Markdown.
+   */
+  async function rewritten(request: Request, url: URL, page: string, assets: Assets, site: Record<string, string>): Promise<Response | null> {
+    if (!acceptsMarkdown(request)) return null;
+    if (Object.prototype.hasOwnProperty.call(routes.pathRedirects, page)) return redirect(`${routes.pathRedirects[page]}${url.search}`, site);
+    const response = await assets.fetch(withPath(request, page));
+    // Found, unchanged, or sent on by the asset layer ("/history.html"): all but an error.
+    return response.status < 400 ? withHeaders(response, { ...site, Vary: 'Accept' }) : null;
+  }
+
   return async function handle(request: Request, assets: Assets, env: WorkerEnv = {}): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
@@ -161,26 +176,33 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
       const response = await assets.fetch(markdown ? withPath(request, page.markdown) : request);
       if (response.status === 404) return notFound(request, assets, { ...site, Vary: 'Accept' });
       if (response.status !== 200 && response.status !== 304) return withHeaders(response, site);
-      return withHeaders(response, { ...site, ...(markdown ? page.markdownHeaders : page.pageHeaders), Vary: 'Accept' });
+      return withHeaders(response, { ...site, ...(markdown ? { ...page.markdownHeaders, 'Content-Location': page.markdown } : page.pageHeaders), Vary: 'Accept' });
     }
 
-    const isMarkdownFile = pathname.endsWith('.md') && markdownPage.test(pathname.slice(0, -'.md'.length));
+    const withoutExtension = pathname.endsWith('.md') ? pathname.slice(0, -'.md'.length) : null;
+    const isMarkdownFile = withoutExtension !== null && markdownPage.test(withoutExtension);
     const isPage = markdownPage.test(pathname);
     if (isMarkdownFile || (isPage && acceptsMarkdown(request))) {
-      const page = isMarkdownFile ? pathname.slice(0, -'.md'.length) : pathname;
+      const page = isMarkdownFile ? withoutExtension : pathname;
       const response = await assets.fetch(isMarkdownFile ? request : withPath(request, `${pathname}.md`));
-      // No rendition: an unknown record, or an unpublished debate.
-      if (response.status === 404) return notFound(request, assets, { ...site, Vary: 'Accept' });
+      // No rendition: an unknown record, or an unpublished debate; or an old page, which its rewritten request still has to be sent on from.
+      if (response.status === 404) return (await rewritten(request, url, page, assets, site)) ?? notFound(request, assets, { ...site, Vary: 'Accept' });
       return withHeaders(response, {
         ...site,
         'Content-Type': MARKDOWN_TYPE,
         Link: `<${routes.siteUrl}${page}>; rel="canonical"`,
         'Content-Signal': routes.contentSignal,
         Vary: 'Accept',
+        // The address of what was negotiated, which also tells a deploy that the Worker answered and not the zone's rules (scripts/cloudflare-deploy.ts).
+        ...(isMarkdownFile ? {} : { 'Content-Location': `${pathname}.md` }),
       });
     }
 
     const response = await assets.fetch(request);
+    if (response.status === 404 && withoutExtension !== null) {
+      const page = await rewritten(request, url, withoutExtension, assets, site);
+      if (page) return page;
+    }
     if (response.status === 404) return notFound(request, assets, isPage ? { ...site, Vary: 'Accept' } : site);
     // An English content page as HTML: name its Markdown, and tell caches the answer depends on Accept.
     if (isPage && (response.status === 200 || response.status === 304)) {

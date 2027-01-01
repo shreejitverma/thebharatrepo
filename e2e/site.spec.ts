@@ -3,7 +3,7 @@ import { expect, test, type APIRequestContext, type Page } from '@playwright/tes
 import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
 import { untranslatedEntity } from './i18n-samples';
-import { CLOUDFLARE, cancelledPrefetch, rscPayload } from './target';
+import { CLOUDFLARE, cancelledPrefetch, expectMergedDeepLink, rscPayload } from './target';
 import { expectUrl } from './url';
 
 /** Stable pages, also measured by Lighthouse CI (lighthouserc.js). */
@@ -1013,11 +1013,7 @@ test.describe('merged entities keep their old URLs', () => {
   });
 
   test('an old Kaalchakra deep link selects the surviving entity', async ({ page, request }) => {
-    const res = await request.get('/kaalchakra?view=list&id=event.dholavira-unesco-inscription', { maxRedirects: 0 });
-    expect(res.status()).toBe(308);
-    const loc = new URL(res.headers()['location'], 'http://x');
-    expect(loc.searchParams.get('id')).toBe('site.dholavira');
-    expect(loc.searchParams.get('view')).toBe('list');
+    await expectMergedDeepLink(request, '/kaalchakra?view=list&id=event.dholavira-unesco-inscription', '/kaalchakra?view=list&id=site.dholavira');
     await page.goto('/kaalchakra?view=list&id=event.dholavira-unesco-inscription');
     await expect(page.locator('.kc-list button[aria-current="true"]')).toHaveCount(1);
     await expect(page.locator('.kc-panel .btn--primary')).toHaveAttribute('href', '/archive/site/dholavira');

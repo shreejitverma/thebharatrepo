@@ -2,6 +2,7 @@ import { expect, test, type APIRequestContext, type Page } from '@playwright/tes
 import AxeBuilder from '@axe-core/playwright';
 import { onBasemap } from '../src/components/kaalchakra/mapState';
 import { FIXTURE_ARTICLE, FIXTURE_ENTITY, untranslatedEntity } from './i18n-samples';
+import { expectMergedDeepLink } from './target';
 import { expectUrl } from './url';
 
 /**
@@ -623,10 +624,10 @@ test.describe('Kaalchakra in Hindi', () => {
     await expect(page.locator(`.kc-map [aria-label*="${maurya.routes[0]}"]`).first()).toBeAttached();
   });
 
-  test('a merged entity keeps its Hindi deep link', async ({ request }) => {
-    const res = await request.get('/hi/kaalchakra?id=concept.rigvedic-sarasvati', { maxRedirects: 0 });
-    expect(res.status()).toBe(308);
-    expect(res.headers().location).toContain('/hi/kaalchakra?id=concept.ghaggar-hakra-sarasvati-debate');
+  test('a merged entity keeps its Hindi deep link', async ({ page, request }) => {
+    await expectMergedDeepLink(request, '/hi/kaalchakra?id=concept.rigvedic-sarasvati', '/hi/kaalchakra?id=concept.ghaggar-hakra-sarasvati-debate');
+    await page.goto('/hi/kaalchakra?id=concept.rigvedic-sarasvati');
+    await expectUrl(page, /[?&]id=concept\.ghaggar-hakra-sarasvati-debate(&|$)/);
   });
 });
 

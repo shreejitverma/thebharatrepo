@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { BuildStamp } from './build-cloudflare';
-import { refusal } from './cloudflare-deploy';
+import { markdownRuleProblem, refusal } from './cloudflare-deploy';
 
 const COMMIT = 'a'.repeat(40);
-const good: BuildStamp = { deployable: true, reason: null, commit: COMMIT, contentRoots: ['content'], files: 68000, bytes: 1, builtAt: '2026-12-06T00:00:00.000Z' };
+const good: BuildStamp = { deployable: true, reason: null, commit: COMMIT, contentRoots: ['content'], switches: [], files: 68000, bytes: 1, builtAt: '2026-12-06T00:00:00.000Z' };
 
 describe('the Cloudflare deploy guard', () => {
   it('deploys only a build made for deployment, from the commit checked out, that has not changed since', () => {
@@ -17,6 +17,13 @@ describe('the Cloudflare deploy guard', () => {
     expect(refusal({ ...good, deployable: false, reason: 'built with DEBATES_PREVIEW=1' }, COMMIT, 68000)).toMatch(/must not be deployed/);
     expect(refusal(good, 'b'.repeat(40), 68000)).toMatch(/made from aaaaaaaaaaaa and the checkout is at bbbbbbbbbbbb/);
     expect(refusal(good, COMMIT, 67999)).toMatch(/changed after the build/);
+  });
+
+  it('makes pages static assets only when the zone already answers a request for Markdown', () => {
+    const zone = { status: 200, contentType: 'text/markdown; charset=utf-8', contentLocation: null };
+    expect(markdownRuleProblem(zone)).toBeNull();
+    expect(markdownRuleProblem({ ...zone, contentLocation: '/archive/person/ashoka.md' })).toMatch(/still negotiated by the Worker/);
+    expect(markdownRuleProblem({ ...zone, contentType: 'text/html' })).toMatch(/answered 200 text\/html/);
   });
 
   it('is the only way the package scripts and CI reach Cloudflare, and the deployable build names no content root', () => {

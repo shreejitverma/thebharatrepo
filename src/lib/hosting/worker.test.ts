@@ -52,6 +52,30 @@ function get(path: string, headers: Record<string, string> = {}, method = 'GET')
   return handle(new Request(`${ORIGIN}${path}`, { method, headers }), assets).then((response) => ({ response, assets }));
 }
 
+describe('a request the zone rewrote to a page\'s .md address', () => {
+  const MARKDOWN = { Accept: 'text/markdown' };
+
+  it('is the Markdown where there is one, without the mark of a page the Worker negotiated itself', async () => {
+    const zone = (await get('/archive/person/ashoka.md', MARKDOWN)).response;
+    expect([zone.status, await zone.text(), zone.headers.get('content-location')]).toEqual([200, '# Ashoka', null]);
+    const worker = (await get('/archive/person/ashoka', MARKDOWN)).response;
+    expect([worker.status, await worker.text(), worker.headers.get('content-location')]).toEqual([200, '# Ashoka', '/archive/person/ashoka.md']);
+  });
+
+  it('is sent on from an old page, and is the page itself where there is no Markdown', async () => {
+    const old = (await get('/archive/concept/rigvedic-sarasvati.md?x=1', MARKDOWN)).response;
+    expect([old.status, old.headers.get('location')]).toEqual([308, '/archive/concept/ghaggar-hakra-sarasvati-debate?x=1']);
+    const listing = (await get('/learn/how-we-date-ashoka/print.md', MARKDOWN)).response;
+    expect([listing.status, listing.headers.get('content-type'), listing.headers.get('vary')]).toEqual([200, 'text/html; charset=utf-8', 'Accept']);
+    expect(await listing.text()).toBe('<html lang="en">print');
+  });
+
+  it('is the 404 page for an unknown record, and a .md address nobody asked Markdown of is never the page', async () => {
+    for (const path of ['/archive/person/nobody.md', '/nowhere.md']) expect((await get(path, MARKDOWN)).response.status, path).toBe(404);
+    for (const path of ['/archive/concept/rigvedic-sarasvati.md', '/learn/how-we-date-ashoka/print.md']) expect((await get(path)).response.status, path).toBe(404);
+  });
+});
+
 describe('Kaalchakra deep links of merged entities', () => {
   it('redirects an old id to the surviving entity, keeping every other parameter, in each language', async () => {
     const en = (await get('/kaalchakra?view=list&id=event.dholavira-unesco-inscription')).response;

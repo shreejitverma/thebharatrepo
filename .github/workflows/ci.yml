@@ -206,6 +206,25 @@ jobs:
         env:
           E2E_TARGET: cloudflare
           HOME: /root
+      # Other ports than above: a server started in an earlier step of a job is still running.
+      # The same export laid out again with the switches on that are merged but off (src/lib/hosting/switches.ts), so that the state the
+      # site will be switched to keeps working: the same answers as `next start`, and the specs that depend on who answers.
+      - name: Compare again with pages as static assets
+        run: |
+          BUILD_TARGET=cloudflare npx tsx scripts/build-cloudflare.ts
+          npx next start -p 4718 > next-start-2.log 2>&1 &
+          npx tsx scripts/cloudflare-serve.ts --port 8789 > cloudflare-serve-2.log 2>&1 &
+          npx tsx scripts/compare-hosts.ts http://localhost:4718 http://localhost:8789 --wait 240
+        env:
+          CONTENT_ROOTS: content:e2e/fixtures/content
+          SITE_SWITCHES: staticPages
+          HOME: /root
+      - name: Playwright on Chromium with pages as static assets
+        run: npx playwright test --project=desktop e2e/agents.spec.ts e2e/site.spec.ts e2e/i18n.spec.ts
+        env:
+          E2E_TARGET: cloudflare
+          SITE_SWITCHES: staticPages
+          HOME: /root
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
@@ -215,6 +234,8 @@ jobs:
             test-results/
             next-start.log
             cloudflare-serve.log
+            next-start-2.log
+            cloudflare-serve-2.log
           retention-days: 7
 
   # Production deploy to Cloudflare Workers: main only, and only after every other job passed. It builds for itself, without the e2e fixture content,

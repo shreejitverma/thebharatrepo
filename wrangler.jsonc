@@ -1,3 +1,6 @@
+// The configuration with every switch off (src/lib/hosting/switches.ts). Each build writes the one it is served and deployed with,
+// this file and what its switches change, to build/cloudflare/wrangler.json (wranglerConfig in src/lib/hosting/cloudflare.ts).
+//
 // Cloudflare Workers static assets: the whole site is static files (the export in out/, laid out by
 // scripts/build-cloudflare.ts), with a small Worker in front of the few paths that need a decision at request time.
 // Design, one-time setup, cutover and rollback: docs/deploy/cloudflare.md.
@@ -12,7 +15,9 @@
   // beside it, sent with `X-Robots-Tag: noindex`.
   "workers_dev": true,
   "preview_urls": true,
-  "observability": { "enabled": true },
+  // One request in ten is logged. Cloudflare's own counts of requests, errors and CPU time do not depend on it, and logs
+  // are billed by volume (docs/deploy/cloudflare.md, "Logs"). `npx wrangler tail` shows every request while it runs.
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 },
   // Rate limits of the agent endpoints (src/lib/agents/rate-limit.ts): anonymous callers by address, agents with an
   // OAuth access token by registered client. The namespace ids are this account's own choice; nothing has to be
   // created first. Secrets the Worker reads (docs/deploy/cloudflare.md, "Agent endpoints"): OAUTH_SIGNING_KEY (OAuth

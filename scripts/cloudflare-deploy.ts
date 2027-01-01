@@ -13,7 +13,8 @@
  *   - build/cloudflare/build.json says the build was made with DEPLOY_TARGET=cloudflare (`npm run build:cloudflare`),
  *     so never with the e2e fixture content or the debates preview;
  *   - it was made from the commit that is checked out;
- *   - out/ still holds exactly the files that build counted.
+ *   - out/ still holds exactly the files that build counted;
+ *   - with `staticPages` on (src/lib/hosting/switches.ts), the live zone already rewrites a request for Markdown.
  *
  * Credentials come from the environment, never from a file: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
  */
@@ -22,7 +23,8 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../src/lib/content/load';
-import { BUILD_DIR, OUT_DIR, STAMP_FILE, headCommit, walkAssets, type BuildStamp } from './build-cloudflare';
+import { SITE_URL } from '../src/lib/content/site-url';
+import { BUILD_DIR, OUT_DIR, STAMP_FILE, WRANGLER_FILE, headCommit, walkAssets, type BuildStamp } from './build-cloudflare';
 
 const USAGE = 'usage: tsx scripts/cloudflare-deploy.ts production | preview <alias> | check';
 /** A preview alias becomes a DNS label in front of the Worker's name. */
@@ -52,19 +54,39 @@ function deployableBuild(): BuildStamp {
   }
   const reason = refusal(stamp, headCommit(), files);
   if (reason || !stamp) fail(reason ?? 'no build');
-  if (!fs.existsSync(path.join(BUILD_DIR, 'routes.json'))) fail('build/cloudflare/routes.json is missing: run `npm run build:cloudflare` again');
+  for (const file of [path.join(BUILD_DIR, 'routes.json'), WRANGLER_FILE]) if (!fs.existsSync(file)) fail(`${path.relative(ROOT, file)} is missing: run \`npm run build:cloudflare\` again`);
   return stamp;
+}
+
+/**
+ * Why pages must not become static assets yet, or null when they may: the zone's rules must already answer a request for Markdown. Without
+ * them an agent would get HTML. The answer of a page asked for as Markdown tells which of the two gave it: the Worker
+ * names the .md file it negotiated in Content-Location, and a request the zone rewrote asked for that file itself.
+ */
+export function markdownRuleProblem(answer: { status: number; contentType: string; contentLocation: string | null }): string | null {
+  if (answer.status !== 200 || !answer.contentType.startsWith('text/markdown')) return `answered ${answer.status} ${answer.contentType || 'without a type'} to a request for Markdown`;
+  if (answer.contentLocation) return 'is still negotiated by the Worker, so the zone has no rewrite rule for it';
+  return null;
+}
+
+async function checkMarkdownRules(site: string): Promise<void> {
+  for (const page of ['/', '/archive/person/ashoka', '/history/maurya-empire']) {
+    const response = await fetch(`${site}${page}`, { headers: { Accept: 'text/markdown' }, redirect: 'manual' });
+    await response.body?.cancel();
+    const problem = markdownRuleProblem({ status: response.status, contentType: response.headers.get('content-type') ?? '', contentLocation: response.headers.get('content-location') });
+    if (problem) fail(`staticPages is on, but ${site}${page} ${problem}. Create the two rules that \`npx tsx scripts/zone-rules.ts\` prints, or turn the switch off (docs/deploy/cloudflare.md, "Every page a static asset")`);
+  }
 }
 
 function wrangler(args: string[]): void {
   const bin = path.join(ROOT, 'node_modules', '.bin', 'wrangler');
   console.log(`cloudflare-deploy: wrangler ${args.join(' ')}`);
-  const result = spawnSync(bin, args, { cwd: ROOT, stdio: 'inherit', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
+  const result = spawnSync(bin, [...args, '--config', WRANGLER_FILE], { cwd: ROOT, stdio: 'inherit', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
   if (result.error) fail(`wrangler did not start: ${result.error.message}`);
   if (result.status !== 0) fail(`wrangler exited with ${result.status ?? `signal ${result.signal}`}`);
 }
 
-function main() {
+async function main() {
   const [mode, alias, ...rest] = process.argv.slice(2);
   if (!['production', 'preview', 'check'].includes(mode) || rest.length || (mode === 'preview') !== (alias !== undefined)) fail(USAGE);
   if (mode === 'preview' && !ALIAS.test(alias)) fail(`preview alias ${JSON.stringify(alias)} must be lower-case letters, digits and hyphens, starting with a letter, at most 40 characters`);
@@ -79,15 +101,14 @@ function main() {
   // Without these Wrangler would open a browser to log in, which hangs a job and is never what a deploy wants.
   const missing = ['CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID'].filter((name) => !process.env[name]);
   if (missing.length) fail(`${missing.join(' and ')} must be set in the environment (docs/deploy/cloudflare.md, "One-time setup")`);
+  if (mode === 'production' && stamp.switches.includes('staticPages')) await checkMarkdownRules(SITE_URL);
   if (mode === 'production') wrangler(['deploy', '--message', message]);
   else wrangler(['versions', 'upload', '--preview-alias', alias, '--message', message]);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename)) {
-  try {
-    main();
-  } catch (error) {
-    console.log(`error: cloudflare-deploy: ${(error as Error).message}`);
+  main().catch((error: Error) => {
+    console.log(`error: cloudflare-deploy: ${error.message}`);
     process.exitCode = 1;
-  }
+  });
 }

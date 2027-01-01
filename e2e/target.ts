@@ -1,4 +1,5 @@
-import type { APIRequestContext, APIResponse } from '@playwright/test';
+import { expect, type APIRequestContext, type APIResponse } from '@playwright/test';
+import { switches } from '../src/lib/hosting/switches';
 
 /**
  * The server under test: `next start` by default, or the Cloudflare build (E2E_TARGET=cloudflare, see
@@ -6,6 +7,19 @@ import type { APIRequestContext, APIResponse } from '@playwright/test';
  * browser gets a page's React Server Component payload for a soft navigation.
  */
 export const CLOUDFLARE = process.env.E2E_TARGET === 'cloudflare';
+
+/** Whether the build under test serves every page as a static asset (SITE_SWITCHES as the build had it, src/lib/hosting/switches.ts). */
+const STATIC_PAGES = CLOUDFLARE && switches().staticPages;
+
+/**
+ * A Kaalchakra link to a merged entity: a permanent redirect to the surviving one where a server reads the query, and otherwise the page,
+ * whose own code then selects it. Either way the browser ends at `to`, which the caller checks.
+ */
+export async function expectMergedDeepLink(request: APIRequestContext, from: string, to: string): Promise<void> {
+  const res = await request.get(from, { maxRedirects: 0 });
+  expect(res.status(), from).toBe(STATIC_PAGES ? 200 : 308);
+  if (!STATIC_PAGES) expect(decodeURIComponent(res.headers().location), from).toBe(to);
+}
 
 /**
  * The React Server Component payload of a page, as the router fetches it: from `next start` the page URL with an

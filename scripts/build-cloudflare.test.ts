@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { FULL_PAGE_SEGMENT, payloadLinks, removeUnprefetchedSegments, removeUnrequestedPayloadCopies } from './build-cloudflare';
+import { headersFile } from '../src/lib/hosting/cloudflare';
+import { FULL_PAGE_SEGMENT, pageHeaderProblems, payloadLinks, removeUnprefetchedSegments, removeUnrequestedPayloadCopies } from './build-cloudflare';
 
 let dir: string | null = null;
 
@@ -139,5 +140,19 @@ describe('removeUnprefetchedSegments', () => {
     const out = siteFixture('');
     for (const f of listFiles(out)) if (f.endsWith('.txt')) fs.writeFileSync(path.join(out, f), '0:{"b":"build"}\n');
     expect(() => removeUnprefetchedSegments(out)).toThrow(/no longer reads what Next\.js writes/);
+  });
+});
+
+describe('the Link headers of static pages', () => {
+  it('are checked against the files: a page names its Markdown exactly where that exists', () => {
+    const out = exportFixture('');
+    const headers = headersFile({ staticPages: true });
+    expect(pageHeaderProblems(out, headers).sort()).toEqual(['/: its Link header would name /home.md, and /home.md does not exist', '/history/maurya-empire: its Link header would name /history/maurya-empire.md, and /history/maurya-empire.md does not exist']);
+    fs.writeFileSync(path.join(out, 'home.md'), '#');
+    fs.writeFileSync(path.join(out, 'history', 'maurya-empire.md'), '#');
+    expect(pageHeaderProblems(out, headers)).toEqual([]);
+    fs.writeFileSync(path.join(out, 'about.html'), '');
+    fs.writeFileSync(path.join(out, 'about.md'), '#');
+    expect(pageHeaderProblems(out, headers)).toEqual(['/about: its Link header would name no Markdown, and /about.md exists']);
   });
 });

@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest';
+import { SWITCHES, switches } from './switches';
+
+describe('the deployment switches', () => {
+  it('are what is committed, and a test build may turn more on', () => {
+    expect(switches({})).toEqual(SWITCHES);
+    expect(switches({ SITE_SWITCHES: 'staticPages' })).toEqual({ ...SWITCHES, staticPages: true });
+    expect(switches({ BUILD_TARGET: 'cloudflare', SITE_SWITCHES: ' staticPages , ' }).staticPages).toBe(true);
+    expect(() => switches({ SITE_SWITCHES: 'staticpages' })).toThrow(/names staticpages; the switches are staticPages/);
+  });
+
+  it('cannot be changed from the environment in a build for deployment', () => {
+    for (const host of ['DEPLOY_TARGET', 'WORKERS_CI', 'CF_PAGES', 'VERCEL']) expect(() => switches({ [host]: '1', SITE_SWITCHES: 'staticPages' }), host).toThrow(/a deployment is built with the switches committed/);
+    expect(switches({ DEPLOY_TARGET: 'cloudflare' })).toEqual(SWITCHES);
+  });
+});
