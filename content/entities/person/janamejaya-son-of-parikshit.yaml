@@ -30,7 +30,8 @@ claims:
   - text: >-
       The prose of the Paushya chapter opens with Janamejaya, son of Parikshit, and his brothers Shrutasena, Ugrasena
       and Bhimasena at a long sacrifice in Kurukshetra; after the divine dog Sarama, whose son his brothers beat,
-      warns him of an unseen danger, he seeks a priest and takes the seer Somashravas as his purohita.
+      warns him of an unseen danger, he seeks a priest and takes Somashravas, son of the seer Shrutashravas, as his
+      purohita.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.1-17" }
@@ -55,6 +56,15 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.51.1-2" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.51.15-22" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.7-10" }
+  - text: >-
+      At the snake sacrifice Janamejaya asks Vyasa how the split between the Kurus and the Pandavas came about and how
+      the great war went. Vyasa has his pupil Vaishampayana tell it, and the king hears the story in the pauses of the
+      rite.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.57-58" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.54.17-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.5.25-30" }
 corpus:
   - mahabharata
 attested:
