@@ -23,14 +23,15 @@
  *   requests, 3.6 to 3.8 s before the latin-ext fonts were subset to the IAST diacritics).
  *   The search page itself (/search) meets every other budget.
  *
- * Page types measured: home, Kaalchakra (wheel and Map view), entity, article, search and search results, a source
- * record, the learning index and a learning path, a debate (the longest, the Mahabharata war), the open data page,
- * the epic hubs and the Ramayana's family tree (/ramayana, /ramayana/tree, /mahabharata), and the Mahabharata's war
- * view (/mahabharata/war). A deployment build draws the Ramayana's tree from its bonds but has no battle days yet, so
- * only its war view is the empty state; the filled war view is measured on the end-to-end build (`npm run
- * build:cloudflare:e2e`, then `E2E_TARGET=cloudflare npm run test:lighthouse`), whose fixture epic fills it.
- * The Hindi site (/hi, docs/i18n.md) is held to the same budgets on its home page, Kaalchakra, a translated entity,
- * a translated article and search: it preloads other font subsets and renders Devanagari, so it is measured, not assumed.
+ * Page types measured: the index pages (/archive, /sources, /corrections) and a full list, home, Kaalchakra (wheel
+ * and Map view), entity, article, search and search results, a source record, the learning index and a learning path,
+ * a debate (the longest, the Mahabharata war), the open data page, the epic hubs and the Ramayana's family tree
+ * (/ramayana, /ramayana/tree, /mahabharata), and the Mahabharata's war view (/mahabharata/war). A deployment build
+ * draws the Ramayana's tree from its bonds but has no battle days yet, so only its war view is the empty state; the
+ * filled war view is measured on the end-to-end build (`npm run build:cloudflare:e2e`, then `E2E_TARGET=cloudflare
+ * npm run test:lighthouse`), whose fixture epic fills it. The Hindi site (/hi, docs/i18n.md) is held to the same
+ * budgets on its home page, Kaalchakra, a translated entity, a translated article, search and the archive's index: it
+ * preloads other font subsets and renders Devanagari, so it is measured, not assumed.
  *
  * Lighthouse is 13.7.0 (an override in package.json; @lhci/cli 0.16.1 pins 13.6.0). 13.6.0 took a text LCP painted in the
  * first frame for a later one whenever Chrome wrote the FCP trace timestamp 1 us early, which it does in some runs
@@ -41,6 +42,10 @@
  * started server and browser carry one-off start-up work: CI measured the home page's Total Blocking Time at 1163, 670
  * and 79 ms, then 1514, 233 and 37 ms, so the median of three failed the 200 ms budget on runs that were otherwise far
  * inside it. The warm-up absorbs that start-up cost before any asserted page is measured.
+ *
+ * Shards: LHCI_SHARD=1/2 measures the first of two halves of the pages, LHCI_SHARD=2/2 the second, each after a warm-up of
+ * its own and with the same settings, runs and budgets. CI runs the two in parallel, since three runs of every page no
+ * longer fit one job's time limit. Unset, as in a local run, every page is measured.
  *
  * Run locally after `npm run build`: `npm run test:lighthouse` (port 3118 unless LHCI_PORT is set).
  * The same budgets on the Cloudflare build (docs/deploy/cloudflare.md): after `npm run build:cloudflare`,
@@ -58,6 +63,10 @@ const WARMUP = '(?!.*[?&]lhci=warmup)';
 
 const pages = {
   home: `${base}/`,
+  archive: `${base}/archive`,
+  sources: `${base}/sources`,
+  sourceList: `${base}/sources/by-letter/a`,
+  corrections: `${base}/corrections`,
   kaalchakra: `${base}/kaalchakra`,
   entity: `${base}/archive/artifact/ashoka-major-rock-edict-xiii`,
   article: `${base}/music/the-72-melakartas`,
@@ -74,11 +83,22 @@ const pages = {
   mahabharata: `${base}/mahabharata`,
   war: `${base}/mahabharata/war`,
   hindiHome: `${base}/hi`,
+  hindiArchive: `${base}/hi/archive`,
   hindiKaalchakra: `${base}/hi/kaalchakra`,
   hindiEntity: `${base}/hi/archive/person/ashoka`,
   hindiArticle: `${base}/hi/science/plastic-surgery`,
   hindiSearch: `${base}/hi/search`,
 };
+
+/** The pages of the shard LHCI_SHARD names as <index>/<count>, dealt out in turn; every page when it is unset. */
+function pagesToMeasure() {
+  const urls = Object.values(pages);
+  const shard = process.env.LHCI_SHARD;
+  if (shard === undefined) return urls;
+  const [, index, count] = (/^([1-9]\d*)\/([1-9]\d*)$/.exec(shard) ?? []).map(Number);
+  if (!(index <= count)) throw new Error(`LHCI_SHARD must be <index>/<count>, such as 1/2, not "${shard}"`);
+  return urls.filter((_, i) => i % count === index - 1);
+}
 
 /** A page's path may start with a language code; the budgets below apply to the page whatever its language. */
 const LANG = '(?:hi/)?';
@@ -95,7 +115,7 @@ const everyPage = {
 module.exports = {
   ci: {
     collect: {
-      url: [warmup, ...Object.values(pages)],
+      url: [warmup, ...pagesToMeasure()],
       numberOfRuns: 3,
       startServerCommand: CLOUDFLARE ? `npx tsx scripts/cloudflare-serve.ts --port ${PORT}` : `npx next start -p ${PORT}`,
       // Both print a line with "Ready" once they answer. The Cloudflare server first reads the routing files of every asset.

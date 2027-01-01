@@ -8,7 +8,7 @@
       "one": "{count} work in the bibliography.",
       "other": "{count} works in the bibliography."
     },
-    "verified": "Every identifier below (DOI, ISBN, OCLC number or URL) has been machine-verified against its registry or page, and its title matched.",
+    "verified": "Every identifier in the bibliography (DOI, ISBN, OCLC number or URL) has been machine-verified against its registry or page, and its title matched.",
     "records": "Each source record lists every article, archive record, correction, learning-path quiz and published debate that cites it.",
     "recordLink": {
       "one": "source record, cited by {count} item",
@@ -18,7 +18,48 @@
       "one": "Source record, cited by {count} item: {title}",
       "other": "Source record, cited by {count} items: {title}"
     },
-    "metaTitle": "Bibliography of verified sources"
+    "metaTitle": "Bibliography of verified sources",
+    "letters": "A to Z, by the first word of the citation",
+    "letterPage": "{letter}, page {page}",
+    "otherLetter": "Other",
+    "byType": "On this page, by type",
+    "groupCount": "{group} ({count})",
+    "typeAll": "{type}: all {count}, A to Z",
+    "types": {
+      "primary-text": "Primary texts",
+      "translation": "Translations",
+      "inscription": "Inscriptions",
+      "excavation-report": "Excavation reports",
+      "coin-catalogue": "Coin catalogues",
+      "manuscript": "Manuscripts",
+      "foreign-account": "Foreign accounts",
+      "journal-article": "Journal articles",
+      "book": "Books",
+      "book-chapter": "Book chapters",
+      "reference-work": "Reference works",
+      "museum-record": "Museum records",
+      "dataset": "Datasets",
+      "government-record": "Government records",
+      "web": "Web pages"
+    },
+    "mostCited": "The works the archive cites most come first under each type; each list holds them all.",
+    "list": {
+      "letterTitle": "Sources under {letter}",
+      "otherTitle": "Sources under no letter",
+      "typeTitle": "{type}, A to Z",
+      "metaTitle": "{title} in the bibliography",
+      "metaTitlePage": "{title} in the bibliography, page {page} of {pages}",
+      "metaDescription": {
+        "one": "{title} in the bibliography of The Bharat Repo: {count} work, with its verified identifiers and a page listing everything that cites it.",
+        "other": "{title} in the bibliography of The Bharat Repo: {count} works, each with its verified identifiers and a page listing everything that cites it."
+      },
+      "lede": {
+        "one": "{count} work, filed by the first word of its citation.",
+        "other": "{count} works, filed by the first word of each citation."
+      },
+      "allLetters": "Letters",
+      "allTypes": "Types of source"
+    }
   },
   "record": {
     "description": "{citation}. Every entity, article, correction, quiz and debate in The Bharat Repo that cites this source.",

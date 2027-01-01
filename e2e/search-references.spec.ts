@@ -427,18 +427,20 @@ test.describe('references', () => {
 
   test('a correction cited by a source links to its anchor in the log', async ({ page }) => {
     await page.goto('/corrections');
+    await page.locator('.index-group__all a').first().click();
+    await expectUrl(page, /\/corrections\/\d{4}-\d\d-\d\d$/);
     const record = page.locator('.correction a.source-record').first();
     await record.click();
     await expectUrl(page, /\/sources\//);
-    const link = page.locator('.cited-by a[href^="/corrections#correction-"]').first();
+    const link = page.locator('.cited-by a[href^="/corrections/"]').first();
     const href = await link.getAttribute('href');
     await link.click();
     await expectUrl(page, new RegExp(`${href}$`));
-    await expect(page.locator(href!.replace('/corrections', ''))).toBeVisible();
+    await expect(page.locator(href!.slice(href!.indexOf('#')))).toBeInViewport();
   });
 
-  test('the bibliography links every source to its record', async ({ page }) => {
-    await page.goto('/sources');
+  test('a list of the bibliography links every source to its record', async ({ page }) => {
+    await page.goto('/sources/by-letter/a');
     const items = page.locator('.biblio > li');
     const n = await items.count();
     expect(n).toBeGreaterThan(0);

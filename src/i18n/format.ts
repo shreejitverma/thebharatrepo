@@ -38,6 +38,11 @@ export function plural(locale: Locale, count: number, forms: PluralForms, vars: 
   return fmt(form, { count, ...vars });
 }
 
+/** A calendar day written out, from its YYYY-MM-DD: "22 November 2026" in English, in the locale's own way otherwise. */
+export function longDate(locale: Locale, day: string): string {
+  return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
+}
+
 const lists = new Map<Locale, Intl.ListFormat>();
 
 /** Joins names as a sentence lists them: "A, B and C" in English (no serial comma, the archive's style), in the locale's own way otherwise. */

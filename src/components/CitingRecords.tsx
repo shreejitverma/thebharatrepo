@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import GradeBadge from '@/components/GradeBadge';
+import StaticMarkup from '@/components/StaticMarkup';
 import { fmt, plural } from '@/i18n/format';
 import { DEFAULT_LOCALE } from '@/i18n/locales';
 import { rich } from '@/i18n/rich';
@@ -67,34 +68,43 @@ export default function CitingRecords({ records, withSummary, g, i18n }: { recor
     <>
       {heading}
       <p className="muted">{x.compact}</p>
-      {groups.map((group) => (
-        <details key={group.kind} className="cited-by__group" open={group.records.length <= OPEN_GROUP}>
-          <summary>
-            {t.labels.kind[group.kind]} ({group.records.length})
-          </summary>
-          <ul className="cited-by__compact">
-            {group.records.map((r) => (
-              <li key={r.entity.id}>
-                {name(r)}{' '}
-                {summarizeContexts(r.contexts).map((use, i) => {
-                  const uses = (
-                    <>
-                      {plural(locale, use.count, x.uses[use.kind])}
-                      {use.kind === 'bond' ? <BondList contexts={r.contexts} g={g} i18n={i18n} /> : null}
-                    </>
-                  );
-                  return (
-                    <Fragment key={use.kind}>
-                      {i ? x.usesSeparator : null}
-                      {use.locators.length ? rich(x.usesAt, { uses, locators: use.locators.join('; ') }) : uses}
-                    </Fragment>
-                  );
-                })}
-              </li>
-            ))}
-          </ul>
-        </details>
-      ))}
+      {groups.map((group) => {
+        const long = group.records.length > OPEN_GROUP;
+        const items = group.records.map((r) => (
+          <li key={r.entity.id}>
+            {name(r)}{' '}
+            {summarizeContexts(r.contexts).map((use, i) => {
+              const uses = (
+                <>
+                  {plural(locale, use.count, x.uses[use.kind])}
+                  {use.kind === 'bond' ? <BondList contexts={r.contexts} g={g} i18n={i18n} /> : null}
+                </>
+              );
+              return (
+                <Fragment key={use.kind}>
+                  {i ? x.usesSeparator : null}
+                  {use.locators.length ? rich(x.usesAt, { uses, locators: use.locators.join('; ') }) : uses}
+                </Fragment>
+              );
+            })}
+          </li>
+        ));
+        return (
+          <details key={group.kind} className="cited-by__group" open={!long}>
+            <summary>
+              {t.labels.kind[group.kind]} ({group.records.length})
+            </summary>
+            {/* Hundreds of records are finished HTML (StaticMarkup): as elements they would cost more in the page's payload than in its HTML. */}
+            {long ? (
+              <StaticMarkup as="ul" className="cited-by__compact">
+                {items}
+              </StaticMarkup>
+            ) : (
+              <ul className="cited-by__compact">{items}</ul>
+            )}
+          </details>
+        );
+      })}
     </>
   );
 }

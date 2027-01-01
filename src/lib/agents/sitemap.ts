@@ -48,9 +48,9 @@ export function localizedPath(locale: Pick<Locale, 'prefix'>, path: string): str
 
 /**
  * The sections, in the order the index lists them:
- * - archive: the archive index, the A to Z listing pages of each record type and every record page;
+ * - archive: the archive index, the listing pages of each record type and of each kind, and every record page;
  * - articles: the home page, the Kaalchakra, every category and its articles, the learning paths, the debates and the
- *   other site pages (methodology, corrections, the open data page, the bibliography index);
+ *   other site pages (methodology, the corrections log by day, the open data page, the bibliography and its lists);
  * - sources: the source record pages.
  */
 export const SITEMAP_SECTIONS = ['archive', 'articles', 'sources'] as const;
@@ -59,7 +59,7 @@ export type SitemapSection = (typeof SITEMAP_SECTIONS)[number];
 /** The section of a page, from its path in the default language. */
 export function sitemapSection(path: string): SitemapSection {
   if (path === '/archive' || path.startsWith('/archive/')) return 'archive';
-  if (path.startsWith('/sources/')) return 'sources';
+  if (/^\/sources\/[^/]+$/.test(path)) return 'sources';
   return 'articles';
 }
 

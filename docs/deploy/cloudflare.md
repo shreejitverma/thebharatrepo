@@ -212,14 +212,16 @@ What the files are, by category:
 
 A record costs 9 files: in each of two languages a page, its page payload and a search fragment, plus a Markdown rendition and its Kaalchakra entry file per translated language.
 A source costs 7: the same without the entry files.
-The room below the budget is 4,380 more records, or 2,900 if sources keep growing with them at today's rate (0.65 sources a record).
+The lists of records by kind, of sources by letter and type and of corrections by day are 97 pages a language, 388 files; the build of 2027-01-01 that added them had 51,659, 370 more than the one before it, because the segment files of the corrections log, the methodology and the open data page left it.
+At that count the room below the budget is 4,260 more records, or 2,800 if sources keep growing with them at today's rate (0.65 sources a record).
 A third language would add about 4 files a record.
 Wrangler's own line, "Read N files from the assets directory", counts directories as well; the limit applies to files.
 
 ### Which links prefetch
 
 A `<Link>` in view prefetches its page unless it says `prefetch={false}`.
-Links to a record, a listing, the archive or a source all say it; links to an article category, an article, a learning path, a debate, the methodology and the open data page do not.
+Links to a record, a list, the archive, a source, the corrections log, an article category, the methodology and the open data page all say it, and so does every link in the header and the footer, which are on every page; links in a page's own content to an article, a learning path or a debate do not.
+Until 2027-01-01 the header prefetched its category links and the footer the methodology and the open data page: 14 of about 35 requests a page view.
 The links inside a family tree's drawing and list are plain anchors (`src/components/StaticMarkup.tsx`): they prefetch nothing, and a click loads the page in full.
 In an export a prefetch is four requests: a `HEAD` of the page (a billed Worker request on an English content page), its route tree, its page segment, and a 307 before that one, because the asset layer redirects the `$` in the file name to `%24`.
 A record links to about 14 others, and the best connected to over 200.
@@ -232,7 +234,7 @@ Measured in Chromium on 2026-12-23 on the Cloudflare build, scrolling once throu
 | Downloaded for prefetching | 1,703 KiB | 74 KiB |
 | Files per page | 5 | 2 |
 
-The archive index gains most: one scroll through `/archive` made 3,136 billed requests and downloaded 28 MiB of prefetches, and now makes none and 39 KiB.
+The archive index, which listed every record at the time, gained most: one scroll through `/archive` made 3,136 billed requests and downloaded 28 MiB of prefetches before, and none and 39 KiB after.
 
 The price is one round trip on the click: the router then fetches `<page>.txt`, about 12 KB compressed for a record, and still navigates without a reload.
 Median time from a click on a connected record to its heading, five runs each, against a local server with the network throttled in Chromium:
@@ -247,7 +249,7 @@ The prefetched column is the best case, a link that had been in view for seconds
 
 ### Files the build removes
 
-No browser asks for the segment files of a page that no link prefetches, so `build-cloudflare.ts` removes them for every page under `/archive` and `/sources`, in every language (`removeUnprefetchedSegments`, `UNPREFETCHED_SECTIONS`).
+No browser asks for the segment files of a page that no link prefetches, so `build-cloudflare.ts` removes them for every page under `/archive` and `/sources` and for the corrections log, the methodology and the open data page, in every language (`removeUnprefetchedSegments`, `UNPREFETCHED_SECTIONS`).
 That was 33,504 files, 40% of the export, on 2026-12-23.
 Pages, page payloads, Markdown, data and search files are not touched.
 The build first reads the links in every page's payload and fails, removing nothing, if one would still prefetch such a page; the fix is `prefetch={false}` on that `<Link>`.
@@ -293,8 +295,8 @@ The same two rules now cover Cloudflare (`src/lib/hosting/target.ts`):
 | Job | Runs | Does |
 |---|---|---|
 | `cloudflare` | Every pull request and `main` | Builds the export with the fixture content and the `next start` build, runs `compare-hosts.ts` between them, and runs the Chromium Playwright project against the Cloudflare build. |
-| `production-export` | Every pull request and `main` | Builds with `npm run build:cloudflare`, as the deploy does, so the `seo-verify` and click-depth checks run on the production content (the fixture builds fill empty states and would hide a problem). It needs no secrets and uploads nothing. |
-| `deploy-cloudflare` | `main` only, after `verify`, every `e2e` project, `lighthouse`, `cloudflare` and `production-export` pass | Builds with `npm run build:cloudflare` and runs `npm run deploy:cloudflare -- production`. |
+| `production-export` | Every pull request and `main` | Builds with `npm run build:cloudflare`, as the deploy does, so the `seo-verify`, click-depth and page weight checks run on the production content (the fixture builds fill empty states and would hide a problem). It needs no secrets and uploads nothing. |
+| `deploy-cloudflare` | `main` only, after `verify`, every `e2e` project, both `lighthouse` shards, `cloudflare` and `production-export` pass | Builds with `npm run build:cloudflare` and runs `npm run deploy:cloudflare -- production`. |
 | `preview-cloudflare` | Pull requests from this repository, when the repository variable `CLOUDFLARE_PREVIEWS` is `true` | Builds and uploads a version with the alias `pr-<number>`, which takes no traffic; its address is in the job summary. |
 
 Both deploy jobs skip with a notice when `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` is missing, so a repository without them does not fail.
@@ -304,7 +306,8 @@ It builds commits but serves no production host.
 It was paused for part of 2026-12-23; while a project is paused, its check on a pull request stays pending or fails, which says nothing about the code.
 The deploy build checks out the whole history, so the sitemap dates every page by its last commit (Vercel's shallow clone dated only recent changes).
 The sitemap index and its children (`/sitemap.xml`, `/sitemaps/<section>-<code>.xml`) are plain files of the export: the asset layer serves them as `application/xml` with no rule of their own in `_headers`, `_redirects` or `run_worker_first`, and they count as six files against the file limit.
-Before the build is stamped as deployable, `scripts/build-cloudflare.ts` runs the indexing checks of `scripts/seo-verify.ts` on `out/` (sitemap URLs, canonical URLs and `hreflang`; `README.md`, "For agents and crawlers") and the click-depth check of `scripts/check-click-depth.ts` (every indexable record within three static links of a home page; `README.md`, "Titles and descriptions"); any problem fails the build, so it cannot be deployed.
+Before the build is stamped as deployable, `scripts/build-cloudflare.ts` runs the indexing checks of `scripts/seo-verify.ts` on `out/` (sitemap URLs, canonical URLs and `hreflang`; `README.md`, "For agents and crawlers"), the click-depth check of `scripts/check-click-depth.ts` (every indexable record, source and correction within three static links of a home page; `README.md`, "Titles and descriptions"), and the page weight budget of `scripts/check-page-weight.ts` (`README.md`, "Quality gates"); any problem fails the build, so it cannot be deployed.
+A build that is not for deployment, such as one with the e2e fixtures, only reports a page over the weight budget.
 
 `wrangler.jsonc` names no route or custom domain.
 A deploy therefore changes only what the Worker serves, never which hostnames reach it: Wrangler 4.171.0 publishes routes and custom domains only when the configuration lists some (`triggersDeploy` in its source), so the ones attached in the dashboard are left alone.

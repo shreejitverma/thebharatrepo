@@ -458,8 +458,8 @@ export function sourceMarkdown(ctx: MarkdownContext, s: Source): string {
     }
     if (cited.corrections.length) {
       body.push(`### Corrections (${cited.corrections.length})`, '');
-      for (const { correction: c, anchor, locator } of cited.corrections) {
-        body.push(`- [${c.date}: ${escapeMarkdown(c.target)}](${site}/corrections#${anchor})${locator ? `, cited at ${escapeMarkdown(locator)}` : ''}`);
+      for (const { correction: c, href, locator } of cited.corrections) {
+        body.push(`- [${c.date}: ${escapeMarkdown(c.target)}](${site}${href})${locator ? `, cited at ${escapeMarkdown(locator)}` : ''}`);
       }
       body.push('');
     }

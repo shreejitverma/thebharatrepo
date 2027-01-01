@@ -275,9 +275,9 @@ export default async function SourcePage({ params }: { params: Params }) {
           <>
             <h3 id="cited-by-corrections">{fmt(x.headings.corrections, { count: cited.corrections.length })}</h3>
             <ul className="cited-by__list">
-              {cited.corrections.map(({ correction: c, anchor, locator }) => (
+              {cited.corrections.map(({ correction: c, anchor, href: shownAt, locator }) => (
                 <li key={anchor}>
-                  <Link href={href(`/corrections#${anchor}`)} prefetch={false} lang={english}>
+                  <Link href={href(shownAt)} prefetch={false} lang={english}>
                     {c.date}, {c.target}
                   </Link>
                   <div className="cited-by__detail">
