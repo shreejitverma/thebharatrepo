@@ -40,13 +40,13 @@ claims:
   - text: >-
       In the Harivamsha, he chases Krishna and Rukmini to the Narmada and is struck down; spared at Rukmini's plea and
       unable to keep his vow to bring her back, he builds the city of Bhojakata instead of returning to Kundina. Years
-      later, at the wedding of his granddaughter to Aniruddha, he wins at dice against Balarama by a false claim, and
-      Balarama kills him with the gaming board.
+      later, at the wedding of his granddaughter to Aniruddha, he loses a throw at dice to Balarama and claims that he
+      has won it, and Balarama kills him with the gaming board.
     grade: D
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.1-32" }
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.33-49" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.10-16; HV 89.33-49" }
 corpus:
   - mahabharata
 attested:

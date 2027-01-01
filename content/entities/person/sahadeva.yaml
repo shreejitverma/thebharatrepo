@@ -33,7 +33,7 @@ claims:
       a learned man.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.11-14" }
   - text: >-
       On the last day of the war Shakuni attacks him with a lance; Sahadeva cuts the lance and Shakuni's arms with
       three arrows and then strikes off his head.
@@ -93,7 +93,7 @@ bonds:
     target: person.kripa
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.18-21" }
   - bond: pupil-of
     target: person.drona
     telling: mbh-ce
