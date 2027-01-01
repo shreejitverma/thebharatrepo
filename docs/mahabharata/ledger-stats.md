@@ -10,23 +10,23 @@
 | Chunks planned | 201 |
 | Chunks: reviewed | 201 |
 | Rows read from the chunks (beings, kinship, lineage members) | 48,529, 34,665, 27,726 |
-| Beings, places, things and stories after merging | 16,243 |
+| Beings, places, things and stories after merging | 16,242 |
 | Kinship statements after merging | 18,564 |
 | Kinship rows that repeat a statement made elsewhere | 16,101 |
 | Recitations | 2,967 (298 with a line of descent, the rest lists) |
-| References rewritten through aliases.csv or splits.csv | 927 |
+| References rewritten through aliases.csv or splits.csv | 936 |
 | Keys used but defined nowhere | 0 |
 | Keys of being rows that no key list registers | 217 |
 | `Differs` notes that name a row no chunk has | 0 |
 | Keys the pilot split that other chunks use bare | 0 |
-| Decisions applied: keys merged, uses of a key split off | 316, 44 |
+| Decisions applied: keys merged, uses of a key split off | 317, 44 |
 | Decisions read: one being after all, beings kept apart | 133, 82 pairs |
 | Open questions of identity | 37 |
 | Undecided: keys that may stand for two beings | 0 |
 | Undecided: pairs of keys that may be one being | 0 (0 strong) |
-| Beings of the apparatus whose first place is given only as the verse the passage hangs on | 0 |
+| Beings whose first place belongs to a telling that does not name them | 0 |
 | Rows whose notes hold an unquoted comma (read as notes) | 0 |
-| Input digest | b2e1ee37328a7092 |
+| Input digest | fbbfd5ee9d79682f |
 
 ## Open questions of identity
 
@@ -81,7 +81,7 @@ The verses do not settle these; the keys stay as they are until a reader or the 
 | group | 1632 | 0 | 430 | 1202 |
 | object | 376 | 0 | 156 | 220 |
 | other | 831 | 0 | 243 | 588 |
-| person | 6159 | 57 | 1381 | 4721 |
+| person | 6158 | 57 | 1381 | 4720 |
 | place | 1599 | 0 | 264 | 1335 |
 | polity | 307 | 0 | 22 | 285 |
 | tale | 635 | 0 | 560 | 75 |
@@ -111,7 +111,7 @@ A row counts in the book where it is first named; a statement in the book that f
 | 16 Mausala | 44 | 40 |
 | 17 Mahaprasthanika | 24 | 3 |
 | 18 Svargarohana | 18 | 19 |
-| Harivamsha | 2931 | 4863 |
+| Harivamsha | 2930 | 4863 |
 
 ## By bond
 

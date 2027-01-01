@@ -5970,7 +5970,7 @@ m015-K0011,balarama,kin-of,unnamed~chedi-king-wife-krishna-aunt,,,,,paternal-aun
 m015-K0135,krishna,kin-of,unnamed~chedi-king-wife-krishna-aunt,,,,,paternal-aunt,stated,mbh-ce-apparatus,,2.40.14*383.1@bhishma; 2 App.I.25.13@krishna,,reviewed
 m015-K0136,balarama,kin-of,unnamed~chedi-king-wife-krishna-aunt,,,,,paternal-aunt,stated,mbh-ce-apparatus,,2.40.14*383.1@bhishma,,reviewed
 m015-K0012,unnamed~chedi-king-wife-krishna-aunt,boon-from,krishna,,,,,,stated,mbh-ce,,2.40.18-22@bhishma,,reviewed
-m015-K0106,satvatas,kin-of,shishupala,,,,,nephew-niece,stated,mbh-ce,,2.42.7@krishna,,reviewed
+m015-K0106,shishupala,kin-of,satvatas,,,,,maternal-uncle,stated,mbh-ce,,2.42.7@krishna,,reviewed
 m015-K0016,bhojas~yadava,slain-by,shishupala,,,,,,stated,mbh-ce,,2.42.8@krishna,,reviewed
 m015-K0018,unnamed~babhru-wife,spouse-of,babhru~vrishni,,,,,,stated,mbh-ce,,2.42.10@krishna,,reviewed
 m015-K0019,rukmini,spouse-of,shishupala,,,,,,denied,mbh-ce,,2.42.15@krishna,m015-K0020,reviewed
@@ -6182,7 +6182,7 @@ m014-K0108,rama~dasharatha-son,incarnation-of,vishnu,,,,,,stated,mbh-ce-apparatu
 m014-K0112,subahu~rakshasa,slain-by,rama~dasharatha-son,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.501@bhishma,,reviewed
 m014-K0111,sita,incarnation-of,lakshmi~vishnu-consort,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.513-514@bhishma,,reviewed
 m014-K0272,lakshmi~vishnu-consort,spouse-of,vishnu,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.514@bhishma; 4.1.0*2.8; 4.16.7*347.7,,reviewed
-m014-K0113,maricha~rakshasa,slain-by,rama~dasharatha-son,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.516@bhishma,,reviewed
+m014-K0113,maricha,slain-by,rama~dasharatha-son,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.516@bhishma,,reviewed
 m014-K0114,dushana,slain-by,rama~dasharatha-son,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.516@bhishma,,reviewed
 m014-K0115,khara~rakshasa,slain-by,rama~dasharatha-son,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.516@bhishma,,reviewed
 m014-K0116,trishiras~rakshasa,slain-by,rama~dasharatha-son,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.516@bhishma,,reviewed
@@ -7297,7 +7297,7 @@ m036-K0225,trees,child-of,unnamed~tree-mother,mother,unstated,,,,stated,mbh-ce,,
 m036-K0187,gandharvas,child-of,unnamed~gandharva-mother,mother,unstated,,,,stated,mbh-ce,,3.219.37@markandeya,,reviewed
 m036-K0188,apsarases,child-of,unnamed~apsaras-mother,mother,unstated,,,,stated,mbh-ce,,3.219.38@markandeya,,reviewed
 m036-K0189,skanda,child-of,arya~skanda-mother,mother,unstated,,,,stated,mbh-ce,,3.219.40@markandeya,,reviewed
-m037-K0001,skanda,child-of,svaha,mother,birth,,,,stated,mbh-ce,,3.220.1@svaha,,reviewed
+m037-K0001,skanda,child-of,svaha,mother,birth,,,,stated,mbh-ce,,3.220.1@svaha,m163-K0046,reviewed
 m037-K0003,svaha,boon-from,skanda,,,,,,stated,mbh-ce,,3.220.5-6@skanda,,reviewed
 m037-K0006,skanda,child-of,uma,mother,unstated,,,,stated,mbh-ce,,3.220.9@brahma,,reviewed
 m037-K0009,minjika-minjika,child-of,shiva,father,unstated,,,,stated,mbh-ce,,3.220.10@brahma; 3.220.15@markandeya,,reviewed
@@ -7508,8 +7508,8 @@ m040-K0054,dushana,slain-by,rama~dasharatha-son,,,,,,stated,mbh-ce,khara-dushana
 m040-K0114,unnamed~janasthana-rakshasas,slain-by,rama~dasharatha-son,,,,,,stated,mbh-ce-apparatus,khara-dushana-slain,3.261.43*1250.2@markandeya,,reviewed
 m040-K0035,shurpanakha,kin-of,ravana,,,,,sibling,stated,mbh-ce,,3.261.44@markandeya,,reviewed
 m040-K0124,unnamed~ravana-counsellors,minister-of,ravana,,,,,,stated,mbh-ce,,3.261.47@markandeya,,reviewed
-m040-K0036,maricha~rakshasa,minister-of,ravana,,,,,,stated,mbh-ce,,3.261.55@markandeya,,reviewed
-m040-K0055,maricha~rakshasa,slain-by,rama~dasharatha-son,,,,,,stated,mbh-ce,maricha-deer,3.262.21@markandeya,,reviewed
+m040-K0036,maricha,minister-of,ravana,,,,,,stated,mbh-ce,,3.261.55@markandeya,,reviewed
+m040-K0055,maricha,slain-by,rama~dasharatha-son,,,,,,stated,mbh-ce,maricha-deer,3.262.21@markandeya,,reviewed
 m040-K0024,lakshmana~dasharatha-son,kin-of,sita,,,,,sibling-in-law,stated,mbh-ce,,3.262.25@markandeya,,reviewed
 m040-K0104,sita,spouse-of,ravana,,,,,,foretold,mbh-ce,,3.262.34@ravana,m040-K0105,reviewed
 m040-K0047,jatayu,child-of,aruna,father,unstated,,,,stated,mbh-ce,,3.263.1@markandeya,,reviewed
@@ -11653,7 +11653,7 @@ m124-K0030,unnamed~sagara-sons,child-of,sagara,father,unstated,,,,stated,mbh-ce,
 m124-K0033,suvarnashthivin,child-of,srinjaya,father,unstated,,,,stated,mbh-ce,,12.29.141@narada; 12.30.1-2@yudhishthira; 12.31.28@indra,,reviewed
 m124-K0034,srinjaya,boon-from,parvata,,,,,,stated,mbh-ce,,12.29.141@narada; 12.30.1@yudhishthira; 12.31.28@indra,m082-K0112,reviewed
 m124-K0035,srinjaya,boon-from,narada,,,,,,stated,mbh-ce,event-suvarnashthivin-revived,12.29.141@narada,,reviewed
-m124-K0036,narada,kin-of,parvata,,,,,nephew-niece,stated,mbh-ce,,12.30.5-6@krishna; 12.31.4@narada,,reviewed
+m124-K0036,parvata,kin-of,narada,,,,,maternal-uncle,stated,mbh-ce,,12.30.5-6@krishna; 12.31.4@narada,,reviewed
 m124-K0038,sukumari~srinjaya-daughter,child-of,srinjaya,father,unstated,,,,stated,mbh-ce,,12.30.11-12@srinjaya; 12.30.29@krishna,,reviewed
 m124-K0039,narada,cursed-by,parvata,,,,,,stated,mbh-ce,event-narada-parvata-curse,12.30.18-24@krishna; 12.30.36@narada,,reviewed
 m124-K0041,sukumari~srinjaya-daughter,spouse-of,narada,,,,,,foretold,mbh-ce,,12.30.23@parvata,,reviewed
@@ -12403,7 +12403,7 @@ m152-K0120,shudras,child-of,brahmins,father,emanation,,,,stated,mbh-ce,,12.329.1
 m152-K0017,indra,cursed-by,gautama~seer,,,,,,stated,mbh-ce,,12.329.14@krishna; 13.138.6@vayu,,reviewed
 m152-K0019,waters,cursed-by,brihaspati,,,,,,stated,mbh-ce,,12.329.16@krishna,,reviewed
 m152-K0021,trishiras,purohita-of,devas,,,,,,stated,mbh-ce,,12.329.17@krishna; 12.329.18@asuras,,reviewed
-m152-K0022,asuras,kin-of,trishiras,,,,,nephew-niece,stated,mbh-ce,,12.329.17@krishna,,reviewed
+m152-K0022,trishiras,kin-of,asuras,,,,,maternal-uncle,stated,mbh-ce,,12.329.17@krishna,,reviewed
 m152-K0024,trishiras,child-of,unnamed~trishiras-mother,mother,unstated,,,,stated,mbh-ce,,12.329.18@asuras,,reviewed
 m152-K0025,unnamed~trishiras-mother,kin-of,asuras,,,,,sibling,stated,mbh-ce,,12.329.18@krishna,,reviewed
 m152-K0026,hiranyakashipu,cursed-by,vasishtha,,,,,,stated,mbh-ce,,12.329.20@krishna,,reviewed
@@ -13069,7 +13069,7 @@ m163-K0018,kavi~brahma-seed,child-of,varuna,father,adoptive,,,,stated,mbh-ce,,13
 m163-K0070,angirasas,descended-from,angiras,,,,,,stated,mbh-ce,,13.85.45@vasishtha,,reviewed
 m163-K0069,bhrigus,child-of,brahma,father,unstated,,,,stated,mbh-ce,,13.85.51@devas,,reviewed
 m163-K0067,agni,child-of,brahma,father,unstated,,,,stated,mbh-ce,,13.85.57@vasishtha,,reviewed
-m163-K0046,skanda,child-of,krittikas,mother,birth,,,,stated,mbh-ce,,13.86.8-13@bhishma,,reviewed
+m163-K0046,skanda,child-of,krittikas,mother,birth,,,,stated,mbh-ce,,13.86.8-13@bhishma,m037-K0001,reviewed
 m163-K0045,skanda,child-of,agni,father,divine,,,,stated,mbh-ce,,13.86.17@bhishma,,reviewed
 m163-K0048,atri,child-of,brahma,father,unstated,true,,,stated,mbh-ce,,13.91.4@bhishma,,reviewed
 m163-K0049,nimi~dattatreya-son,child-of,dattatreya,father,unstated,,,,stated,mbh-ce,,13.91.5@bhishma,,reviewed
@@ -16180,7 +16180,7 @@ h003-K0490,parashurama,incarnation-of,vishnu,,,,,,stated,harivamsha-ce,,HV 31.10
 h003-K0541,parashurama,child-of,jamadagni,father,unstated,true,,,stated,harivamsha-ce,,HV 31.100; HV 42.39@earth,,reviewed
 h003-K0494,rama~dasharatha-son,child-of,dasharatha,father,birth,,,,stated,harivamsha-ce,,HV 31.110,,reviewed
 h003-K0493,rama~dasharatha-son,incarnation-of,vishnu,,,,partial,,stated,harivamsha-ce,,HV 31.112; HV 65.43@kamsa,,reviewed
-h003-K0495,maricha~rakshasa,slain-by,rama~dasharatha-son,,,,,,stated,harivamsha-ce,,HV 31.114,,reviewed
+h003-K0495,maricha,slain-by,rama~dasharatha-son,,,,,,stated,harivamsha-ce,,HV 31.114,,reviewed
 h003-K0496,subahu~rakshasa,slain-by,rama~dasharatha-son,,,,,,stated,harivamsha-ce,,HV 31.114,,reviewed
 h003-K0497,sita,incarnation-of,lakshmi~vishnu-consort,,,,,,stated,harivamsha-ce,,HV 31.117,,reviewed
 h003-K0498,sita,spouse-of,rama~dasharatha-son,,,,,,stated,harivamsha-ce,,HV 31.117; HV 44.40@rama~dasharatha-son; HV 88.35,,reviewed
