@@ -1,13 +1,13 @@
 import { useSyncExternalStore } from 'react';
 import type { KcCoreItem, KcEntryText } from '@/lib/content/kaalchakra';
-import { applyNames, decodeCore, isCoreFile, isNamesFile, type KcEntryFile, type KcNamesFile, type KcSearchFile } from '@/lib/content/kaalchakra-files';
-import { KC_ITEMS_URL, kcEntryTextUrl, kcNamesUrl, kcSearchUrl } from '@/lib/content/public-data';
+import { applyNames, decodeCore, isCoreFile, isNamesFile, type KcEntryPack, type KcNamesFile, type KcSearchFile } from '@/lib/content/kaalchakra-files';
+import { KC_ITEMS_URL, kcEntryPackUrl, kcNamesUrl, kcSearchUrl } from '@/lib/content/public-data';
 import { DEFAULT_LOCALE, localePath, type Locale } from '@/i18n/locales';
 
 type Failure = { ok: false; error: string };
 export type ItemsResult = { ok: true; items: KcCoreItem[]; version: string } | Failure;
 /** `lang`: BCP 47 tag of the language the text is in when it is a translation; absent for the English text, which an untranslated entry shows in every language. */
-export type EntryTextResult = { ok: true; text: KcEntryText; version: string; lang?: string } | Failure;
+export type EntryTextResult = { ok: true; text: KcEntryText; /** What the text was written for (datingsStamp). */ stamp: string; lang?: string } | Failure;
 export type SearchTextResult = { ok: true; text: Readonly<Record<string, string>>; version: string } | Failure;
 type NamesResult = { ok: true; file: KcNamesFile } | Failure;
 
@@ -113,24 +113,39 @@ export function loadItems(locale: Locale): Promise<ItemsResult> {
 const entries = new Map<string, Tracked<EntryTextResult>>();
 const entryKey = (id: string, locale: Locale) => `${locale}/${id}`;
 
-function parseEntry(file: unknown, lang?: string): EntryTextResult {
-  const { version, ...text } = file as KcEntryFile;
-  if (typeof version !== 'string' || typeof text.summary !== 'string' || !Array.isArray(text.datings)) throw new Error('unexpected file format');
-  return lang ? { ok: true, text, version, lang } : { ok: true, text, version };
+const packs = new Map<string, Promise<unknown>>();
+
+/** A pack, requested once per page load: the entries next to an opened one are often in packs already here. A failed request is not kept. */
+function loadPack(url: string): Promise<unknown> {
+  let p = packs.get(url);
+  if (!p) {
+    p = fetchJson(url);
+    packs.set(url, p);
+    p.catch(() => packs.delete(url));
+  }
+  return p;
+}
+
+function readEntry(pack: unknown, id: string, lang?: string): EntryTextResult {
+  const entry = typeof pack === 'object' && pack !== null && Object.hasOwn(pack, id) ? (pack as KcEntryPack)[id] : undefined;
+  if (!entry) throw new Error('no text for this entry');
+  const { stamp, ...text } = entry;
+  if (typeof stamp !== 'string' || typeof text.summary !== 'string' || !Array.isArray(text.datings)) throw new Error('unexpected file format');
+  return lang ? { ok: true, text, stamp, lang } : { ok: true, text, stamp };
 }
 
 /**
- * A translation has an entry file only for the entries it names, so the request waits for the names file (a small file
+ * A translation has the text of only the entries it names, so the request waits for the names file (a small file
  * that arrives with the core) and then reads the translated text or, for an untranslated entry, the English text.
  */
 function requestEntry(id: string, locale: Locale): Tracked<EntryTextResult> {
   const translation = loadNames(locale);
-  if (!translation) return track(fetchJson(kcEntryTextUrl(id)).then((file) => parseEntry(file)));
+  if (!translation) return track(loadPack(kcEntryPackUrl(id)).then((pack) => readEntry(pack, id)));
   return track(
     translation.then((n) => {
       if (!n.ok) throw new Error(`names: ${n.error}`);
       const translated = Object.hasOwn(n.file.names, id);
-      return fetchJson(kcEntryTextUrl(id, translated ? locale : DEFAULT_LOCALE)).then((file) => parseEntry(file, translated ? n.file.lang : undefined));
+      return loadPack(kcEntryPackUrl(id, translated ? locale : DEFAULT_LOCALE)).then((pack) => readEntry(pack, id, translated ? n.file.lang : undefined));
     }),
   );
 }

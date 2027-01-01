@@ -42,8 +42,8 @@ describe('search records of name-only lineage members', () => {
   it('is found by its exact name after every record that bears it: its values carry a mark of their own', () => {
     for (const r of lineageNameRecords(localizeGraph(g, 'en'))) {
       const [title, alias, shared, nameOnly] = lookupValues(exactHash(exactKey(r.meta.title)));
-      expect(r.filters.exact).toContain(nameOnly);
-      for (const other of [title, alias, shared]) expect(r.filters.exact).not.toContain(other);
+      expect(r.values).toContain(nameOnly);
+      for (const other of [title, alias, shared]) expect(r.values).not.toContain(other);
     }
     expect(FACET_VALUES.kind).toContain(LINEAGE_NAME_KIND);
   });

@@ -178,13 +178,14 @@ Tests that run axe match labelled landmarks by their attributes, not by a named 
 ## Search
 
 Search is [Pagefind](https://pagefind.app), built inside `npm run build` itself, after content validation, the offline verification gate, the open data export and its round trip, and `next build`; none of these is a lifecycle script, so a package manager that ignores lifecycle scripts cannot skip them.
-`scripts/build-search.ts` reads the prerendered HTML that `next build` writes, indexes every entity, article, source and learning path page, and every published debate, under its real route, and writes `public/pagefind/`.
-It does so once per language: Pagefind keeps one index per `<html lang>` and the browser loads only the index of the page it is on, so `/search` returns English pages and `/hi/search` returns `/hi/...` pages, including those still shown in the English fallback; the build fails unless each language's index holds every page.
+`scripts/build-search.ts` reads the prerendered HTML that `next build` writes, indexes every entity, article, source and learning path page, and every published debate, under its real route, and writes `public/pagefind/` and, for each other language, `public/<code>/pagefind/`.
+Each language has an index of its own, which its search page loads (`pagefindDirectory` in `src/lib/search/pagefind.ts`), so `/search` returns English pages and `/hi/search` returns `/hi/...` pages, including those still shown in the English fallback; the build fails unless each language's index holds every page.
 A plain build writes each page to `.next/server/app/<route>.html`; with a deployment adapter, as on Vercel (`NEXT_ADAPTER_PATH`), Next 16.4 writes it to `.next/server/route-cache/APP_PAGE/<hash>/$/<route>.html` instead, and the script reads both layouts.
 The build fails if any expected page is missing or unindexed.
 On Vercel this is served because the Next.js builder collects `public/` only after the build command exits, and `vercel.json` pins that build command to `npm run build` so a dashboard override cannot drop the index; `vercel build` locally puts all of `public/pagefind/` in `.vercel/output/static/pagefind/`.
-On Cloudflare, `scripts/build-cloudflare.ts` copies `public/pagefind/` into `out/` after the index is built, because the export copies `public/` before it.
-Content-hashed chunks (`/pagefind/{index,filter,fragment}/`) are served as immutable (`next.config.ts`, and `_headers` on Cloudflare, from one list in `src/lib/hosting/cloudflare.ts`); `pagefind.js` and `pagefind-entry.json` keep the default revalidation.
+On Cloudflare, `scripts/build-cloudflare.ts` copies the indexes into `out/` after they are built, because the export copies `public/` before it.
+Content-hashed chunks (`{index,filter,fragment}/` in each) are served as immutable (`next.config.ts`, and `_headers` on Cloudflare, from one list in `src/lib/hosting/cloudflare.ts`); `pagefind.js`, `pagefind-entry.json` and the name index keep the default revalidation.
+With more than 4,000 records in a language Pagefind puts several result fragments in one file (`maxFragments`), which keeps the file count down.
 Pages declare what is indexed with `data-pagefind-body` and `data-pagefind-ignore`, and their filters (kind, article category, evidence grade, lens) through `src/components/SearchIndexMeta.tsx`.
 Pagefind files a word under its letters without their marks, so "asoka" finds "Aśoka"; in an Indic script the vowel signs are marks too, so "कर्ण", "कारण" and "किरण" are one entry.
 A query in an Indic script therefore asks only for the words of that entry spelled as it is typed (`prepareQuery` in `src/lib/search/pagefind.ts`), and the index keeps the virama its indexer would drop (`SPELLING_MARKS` in `src/lib/search/normalise.ts`); a nukta may be left out.
@@ -195,14 +196,16 @@ For a word it does not hold, Pagefind returns the pages of the longest shorter w
 `src/lib/search/spelling.test.ts` runs real queries against real indexes, one of them of every Hindi translation in the archive.
 `/search` keeps its `?q=` contract and adds repeatable `kind`, `category`, `grade` and `lens` parameters (`src/lib/search/facets.ts`).
 Ranking lowers Pagefind's page-length penalty to 0.25 (`src/lib/search/pagefind.ts`), and a record whose title or alternate name is exactly the query goes first, so a name query finds its record before the shorter pages that mention the name in their own titles.
-Each page carries a hidden `exact` Pagefind filter: a 32-bit hash of its normalised title and of each alternate name (an entity's `names.iast` and `names.alternates`, a debate's `alternates`), normalised by `exactKey` in `src/lib/search/normalise.ts` (lowercase, diacritics folded, punctuation stripped, whitespace collapsed, a leading "The" dropped), so "asoka" and "aśoka" both find Ashoka and "date of the buddha" finds the debate The date of the Buddha.
+Each page declares its exact values in a hidden `data-exact` attribute (`SearchIndexMeta`): a 32-bit hash of its normalised title and of each alternate name (an entity's `names.iast` and `names.alternates`, a debate's `alternates`), normalised by `exactKey` in `src/lib/search/normalise.ts` (lowercase, diacritics folded, punctuation stripped, whitespace collapsed, a leading "The" dropped), so "asoka" and "aśoka" both find Ashoka and "date of the buddha" finds the debate The date of the Buddha.
 A result shows an entity's `names.qualifier`, and an entity's page lists its `names.shared`, and a search for exactly a shared name lists everyone who bears it after the records the name means alone and before partial matches; figures only a lineage names come after them.
 The name-only members of lineages, which have no page, are records of their own (`src/lib/search/lineage-names.ts`) that open the member's line on the lineage page; only their names are searchable, and their house is a filter value because Pagefind matches metadata as well as text.
 A debate's positions, common ground, what would change it and related records are indexed at Pagefind weight 0.5, so a debate that names a person in every line does not outrank that person's record for a name query.
-The lookup values (`lookupValues` in `src/lib/search/normalise.ts`) store alternate names with a `~` mark, and shared and name-only names with `=` and `+`, so Search runs four filter-only lookups (any of the four, title alone, alternate name alone, and shared name alone) and pins records titled with the query first, then those that have it as an alternate name, then those that share it, then figures only a lineage names.
+The lookup values (`lookupValues` in `src/lib/search/normalise.ts`) store alternate names with a `~` mark, and shared and name-only names with `=` and `+`, so Search pins records titled with the query first, then those that have it as an alternate name, then those that share it, then figures only a lineage names.
 A source page writes its own title as an alternate name (`titleIsAlias` on `SearchIndexMeta`), so a bibliography entry titled with a name pins after the archive record of that name: "mahabharata" finds the text record Mahabharata before Debroy's translation The Mahabharata.
-Search looks the query's hash up in that filter alongside the main search and fetches the hits' fragments with the first batch; the filter is not a facet and never appears in the filter panel or its counts.
-Hashes keep the `exact` filter file small (21.5 KB compressed for 2,833 names, against 50.7 KB as text), and `scripts/build-search.ts` fails the build if a page's hashes do not match its title and names or two names share a hash.
+The name index (`src/lib/search/names.ts`) says who bears a name: 256 small files a language, filed by a hash of the name, each with what a result shows of its records.
+Search reads the one its query is in beside the index chunks; if it cannot be read, the results are only ranked.
+It was a Pagefind filter until 2027-01-01, which every search downloaded whole: 75 KB in English and 99 KB in Hindi, and growing with the names.
+`scripts/build-search.ts` fails the build if a page's values do not match its title and names or two names share a hash.
 `npm run dev` serves the index from the last production build; run `npm run build` once before testing search locally.
 
 ## References
@@ -310,6 +313,7 @@ Every entity page draws its relations as a tree, merging both declarations of on
   `translationFiles` gives each file's path, record count, size and SHA-256, so a reader that checks the digest cannot mix two versions of the export.
   What each schema version added is recorded at `DATA_SCHEMA_VERSION` in `src/lib/content/open-data.ts`; versions 2 to 6 only added fields.
   Version 7 moved `translations` out of `archive.json`, which was at 90% of the 25 MiB Cloudflare allows a file, into the files above; `manifest.json` lists them and gained `bytes`, the size of every file.
+  Version 9, which is written only with the switch `entityFiles` on (`src/lib/hosting/switches.ts`), moves `entities` in the same way into `entities/<type>.json`, listed in `entityFiles`: `archive.json` passes the limit at about 9,400 records.
   To read version 7 as version 6: `translations.<locale>.entities` is the `translations` of every entity type's file together, sorted by `id`, and `sources`, `learningPaths` and `articles` are those of `source.json`, `learning-path.json` and `article.json`.
   Every other field of version 6 is unchanged.
 - `entities.csv` covers core entity fields plus `primaryDate`, the entity's primary dating as the site writes it.
@@ -336,7 +340,7 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 | File | Holds | Loaded | Raw | Compressed |
 |---|---|---|---|---|
 | `kaalchakra.json` (core) | per entry: id, kind, name, each dating's method, grade, range and precision, place, extents and routes | before the first paint | 581.1 KB | 107.8 KB (83.4 KB) |
-| `kaalchakra/<id>.json` (one per entry) | summaries (full, teen, kids), native and romanised names with their language tags, each dating's label and note | when the panel opens the entry; its Earlier and Later neighbours are requested with it | median 900 B | median 539 B |
+| `kaalchakra/<pack>.json` (512 packs, filed by a hash of the entry's id) | per entry: summaries (full, teen, kids), native and romanised names with their language tags, each dating's label and note | when the panel opens an entry; the packs of its Earlier and Later neighbours are requested with it | about 1 KB an entry | about 0.5 KB an entry |
 | `kaalchakra-search.json` | per entry, what the filter matches besides the name: romanised and native names, region, summary | when the filter is focused or used | 768.1 KB | 289.0 KB (227.5 KB) |
 | `kaalchakra-wheel.svg` | the home page wheel's marks as an SVG document (`src/components/kaalchakra/wheelMarks.ts`), drawn there with `<use>` | by the home page, in every language, after its HTML | 360.9 KB | 33.4 KB (25.8 KB) |
 
@@ -344,23 +348,24 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 - Fields the browser can derive are left out of the core: the lens of a dating (from its method) and of an extent or route (from its grade), the per-lens anchors and the entry's link.
 - A link with `id=` or `q=` waits for that entry's text or the search text before its first paint, so nothing moves when it arrives; a selection made later shows the drawn part of the panel at once and its text when it arrives.
 - Until the search text arrives, the filter matches names only.
-- Every file carries the content version of the build that wrote it (a hash of the index); text from another build is not shown beside the core, and the panel asks for a reload instead.
-- Only text depends on the language, so every language shares the core, and a translation adds its own files under `public/data/<code>/` (below).
+- The core, the names and the search text carry the content version of the build that wrote them (a hash of the index), and an entry's text a stamp of its datings; text that does not fit the core is not shown beside it, and the panel asks for a reload instead.
+  The stamp is the entry's own, so editing one record changes one pack.
+- Only text depends on the language, so every language shares the core, and a translation adds its own files under `public/<code>/data/` (below).
 - Positional arrays and string dictionaries were measured on the core and saved 5 to 13% compressed (3 to 7% with brotli), not enough to give up a self-describing file.
 - The home page's wheel is static, so its marks are a file too: inline, every mark was in the HTML and again in the RSC payload, 2.0 MB raw and 208 KB gzip of a 2.0 MB page; the page is now 65 KB raw and 13 KB gzip (measured 2026-12-14).
   Its colours are CSS variables that the shapes inherit from the `<use>` element, so the marks follow the page's theme; a unit test holds the file to the shapes `WheelSvg` draws inline.
 
-Each other language (`src/i18n/locales.ts`) shares the core and adds three kinds of file under `public/data/<code>/`.
+Each other language (`src/i18n/locales.ts`) shares the core and adds three kinds of file under `public/<code>/data/`.
 Sizes for Hindi with 824 of 2,116 entries translated (measured 2026-12-09, compressed as above):
 
 | File | Holds | Loaded | Raw | Compressed |
 |---|---|---|---|---|
-| `<code>/kaalchakra-names.json` | for each translated entry, what the core carries in English: its name and, where they differ, its place name and its extent and route labels | with the core, before the first paint | 102.1 KB | 24.0 KB |
-| `<code>/kaalchakra/<id>.json` (one per translated entry) | the entry's text in that language, in the format of the English file | when the panel opens a translated entry | median 2.5 KB (0.8 to 7.2 KB) | median 875 B (302 B to 2.0 KB) |
-| `<code>/kaalchakra-search.json` | the filter's text for every entry: translated text and the English name for a translated entry, English text for the rest | when the filter is focused or used | 1,208.4 KB | 365.7 KB |
+| `kaalchakra-names.json` | for each translated entry, what the core carries in English: its name and, where they differ, its place name and its extent and route labels | with the core, before the first paint | 102.1 KB | 24.0 KB |
+| `kaalchakra/<pack>.json` (512 packs) | the text of the translated entries in that language, in the format of the English packs | when the panel opens a translated entry | median 2.5 KB an entry | median 875 B an entry |
+| `kaalchakra-search.json` | the filter's text for every entry: translated text and the English name for a translated entry, English text for the rest | when the filter is focused or used | 1,208.4 KB | 365.7 KB |
 
 - The names file is laid over the core in the browser (`applyNames`), which also points every entry's link at that language's pages, so `/hi/kaalchakra` transfers what `/kaalchakra` does plus the names.
-- An entry the names file does not list has no translation: the panel reads its English entry file, and the text stays English, which is the language the interactive views are tagged with; translated names and text are tagged with their own language.
+- An entry the names file does not list has no translation: the panel reads it from the English pack, and the text stays English, which is the language the interactive views are tagged with; translated names and text are tagged with their own language.
 - A stale translation that still fits the English record is written like a current one; a translation that is set aside (see `docs/i18n.md`) is left out, so the entry is shown in English.
 - The names file is the only per-language cost before the first paint, and grows with the number of translated entries: about 127 bytes raw for each, about 30 bytes compressed, at 824 translated entries.
 - A translation's files carry the version of the core they were built beside, and the English files do not depend on what is translated.
@@ -529,6 +534,8 @@ In short:
 - `npm run build:cloudflare` runs every gate of `npm run build`, then `next build` as a static export (`output: 'export'`, switched on by `DEPLOY_TARGET=cloudflare` in `next.config.ts`), the search index, and `scripts/build-cloudflare.ts`, which moves the English pages to the unprefixed URLs and writes `_redirects`, `_headers` and the Worker's routes.
 - `wrangler.jsonc` serves `out/` as static assets. The Worker (`cloudflare/worker.ts`, logic and tests in `src/lib/hosting/`) runs only for the home page (Markdown negotiation and the agent discovery `Link` header), the Kaalchakra deep links of merged entities, English content pages (Markdown negotiation and its headers, old URLs), and paths that match no file (the 404 page).
 - CI deploys `main` to the Worker after every other job passes, once the repository has the secrets `CLOUDFLARE_API_TOKEN` (a token with the single permission Account, Workers Scripts, Edit) and `CLOUDFLARE_ACCOUNT_ID`. Without them the job skips.
+- Changes to how production is served that need the owner first are merged switched off in `src/lib/hosting/switches.ts`: every page a static asset, pictures from the site's own host ([`docs/media.md`](docs/media.md)), the agent endpoints and each language as Workers of their own, a monitor, and the open data split by entity type.
+- When something is wrong with the live site: [`docs/deploy/incident-guide.md`](docs/deploy/incident-guide.md).
 - The public hostname is attached to the Worker in the Cloudflare dashboard, so a deploy of `main` is live at once; the apex redirects to `www` by a rule of the Cloudflare zone.
 
 ## Licence

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { buildKaalchakraIndex, type KcCoreItem, type KcItem } from './kaalchakra';
-import { applyNames, decodeCore, encodeCore, encodeEntryText, encodeNames, encodeSearch, isCoreFile, isNamesFile, searchTextOf } from './kaalchakra-files';
+import { applyNames, datingsStamp, decodeCore, encodeCore, encodeEntryText, encodeNames, encodeSearch, isCoreFile, isNamesFile, packEntries, searchTextOf } from './kaalchakra-files';
+import { KC_ENTRY_PACKS, kcEntryPackUrl } from './public-data';
 import { localizeGraph } from './translations';
 import { LOCALES, LOCALE_CODES, DEFAULT_LOCALE, localePath } from '../../i18n/locales';
 
@@ -45,10 +46,23 @@ describe('the Kaalchakra files', async () => {
     for (const key of ['"summary"', '"teen"', '"kids"', '"note"', '"iast"', '"native"', '"region"', '"href"', '"anchor"', '"lens"']) expect(core, key).not.toContain(key);
   });
 
+  it('pack the texts so that each is where the page looks, and an edit changes one pack', () => {
+    const packs = packEntries(items);
+    expect(packs.size).toBe(KC_ENTRY_PACKS);
+    expect([...packs.values()].reduce((n, p) => n + Object.keys(p).length, 0)).toBe(items.length);
+    for (const i of items) expect(packs.get(kcEntryPackUrl(i.id).split('/').pop()!.replace('.json', ''))?.[i.id].summary, i.id).toBe(i.summary);
+    // Spread evenly: the fullest pack is not many times the average one.
+    expect(Math.max(...[...packs.values()].map((p) => Object.keys(p).length))).toBeLessThan((4 * items.length) / KC_ENTRY_PACKS);
+    const edited = packEntries(items.map((i, k) => (k === 7 ? { ...i, summary: 'Edited.' } : i)));
+    expect([...packs].filter(([name, pack]) => JSON.stringify(pack) !== JSON.stringify(edited.get(name)))).toHaveLength(1);
+  });
+
   it('give each entry its text, with dating labels and notes in the order of its datings', () => {
+    const decoded = new Map(decodeCore(encodeCore(items, 'v1')).map((i) => [i.id, i]));
     for (const i of items) {
-      const { version, ...text } = JSON.parse(JSON.stringify(encodeEntryText(i, 'v1')));
-      expect(version).toBe('v1');
+      const { stamp, ...text } = JSON.parse(JSON.stringify(encodeEntryText(i)));
+      // What the page works out from the core it has is what the build wrote.
+      expect(stamp).toBe(datingsStamp(decoded.get(i.id)!.datings));
       expect(text.summary).toBe(i.summary);
       expect(text.teen).toBe(i.teen);
       expect(text.kids).toBe(i.kids);

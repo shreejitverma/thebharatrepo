@@ -109,7 +109,7 @@ export const IMMUTABLE = 'public, max-age=31536000, immutable';
  * content hash, and fonts sit in a versioned directory (public/fonts/v1) and are never edited in place. A segment
  * starting with ":" stands for any one directory name. next.config.ts builds its header rules from this list too.
  */
-export const IMMUTABLE_DIRECTORIES: readonly string[] = ['/pagefind/fragment', '/pagefind/index', '/pagefind/filter', '/fonts/:version'];
+export const IMMUTABLE_DIRECTORIES: readonly string[] = [...['/pagefind', '/:lang/pagefind'].flatMap((dir) => [`${dir}/fragment`, `${dir}/index`, `${dir}/filter`]), '/fonts/:version'];
 
 /** Next.js serves its own hashed build output as immutable without being told; a static host has to be told. */
 const NEXT_STATIC = '/_next/static';
@@ -121,7 +121,7 @@ export const NOT_FOUND_PAGE = '/404';
  * Pagefind's index files have extensions no host knows, and Cloudflare sends a file of unknown type with no
  * Content-Type at all. They are binary; say so, as Vercel does.
  */
-export const BINARY_FILES: readonly string[] = ['/pagefind/*.pf_meta', '/pagefind/*.pagefind', '/pagefind/fragment/*.pf_fragment', '/pagefind/index/*.pf_index', '/pagefind/filter/*.pf_filter'];
+export const BINARY_FILES: readonly string[] = ['/pagefind', '/:lang/pagefind'].flatMap((dir) => [`${dir}/*.pf_meta`, `${dir}/*.pagefind`, `${dir}/fragment/*.pf_fragment`, `${dir}/index/*.pf_index`, `${dir}/filter/*.pf_filter`]);
 
 export interface Aliases {
   /** Entity id of a merged entity to the id of the survivor (ContentGraph.aliases). */

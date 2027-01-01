@@ -3,6 +3,7 @@ import { expect, test, type APIRequestContext, type Page } from '@playwright/tes
 import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
 import { untranslatedEntity } from './i18n-samples';
+import { entryText } from './kaalchakra-fixture';
 import { CLOUDFLARE, cancelledPrefetch, expectMergedDeepLink, rscPayload } from './target';
 import { expectUrl } from './url';
 
@@ -973,11 +974,11 @@ test.describe('Kaalchakra data files', () => {
   });
 
   test('a link to an entry paints its panel complete, with no loading state', async ({ page, request }) => {
-    const text = await (await request.get(`/data/kaalchakra/${ASHOKA}.json`)).json();
+    const text = await entryText(request, ASHOKA);
     await openKaalchakra(page, `?view=list&id=${ASHOKA}`);
     // Read at once, without waiting: the panel arrives in the same commit as the live toolbar.
-    expect(await page.locator('.kc-panel__summary').evaluate((el) => el.textContent)).toBe(text.summary);
-    expect(await page.locator('.kc-panel .name-iast').evaluate((el) => el.textContent)).toBe(text.iast);
+    expect(await page.locator('.kc-panel__summary').evaluate((el) => el.textContent)).toBe(text!.summary);
+    expect(await page.locator('.kc-panel .name-iast').evaluate((el) => el.textContent)).toBe(text!.iast);
   });
 
   test('a filter link matches summaries, not only names, from its first paint', async ({ page, request }) => {

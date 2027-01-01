@@ -9,10 +9,14 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as indexer from 'pagefind';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { EXACT_FILTER, NAMESAKES, SPELLING_MARKS, exactFilterValues, exactHash, exactKey, foldNasals, lookupValues, nasalSpellings } from './normalise';
+import { emptySelection } from './facets';
+import { hitsIn, packNames, namePackOf, startOf, type NamePack } from './names';
+import { NAMESAKES, SPELLING_MARKS, exactHash, exactKey, exactValues, foldNasals, nasalSpellings } from './normalise';
 import { RANKING, exactHits, isGenuineResult, matchedWords, pinExact, prepareQuery, similarSpellings, type Pagefind, type PagefindResult } from './pagefind';
 
 const made: string[] = [];
+/** The name index of each index made, as scripts/build-search.ts writes it. */
+const names = new Map<Pagefind, Map<string, NamePack>>();
 
 /**
  * Builds an index of `texts` (url to text) with the build's settings and loads Pagefind's browser code on it. A page
@@ -24,7 +28,7 @@ async function indexOf(language: string, texts: Record<string, string>, titles: 
   const { index } = await indexer.createIndex({ includeCharacters: SPELLING_MARKS });
   if (!index) throw new Error('no index');
   for (const [url, content] of Object.entries(texts)) {
-    const { errors } = await index.addCustomRecord({ url, content, language, meta: { title: url }, filters: titles[url] ? { [EXACT_FILTER]: exactFilterValues(titles[url]) } : {} });
+    const { errors } = await index.addCustomRecord({ url, content, language, meta: { title: url } });
     if (errors.length) throw new Error(errors.join('; '));
   }
   const { errors } = await index.writeFiles({ outputPath: dir });
@@ -35,6 +39,8 @@ async function indexOf(language: string, texts: Record<string, string>, titles: 
   await pagefind.options({ basePath: `${dir}/`, baseUrl: '/', ranking: RANKING });
   await pagefind.init();
   await pagefind.filters();
+  const records = await Promise.all((await pagefind.search(null)).results.map(async (r) => ({ id: r.id, data: await r.data() })));
+  names.set(pagefind, packNames(records.map(({ id, data }) => ({ record: { id, url: data.url, meta: {}, filters: {}, start: startOf(data.content) }, values: titles[data.url] ? exactValues(titles[data.url]) : [] }))));
   return pagefind;
 }
 
@@ -51,8 +57,9 @@ async function find(pagefind: Pagefind, query: string): Promise<string[]> {
 /** The URLs the search page lists for a query with the exact names first, and those it pins as exact names. */
 async function listed(pagefind: Pagefind, query: string): Promise<{ pinned: string[]; all: string[] }> {
   const { results } = await pagefind.search(await prepareQuery(pagefind, query));
-  const lookups = lookupValues(exactHash(exactKey(query))).map((value) => pagefind.search(null, { filters: { [EXACT_FILTER]: value } }));
-  const groups = (await Promise.all(lookups)).map((r) => r.results);
+  const pack = names.get(pagefind)?.get(namePackOf(exactHash(exactKey(query))));
+  if (!pack) throw new Error('no name index');
+  const { groups } = hitsIn(pack, query, emptySelection());
   const all = pinExact(results, groups);
   const urls = (list: PagefindResult[]) => Promise.all(list.map(async (r) => (await r.data()).url));
   return { pinned: await urls(exactHits(all, groups)), all: await urls(all) };

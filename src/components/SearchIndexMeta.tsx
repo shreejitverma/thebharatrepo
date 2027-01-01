@@ -1,12 +1,12 @@
 import type { Facet } from '@/lib/search/facets';
-import { EXACT_FILTER, exactFilterValues } from '@/lib/search/normalise';
+import { EXACT_ATTRIBUTE, exactValues } from '@/lib/search/normalise';
 
 /**
  * Pagefind filters, metadata and sort keys for one content page, rendered as empty elements inside the
  * page's data-pagefind-body so they add no visible or indexed text. Values are read from data attributes
  * (Pagefind's `key[attr]` form) so they may contain commas.
  *
- * The `exact` filter carries hashes of the normalised title and, marked as such, of the alternate names (`names`,
+ * The exact values, for the name index (src/lib/search/names.ts) and not for Pagefind, are hashes of the normalised title and, marked as such, of the alternate names (`names`,
  * such as an entity's IAST form), so the search page can pin the record a reader named even when longer pages
  * outrank it, a record titled with the query before one that only has it as an alternate name.
  */
@@ -45,9 +45,7 @@ export default function SearchIndexMeta({
       {(Object.entries(filters) as [Facet, string[]][]).flatMap(([facet, values]) =>
         [...new Set(values)].map((v) => <span key={`${facet}:${v}`} data-pagefind-filter={`${facet}[data-v]`} data-v={v} />),
       )}
-      {exactFilterValues(title, names, { titleIsAlias, shared }).map((v) => (
-        <span key={`${EXACT_FILTER}:${v}`} data-pagefind-filter={`${EXACT_FILTER}[data-v]`} data-v={v} />
-      ))}
+      <span {...{ [EXACT_ATTRIBUTE]: exactValues(title, names, { titleIsAlias, shared }).join(' ') }} />
     </span>
   );
 }

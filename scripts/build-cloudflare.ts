@@ -3,8 +3,8 @@
  * static assets of the Cloudflare Worker (wrangler.jsonc). Runs last in `npm run build:cloudflare`, after the
  * search index. Design and runbook: docs/deploy/cloudflare.md.
  *
- * 1. Search index: the export copied public/ before scripts/build-search.ts wrote public/pagefind, so out/pagefind
- *    is replaced with the fresh index.
+ * 1. Search index: the export copied public/ before scripts/build-search.ts wrote public/pagefind, so out/pagefind,
+ *    and out/<language>/pagefind, are replaced with the fresh indexes.
  * 2. English at the unprefixed URLs: every route is under app/[lang], so the export has out/en.html and out/en/.
  *    They move to out/index.html and out/, beside the public files, which is the address Vercel serves them at
  *    through a rewrite. Other languages stay under their code (out/hi.html, out/hi/). The React Server Component
@@ -50,6 +50,7 @@ import { switches } from '../src/lib/hosting/switches';
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
 import { HOME_MARKDOWN_PATH } from '../src/lib/agents/discovery';
 import { MAX_RECORD_DEPTH } from '../src/lib/seo/click-depth';
+import { pagefindDirectory } from '../src/lib/search/pagefind';
 import { checkClickDepth } from './check-click-depth';
 import { checkPageWeight } from './check-page-weight';
 import { reportLines, verifyExport } from './seo-verify';
@@ -308,12 +309,15 @@ function main() {
   const config = wranglerConfig(parseJsonc(fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8')) as WranglerConfig, on);
   const routes = workerRoutes(aliases);
   const agents = agentData(g.sources.values());
-  const pagefind = path.join(ROOT, 'public', 'pagefind');
-  if (!fs.existsSync(path.join(pagefind, 'pagefind.js'))) fail('public/pagefind has no search index: scripts/build-search.ts must run before this script');
+  // Each language's index, by its place in public/ and in the export: pagefind, hi/pagefind.
+  const indexes = LOCALE_CODES.map((locale) => path.join(...pagefindDirectory(locale).split('/').filter(Boolean)));
+  for (const index of indexes) if (!fs.existsSync(path.join(ROOT, 'public', index, 'pagefind.js'))) fail(`public/${index} has no search index: scripts/build-search.ts must run before this script`);
 
   // 1. The search index, built after the export copied public/.
-  fs.rmSync(path.join(OUT_DIR, 'pagefind'), { recursive: true, force: true });
-  fs.cpSync(pagefind, path.join(OUT_DIR, 'pagefind'), { recursive: true });
+  for (const index of indexes) {
+    fs.rmSync(path.join(OUT_DIR, index), { recursive: true, force: true });
+    fs.cpSync(path.join(ROOT, 'public', index), path.join(OUT_DIR, index), { recursive: true });
+  }
 
   // 2. English to the unprefixed URLs. Each move happens only if it is still to do, so the script can be run again
   // on an output it has already laid out (after changing the routing, or after it was interrupted).

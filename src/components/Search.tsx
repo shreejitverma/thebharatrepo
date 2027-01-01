@@ -22,7 +22,7 @@ import {
   type Facet,
   type SearchState,
 } from '@/lib/search/facets';
-import { EXACT_FILTER, exactHash, exactKey, lookupValues } from '@/lib/search/normalise';
+import { hitsIn, loadNamePack } from '@/lib/search/names';
 import { rich } from '@/i18n/rich';
 import {
   HOUSE_FILTER,
@@ -31,6 +31,7 @@ import {
   isGenuineResult,
   loadPagefind,
   matchedWords,
+  pagefindDirectory,
   exactHits,
   pinExact,
   prepareQuery,
@@ -125,10 +126,10 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
   }, [draft]);
 
   useEffect(() => {
-    loadPagefind()
+    loadPagefind(locale)
       .then(setHandle)
       .catch((e: Error) => setError({ fallback: 'load', message: e.message }));
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     if (!handle) return;
@@ -143,16 +144,20 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
         if (!cancelled) setOutcome({ status: 'idle', counts });
         return;
       }
+      // Who bears exactly the query as a name: one small file, read beside the index chunks. Without it the results are only ranked, so a
+      // failure to read it is logged and does not take the search away.
+      const names = loadNamePack(pagefindDirectory(locale), state.q)?.catch((e: Error) => {
+        console.error(`search: the name index could not be read: ${e.message}`);
+        return null;
+      });
       const term = state.q ? await prepareQuery(pagefind, state.q) : null;
-      // The exact-name lookup value: the hash of the query's normalised form, as SearchIndexMeta writes it.
-      const named = exactKey(state.q);
-      const values = named ? lookupValues(exactHash(named)) : null;
-      // The filter index is in memory, so a lookup fetches no index chunk.
-      const lookUp = (value: string | { any: string[] }) => pagefind.search(null, { filters: { ...toPagefindFilters(state.filters), [EXACT_FILTER]: value } });
       const nFilters = activeFilterCount(state.filters);
       // Fetch the filter index and this query's index chunks in parallel; every search below then runs
       // in memory, and all of them (and their result fragments) are issued together.
-      await Promise.all([filtersReady, term ? pagefind.preload(term) : null]);
+      const [pack] = await Promise.all([names, filtersReady, term ? pagefind.preload(term) : null]);
+      // Everything named so, within the selected filters, by how the name is theirs.
+      const { groups, counts: pinnedCounts } = pack ? hitsIn(pack, state.q, state.filters) : { groups: [], counts: {} };
+      const pinned = groups.flat().length;
       const selected = FACETS.filter((f) => state.filters[f].length);
       // The ranked results within the filters, then the counts of each facet that has a selection: such a facet is
       // counted as if its own selection were cleared, so its other options show how many results they would add
@@ -167,20 +172,12 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
           ...selected.map((f) => pagefind.search(term, { filters: toPagefindFilters(withoutFacet(state.filters, f)) })),
         ]);
       const countsOf = ([res, ...others]: PagefindSearchResponse[]) => ({ ...facetCounts(res.filters), ...Object.fromEntries(selected.map((f, i) => [f, others[i].filters[f] ?? {}])) });
-      const [probe, filtered, lookup, titled, aliased, sharing] = await Promise.all([
+      const [probe, filtered] = await Promise.all([
         // Pagefind's fallback for an unknown term is decided per term, so probe it once without filters:
         // if the top hit is only a short-prefix fallback, the honest answer is 0 results, with no counts.
         term ? pagefind.search(term) : null,
         searchFiltered(),
-        // Everything that bears exactly the query as a name, within the selected filters, and then which of it is titled
-        // with the name, has it alone, or shares it with others; what is left is only named it by a lineage.
-        values ? lookUp({ any: values }) : null,
-        values ? lookUp(values[0]) : null,
-        values ? lookUp(values[1]) : null,
-        values ? lookUp(values[2]) : null,
       ]);
-      const pinnedHits = lookup?.results ?? [];
-      const groups = [titled?.results ?? [], aliased?.results ?? [], sharing?.results ?? [], pinnedHits];
       // Exact hits go first, so their fragments load with the first batch and the first paint is in final order.
       const ranked = pinExact(filtered[0].results, groups);
       const firstData = ranked.slice(0, FIRST_BATCH).map((r) => r.data());
@@ -197,18 +194,18 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
       if (!genuine) {
         // The term itself matched nothing. A record named by it is still an honest answer; the fallback is not.
         results = exactHits(ranked, groups);
-        items = first.slice(0, Math.min(pinnedHits.length, FIRST_BATCH));
-        counts = lookup && pinnedHits.length ? facetCounts(lookup.filters) : {};
+        items = first.slice(0, Math.min(results.length, FIRST_BATCH));
+        counts = pinnedCounts;
       } else {
         counts = countsOf(filtered);
       }
       let similar = false;
-      if (term && !pinnedHits.length && !(probe?.results.length && genuine)) {
+      if (term && !pinned && !(probe?.results.length && genuine)) {
         // Nothing is spelled as the query is. A record it names that the filters exclude still counts as a match.
-        const elsewhere = values && nFilters ? await pagefind.search(null, { filters: { [EXACT_FILTER]: { any: values } } }) : null;
+        const elsewhere = pack && nFilters ? hitsIn(pack, state.q, emptySelection()).groups.flat().length : 0;
         // Checked before each step that changes or relies on how Pagefind matches: a newer search has set its own.
         if (cancelled) return;
-        similar = !elsewhere?.results.length && (await similarSpellings(pagefind, state.q)) !== null;
+        similar = !elsewhere && (await similarSpellings(pagefind, state.q)) !== null;
         if (cancelled) return;
         if (similar) {
           const loose = await searchFiltered();
@@ -230,7 +227,7 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
     return () => {
       cancelled = true;
     };
-  }, [handle, state]);
+  }, [handle, state, locale]);
 
   // After "Show more", focus moves to the first new result. It is applied once React has committed the new
   // rows: an animation frame can run before that commit (it does in Firefox and Safari), finding nothing to focus.

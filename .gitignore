@@ -49,6 +49,9 @@ next-env.d.ts
 /staging/
 /public/pagefind/
 /public/data/
+# the files of each language other than English: its Kaalchakra text and its search index
+/public/[a-z][a-z]/data/
+/public/[a-z][a-z]/pagefind/
 # staging directories of the open data export, left behind only if the export is killed
 /public/.data-export-*/
 # robots.txt, sitemaps, llms.txt and the Markdown page renditions, written by scripts/build-agent-files.ts,

@@ -47,7 +47,7 @@ function builtPages(): [string, string][] {
     const dir = path.join(ROOT, 'out');
     // Public files that are HTML but not pages (search UI assets) are not under these names.
     walk(dir, (rel, file) => {
-      if (rel === '/404' || rel.startsWith('/pagefind')) return;
+      if (rel === '/404' || /^(?:\/[a-z]{2})?\/pagefind/.test(rel)) return;
       out.push([rel === '/index' ? '/' : rel, file]);
     });
   } else {

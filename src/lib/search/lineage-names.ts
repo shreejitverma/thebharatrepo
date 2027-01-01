@@ -20,7 +20,7 @@ import type { LocalizedGraph } from '../content/translations';
 import { hubLineages } from '../epics/houses';
 import { HUBS, lineageHref } from '../epics/hubs';
 import { houseLabel, memberAnchor } from '../epics/view';
-import { EXACT_FILTER, exactKey, nameOnlyValues } from './normalise';
+import { exactKey, nameOnlyValues } from './normalise';
 import { HOUSE_FILTER } from './pagefind';
 
 /** The `kind` of these records (a facet value; src/lib/search/facets.ts). */
@@ -34,7 +34,9 @@ export interface LineageNameRecord {
   meta: { title: string; kind: string };
   filters: Record<string, string[]>;
   sort: { title: string };
-  /** The keys its exact values hash, for the build's collision check. */
+  /** Its values in the name index (./names.ts). */
+  values: string[];
+  /** The keys they hash, for the build's collision check. */
   keys: string[];
 }
 
@@ -62,7 +64,8 @@ export function lineageNameRecords(g: LocalizedGraph): LineageNameRecord[] {
       url: r.url,
       content: names.join(' '),
       meta: { title, kind: LINEAGE_NAME_KIND },
-      filters: { kind: [LINEAGE_NAME_KIND], [HOUSE_FILTER]: [r.house], [EXACT_FILTER]: nameOnlyValues(names) },
+      filters: { kind: [LINEAGE_NAME_KIND], [HOUSE_FILTER]: [r.house] },
+      values: nameOnlyValues(names),
       sort: { title: title.toLowerCase() },
       keys: [...new Set(names.map(exactKey).filter(Boolean))],
     };

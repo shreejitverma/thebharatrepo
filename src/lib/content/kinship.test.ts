@@ -669,7 +669,7 @@ describe('wheel clusters', () => {
     expect(group).toMatchObject({ href: '/ramayana', members: wire.members, anchor: { scholarship: null, tradition: -2999 } });
     expect(decoded.filter((i) => i.cluster === 'cluster.e2e-fixture-epic')).toHaveLength(11);
     expect(decoded.find((i) => i.id === p('heir'))!.href).toBe('/archive/person/e2e-fixture-heir');
-    expect(encodeEntryText(index.find((i) => i.members)!, 'v').summary).toMatch(/fictional epic/);
+    expect(encodeEntryText(index.find((i) => i.members)!).summary).toMatch(/fictional epic/);
   });
 
   it('without clusters the index and its core file are exactly the entities, with no new field', () => {
