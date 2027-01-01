@@ -30,7 +30,7 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 109.19-25" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 109.1-25" }
   - text: >-
       The Mahabharata lists him with the Vrishnis at Draupadi's svayamvara, at the festival on Raivataka and
       among those who bring Subhadra's wedding gifts to the Pandavas. Dhritarashtra names him among the
@@ -68,7 +68,9 @@ bonds:
     telling: mbh-ce-apparatus
     speaker: person.viprithu
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.114.448" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.114.448-449" }
+    note: >-
+      He says that Krishna always took his counsel in the matter of Subhadra and Arjuna.
 tags:
   - mahabharata
   - yadava
