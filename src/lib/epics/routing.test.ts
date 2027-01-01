@@ -57,6 +57,8 @@ function misleading(nodes: Iterable<{ id: string; x: number; y: number }>, lines
       if (n.id === a.child || a.parents.includes(n.id)) continue;
       if (a.runs.some((p) => Math.max(p.x1, p.x2) > n.x && Math.min(p.x1, p.x2) < n.x + NODE_W && Math.max(p.y1, p.y2) > n.y && Math.min(p.y1, p.y2) < n.y + NODE_H)) found.push(`${a.source}>${a.child} runs through ${n.id}`);
     }
+    // A bus along the edge of a row would read as the edge, or as a line to every box it passes.
+    for (const p of a.runs) if (p.y1 === p.y2 && boxes.some((n) => overlap(p.x1, p.x2, n.x, n.x + NODE_W) > 0 && Math.min(Math.abs(p.y1 - n.y), Math.abs(p.y1 - n.y - NODE_H)) < 8)) found.push(`${a.source}>${a.child} runs along the edge of a row`);
     // A line that starts on a marriage lane starts on its own.
     const [start] = a.runs;
     for (const lane of lanes) if (lane.id !== a.source && Math.abs(lane.y - start.y1) < 1 && start.x1 > lane.from && start.x1 < lane.to) found.push(`${a.source}>${a.child} starts on the marriage ${lane.id}`);

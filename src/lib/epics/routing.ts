@@ -395,7 +395,7 @@ export function routeTree(
   const busReach = (g: number) => Math.max(BUS_START, BUS_END + (busCount[g] - 1) * BUS_STEP) + (room[g] ?? 0);
   const edge = (g: number) => (laneY[g].depth || busCount[g] ? laneY[g].depth + (busCount[g] ? busReach(g) : 0) + MARGIN / 2 : 0);
   const rowY: number[] = [Math.max(MARGIN, edge(0))];
-  for (let g = 1; g < depth; g++) rowY.push(rowY[g - 1] + NODE_H + Math.max(ROW_GAP, laneY[g].depth + busReach(g)));
+  for (let g = 1; g < depth; g++) rowY.push(rowY[g - 1] + NODE_H + Math.max(ROW_GAP, Math.max(laneY[g].depth, LANE_TOP) + busReach(g)));
   // The last row has no space under it to widen, but what runs there still needs to fit in the drawing.
   const foot = Math.max(MARGIN, edge(depth));
   const under = (g: number) => rowY[g] + NODE_H;
