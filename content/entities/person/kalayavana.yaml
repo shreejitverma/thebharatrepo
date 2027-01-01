@@ -60,6 +60,14 @@ bonds:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.50-52" }
     note: >-
       Burnt by Muchukunda's angry glance on waking, in the cave to which Krishna had led Kalayavana.
+  - bond: child-of
+    target: person.gargya-father-of-kalayavana
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.10-11" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.14-15" }
 tags:
   - mahabharata
   - king

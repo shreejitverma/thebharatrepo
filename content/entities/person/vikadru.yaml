@@ -1,0 +1,49 @@
+id: person.vikadru
+type: person
+kind: person
+names:
+  en: Vikadru
+  iast: Vikadru
+  native: विकद्रु
+  qualifier: "Yadava counsellor at Mathura and Dvaraka"
+summary: >-
+  Vikadru is a Yadava whom Krishna makes chief counsellor when he sets the offices of Dvaraka in order. Kamsa
+  had once called him to his council at Mathura. His long speech on the origin of the Yadavas stands only in
+  the Harivamsha's appendix.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Frightened by reports of Krishna's deeds, Kamsa calls his father and the leading Yadavas together by
+      night, Vikadru among them. At Dvaraka Krishna appoints Ugrasena king, Anadhrishti commander of the army
+      and Vikadru chief of the counsellors.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 65.7-12" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 86.75-77" }
+  - text: >-
+      In the appendix, as Jarasandha marches on Mathura for an eighteenth battle, Vikadru tells Krishna what
+      he heard from Vyasa: the Yadavas take their name from Yadu, son of King Haryashva of Ikshvaku's line and
+      Madhumati, daughter of the daitya Madhu. He warns that Mathura is short of food and fuel and poorly
+      fortified, and cannot stand a siege for even one day.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.9-27" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.86-97" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.250-264" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 65.9" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.17" }
+relations:
+  - { kind: related-to, target: event.dvaraka-established, note: "He is made chief counsellor of the new city (HV 86.76)." }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

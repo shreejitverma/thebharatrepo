@@ -1,0 +1,67 @@
+id: person.babhru
+type: person
+kind: person
+names:
+  en: Babhru
+  iast: Babhru
+  native: बभ्रु
+  qualifier: "Vrishni warrior killed by a cursed club before Krishna"
+summary: >-
+  Babhru is a Vrishni warrior, one of the last of his people to die. After the slaughter at Prabhasa Krishna
+  sends him to guard the women, and a club under the brahmins' curse kills him before Krishna's eyes. Earlier
+  Shishupala had carried off his wife.
+datings:
+  - { profile: mbh-war, phase: yadava-end }
+claims:
+  - text: >-
+      He drinks in Krishna's company at Prabhasa. When nearly all are dead he and Daruka ask Krishna to follow
+      Balarama, and the three find him alone by a tree. Krishna tells Babhru to go and protect the women from
+      robbers. He sets out, still drunk and shaken by the death of his kin, and a great club under the
+      brahmins' curse, loosed from a hunter's trap, strikes him dead.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.45-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.5.1-6" }
+  - text: >-
+      At the Rajasuya Krishna charges Shishupala with carrying off Babhru's wife against her will while she
+      was travelling to the Sauviras. Years later the young men who dress Samba as a woman tell the sages that
+      she is the wife of Babhru, who wants a son. The trick brings the curse of the club.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.2.5-7" }
+  - text: >-
+      In the Harivamsha a Babhru fights Kaushika when Jarasandha attacks Mathura, and Narada says that Krishna
+      carried off the Sauvira king's daughter to please Babhru. The same text also calls Akrura Babhru, so it
+      is not always clear who is meant.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 82.2" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.19" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.24-25" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.35" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.31.15" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.96" }
+relations:
+  - { kind: related-to, target: event.yadavas-destroyed-at-prabhasa, note: "He outlives the brawl and dies soon after it (16.5.5)." }
+bonds:
+  - bond: ally-of
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    speaker: person.satyaki
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2979-2987" }
+    note: >-
+      Satyaki counts him fifth of the ten helpers who stand before Krishna in battle.
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

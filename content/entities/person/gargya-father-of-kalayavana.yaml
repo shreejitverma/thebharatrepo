@@ -1,0 +1,65 @@
+id: person.gargya-father-of-kalayavana
+type: person
+kind: person
+names:
+  en: Gargya (father of Kalayavana)
+  iast: Gārgya Śiśirāyaṇa
+  native: गार्ग्य
+  alternates:
+    - Shishirayana
+  shared:
+    - Gargya
+  qualifier: "teacher of the Vrishnis whose son is their enemy"
+summary: >-
+  Gargya, in the Harivamsha, is the teacher of the Vrishnis and Andhakas and the father of their enemy
+  Kalayavana. Reviled as no man by his wife's brother, he eats iron dust for twelve years while he worships
+  Shiva, and the god grants him a son who can subdue both clans.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      A great ascetic, he lives in chastity and takes no wife. His brother-in-law, as the text nonetheless
+      calls the man, accuses him of being no man. Gargya goes away to win a son, lives on iron dust for twelve
+      years in worship of Shiva, and is promised a son of full power, fit to hold down the Vrishnis and
+      Andhakas in battle.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.7-11" }
+  - text: >-
+      The king of the Yavanas, who has no son, hears of the promise and brings Gargya among his herdswomen.
+      Gopali, an apsaras in a herdswoman's dress, conceives Kalayavana by him, and the boy grows up in the
+      king's palace.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.12-16" }
+  - text: >-
+      Earlier the same text tells it differently. He is Shishirayana, husband of a daughter of the king of the
+      Trigartas, who puts his manhood to the test without result. In the twelfth year, falsely accused and
+      black as iron, he goes in anger to a herdsman's daughter, the apsaras Gopali in disguise, and she bears
+      Kalayavana at Shiva's command.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.8-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.8" }
+bonds:
+  - bond: boon-from
+    target: person.shiva
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.10-11" }
+    note: >-
+      A son able to subdue the Vrishnis and Andhakas in battle.
+tags:
+  - mahabharata
+  - rishi
+  - harivamsha
+  - yavana
+review:
+  status: draft
+  author: claude-opus-5-6

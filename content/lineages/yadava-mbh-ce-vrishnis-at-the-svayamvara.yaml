@@ -24,8 +24,7 @@ members:
   - entity: person.kritavarman
   - node: prithu-yadava
     name: { en: "Prithu", iast: "Pṛthu" }
-  - node: viprithu
-    name: { en: "Viprithu", iast: "Vipṛthu" }
+  - entity: person.viprithu
   - node: viduratha-yadava
     name: { en: "Viduratha", iast: "Viḍūratha" }
   - node: kanka-yadava

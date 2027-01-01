@@ -1,0 +1,53 @@
+id: person.shvaphalka
+type: person
+kind: person
+names:
+  en: Shvaphalka
+  iast: Śvaphalka
+  native: श्वफल्क
+  qualifier: "father of Akrura, in whose presence the rain falls"
+summary: >-
+  Shvaphalka is the father of Akrura, a man so righteous that where he lives there is no fear of sickness or
+  drought. The king of Kashi settles him in his land after three years without rain, and the rain comes.
+  Shvaphalka marries the king's daughter Gandini, who gives a cow to brahmins every day.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      When Indra sends no rain on the king of Kashi's land for three years, the king brings Shvaphalka to live
+      there with great honour, and Indra rains. Shvaphalka takes the king's daughter Gandini as his wife, and
+      she bears Akrura, generous, learned and fond of guests.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.4-8" }
+  - text: >-
+      The Harivamsha gives his descent in two ways. In one account of the line of Kroshtu he and Chitraka are
+      sons of Vrishni; in the account that frames the story of the Syamantaka jewel they are sons of Prishni,
+      son of Yudhajit. Both make Akrura his son.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.3" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.36-38" }
+  - text: >-
+      He fights on the Yadava side when Jarasandha besieges Mathura. When Krishna carries off Rukmini he is
+      one of those left to hold back the pursuers, and with Chitraka and Satyaka he shoots into the ranks of
+      the Kalinga king.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.102-103" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.44-48" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.68" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.3" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

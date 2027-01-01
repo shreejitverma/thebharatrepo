@@ -441,8 +441,7 @@ members:
     link: child
     parent: person.ugrasena-son-of-ahuka
     locator: "HV 27.28"
-  - node: sunaman
-    name: { en: "Sunaman", iast: "Sunāman" }
+  - entity: person.sunaman
     link: child
     parent: person.ugrasena-son-of-ahuka
     locator: "HV 27.28"

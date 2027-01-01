@@ -49,8 +49,7 @@ members:
     parent: kroshtu
     mother: { name: { en: "Madri" } }
     locator: "HV 24.3"
-  - node: shvaphalka
-    name: { en: "Shvaphalka", iast: "Śvaphalka" }
+  - entity: person.shvaphalka
     link: child
     parent: vrishni-son-of-madri
     locator: "HV 24.3"
@@ -61,83 +60,83 @@ members:
     locator: "HV 24.3"
   - entity: person.akrura
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     mother: { name: { en: "Gandini" } }
     locator: "HV 24.7-8"
   - node: upamadgu
     name: { en: "Upamadgu", iast: "Upamadgu" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.9"
   - node: madgu
     name: { en: "Madgu", iast: "Madgu" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.9"
   - node: mridara
     name: { en: "Mridara", iast: "Mṛdara" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.9"
   - node: arimejaya-son-of-shvaphalka
     name: { en: "Arimejaya", iast: "Arimejaya" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.9"
   - node: arikshepa
     name: { en: "Arikshepa", iast: "Arikṣepa" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.9"
   - node: upeksha
     name: { en: "Upeksha", iast: "Upekṣa" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.9"
   - node: shatrughna-son-of-shvaphalka
     name: { en: "Shatrughna", iast: "Śatrughna" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.9"
   - node: arimardana-son-of-shvaphalka
     name: { en: "Arimardana", iast: "Arimardana" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.9"
   - node: charmabhrit
     name: { en: "Charmabhrit", iast: "Carmabhṛt" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.10"
   - node: yudhivarman
     name: { en: "Yudhivarman", iast: "Yudhivarman" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.10"
   - node: gridhramojas
     name: { en: "Gridhramojas", iast: "Gṛdhramojas" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.10"
   - node: antaka-son-of-shvaphalka
     name: { en: "Antaka", iast: "Antaka" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.10"
   - node: avaha
     name: { en: "Avaha", iast: "Āvāha" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.10"
   - node: prativaha-son-of-shvaphalka
     name: { en: "Prativaha", iast: "Prativāha" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.10"
   - node: sundara-daughter-of-shvaphalka
     name: { en: "Sundara", iast: "Sundarā" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 24.10"
   - node: prasena-son-of-akrura
     name: { en: "Prasena", iast: "Prasena" }
@@ -156,8 +155,7 @@ members:
     link: child
     parent: chitraka
     locator: "HV 24.12"
-  - node: viprithu
-    name: { en: "Viprithu", iast: "Vipṛthu" }
+  - entity: person.viprithu
     link: child
     parent: chitraka
     locator: "HV 24.12"
@@ -450,8 +448,7 @@ members:
     parent: person.vasudeva-son-of-shura
     mother: { entity: person.devaki }
     locator: "HV 25.4"
-  - node: nishatha
-    name: { en: "Nishatha", iast: "Niśaṭha" }
+  - entity: person.nishatha
     link: child
     parent: person.balarama
     mother: { entity: person.revati }
