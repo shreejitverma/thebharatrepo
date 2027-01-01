@@ -28,7 +28,7 @@ claims:
       granted that no being and no weapon would overcome him.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.51-78" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.44-78" }
   - text: >-
       Krishna tells Arjuna that the lance Rudra threw at Daksha's sacrifice flew on to Badari and struck
       Narayana on the breast. Rudra attacked, and Narayana seized him by the throat, which has been dark since.
@@ -42,7 +42,7 @@ claims:
       this Nara.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.2-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.1-13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.18-20" }
 corpus:
   - mahabharata
@@ -60,7 +60,16 @@ bonds:
     speaker: person.bhishma
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.8-9" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.17" }
+  - bond: child-of
+    target: person.dharma
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.14-20" }
+    note: >-
+      Narada thinks it as he comes to the hermitage of Nara and Narayana.
   - bond: child-of
     target: person.dharma
     role: father

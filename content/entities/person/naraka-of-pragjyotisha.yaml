@@ -25,6 +25,7 @@ claims:
       earrings.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.2-3" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.74-79" }
   - text: >-
       During the war Krishna tells Arjuna that the Earth once asked Krishna for a gift: that her son should
@@ -48,6 +49,7 @@ claims:
       in Danu's line, and does not say that he is the Earth's son.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.240.1-2" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.240.18-20" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.240.32" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.27-28" }
@@ -67,6 +69,7 @@ bonds:
     telling: mbh-ce
     speaker: person.krishna
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.22" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.27-32" }
   - bond: child-of
     target: person.bhumi
@@ -81,6 +84,7 @@ bonds:
     telling: mbh-ce
     speaker: person.krishna
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.22" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.27-31" }
     note: >-
       The Vaishnava weapon, given to the Earth for Naraka's protection.
@@ -89,12 +93,13 @@ bonds:
     telling: harivamsha-ce
     speaker: person.indra
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.34" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.32-34" }
   - bond: slain-by
     target: person.krishna
     telling: mbh-ce
     speaker: person.arjuna
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.2-3" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.78-79" }
   - bond: slain-by
     target: person.krishna

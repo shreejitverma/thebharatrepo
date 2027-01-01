@@ -4104,3 +4104,24 @@
   sources:
     - src.shah-1975-uttarakanda
     - src.bhatt-1960-valmiki-ramayana
+- date: 2027-01-01
+  target: person.nara-seer
+  before: The bond with Dharma as his father gave Bhishma as the speaker of 12.321.17.
+  after: A separate bond gives Narada as the speaker of those words.
+  reason: Bhishma repeats there what Narada thinks on reaching Badari (12.321.14-20).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.narayana-seer
+  before: The bond with Dharma as his father gave Bhishma as the speaker of 12.321.17.
+  after: A separate bond gives Narada as the speaker of those words.
+  reason: Bhishma repeats there what Narada thinks on reaching Badari (12.321.14-20).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.narada
+  before: The summary said that Narada meets Ravana as Ravana sets out to conquer Yama.
+  after: The summary says that Narada tells Ravana that his road leads to Yama's city, and that Ravana then sets out to conquer Yama.
+  reason: When they meet, Ravana means to conquer Rasatala (7.20.12-13); he turns against Yama only after Narada's words (7.20.14-20).
+  sources:
+    - src.shah-1975-uttarakanda
