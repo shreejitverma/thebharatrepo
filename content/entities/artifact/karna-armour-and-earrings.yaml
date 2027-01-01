@@ -24,7 +24,7 @@ claims:
       can kill him.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.284.10-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.284.9-17" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.294.10-12" }
   - text: >-
       Karna asks for an unfailing spear in exchange and that his body not be left ugly; he smiles as he cuts
@@ -34,7 +34,7 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.294.17-38" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.17-21" }
 relations:
-  - { kind: related-to, target: person.karna, note: "Born with them." }
+  - { kind: related-to, target: person.karna, note: "Born with them; the child found in the river wears golden armour (3.293.5-6)." }
   - { kind: related-to, target: person.surya, note: "His father, who warns him." }
   - { kind: related-to, target: person.indra, note: "Begs them from him." }
   - { kind: related-to, target: event.karna-gives-armor, note: "The gift." }
