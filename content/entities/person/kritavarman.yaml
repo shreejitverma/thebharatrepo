@@ -51,7 +51,7 @@ claims:
       sat fasting, armless; Satyaki beheads him with a sword at Krishna's side.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.16-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.14-27" }
 corpus:
   - mahabharata
 attested:
@@ -88,7 +88,7 @@ bonds:
     event: event.yadavas-destroyed-at-prabhasa
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.24-27" }
   - bond: child-of
     target: person.hridika
     role: father

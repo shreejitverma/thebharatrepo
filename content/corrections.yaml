@@ -4075,3 +4075,32 @@
   reason: At 12.124.58 Shri tells Prahlada that the pupil he taught was Shakra; Dhritarashtra reports her words to Duryodhana.
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.kindama
+  before: The summary said that Kindama was ashamed to mate in human form.
+  after: The summary says that he took the form of a deer out of shame before people.
+  reason: He says that he felt shame before people, not at the human form (1.109.26).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.kindama-curses-pandu
+  before: The summary said that Kindama had taken a deer's form to make love unseen.
+  after: The summary says that he had taken it out of shame before people.
+  reason: This is the reason he gives himself (1.109.26).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.kubera
+  before: The summary said that Ravana drove Kubera out of Lanka, and the text for children that Kubera moved to Kailasa after losing both Lanka and the chariot.
+  after: Both say that Kubera gave up Lanka to Ravana, who later defeated him and took the chariot.
+  reason: Kubera leaves on his father's advice when Ravana demands the city (7.11.20-41), and Ravana takes Pushpaka later, in a battle on Kailasa (7.15.26-31).
+  sources:
+    - src.shah-1975-uttarakanda
+- date: 2027-01-01
+  target: site.kailasa
+  before: The summary said that Ravana drives Kubera from Lanka.
+  after: The summary says that Kubera yields Lanka to Ravana.
+  reason: Kubera leaves on his father's advice when Ravana demands the city (7.11.20-41); that he fled in fear is Ravana's own boast (3.46.5).
+  sources:
+    - src.shah-1975-uttarakanda
+    - src.bhatt-1960-valmiki-ramayana
