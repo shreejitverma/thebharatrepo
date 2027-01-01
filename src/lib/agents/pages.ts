@@ -20,11 +20,13 @@
 import type { ContentGraph } from '../content/load';
 import type { TranslationSet } from '../content/translations';
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '../../i18n/locales';
-import { CATEGORIES, ENTITY_TYPES, type Category } from '../content/labels';
+import { CATEGORIES, ENTITY_TYPES, KINDS, type Category } from '../content/labels';
 import { debateHref, publishedDebates } from '../content/debates';
 import { learnHref } from '../content/learning';
 import { entityHref, sourceHref } from '../content/hrefs';
-import { LISTING_PAGE_SIZE, typeListingHref } from '../content/listing';
+import { LISTING_PAGE_SIZE, kindListingHref, typeListingHref } from '../content/listing';
+import { correctionDays, correctionsHref } from '../content/corrections';
+import { SOURCE_LISTS, sourceGroups, sourceListHref } from '../content/source-listing';
 import { buildCitationIndex, type CitedBy } from '../content/references';
 import { sourceIndexable } from '../seo/indexing';
 import { SITEMAP_CHUNK_DIR } from './sitemap';
@@ -92,7 +94,7 @@ export interface PublicPage {
   translationFiles?: Partial<Record<Locale, string[]>>;
   /**
    * The date the record itself gives for its last change (YYYY-MM-DD), where it has one: an article's `updated`, else
-   * its `date`, which is also the `dateModified` of the article page's own JSON-LD.
+   * its `date`, which is also the `dateModified` of the article page's own JSON-LD. For a day of the corrections log, the day.
    */
   contentDate?: string;
 }
@@ -171,12 +173,30 @@ export function publicPages(g: Graph, citedBy: ReadonlyMap<string, CitedBy> = bu
       const pages = Math.ceil(ids.length / LISTING_PAGE_SIZE);
       return Array.from({ length: pages }, (_, i) => ({ path: typeListingHref(type, i + 1), kind: 'index' as const, files: ids.map(entityFile), markdown: false, ...everyWith('entities', ids) }));
     }),
+    // Each kind's list in time order, on the same terms.
+    ...KINDS.flatMap((kind) => {
+      const ids = [...g.entities.values()].filter((e) => e.kind === kind).map((e) => e.id);
+      return Array.from({ length: Math.ceil(ids.length / LISTING_PAGE_SIZE) }, (_, i) => ({ path: kindListingHref(kind, i + 1), kind: 'index' as const, files: ids.map(entityFile), markdown: false, ...everyWith('entities', ids) }));
+    }),
     { path: '/sources', kind: 'index', files: [...g.sources.keys()].map(sourceFile), markdown: false, ...everyWith('sources') },
+    // The bibliography's own lists, by letter and by type (src/lib/content/source-listing.ts).
+    ...SOURCE_LISTS.flatMap((list) =>
+      sourceGroups(g.sources.values(), list).flatMap(({ group, pages }) =>
+        pages.map((works, i) => {
+          const ids = works.map((s) => s.id);
+          return { path: sourceListHref(list, group, i + 1), kind: 'index' as const, files: ids.map(sourceFile), markdown: false, ...everyWith('sources', ids) };
+        }),
+      ),
+    ),
     { path: '/learn', kind: 'index', files: g.learningPaths.map((p) => p.file), markdown: false, ...everyWith('learningPaths') },
     ...(debates.length ? [{ path: '/debates', kind: 'index' as const, files: debates.map((d) => d.file), markdown: false, ...every }] : []),
     { path: '/methodology', kind: 'index', files: [], markdown: false, ...every },
     { path: '/data', kind: 'index', files: [], wholeArchive: true, markdown: false, ...every },
     { path: '/corrections', kind: 'index', files: ['content/corrections.yaml'], markdown: false, ...every },
+    // Each day of the log (src/lib/content/corrections.ts), dated by the day itself: one file holds every day.
+    ...correctionDays(g.corrections).flatMap((d) =>
+      d.pages.map((_, i) => ({ path: correctionsHref(d.date, i + 1), kind: 'index' as const, files: ['content/corrections.yaml'], markdown: false, contentDate: d.date, ...every })),
+    ),
     // Epic hubs (src/lib/epics/hubs.ts): the hub in every language once its corpus has something to show (hubHasContent),
     // and its trees, lineages and war once there is one to show. A page left out is noindex (routes.tsx, unindexed).
     ...HUBS.flatMap((hub) => {

@@ -87,13 +87,13 @@ function main() {
     noCanonical: (u) => isPrintPath(localPath(u)),
     contentPage: (u) => {
       const p = localPath(u);
-      return /^\/(archive\/[^/]+\/[^/]+|sources\/[^/]+|learn\/[^/]+|debates\/[^/]+|[a-z-]+\/[^/]+)$/.test(p) && !p.endsWith('/print');
+      return /^\/(archive\/[a-z]+\/[^/]+|sources\/[^/]+|learn\/[^/]+|debates\/[^/]+|[a-z-]+\/[^/]+)$/.test(p) && !p.endsWith('/print');
     },
     linkProblems: (h) => {
       const path = h.url.slice(SITE_URL.length);
       const prefix = path.slice(0, path.length - localPath(h.url).length);
       const problems: string[] = [];
-      const record = /^\/archive\/([^/]+)\/[^/]+$/.exec(localPath(h.url));
+      const record = /^\/archive\/([a-z]+)\/[^/]+$/.exec(localPath(h.url));
       if (record) {
         if (!h.links.includes(`${prefix}/archive/${record[1]}`)) problems.push("no link to its type's A to Z listing");
         if (!h.links.some((l) => l.startsWith(`${prefix}/kaalchakra`))) problems.push('no link to the Kaalchakra');

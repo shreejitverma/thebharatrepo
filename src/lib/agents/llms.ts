@@ -9,6 +9,7 @@
  */
 
 import type { ContentGraph } from '../content/load';
+import { kindListingHref, typeListingHref } from '../content/listing';
 import { CATEGORIES, CATEGORY_LABELS, GRADES, GRADE_LABELS, KINDS, KIND_LABELS, READING_LEVEL_LABELS } from '../content/labels';
 import { debateHref, publishedDebates } from '../content/debates';
 import { learnHref } from '../content/learning';
@@ -148,11 +149,11 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     '## Start here',
     '',
     `- [Methodology](${site}/methodology): how evidence is graded, the two lenses, dating methods, calendars and source verification`,
-    `- [Archive](${site}/archive): every record by kind, in time order (${kinds.map(([k, n]) => `${KIND_LABELS[k]} ${count(n)}`).join(', ')})`,
+    `- [Archive](${site}/archive): a few records of each kind and links to the full lists, which are plain HTML: every record of a kind in time order (${kinds.map(([k, n]) => `[${KIND_LABELS[k]} ${count(n)}](${site}${kindListingHref(k)})`).join(', ')}), and every record of a type A to Z (such as [people](${site}${typeListingHref('person')}))`,
     `- [Kaalchakra](${site}/kaalchakra): the interactive wheel, river, map and list of the archive in time; for text, use the archive and the Markdown records`,
     `- [Search](${site}/search?q=ashoka): full-text search; replace the q parameter`,
-    `- [Bibliography](${site}/sources): every source with the records that cite it`,
-    `- [Corrections](${site}/corrections): the public log of substantive changes`,
+    `- [Bibliography](${site}/sources): the most cited works of each type and links to every source, by letter and by type; each source's page lists the records that cite it`,
+    `- [Corrections](${site}/corrections): the public log of substantive changes, by day`,
     '',
     ...(epics.length
       ? [

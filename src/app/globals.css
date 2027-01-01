@@ -1166,7 +1166,7 @@ a:hover {
   font-weight: 600;
 }
 
-/* ---------- A to Z listings (/archive/<type>) ---------- */
+/* ---------- Index pages (/archive, /sources, /corrections) and their paged lists ---------- */
 
 .archive-ways {
   margin: 20px 0 8px;
@@ -1277,6 +1277,52 @@ a.pager__page:hover {
 .az-list__when {
   color: var(--ink-faint);
   font-size: 0.82rem;
+}
+
+/* One group of an index page: a few of its entries, then the link to its full list. */
+.index-group {
+  margin-top: 36px;
+}
+
+.index-group > h2 {
+  margin: 0 0 14px;
+}
+
+.index-group__all {
+  margin: 14px 0 0;
+}
+
+.index-group__all a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-weight: 600;
+}
+
+.correction-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+}
+
+.correction-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.correction-list a {
+  font-weight: 600;
+}
+
+.correction-list span {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
 }
 
 /* ---------- Entity ---------- */
@@ -3168,7 +3214,8 @@ a.pager__page:hover {
   color: var(--ink-faint);
 }
 
-.search-hint {
+.search-hint,
+.search-form__note {
   margin: 8px 0 0;
   font-size: 0.85rem;
   color: var(--ink-faint);
@@ -3750,7 +3797,17 @@ a.source-record {
 
 .correction {
   border-bottom: 1px solid var(--line);
-  padding: 12px 0;
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+
+.correction__target {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+.correction p {
+  margin: 6px 0;
 }
 
 .correction:target {
@@ -3773,6 +3830,7 @@ a.source-record {
   .tag-list .tag-list__current,
   .pager__page,
   .pager__step,
+  .index-group__all a,
   .kc-strip__head a,
   .kc-strip__nb a {
     display: inline-flex;

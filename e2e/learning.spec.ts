@@ -37,15 +37,14 @@ test.describe('names in native script and IAST', () => {
   });
 
   test('a Tamil name is tagged ta and its romanisation ta-Latn', async ({ page }) => {
-    await page.goto('/archive');
-    const card = page.locator('a.card').filter({ has: page.locator('.name-native[lang="ta"]') }).filter({ has: page.locator('.name-iast') }).first();
-    await expect(card.locator('.name-native')).toBeVisible();
-    await expect(card.locator('.name-iast')).toHaveAttribute('lang', 'ta-Latn');
+    await page.goto('/archive/text/tirukkural');
+    await expect(page.locator('.names .name-native')).toHaveAttribute('lang', 'ta');
+    await expect(page.locator('.names .name-iast')).toHaveAttribute('lang', 'ta-Latn');
   });
 
   test('archive cards show names', async ({ page }) => {
     await page.goto('/archive');
-    expect(await page.locator('a.card .card__names .name-native').count()).toBeGreaterThan(100);
+    expect(await page.locator('a.card .card__names .name-native').count()).toBeGreaterThan(10);
     await noHorizontalScroll(page);
   });
 });

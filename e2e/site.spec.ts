@@ -91,8 +91,11 @@ const ROUTES: { name: string; path: string; ready?: string }[] = [
   { name: 'category', path: '/history', ready: 'a.card' },
   { name: 'archive', path: '/archive', ready: 'a.card' },
   { name: 'archive listing', path: '/archive/event/page/2', ready: '.az-list a' },
-  { name: 'sources', path: '/sources' },
-  { name: 'corrections', path: '/corrections' },
+  { name: 'archive listing by kind', path: '/archive/by-kind/person', ready: '.az-list a' },
+  { name: 'sources', path: '/sources', ready: '.biblio a' },
+  { name: 'sources under a letter', path: '/sources/by-letter/a', ready: '.biblio a' },
+  { name: 'corrections', path: '/corrections', ready: '.correction-list a' },
+  { name: 'corrections of a day', path: '/corrections/2026-11-22', ready: '.correction' },
   { name: 'methodology', path: '/methodology' },
   { name: 'open data', path: '/data', ready: '.data-file' },
   { name: 'search', path: '/search' },
@@ -105,8 +108,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     test.use({ colorScheme });
     for (const r of ROUTES) {
       test(r.name, async ({ page }) => {
-        // A full-page axe scan scales with DOM size; /corrections and /sources list the whole corpus
-        // and exceed the default 30s budget under parallel load.
+        // A full-page axe scan scales with DOM size, and the largest lists exceed the default 30s budget under parallel load.
         test.slow();
         const errors = collectErrors(page);
         const res = await page.goto(r.path);
@@ -310,7 +312,7 @@ test.describe('navigation', () => {
     const prefetchedRecords: string[] = [];
     page.on('request', (r) => {
       const { pathname } = new URL(r.url());
-      if (/^\/(?:hi\/)?(?:archive|sources)(?:\/|$)/.test(pathname) && (r.method() === 'HEAD' || pathname.includes('/__next.') || r.headers()['next-router-prefetch'])) prefetchedRecords.push(`${r.method()} ${pathname}`);
+      if (/^\/(?:hi\/)?(?:archive|sources|corrections|methodology|data)(?:\/|$)/.test(pathname) && (r.method() === 'HEAD' || pathname.includes('/__next.') || r.headers()['next-router-prefetch'])) prefetchedRecords.push(`${r.method()} ${pathname}`);
     });
     page.on('response', (r) => {
       const url = new URL(r.url());
@@ -382,7 +384,7 @@ test.describe('navigation', () => {
     await page.waitForLoadState('networkidle');
     expect(failed).toEqual([]);
     expect(hostErrors()).toEqual([]);
-    // No link prefetches an archive or source page, whose segment files the Cloudflare build leaves out
+    // No link prefetches an archive or source page or a page every page links, whose segment files the Cloudflare build leaves out
     // (removeUnprefetchedSegments in scripts/build-cloudflare.ts). `next start` serves a prefetch from the page's own URL.
     expect(prefetchedRecords).toEqual([]);
     if (CLOUDFLARE) {
@@ -1080,12 +1082,12 @@ test.describe('files for search engines and AI agents', () => {
     for (const path of ['/', '/kaalchakra', '/methodology', '/data', '/sources', ARTICLE_WITH_TABLE, '/learn/how-we-date-ashoka']) expect(inFile('articles-en'), path).toContain(path);
     for (const path of ['/archive', ENTITY]) expect(inFile('archive-en'), path).toContain(path);
     expect(inFile('sources-en')).toContain('/sources/thapar-2012-asoka-decline-mauryas');
-    // Each file holds its own section and language only.
+    // Each file holds its own section and language only; the lists of the bibliography are site pages, as its index is.
     expect(inFile('archive-en').filter((p) => !/^\/archive(\/|$)/.test(p))).toEqual([]);
     expect(inFile('archive-hi').filter((p) => !/^\/hi\/archive(\/|$)/.test(p))).toEqual([]);
     expect(inFile('sources-en').filter((p) => !/^\/sources\/[a-z0-9-]+$/.test(p))).toEqual([]);
-    expect(inFile('articles-hi').filter((p) => !/^\/hi(\/|$)/.test(p) || /^\/hi\/(archive|sources\/)/.test(p))).toEqual([]);
-    expect(inFile('articles-en').filter((p) => /^\/(hi|archive)(\/|$)|^\/sources\//.test(p))).toEqual([]);
+    expect(inFile('articles-hi').filter((p) => !/^\/hi(\/|$)/.test(p) || /^\/hi\/(archive|sources\/[^/]+$)/.test(p))).toEqual([]);
+    expect(inFile('articles-en').filter((p) => /^\/(hi|archive)(\/|$)|^\/sources\/[^/]+$/.test(p))).toEqual([]);
     // Canonical, indexable pages only: no search page, printable pack, Markdown rendition or address with a query string.
     const all = Object.keys(files).flatMap(inFile);
     expect(new Set(all).size).toBe(all.length);
@@ -1108,10 +1110,10 @@ test.describe('files for search engines and AI agents', () => {
     for (const link of alternates) expect(english.body).toContain(link);
     for (const path of ['/hi', '/hi/archive', '/hi/methodology', '/hi/sources']) expect(urls.map((u) => u.loc)).toContain(`${SITE}${path}`);
     // A source page is indexable in English only (src/lib/seo/indexing.ts): no Hindi source page is listed, and the English one names no alternate.
-    expect(urls.filter((u) => u.loc.startsWith(`${SITE}/hi/sources/`))).toEqual([]);
+    expect(urls.filter((u) => /\/hi\/sources\/[^/]+$/.test(u.loc))).toEqual([]);
     expect(files['sources-en']).not.toContain('xhtml:link');
     // A work cited once, taken from the bibliography: its page is noindex, so no sitemap lists it.
-    const thin = (await (await request.get('/sources')).text()).match(/<a [^>]*href="(\/sources\/[a-z0-9-]+)"[^>]*>source record, cited by 1 item<\/a>/)?.[1];
+    const thin = (await (await request.get('/sources/by-letter/a')).text()).match(/<a [^>]*href="(\/sources\/[a-z0-9-]+)"[^>]*>source record, cited by 1 item<\/a>/)?.[1];
     expect(thin).toBeDefined();
     expect(urls.map((u) => u.loc)).not.toContain(`${SITE}${thin}`);
     // An entity with no Hindi translation, chosen from the build because translation keeps growing (e2e/i18n-samples.ts),
