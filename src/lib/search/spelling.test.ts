@@ -254,11 +254,12 @@ describe('English words', () => {
 
 /**
  * The same over every Hindi translation in the archive, so a word that new content brings cannot be lost again. A
- * query takes a few milliseconds and there are thousands of words, so it asks for every word that ends in "र्ण" and an
- * even sample of the rest.
+ * query takes a few milliseconds and there are thousands of words, so it asks for every word that ends in "र्ण", for
+ * "पड़ा", which was lost wherever a danda follows it, and for an even sample of the rest.
  */
 describe('the words of the Hindi translations', () => {
   const SAMPLE = 600;
+  const NUKTA_BEFORE_DANDA = 'पड़ा';
   const root = path.join(process.cwd(), 'content', 'i18n', 'hi');
 
   it('are each found, with every record that has them, and most by a misspelling too', { timeout: 120_000 }, async () => {
@@ -274,8 +275,8 @@ describe('the words of the Hindi translations', () => {
     }
     const words = [...records.keys()].filter((w) => records.get(w)!.length >= 3).sort();
     const step = Math.ceil(words.length / SAMPLE);
-    const asked = words.filter((w, i) => w.endsWith('र्ण') || i % step === 0);
-    expect(asked).toEqual(expect.arrayContaining(['कर्ण', 'वर्ण', 'पूर्ण']));
+    const asked = words.filter((w, i) => w.endsWith('र्ण') || w === NUKTA_BEFORE_DANDA || i % step === 0);
+    expect(asked).toEqual(expect.arrayContaining(['कर्ण', 'वर्ण', 'पूर्ण', NUKTA_BEFORE_DANDA]));
 
     const hi = await indexOf('hi', texts);
     const lost: string[] = [];
