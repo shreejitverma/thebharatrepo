@@ -49,6 +49,7 @@ attested:
   - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.321" }
 relations:
   - { kind: related-to, target: text.narayaniya, note: "Names them among the seven mind-born seers (12.327.64-66)." }
+  - { kind: related-to, target: person.sanatsujata, note: "Named with them among the seven (12.327.64-66)." }
 bonds:
   - bond: child-of
     target: person.brahma

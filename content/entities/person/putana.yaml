@@ -67,6 +67,7 @@ attested:
   - { telling: bhagavata-purana, source: src.gretil-bhagavata-purana-10, locator: "10.6.2" }
 relations:
   - { kind: related-to, target: event.putana-defeated, note: "Her coming to Krishna and her death (HV 50.20-24)." }
+  - { kind: related-to, target: person.nandagopa, note: "He wakes at the noise and finds her dead (HV 50.23-24)." }
 bonds:
   - bond: child-of
     target: person.mahabali
@@ -123,6 +124,14 @@ bonds:
     speaker: person.vidura
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.45" }
+  - bond: child-of
+    target: person.danu
+    role: mother
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    speaker: person.ghantakarna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.739" }
 tags:
   - mahabharata
   - rakshasa

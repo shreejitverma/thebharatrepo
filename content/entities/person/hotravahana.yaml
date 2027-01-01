@@ -38,6 +38,8 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.174.14" }
+relations:
+  - { kind: related-to, target: person.akritavrana, note: "He tells him what Bhishma and Shalva did to Amba (5.175.15-27)." }
 bonds:
   - bond: friend-of
     target: person.parashurama

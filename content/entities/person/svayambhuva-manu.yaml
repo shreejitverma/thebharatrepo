@@ -67,6 +67,8 @@ attested:
 relations:
   - { kind: related-to, target: cosmology.manvantara, note: "His age is the first of the fourteen." }
   - { kind: related-to, target: person.vaivasvata-manu, note: "The Manu of the present age, another being of the same title." }
+  - { kind: related-to, target: person.kratu, note: "One of the seven seers of his age (HV 7.7-8)." }
+  - { kind: related-to, target: person.narayana-seer, note: "Born as Dharma's son in his age (12.321.8-9)." }
 bonds:
   - bond: child-of
     target: person.brahma
