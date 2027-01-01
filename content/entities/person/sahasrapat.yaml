@@ -32,6 +32,15 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.9.20" }
+bonds:
+  - bond: cursed-by
+    target: person.khagama
+    telling: mbh-ce
+    speaker: person.sahasrapat
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.11.1-10" }
+    note: >-
+      To be a snake as powerless as the grass one, until he sees Ruru.
 tags:
   - mahabharata
   - rishi

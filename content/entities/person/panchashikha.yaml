@@ -1,0 +1,74 @@
+id: person.panchashikha
+type: person
+kind: person
+names:
+  en: Panchashikha
+  iast: Pañcaśikha
+  native: पञ्चशिख
+  alternates:
+    - Pancashikha
+    - Kapileya
+  qualifier: "mendicant teacher of Samkhya, first pupil of Asuri"
+summary: >-
+  Panchashikha is a wandering mendicant who teaches release to more than one Janaka of Mithila. Bhishma
+  calls him the first pupil of Asuri and explains his other name, Kapileya: he was nursed by a brahmin woman
+  named Kapila and became her son. The Samkhya Karika puts him third in its line of teachers, after its
+  founding sage and Asuri.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      King Janadeva Janaka keeps a hundred teachers of differing doctrines in his house and is satisfied
+      by none. Panchashikha confounds all hundred with his arguments, and the king leaves them to follow
+      him and is taught the release that is called Samkhya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.3-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.17-19" }
+  - text: >-
+      Asked by a Janaka how to escape old age and death, he says that nothing turns them back. All
+      beings are carried along by time as by a river, and meetings with wife and kin are meetings on a
+      road.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.307.3-9" }
+  - text: >-
+      The king whom the mendicant Sulabha comes to test calls himself Panchashikha's most valued pupil.
+      He says that the old mendicant, of Parashara's gotra, stayed with him through the four months of
+      the rains and taught him Samkhya, yoga and the rule of kings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.24-27" }
+  - text: >-
+      Bhishma reports that the Samkhyas speak of the great seer Kapila, and says that he thinks it is
+      Kapila himself who amazes people in this form. In the closing verses of the Samkhya Karika the
+      sage gives the doctrine to Asuri, and Asuri to Panchashikha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.9-10" }
+      - { id: src.larson-1979-classical-samkhya, locator: "Samkhyakarika 70" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.6" }
+relations:
+  - { kind: related-to, target: person.sulabha, note: "She debates with the king he taught (12.308)." }
+  - { kind: related-to, target: text.mokshadharma-parvan, note: "His teaching is told there (12.211-212, 12.307)." }
+  - { kind: related-to, target: site.mithila, note: "Where he teaches King Janadeva (12.211.3-6)." }
+bonds:
+  - bond: pupil-of
+    target: person.asuri
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.13-14" }
+tags:
+  - mahabharata
+  - samkhya
+  - moksha
+  - rishi
+  - mithila
+review:
+  status: draft
+  author: claude-opus-5-6

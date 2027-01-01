@@ -1,0 +1,95 @@
+id: person.shankha-and-likhita
+type: person
+kind: person
+names:
+  en: Shankha and Likhita
+  iast: Śaṅkha-Likhita
+  native: शङ्खलिखित
+  alternates:
+    - Likhita
+  shared:
+    - Shankha
+  qualifier: "brother seers; one is punished for eating the other's fruit"
+summary: >-
+  Shankha and Likhita are brothers who live as seers in separate hermitages on the river Bahuda. Likhita
+  eats fruit from his elder brother's trees without asking. Shankha calls it theft and sends him to the
+  king, who has his hands cut off. He gets them back by his brother's penance. Their names become a byword
+  for strict justice.
+summaries:
+  kids: >-
+    Likhita ate some fruit from his brother Shankha's trees without asking. Shankha said that even this
+    was stealing and told him to go to the king and be punished. The king wanted to forgive him, but
+    Likhita asked for the punishment. Afterwards his hurt hands were made whole again in the river. The
+    two brothers kept their love for each other.
+  teen: >-
+    A seer eats fruit from his brother's orchard, which seems harmless. Shankha calls it theft; Likhita
+    asks the king for a thief's punishment and loses his hands. Then Shankha restores them by his
+    austerity and explains that punishing was not his office but the king's. Vyasa tells the story to show
+    Yudhishthira that justice is a ruler's duty.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Vyasa tells Yudhishthira how Shankha came home and found Likhita eating. Asked where he had the
+      fruit, Likhita said, as if laughing, that he took it here. Shankha told him in anger that to take
+      what is not given is theft, and that he must go to the king and ask for a thief's punishment.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.24.2-10" }
+  - text: >-
+      King Sudyumna came on foot to meet the brahmin and offered him forgiveness, or anything else he
+      might want. Likhita wanted nothing but the punishment, and the king had both his hands cut off.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.24.11-19" }
+  - text: >-
+      Shankha said that he was not angry and that the debt was now paid. Sent to bathe in the Bahuda and
+      make offerings, Likhita saw two hands appear like lotuses. It was done by my austerity, said
+      Shankha, but it was not for me to punish you: the king is purified, and so are you.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.24.20-27" }
+  - text: >-
+      Elsewhere Bhishma uses their names for a strictness in law and in living that not everyone can
+      bear.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.116.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.128.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.130.15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.7.9" }
+relations:
+  - { kind: related-to, target: person.vyasa, note: "He tells the story to Yudhishthira (12.24)." }
+bonds:
+  - bond: child-of
+    target: person.devala
+    role: father
+    parentage: birth
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.25*545" }
+    note: >-
+      So says a line found in one manuscript. The constituted text gives Devala two sons but does not
+      name them.
+  - bond: child-of
+    target: person.jaigishavya
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    speaker: person.sanatkumara
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 13.22*249" }
+    note: >-
+      A line of the edition's apparatus, in which the two are not born of a womb.
+tags:
+  - mahabharata
+  - rishi
+  - dharma
+  - justice
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

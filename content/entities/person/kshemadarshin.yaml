@@ -1,0 +1,62 @@
+id: person.kshemadarshin
+type: person
+kind: person
+names:
+  en: Kshemadarshin
+  iast: Kṣemadarśin
+  native: क्षेमदर्शिन्
+  qualifier: "king of Kosala advised by the seer Kalakavrikshiya"
+summary: >-
+  Kshemadarshin is a king of Kosala in two stories that Bhishma tells Yudhishthira about rulers in trouble.
+  In one his ministers rob the treasury and a seer exposes them. In the other he has lost his kingdom,
+  refuses to win it back by deceit and is made a friend by the very king of Videha who had defeated him.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Told by the seer Kalakavrikshiya that his officers are stealing, he promises to do whatever the
+      seer says and keeps him in his house. He does as he was advised and rules the earth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.83.6-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.83.55-57" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.83.66-67" }
+  - text: >-
+      In the second story he is a prince without strength or treasure, who asks the same seer how a man
+      like him may live short of death, theft, dependence or base conduct. The seer first teaches him
+      that everything passes, then offers him a list of ways to ruin his enemy from within.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.105.3-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.106.1-24" }
+  - text: >-
+      The prince answers that he does not want to live by deceit or pretence. The seer praises him and
+      brings him together with the king of Videha, who says that he conquered by force but was himself
+      conquered by the other's virtues, takes him home and gives him his daughter.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.107.1-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.107.22-27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.83.6" }
+relations:
+  - { kind: related-to, target: text.rajadharma-parvan, note: "Both stories are told there (12.83, 12.105-107)." }
+bonds:
+  - bond: pupil-of
+    target: person.kalakavrikshiya
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.105.3-11" }
+    note: >-
+      He clasps the seer's feet and asks to be taught.
+tags:
+  - mahabharata
+  - kosala
+  - rajadharma
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6
