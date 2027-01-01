@@ -12,7 +12,8 @@
  * 3. The 404 page: out/404.html stays (the Worker serves it for every path that matches no file); the export's internal
  *    /_not-found route is removed so that it is not a page. The whole-page segment copies no browser asks for
  *    (`__next._full.txt`, one per page) are removed too; see removeUnrequestedPayloadCopies. So are the segment files of
- *    the pages no link prefetches (UNPREFETCHED_SECTIONS); see removeUnprefetchedSegments.
+ *    the pages no link prefetches (UNPREFETCHED_SECTIONS); see removeUnprefetchedSegments. What is left gets its build id,
+ *    a hash of the client code, so that an unchanged page is an unchanged file (src/lib/hosting/build-id.ts).
  * 4. Routing: out/_redirects and out/_headers, build/cloudflare/routes.json for the Worker, and build/cloudflare/wrangler.json, the
  *    configuration it is served and deployed with (wrangler.jsonc and the switches of src/lib/hosting/switches.ts); and
  *    build/cloudflare/mcp.json, the verified source identifiers its MCP server reports (src/lib/mcp/).
@@ -42,6 +43,7 @@ import { performance } from 'node:perf_hooks';
 import { DEFAULT_LOCALE, LOCALE_CODES } from '../src/i18n/locales';
 import { assertPreviewNotDeployed, debateHref, debatesPreview } from '../src/lib/content/debates';
 import { E2E_FIXTURE_ARTICLES, E2E_FIXTURE_ROOT, ROOT, assertFixturesNotDeployed, contentRoots, loadContentUncached } from '../src/lib/content/load';
+import { stampBuildId } from '../src/lib/hosting/build-id';
 import { LIMITS, agentData, fileCountCheck, fileSizeCheck, headersFile, parseJsonc, redirectsFile, workerRoutes, wranglerConfig, type WranglerConfig } from '../src/lib/hosting/cloudflare';
 import { headerRules } from '../src/lib/hosting/headers-file';
 import { switches } from '../src/lib/hosting/switches';
@@ -328,6 +330,7 @@ function main() {
   for (const name of ['_not-found.html', '_not-found.txt', '_not-found']) fs.rmSync(path.join(OUT_DIR, name), { recursive: true, force: true });
   const unrequested = removeUnrequestedPayloadCopies(OUT_DIR);
   const unprefetched = removeUnprefetchedSegments(OUT_DIR);
+  const buildId = stampBuildId(OUT_DIR);
 
   for (const file of ['index.html', 'index.txt', '404.html', ...LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE).map((l) => `${l}.html`)]) {
     if (!fs.existsSync(path.join(OUT_DIR, file))) fail(`out/${file} is missing from the export`);
@@ -421,7 +424,7 @@ function main() {
   const rules = redirects.split('\n').filter((l) => l && !l.startsWith('#')).length;
   console.log(
     `build-cloudflare: out/ has ${files} files, ${mib(bytes)} (${top}); largest ${largest.file} ${mib(largest.size)} of ${mib(LIMITS.fileBytes)}; ` +
-      `${unrequested} unrequested ${FULL_PAGE_SEGMENT} and ${unprefetched} unprefetched segment files removed; ${rules} redirects; switched on: ${stamp.switches.join(', ') || 'nothing'}; ${stamp.deployable ? 'deployable' : `not deployable (${reason})`}; ${((performance.now() - started) / 1000).toFixed(1)} s`,
+      `${unrequested} unrequested ${FULL_PAGE_SEGMENT} and ${unprefetched} unprefetched segment files removed; build id ${buildId.id}; ${rules} redirects; switched on: ${stamp.switches.join(', ') || 'nothing'}; ${stamp.deployable ? 'deployable' : `not deployable (${reason})`}; ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
 }
 

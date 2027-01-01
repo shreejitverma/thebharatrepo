@@ -6,6 +6,7 @@ import { assertFixturesNotDeployed, contentRoots, loadContentUncached } from "./
 import { aliasRedirects, sourceAliasRedirects } from "./src/lib/content/redirects";
 import { discoveryHeaders, homeMarkdownRewrite, markdownHeaders, markdownRewrites } from "./src/lib/agents/negotiation";
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from "./src/i18n/locales";
+import { BUILD_ID_PLACEHOLDER } from "./src/lib/hosting/build-id";
 import { IMMUTABLE, IMMUTABLE_DIRECTORIES } from "./src/lib/hosting/cloudflare";
 import { cloudflareBuild } from "./src/lib/hosting/target";
 
@@ -48,8 +49,10 @@ const base: NextConfig = {
  * Cloudflare Workers static assets (docs/deploy/cloudflare.md): a static export in out/, which
  * scripts/build-cloudflare.ts then lays out for Cloudflare. An export has no server, so the redirects, rewrites and
  * headers below do not exist in it; that script and the Worker (src/lib/hosting/) replace each one from the same sources.
+ * The build id is a placeholder that the script replaces with a hash of the client code, so that a page whose content did
+ * not change is the same file in the next deploy (src/lib/hosting/build-id.ts).
  */
-const cloudflareConfig: NextConfig = { ...base, output: "export" };
+const cloudflareConfig: NextConfig = { ...base, output: "export", generateBuildId: () => BUILD_ID_PLACEHOLDER };
 
 /** Vercel, and `next start` locally: every page prerendered, routed by the rules below. */
 const serverConfig: NextConfig = {
