@@ -166,8 +166,9 @@ describe('the tree drawing', () => {
       const list = /<section class="tree__list"[\s\S]*$/.exec(html)![0];
       const link = (who: string) => new RegExp(`<li data-id="${f(who)}"><a([^>]*)>([\\s\\S]*?)</a>`).exec(list)!;
       const [, attributes, shown] = link('ivar');
-      expect(attributes).toContain('aria-label="Fixture Ivar, son of Fixture Elin and the sky god"');
-      expect(text(shown)).toBe('Fixture Ivar son of Fixture Elin and the sky god');
+      // The link is named by its own text, so its name holds what it shows; the comma is for that name alone.
+      expect(attributes).not.toContain('aria-label');
+      expect(shown.replace(/<[^>]+>/g, '|').replace(/\|+/g, '|')).toBe('|Fixture Ivar|, |son of Fixture Elin and the sky god|');
       expect(link('garen')[1]).not.toContain('aria-label');
       expect(text(link('garen')[2])).toBe('Fixture Garen');
     });

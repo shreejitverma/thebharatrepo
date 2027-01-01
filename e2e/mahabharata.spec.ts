@@ -93,7 +93,7 @@ test.describe('names on the Hindi pages', () => {
   const unmarked = (page: Page, scope: string) =>
     page.locator(scope).first().evaluate((root) => {
       const latin = /[A-Za-z]{3,}/;
-      const skip = '.cite__source, .source-citation, .source-record, code, script, style';
+      const skip = '.cite__source, .hub__editions, .source-citation__title, .source-citation__meta, .source-record, code, script, style';
       const ours = (el: Element) => !el.closest(skip) && el.closest('[lang]')?.getAttribute('lang') === 'hi';
       // A locator of the appendices reads "App.I.4" in every language.
       const words = (text: string) => text.replace(/App\.\s?I+/g, '');
@@ -110,8 +110,8 @@ test.describe('names on the Hindi pages', () => {
     for (const path of ['/hi/mahabharata', '/hi/mahabharata/lineages', '/hi/mahabharata/lineages/nagas-mbh-ce-chief-serpents', '/hi/mahabharata/lineages/compare/lunar', '/hi/mahabharata/war', '/hi/ramayana']) {
       await page.goto(path);
       const found = await unmarked(page, 'main');
-      // The site's own name stands above the title of a hub.
-      expect(found.filter((text) => text !== 'The Bharat Repo'), path).toEqual([]);
+      // The site's own name stands above the title of a hub, and a family of the fixture is named after one of its persons, who have no Hindi.
+      expect(found.filter((text) => text !== 'The Bharat Repo' && !/^(Test f|F)ixture/.test(text)), path).toEqual([]);
     }
   });
 
@@ -122,7 +122,7 @@ test.describe('names on the Hindi pages', () => {
     await expect(page.locator('#characters ~ .telling-filter label').first()).toContainText(TELLING);
     await expect(page.locator('h3#house-kuru a')).toHaveText(KURU);
     await expect(page.locator('h3#house-kuru a')).not.toHaveAttribute('lang', /./);
-    await expect(page.locator('.hub__telling-name').first()).toHaveText(TELLING);
+    await expect(page.locator('.hub__telling-name').filter({ hasText: new RegExp(`^${TELLING}$`) })).toHaveCount(1);
     // A house and a telling of the fixture have no Hindi: they stay English and say so.
     await expect(page.locator('h3#house-fixture-lunar a')).toHaveAttribute('lang', 'en');
     await expect(page.locator('.telling-filter span[lang="en"]', { hasText: 'Fixture epic, main telling (test fixture)' }).first()).toBeVisible();
@@ -295,6 +295,8 @@ test.describe('qualifiers', () => {
     for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree', '/ramayana/tree', '/hi/ramayana/tree']) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
+      // Every box: one the telling shown first hides has no size to measure.
+      await page.locator('.tree .telling-filter input[value="all"]').evaluate((all: HTMLInputElement) => all.click());
       const { qualified, outside } = await page.evaluate(() => {
         const nodes = [...document.querySelectorAll<SVGGElement>('.tree__node')];
         return {
