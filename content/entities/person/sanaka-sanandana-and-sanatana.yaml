@@ -40,7 +40,7 @@ claims:
     grade: A
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.64-65" }
-      - { id: src.gretil-bhagavata-purana-3, locator: "Bhagavata Purana 3.12" }
+      - { id: src.gretil-bhagavata-purana-3, locator: "Bhagavata Purana 3.12.4-5" }
 corpus:
   - mahabharata
 attested:

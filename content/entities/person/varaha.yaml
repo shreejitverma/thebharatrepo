@@ -83,7 +83,8 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.71-73" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.544-602" }
-      - { id: src.gretil-bhagavata-purana-3, locator: "Bhagavata Purana 3.18-19" }
+      - { id: src.gretil-bhagavata-purana-3, locator: "Bhagavata Purana 3.18.2-20" }
+      - { id: src.gretil-bhagavata-purana-3, locator: "Bhagavata Purana 3.19.1-28" }
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.19.11" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.21" }

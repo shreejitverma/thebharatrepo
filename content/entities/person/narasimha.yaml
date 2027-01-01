@@ -80,7 +80,7 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.20" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.64-67" }
       - { id: src.taylor-2021-visnu-purana, locator: "1.16-20" }
-      - { id: src.gretil-bhagavata-purana-7, locator: "7.8" }
+      - { id: src.gretil-bhagavata-purana-7, locator: "7.8.13-20" }
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.20" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.31" }
