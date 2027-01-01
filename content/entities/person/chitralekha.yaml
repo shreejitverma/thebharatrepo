@@ -68,7 +68,6 @@ bonds:
   - bond: boon-from
     target: person.narada
     telling: harivamsha-ce-apparatus
-    speaker: person.narada
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.33.38-39" }
     note: >-

@@ -19,7 +19,7 @@ claims:
       Vitatha and four more by Pushkarini, of whom Suhotra was the eldest.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.17-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.17-22" }
   - text: >-
       In the prose genealogy his mother is Sunanda, a princess of Kashi and daughter of Sarvasena. He marries
       Jaya of the Dasharhas, and she bears Suhotra.
@@ -34,6 +34,7 @@ claims:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.50-53" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.52*366" }
 corpus:
   - mahabharata
 attested:

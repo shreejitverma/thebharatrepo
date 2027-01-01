@@ -8,8 +8,8 @@ names:
   qualifier: "king of Kashi to whom the god Dhanvantari was born"
 summary: >-
   Dhanva is an old king of Kashi in the appendix of the Harivamsha. He wants a son and vows to serve whichever
-  god will give him one. He worships Abja, the god Dhanvantari who rose from the churned ocean, and asks that
-  the god himself be his famous son. Dhanvantari is then born in his house as a man.
+  god will give him one. He worships Abja, the god Dhanvantari who rose from the churned ocean, and asks for a famous
+  son. Dhanvantari himself is then born in his house as a man.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -22,6 +22,7 @@ claims:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.18-20" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.43-52" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.55-56" }
 corpus:
   - mahabharata
 attested:
