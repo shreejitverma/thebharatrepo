@@ -554,7 +554,7 @@ test.describe('Kaalchakra in Hindi', () => {
     await page.goto('/hi/kaalchakra?view=list');
     await page.locator('.kc-list:not([aria-busy])').waitFor({ timeout: 30_000 });
     // The preload hints and the fetches may each show as a request.
-    expect([...new Set(data)].sort()).toEqual(['/hi/data/kaalchakra-names.json', '/data/kaalchakra.json']);
+    expect([...new Set(data)].sort()).toEqual(['/data/kaalchakra.json', '/hi/data/kaalchakra-names.json']);
 
     // A translated entry is listed under its Hindi name, tagged as Hindi inside the English interface, and reads the Hindi text file.
     const ashoka = page.locator('.kc-list button', { has: page.locator('span[lang="hi"]', { hasText: /^अशोक$/ }) });

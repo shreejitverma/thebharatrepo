@@ -299,6 +299,9 @@ describe('loader: debates and learning paths', () => {
     expect(() => assertFixturesNotDeployed({ DEPLOY_TARGET: 'cloudflare' })).not.toThrow();
     expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:e2e/fixtures/content', DEPLOY_TARGET: 'cloudflare' })).toThrow(/must never be deployed: unset CONTENT_ROOTS for a Cloudflare build \(`npm run build:cloudflare`\)/);
     expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:e2e/fixtures/content', WORKERS_CI: '1' })).toThrow(/must never be deployed/);
+    // Nor is any other root: an invented archive (scripts/synthetic-archive.ts), a staging batch.
+    for (const host of [{ DEPLOY_TARGET: 'cloudflare' }, { VERCEL: '1' }]) expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:../synthetic', ...host })).toThrow(/only content\/ is ever deployed/);
+    expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:../synthetic', BUILD_TARGET: 'cloudflare' })).not.toThrow();
     // Next.js evaluates next.config.ts on every build, so loading it is what stops such a build.
     vi.stubEnv('CONTENT_ROOTS', 'content:e2e/fixtures/content');
     vi.stubEnv('VERCEL', '1');

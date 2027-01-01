@@ -50,7 +50,8 @@ jobs:
   e2e:
     name: Playwright and axe (${{ matrix.label }})
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Each job builds the site, and the build grows with the content: 5 to 6 minutes at 3,445 records, about 16 at 10,000.
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -107,7 +108,7 @@ jobs:
   lighthouse:
     name: Lighthouse CI budgets (${{ matrix.label }})
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -149,7 +150,7 @@ jobs:
   production-export:
     name: Production export (the deploy build and its SEO checks)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       # The whole history, as the deploy job has, so sitemap lastmod and feed dates come from the same commits.
       - uses: actions/checkout@v4
@@ -173,7 +174,7 @@ jobs:
   cloudflare:
     name: Cloudflare build (parity with next start, Playwright on Chromium)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
     env:
@@ -251,7 +252,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [verify, e2e, lighthouse, cloudflare, production-export]
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

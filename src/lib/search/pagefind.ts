@@ -90,7 +90,8 @@ export function loadPagefind(locale: Locale = pageLocale()): Promise<PagefindHan
     handle = (async () => {
       const url = pagefindUrl(locale);
       const mod = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ url)) as Pagefind;
-      await mod.options({ excerptLength: 28, ranking: RANKING });
+      // The records carry the addresses of their pages whole. Without a base Pagefind takes the directory above its own, "/hi/", and puts it before them.
+      await mod.options({ baseUrl: '/', excerptLength: 28, ranking: RANKING });
       await mod.init();
       return { pagefind: mod, filtersReady: mod.filters() };
     })();

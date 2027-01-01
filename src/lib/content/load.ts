@@ -223,7 +223,10 @@ export const E2E_FIXTURE_ROOT = path.join(ROOT, 'e2e', 'fixtures', 'content');
  */
 export const E2E_FIXTURE_ARTICLES = path.join(E2E_FIXTURE_ROOT, '_content');
 
-/** Throws if a deployment build, for Vercel or Cloudflare, would load the e2e fixture content, which would publish its test records. */
+/**
+ * Throws if a deployment build, for Vercel or Cloudflare, would load any content but content/: the e2e fixture content, which would publish its test
+ * records, an invented archive made to test capacity (scripts/synthetic-archive.ts), or a batch still in staging.
+ */
 export function assertFixturesNotDeployed(env: Readonly<Record<string, string | undefined>> = process.env): void {
   const host = deploymentHost(env);
   if (!host) return;
@@ -231,6 +234,8 @@ export function assertFixturesNotDeployed(env: Readonly<Record<string, string | 
     const build = host === 'Vercel' ? 'npm run build' : 'npm run build:cloudflare';
     throw new Error(`CONTENT_ROOTS names e2e/fixtures/content, whose test records must never be deployed: unset CONTENT_ROOTS for a ${host} build (\`${build}\`), and use \`npm run build:e2e\` or \`npm run build:cloudflare:e2e\` only for the end-to-end tests.`);
   }
+  const other = contentRoots(env).find((root) => path.resolve(root) !== path.resolve(CONTENT_DIR));
+  if (other) throw new Error(`CONTENT_ROOTS names ${path.relative(ROOT, other)}, and only content/ is ever deployed: unset CONTENT_ROOTS for a ${host} build.`);
 }
 
 /**
