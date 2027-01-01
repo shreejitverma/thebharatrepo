@@ -72,7 +72,8 @@ afterAll(async () => {
   vi.unstubAllGlobals();
   await indexer.close();
   for (const dir of made) fs.rmSync(dir, { recursive: true, force: true });
-});
+  // Closing the indexer waits for its process, which on a busy machine takes longer than the default 10 seconds.
+}, 60_000);
 
 describe('Hindi words that share their consonants', () => {
   let hi: Pagefind;
