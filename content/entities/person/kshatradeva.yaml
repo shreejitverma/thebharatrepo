@@ -1,0 +1,73 @@
+id: person.kshatradeva
+type: person
+kind: person
+names:
+  en: Kshatradeva
+  iast: Kṣatradeva
+  native: क्षत्रदेव
+  qualifier: "son of Shikhandi, killed by Duryodhana's son Lakshmana"
+summary: >-
+  Kshatradeva is the son of Shikhandi. Bhishma counts a Kshatradeva among the best chariot-fighters of the
+  Pandavas, and the war books show one in combat with Bhagadatta, Lakshmana and Drona. In Sanjaya's list of the
+  dead, Duryodhana's son Lakshmana has killed Shikhandi's son.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Sanjaya calls him Shikhandi's heroic son, and Dhritarashtra says that he grew up as if on Drupada's lap. A
+      little before that Dhritarashtra names a Kshatradeva among the sons of Dhrishtadyumna. The text does not
+      say whether he means another man.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.22.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.9.59" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.9.49" }
+  - text: >-
+      Bhishma rates Kshatradeva among the best chariot-fighters of the Pandavas. On the eighth day Bhagadatta
+      pierces his right arm, and his bow falls. On the eleventh he fights hard with Lakshmana, and on the
+      twelfth Drona strikes him from the seat of his chariot with one arrow. These verses do not name his
+      father.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.91.68" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.13.44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.20.44" }
+  - text: >-
+      Counting the Pandava dead, Sanjaya says that Lakshmana, Dhritarashtra's grandson, killed Shikhandi's son
+      Kshatradeva. He does not say when.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.77" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.32" }
+bonds:
+  - bond: child-of
+    target: person.shikhandi
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.22.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.77" }
+  - bond: child-of
+    target: person.shikhandi
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.9.59" }
+  - bond: slain-by
+    target: person.lakshmana-son-of-duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.77" }
+tags:
+  - mahabharata
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-6

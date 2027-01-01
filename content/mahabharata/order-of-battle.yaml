@@ -167,7 +167,7 @@
         - name: { en: "Shrenimat", iast: "Śreṇimat", native: "श्रेणिमान" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.58" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.25" }]
-        - name: { en: "Vasudana", iast: "Vasudāna", native: "वसुदान" }
+        - person: person.vasudana
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.58" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.25" }]
         - name: { en: "Purujit Kuntibhoja", iast: "Purujit Kuntibhoja", native: "पुरुजित कुंतिभोज" }
@@ -189,13 +189,13 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.4" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.22-23" }]
           note: >-
             Called a young son of Drupada.
-        - name: { en: "Kshatradharman", iast: "Kṣatradharman", native: "क्षत्रधर्मा" }
+        - person: person.kshatradharman
           realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.7" }]
           note: >-
             Called a son of Dhrishtadyumna.
-        - name: { en: "Kshatradeva", iast: "Kṣatradeva", native: "क्षत्रदेव" }
+        - person: person.kshatradeva
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.32" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.10" }]
         - name: { en: "Jayanta", iast: "Jayanta", native: "जयंत" }
@@ -385,12 +385,14 @@
         - name: { en: "Dandadhara", iast: "Daṇḍadhāra", native: "दंडधार" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.17" }]
-        - name: { en: "Paurava", iast: "Paurava", native: "पौरव" }
+        - person: person.paurava-ally-of-duryodhana
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.19-20" }]
-        - name: { en: "Satyavrata", iast: "Satyavrata", native: "सत्यव्रत" }
+        - person: person.satyavrata-kaurava
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.21-22" }]
+          note: >-
+            Bhishma calls him a prince and does not say whose son he is.
         - person: person.vrishasena
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.23" }]
