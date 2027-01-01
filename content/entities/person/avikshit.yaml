@@ -26,7 +26,7 @@ claims:
       virtue.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.12-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.12-19" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.23" }
 corpus:
   - mahabharata
@@ -40,8 +40,8 @@ bonds:
     telling: mbh-ce
     speaker: person.vyasa
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.16-17" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.5.10-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.16-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.5.8-11" }
 tags:
   - mahabharata
   - royal-seer

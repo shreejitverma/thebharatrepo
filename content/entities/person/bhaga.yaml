@@ -46,6 +46,7 @@ claims:
     grade: D
     telling: harivamsha-ce-apparatus
     sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.60-65" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.1211-1242" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.1266-1267" }
 corpus:

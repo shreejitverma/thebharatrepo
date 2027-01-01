@@ -83,7 +83,7 @@ bonds:
     telling: mbh-ce
     speaker: person.narada
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.1; 5.101.15" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.17" }
     note: >-
       Narada says so of all the nagas he has just named in Bhogavati.
@@ -94,7 +94,7 @@ bonds:
     telling: mbh-ce
     speaker: person.narada
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.4-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.1-8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.15" }
     note: >-
       Narada calls the nagas of Bhogavati the sons of Surasa before he names the chief of them.

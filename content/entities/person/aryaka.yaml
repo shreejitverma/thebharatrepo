@@ -18,8 +18,8 @@ claims:
       Bhogavati.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.7" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.4-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.1-11" }
   - text: >-
       He tells Narada that no one would refuse a tie with Indra's friend, but that Garuda has eaten his son,
       Sumukha's father, and said on leaving that in another month he would eat Sumukha. Matali holds to his
@@ -27,7 +27,7 @@ claims:
       home glad.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.12-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.12-21" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.27-29" }
   - text: >-
       In a passage that many manuscripts add, Vasuki comes with the nagas to see the boy Bhima, who has been
@@ -50,7 +50,7 @@ bonds:
     telling: mbh-ce
     speaker: person.narada
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.1; 5.101.11" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.17" }
     note: >-
       Narada says so of all the nagas he has just named in Bhogavati.
@@ -61,7 +61,7 @@ bonds:
     telling: mbh-ce
     speaker: person.narada
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.4-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.1-8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.11" }
     note: >-
       Narada calls the nagas of Bhogavati the sons of Surasa before he names the chief of them.

@@ -54,7 +54,7 @@ claims:
       tears into diseases and let desire and anger go before her.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.248.13-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.248.11-20" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.249.1-22" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.250.1-36" }
   - text: >-
@@ -69,7 +69,7 @@ claims:
     grade: D
     telling: mbh-ce-apparatus
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.8.38-62" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.8.1-2; 7 App.I.8.15-16; 7 App.I.8.35-62" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.8.250-253" }
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.248.7" }

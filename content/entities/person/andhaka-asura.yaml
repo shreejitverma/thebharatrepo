@@ -26,7 +26,7 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.57.48-59" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.65" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.53" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.15.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.15.11-18" }
   - text: >-
       Diti, whose sons Vishnu has killed, pleases her husband Kashyapa, who grants her a son whom the gods
       cannot kill but says that he has no power over Rudra. The son has a thousand heads and arms and two
@@ -86,7 +86,7 @@ bonds:
     telling: harivamsha-ce-apparatus
     speaker: person.narada
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29.428-430" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29.396-397; HV App.I.29.428-430" }
   - bond: slain-by
     target: person.shiva
     telling: mbh-ce
@@ -98,6 +98,8 @@ bonds:
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.57.48-50" }
+    note: >-
+      Krishna and Arjuna say it together, in the hymn in which they ask for a weapon.
   - bond: slain-by
     target: person.shiva
     telling: mbh-ce

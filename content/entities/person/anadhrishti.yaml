@@ -7,9 +7,9 @@ names:
   native: अनाधृष्टि
   qualifier: "Vrishni commander of the army at Dvaraka"
 summary: >-
-  Anadhrishti is a Vrishni chariot fighter whom Krishna makes commander of the army at Dvaraka. In the
-  Harivamsha he blames Indra for the loss of Aniruddha, and Krishna sets him right. The Mahabharata names him
-  among the Vrishnis who bring Subhadra's wedding gifts and who come to Abhimanyu's wedding.
+  Anadhrishti is a Vrishni chariot fighter. In the Harivamsha Krishna makes him commander of the army at Dvaraka, and
+  sets him right when he blames Indra for the loss of Aniruddha. The Mahabharata names him among the Vrishnis who
+  bring Subhadra's wedding gifts and who come to Abhimanyu's wedding.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -20,7 +20,7 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 86.75-76" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 86.73-77" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 109.38-47" }
   - text: >-
       Krishna counts him among the great chariot fighters of his people. He comes to Khandavaprastha with
@@ -30,15 +30,15 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.26-29" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.57-58" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.20-21" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.62" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.19-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.62-63" }
   - text: >-
       The genealogies of the Harivamsha give the name to a son of Shura and to a son of Ugrasena. No passage
       says whether either of them is the commander.
     grade: D
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.18" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.14-18" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.28" }
   - text: >-
       In the appendix he meets the daitya Nikumbha's attack on the Yadava army and covers him with arrows.

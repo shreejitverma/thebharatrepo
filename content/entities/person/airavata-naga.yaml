@@ -20,7 +20,7 @@ claims:
       with his brothers about their mother's curse, Airavata is the only one of them the bard names.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.4-5" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.33.1-2" }
   - text: >-
       In the world of the nagas Uttanka praises the serpents whose king is Airavata. When Vaishampayana tells
@@ -32,11 +32,13 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.57.21-22" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.57.38-47" }
   - text: >-
-      Ulupi tells Arjuna that her father Kauravya was born in Airavata's line. In Sanjaya's account of the war
-      Airavata gives Arjuna a childless naga woman whose husband Garuda has killed, and she bears him Iravat.
+      Ulupi tells Arjuna that her father Kauravya was born in Airavata's line, and Narada says the same of the young
+      Sumukha. In Sanjaya's account of the war Airavata gives Arjuna a childless naga woman whose husband Garuda has
+      killed, and she bears him Iravat.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.206.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.22-23" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.6-8" }
   - text: >-
       When all beings take sides over the duel of Arjuna and Karna, the serpents of his line stand with Arjuna,
@@ -44,7 +46,7 @@ claims:
       the line who fell into the fire of Janamejaya's sacrifice.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.63.35-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.63.30-37" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.66.5-6" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.10-11" }
 corpus:
@@ -77,7 +79,7 @@ bonds:
     telling: mbh-ce
     speaker: person.narada
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.1; 5.101.11" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.17" }
     note: >-
       Narada says so of all the nagas he has just named in Bhogavati.
@@ -88,7 +90,7 @@ bonds:
     telling: mbh-ce
     speaker: person.narada
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.4-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.1-8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.11" }
     note: >-
       Narada calls the nagas of Bhogavati the sons of Surasa before he names the chief of them.
