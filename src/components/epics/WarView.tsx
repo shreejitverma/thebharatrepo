@@ -231,7 +231,7 @@ function Warriors({ warriors, side, g, i18n, primary, id }: { warriors: readonly
             {w.commanded.length || w.slew.length ? (
               <ul className="war-fate__facts">
                 {gather(w.commanded, (c) => c.side).map((cs) => (
-                  <li key={cs[0].side}>{fmt(x.led, { side: side(cs[0].side).name, day: spans(cs.map((c) => c.day)) })}</li>
+                  <li key={cs[0].side}>{rich(x.led, { side: <span lang={side(cs[0].side).lang}>{side(cs[0].side).name}</span>, day: spans(cs.map((c) => c.day)) })}</li>
                 ))}
                 {gather(w.slew, (s) => `${s.day} ${s.telling}`).map((ss) => (
                   <li key={`${ss[0].day} ${ss[0].telling}`}>

@@ -808,6 +808,12 @@
 }
 
 /* An inline block, so the underline of the name's link does not run under it. */
+/* The comma of a link's name, "Lava, son of Rama and Sita", which the layout shows as space. It stays in the line, where
+   `.visually-hidden`, which takes it out of the line, would have a screen reader say "Lava , son of". */
+.qualifier-comma {
+  font-size: 0;
+}
+
 .tree-list__name .qualifier {
   display: inline-block;
   margin-left: 8px;

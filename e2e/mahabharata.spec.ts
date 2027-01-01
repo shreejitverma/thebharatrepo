@@ -110,8 +110,8 @@ test.describe('names on the Hindi pages', () => {
     for (const path of ['/hi/mahabharata', '/hi/mahabharata/lineages', '/hi/mahabharata/lineages/nagas-mbh-ce-chief-serpents', '/hi/mahabharata/lineages/compare/lunar', '/hi/mahabharata/war', '/hi/ramayana']) {
       await page.goto(path);
       const found = await unmarked(page, 'main');
-      // The site's own name stands above the title of a hub, and a family of the fixture is named after one of its persons, who have no Hindi.
-      expect(found.filter((text) => text !== 'The Bharat Repo' && !/^(Test f|F)ixture/.test(text)), path).toEqual([]);
+      // The site's own name stands above the title of a hub, and a sentence may name a person of the fixture, none of whom has a Hindi name.
+      expect(found.filter((text) => text !== 'The Bharat Repo' && !/Fixture|Test fixture/.test(text)), path).toEqual([]);
     }
   });
 

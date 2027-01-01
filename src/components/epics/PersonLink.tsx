@@ -12,7 +12,7 @@ export default function PersonLink({ person, className, qualified, described }: 
     <>
       <span>
         {person.name}
-        {person.qualifier ? <span className="visually-hidden">, </span> : null}
+        {person.qualifier ? <span className="qualifier-comma">, </span> : null}
       </span>
       <Qualifier text={person.qualifier} />
     </>
