@@ -161,8 +161,9 @@ describe('the Hindi of the real registries', () => {
 
   it('gives every figure only a lineage names, and every mother or begetter named there, a Devanagari name', () => {
     const names = g.lineages.flatMap((l) => l.members.flatMap((m) => [...('node' in m ? [m.name] : []), ...[m.mother, m.begetter].flatMap((x) => (x && 'name' in x ? [x.name] : []))]));
-    expect(names.length).toBeGreaterThan(1000);
-    expect(names.filter((n) => !n.native || latin.test(n.native)).map((n) => n.en)).toEqual([]);
+    // How many there are is for the content to say: a figure leaves this list when it gets a record of its own.
+    expect(names).not.toEqual([]);
+    expect(names.filter((n) => !/\p{Script=Devanagari}/u.test(n.native ?? '') || latin.test(n.native!)).map((n) => n.en)).toEqual([]);
   });
 
   it.each(HUBS.map((h) => [h.id, h] as const))('leaves no English house, telling, name or note in the trees of %s', (_id, hub) => {
