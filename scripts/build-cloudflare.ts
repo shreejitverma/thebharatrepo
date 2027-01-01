@@ -21,9 +21,11 @@
  *    room left; in GitHub Actions it is also an annotation on the run, a warning above 80% and an error above 90%.
  * 6. Indexing: the sitemaps, canonical URLs and hreflang alternates of the laid-out export are checked together
  *    (scripts/seo-verify.ts, src/lib/seo/verify.ts); any problem fails the build before it is stamped.
- * 7. Click depth: every indexable archive record must be within MAX_RECORD_DEPTH static-link clicks of the home pages
- *    (scripts/check-click-depth.ts); a record deeper fails the build before it is stamped.
- * 8. Stamp: build/cloudflare/build.json records whether this output may be deployed. Only a build made with
+ * 7. Click depth: every indexable archive record, source and correction must be within MAX_RECORD_DEPTH static-link clicks
+ *    of the home pages (scripts/check-click-depth.ts); one deeper fails the build before it is stamped.
+ * 8. Page weight: every page must be within the budget of src/lib/hosting/page-weight.ts (scripts/check-page-weight.ts); a
+ *    page over it fails a build made for deployment before it is stamped, and is only reported on any other.
+ * 9. Stamp: build/cloudflare/build.json records whether this output may be deployed. Only a build made with
  *    DEPLOY_TARGET=cloudflare may: that is the build next.config.ts guarded against the e2e fixture content and
  *    the debates preview, and scripts/cloudflare-deploy.ts refuses any other. As a second check the output itself
  *    must hold no page of an e2e fixture record or of an unpublished debate.
@@ -43,6 +45,7 @@ import { LIMITS, agentData, fileCountCheck, fileSizeCheck, headersFile, redirect
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
 import { MAX_RECORD_DEPTH } from '../src/lib/seo/click-depth';
 import { checkClickDepth } from './check-click-depth';
+import { checkPageWeight } from './check-page-weight';
 import { reportLines, verifyExport } from './seo-verify';
 
 export const OUT_DIR = path.join(ROOT, 'out');
@@ -345,9 +348,15 @@ function main() {
   // 7. Click depth: how far each indexable record is from the home pages over static links.
   const depth = checkClickDepth();
   for (const line of depth.lines) console.log(line);
-  if (depth.problems.length) fail(`${depth.problems.length} indexable record(s) deeper than ${MAX_RECORD_DEPTH} clicks from a home page, listed above`);
+  if (depth.problems.length) fail(`${depth.problems.length} page(s) deeper than ${MAX_RECORD_DEPTH} clicks from a home page, listed above`);
 
-  // 8. The stamp.
+  // 8. Page weight: what each page costs a phone to download, unpack and lay out. Only reported on a build that is not for
+  // deployment: the end-to-end fixtures add persons to the epic trees, which are held to their real size.
+  const weight = checkPageWeight();
+  for (const line of weight.lines) console.log(line);
+  if (weight.problems.length && deploymentHost() === 'Cloudflare') fail(`${weight.problems.length} page(s) over the weight budget, listed above (src/lib/hosting/page-weight.ts)`);
+
+  // 9. The stamp.
   const host = deploymentHost();
   let reason: string | null = host === 'Cloudflare' ? null : 'built without DEPLOY_TARGET=cloudflare, so the deploy guards did not run (an end-to-end or local build)';
   if (!reason && debatesPreview()) reason = 'built with DEBATES_PREVIEW=1';

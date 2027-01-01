@@ -23,14 +23,15 @@
  *   requests, 3.6 to 3.8 s before the latin-ext fonts were subset to the IAST diacritics).
  *   The search page itself (/search) meets every other budget.
  *
- * Page types measured: home, Kaalchakra (wheel and Map view), entity, article, search and search results, a source
- * record, the learning index and a learning path, a debate (the longest, the Mahabharata war), the open data page,
- * the epic hubs and the Ramayana's family tree (/ramayana, /ramayana/tree, /mahabharata), and the Mahabharata's war
- * view (/mahabharata/war). A deployment build draws the Ramayana's tree from its bonds but has no battle days yet, so
- * only its war view is the empty state; the filled war view is measured on the end-to-end build (`npm run
- * build:cloudflare:e2e`, then `E2E_TARGET=cloudflare npm run test:lighthouse`), whose fixture epic fills it.
- * The Hindi site (/hi, docs/i18n.md) is held to the same budgets on its home page, Kaalchakra, a translated entity,
- * a translated article and search: it preloads other font subsets and renders Devanagari, so it is measured, not assumed.
+ * Page types measured: the index pages (/archive, /sources, /corrections) and a full list, home, Kaalchakra (wheel
+ * and Map view), entity, article, search and search results, a source record, the learning index and a learning path,
+ * a debate (the longest, the Mahabharata war), the open data page, the epic hubs and the Ramayana's family tree
+ * (/ramayana, /ramayana/tree, /mahabharata), and the Mahabharata's war view (/mahabharata/war). A deployment build
+ * draws the Ramayana's tree from its bonds but has no battle days yet, so only its war view is the empty state; the
+ * filled war view is measured on the end-to-end build (`npm run build:cloudflare:e2e`, then `E2E_TARGET=cloudflare
+ * npm run test:lighthouse`), whose fixture epic fills it. The Hindi site (/hi, docs/i18n.md) is held to the same
+ * budgets on its home page, Kaalchakra, a translated entity, a translated article, search and the archive's index: it
+ * preloads other font subsets and renders Devanagari, so it is measured, not assumed.
  *
  * Lighthouse is 13.7.0 (an override in package.json; @lhci/cli 0.16.1 pins 13.6.0). 13.6.0 took a text LCP painted in the
  * first frame for a later one whenever Chrome wrote the FCP trace timestamp 1 us early, which it does in some runs
@@ -58,6 +59,10 @@ const WARMUP = '(?!.*[?&]lhci=warmup)';
 
 const pages = {
   home: `${base}/`,
+  archive: `${base}/archive`,
+  sources: `${base}/sources`,
+  sourceList: `${base}/sources/by-letter/a`,
+  corrections: `${base}/corrections`,
   kaalchakra: `${base}/kaalchakra`,
   entity: `${base}/archive/artifact/ashoka-major-rock-edict-xiii`,
   article: `${base}/music/the-72-melakartas`,
@@ -74,6 +79,7 @@ const pages = {
   mahabharata: `${base}/mahabharata`,
   war: `${base}/mahabharata/war`,
   hindiHome: `${base}/hi`,
+  hindiArchive: `${base}/hi/archive`,
   hindiKaalchakra: `${base}/hi/kaalchakra`,
   hindiEntity: `${base}/hi/archive/person/ashoka`,
   hindiArticle: `${base}/hi/science/plastic-surgery`,
