@@ -28,8 +28,9 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.1-2" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.83" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.16-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.14-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.64-83" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.11-22" }
   - text: >-
       Draupadi tells Kichaka that he longs for her as a sick man might long for Kalaratri. Sanjaya uses the
       name for weapons: the spear that Satyaki hurls at Bhishma, Karna's spear raised in his hand, the mace
@@ -37,16 +38,16 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.13.21" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.100.33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.100.32-33" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.158.8" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.10.43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.10.42-43" }
   - text: >-
       In the Harivamsha Vishnu, sending the goddess Sleep to be born among men, tells her that she is
       Kalaratri among other powers such as night, twilight and sleep.
     grade: D
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.26" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.26-34" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.54" }
 corpus:
   - mahabharata

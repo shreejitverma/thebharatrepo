@@ -32,7 +32,7 @@ claims:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.60-80" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.88-91" }
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.124-142" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.112-142" }
   - text: >-
       Krishna tells Balarama who the bulls are, kills them one after another with his fist and takes Nila's
       hand. Kumbhaka thanks Nanda for the life his son has given them back and offers cattle for Nila. Nanda
@@ -40,7 +40,7 @@ claims:
     grade: D
     telling: harivamsha-ce-apparatus
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.176-213" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.176-219" }
 corpus:
   - mahabharata
 attested:

@@ -34,7 +34,7 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 55.48-57" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 55.47-57" }
   - text: >-
       Kaliya rises with five heads breathing fire, and he and his kin wrap Krishna in their coils and bite him
       while the cowherds weep on the bank. Balarama calls on Krishna to tame the serpent. Krishna breaks free,
@@ -59,8 +59,8 @@ claims:
       comes in only in passages that the edition prints in its apparatus.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.6" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.4-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.1-9" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.17" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.87*844" }
 corpus:
@@ -94,10 +94,8 @@ bonds:
     role: mother
     parentage: unstated
     telling: mbh-ce
-    speaker: person.shaunaka
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.1" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.1-6" }
     note: >-
       Shaunaka asks for the names of the serpents whom their mother cursed, and the bard's answer includes
       Kaliya.

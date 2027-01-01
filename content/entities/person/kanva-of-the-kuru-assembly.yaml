@@ -24,12 +24,15 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.95.1-11" }
   - text: >-
-      He ends by telling Duryodhana that he will live only until he meets the Pandavas in battle, and that
-      Krishna can save his family. Duryodhana looks at Karna, laughs aloud, strikes his thigh and answers that
-      he acts as God made him and that talk will change nothing.
+      He tells how Matali found a husband for his daughter in the naga Sumukha, and how Garuda, boasting of his
+      strength, sank under the weight of one arm of Vishnu. He ends by telling Duryodhana that he will live only until
+      he meets the Pandavas in battle, and that Krishna can save his family. Duryodhana looks at Karna, laughs aloud,
+      strikes his thigh and answers that he acts as God made him and that talk will change nothing.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.103.31-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.18-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.103.17-38" }
 corpus:
   - mahabharata
 attested:
