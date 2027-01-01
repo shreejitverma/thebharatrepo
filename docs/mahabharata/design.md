@@ -3,7 +3,7 @@
 Status: approved by the owner on 2026-12-15, who delegated every open decision.
 Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, Phase 4 has begun with the houses `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu` and `house.nagas`, then Panchala, the allied houses and the teachers (`house.panchala`, `house.matsya`, `house.gandhara`, `house.madra`, `house.sindhu`, `house.bharadvaja` and `house.sharadvata`), then the Yadavas (`house.yadava`, rooted at Yadu), Phases 5 and 6 have begun with the frame-story events, the Adi and Sabha Parvan events, the events of the Vana, Virata and Udyoga Parvans (books 3 to 5) and those from the end of the Sauptika Parvan to the Svargarohana Parvan (books 10 to 18), the existing Mahabharata events rewired to the profile `mbh-war` and to their participants, the Adi Parvan sub-tales (the Pauloma, Ruru, Uttanka and Astika tales), the eighteen days of the war with their slain and the war's order of battle, tales told inside the epic (Nala, Savitri, Rishyashringa and others), places, journeys and campaigns, weapons and objects, and the Bhagavad Gita's concepts and the teaching books, Phase 7 has begun with the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings), and Phase 8 has begun with three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made) and with Hindi for every record; the rest of each phase is planned here.
 The comparison layer of Phase 7 has begun with seven sweeps of later tellings and the sources of the motifs the contract lists; see [`tellings/sources.md`](tellings/sources.md).
-`house.lunar` was drafted from a reviewed ledger of the critical edition's 1.1-1.123 that is not yet committed at the Phase 3 path below.
+Phase 3 is complete for the critical edition and the Harivamsha: the ledger of every named being, statement and recitation is beside this file ([`ledger.md`](ledger.md)).
 The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 28, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
 This design extends the Ramayana desk's, in [`docs/ramayana/design.md`](../ramayana/design.md).
@@ -295,6 +295,9 @@ The trees therefore draw a bond with a `speaker`, and never as the narrator's.
 1. Shared schema, validator, loader, export, tests, fixtures, STYLE.md, CONTRIBUTING.md and this document.
 2. Tree view, family panel, hub shells for both epics and the war view, against the fixtures.
 3. Sources and the ledger, `docs/mahabharata/ledger.csv`: the critical edition upaparvan by upaparvan, then the Harivamsha, then apparatus and vulgate passages, then each retelling.
+   [`ledger.md`](ledger.md) describes the method, the columns and the state of the sweep; every chunk is reviewed and the files are committed.
+   The vulgate is not swept.
+   The sweeps of later tellings are separate files, described in [`tellings/sources.md`](tellings/sources.md), and not yet mapped to the ledger's keys.
 4. Houses, one pull request each.
 5. Events by parvan, the war by day, places, routes, objects and ideas; the existing events are rewired to the profile and to bonds.
 6. Sub-tales and the teaching books.
