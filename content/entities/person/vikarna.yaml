@@ -38,7 +38,7 @@ claims:
       In the war Bhima kills him together with six other sons of Dhritarashtra before Karna's eyes.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.112.28-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.112.25-31" }
 origin:
   mode: pot
   telling: mbh-ce
@@ -70,7 +70,7 @@ bonds:
     telling: mbh-ce
     event: event.kurukshetra-war-day-14
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.112.28-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.112.25-31" }
   - bond: pupil-of
     target: person.kripa
     telling: mbh-ce
