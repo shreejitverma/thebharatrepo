@@ -1,0 +1,105 @@
+id: person.bala-son-of-anayus
+type: person
+kind: person
+names:
+  en: Bala (son of Anayus)
+  iast: Bala Āsura
+  native: बल
+  shared:
+    - Bala
+  qualifier: "asura killed by Indra, brother of Vritra"
+summary: >-
+  Bala is an asura killed by Indra, who is called slayer of Bala again and again in the Mahabharata. The
+  fight itself is never told. The list of births has a Bala among the four sons of Anayus, with Vritra as
+  his brother; the epic does not say outright that he is the enemy of Indra, but a passage in the appendix
+  of the Harivamsha joins the two.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births gives Anayus four asura sons, Vikshara, Bala, Vira and Vritra. The account of the
+      portions also counts four but speaks of one Balavira, who is born as King Paundramatsyaka, so the two
+      lists do not quite agree.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.39-42" }
+  - text: >-
+      Indra counts Bala after Vritra among those he killed to become lord of the gods, and Brihaspati
+      praises him for the deed. Sanjaya compares Satyaki striking off a warrior's head to Indra taking the
+      head of the mighty Bala in battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.48-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.16.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.94.14-15" }
+  - text: >-
+      In the war under Bali, told in the Harivamsha's appendix, Bala son of Anayus and brother of Vritra
+      marches with a hundred thousand chariots. He fights the Vasu Dhruva with mace, arrows, sword and bare
+      arms, and Dhruva leaves his chariot and flees.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.130-131" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.735-736" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.759" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.936-982" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.32" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.130" }
+bonds:
+  - bond: child-of
+    target: person.anayus
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.32" }
+  - bond: child-of
+    target: person.anayus
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.130" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.47.16" }
+    note: >-
+      From Indra's name Balasudana, slayer of Bala; the fight is not told.
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.48-49" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.brihaspati
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.16.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.5.21" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.5.43" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.sanjaya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.94.15" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

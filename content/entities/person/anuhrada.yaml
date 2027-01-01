@@ -1,0 +1,73 @@
+id: person.anuhrada
+type: person
+kind: person
+names:
+  en: Anuhrada
+  iast: Anuhrāda
+  native: अनुह्राद
+  alternates:
+    - Anuhlada
+  qualifier: "son of Hiranyakashipu, who drives Kubera from battle"
+summary: >-
+  Anuhrada is a son of the daitya king Hiranyakashipu and a brother of Prahlada. The Mahabharata says that
+  he was born among men as a king named Dhrishtaketu. A passage in the Harivamsha's appendix tells how he
+  fights Kubera with trees and rocks and drives him from the field.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births puts him third among the five sons of Hiranyakashipu, before Shibi and Bashkala.
+      The account of the portions calls him the last-born and says that he became King Dhrishtaketu. Several
+      kings bear that name, and the verse does not say which is meant.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.17-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.7" }
+  - text: >-
+      In the war under Bali, told in the Harivamsha's appendix, he kills Kubera's horses with a tree, breaks
+      his chariot with a boulder and fells him with a mountain peak. When the danavas run from Kubera, who
+      has risen again, Anuhrada calls them back. He comes on with another peak, and Kubera leaves the battle
+      and goes to Indra.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.1995-1998" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.2035-2039" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.2072-2109" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.2134-2142" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.18" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.59" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.1995" }
+bonds:
+  - bond: child-of
+    target: person.hiranyakashipu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.17-18" }
+  - bond: child-of
+    target: person.hiranyakashipu
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.59" }
+  - bond: child-of
+    target: person.hiranyakashipu
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.234-235" }
+tags:
+  - mahabharata
+  - asura
+  - daitya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

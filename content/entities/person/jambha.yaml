@@ -1,0 +1,91 @@
+id: person.jambha
+type: person
+kind: person
+names:
+  en: Jambha
+  iast: Jambha
+  native: जम्भ
+  qualifier: "asura killed by Indra, Vishnu or Arjuna, as different speakers say"
+summary: >-
+  Jambha is an asura of the old wars with the gods, known for disturbing sacrifices. The Mahabharata never
+  tells his story, but its speakers recall his death and do not agree on who killed him: Indra, Vishnu, or
+  Arjuna in his earlier life as Nara. His fight with Indra is a favourite comparison for a duel.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Krishna urges Arjuna to kill Duryodhana as Indra once killed Jambha in the war of gods and asuras.
+      Sanjaya compares duel after duel to the fight of the two, and once recalls Jambha rushing at Indra's
+      elephant Airavana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.77.17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.71.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.142.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.9.27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.19.11" }
+  - text: >-
+      Others name another slayer. In a tale of Lomasha the gods tell Vishnu that he struck down Jambha, a
+      cruel archer who disturbed sacrifices. Bhishma says that Arjuna, who was then Nara, cut off his head
+      with an arrow from a wheeling chariot while he was devouring the sacrifice. Dhritarashtra counts a
+      Jambha among the enemies whom Krishna killed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.14-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.5" }
+  - text: >-
+      Vidura, urging Dhritarashtra to give up Duryodhana for the sake of the family, says that Kavya gave
+      the great asuras the same advice when they abandoned Jambha: one man may be given up for a family.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.55.10-11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.55.11" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.25" }
+bonds:
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.77.17" }
+  - bond: slain-by
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.22" }
+    note: >-
+      The gods say it, in the tale that Lomasha tells.
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.14-15" }
+    note: >-
+      Bhishma speaks of Arjuna as the seer Nara, in the war of gods and asuras.
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.5" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.25" }
+    note: >-
+      The text does not say whether he is the Jambha of the older wars.
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6
