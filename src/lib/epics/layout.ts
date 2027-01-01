@@ -21,7 +21,7 @@ import { generations } from './houses';
 export const NODE_W = 152;
 /** Three lines of text (text.ts, boxText) clear of the collapse button on the lower edge. */
 export const NODE_H = 64;
-/** Between spouses, wide enough for the junction mark. */
+/** Between spouses, wide enough for the junction mark; a couple whose line carries a wider mark stands farther apart (LayoutInput.marriages). */
 export const SPOUSE_GAP = 28;
 /** Between units of one row. */
 export const UNIT_GAP = 28;
@@ -32,9 +32,10 @@ export const MARGIN = 24;
 export interface LayoutInput {
   /** Every person the tree draws. `group` (a house) only seeds the first order, so a house starts together. */
   nodes: readonly { id: string; group?: number }[];
-  /** child -> parent links. */
-  parents: readonly { child: string; parent: string }[];
-  marriages: readonly { a: string; b: string }[];
+  /** child -> parent links. A `doubtful` one gives way where the links contradict each other (houses.ts, generations). */
+  parents: readonly { child: string; parent: string; doubtful?: boolean }[];
+  /** `gap` is the room the couple's line needs between them when they stand side by side, if more than SPOUSE_GAP. */
+  marriages: readonly { a: string; b: string; gap?: number }[];
 }
 
 export interface PlacedNode {
@@ -80,10 +81,15 @@ interface Unit {
   key: string;
 }
 
-function makeUnit(members: string[]): Unit {
+function makeUnit(members: string[], gapOf: (a: string, b: string) => number): Unit {
   const offset = new Map<string, number>();
-  members.forEach((m, i) => offset.set(m, i * (NODE_W + SPOUSE_GAP) + NODE_W / 2));
-  return { members, width: members.length * NODE_W + (members.length - 1) * SPOUSE_GAP, offset, key: [...members].sort(compare)[0] };
+  let width = 0;
+  members.forEach((m, i) => {
+    if (i) width += gapOf(members[i - 1], m);
+    offset.set(m, width + NODE_W / 2);
+    width += NODE_W;
+  });
+  return { members, width, offset, key: [...members].sort(compare)[0] };
 }
 
 /** Orders a marriage component: the most married person in the middle, spouses alternating left and right; others by breadth from there. */
@@ -153,21 +159,23 @@ export function layoutTree(input: LayoutInput): Layout {
   const group = new Map(input.nodes.map((n) => [n.id, n.group ?? 0]));
   const parentsOf = new Map<string, string[]>();
   const childrenOf = new Map<string, string[]>();
-  for (const { child, parent } of input.parents) {
+  const firm = new Set<string>();
+  for (const { child, parent, doubtful } of input.parents) {
+    if (!doubtful) firm.add(`${child} ${parent}`);
     if (!idSet.has(child) || !idSet.has(parent) || child === parent) continue;
     if (!(parentsOf.get(child) ?? []).includes(parent)) parentsOf.set(child, [...(parentsOf.get(child) ?? []), parent].sort(compare));
     if (!(childrenOf.get(parent) ?? []).includes(child)) childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), child].sort(compare));
   }
   const spouses = new Map<string, string[]>();
-  const marriages = new Map<string, { a: string; b: string }>();
-  for (const { a, b } of input.marriages) {
+  const marriages = new Map<string, { a: string; b: string; gap: number }>();
+  for (const { a, b, gap } of input.marriages) {
     if (!idSet.has(a) || !idSet.has(b) || a === b) continue;
     const [x, y] = a < b ? [a, b] : [b, a];
-    marriages.set(junctionId(x, y), { a: x, b: y });
+    marriages.set(junctionId(x, y), { a: x, b: y, gap: Math.max(SPOUSE_GAP, gap ?? 0, marriages.get(junctionId(x, y))?.gap ?? 0) });
     for (const [p, q] of [[x, y], [y, x]]) if (!(spouses.get(p) ?? []).includes(q)) spouses.set(p, [...(spouses.get(p) ?? []), q].sort(compare));
   }
 
-  const gen = generations(ids, (id) => parentsOf.get(id) ?? [], (id) => spouses.get(id) ?? []);
+  const gen = generations(ids, (id) => parentsOf.get(id) ?? [], (id) => spouses.get(id) ?? [], (child, parent) => !firm.has(`${child} ${parent}`));
   const depth = Math.max(0, ...gen.values()) + 1;
 
   // Units per row: marriage components within the row.
@@ -189,7 +197,7 @@ export function layoutTree(input: LayoutInput): Layout {
         stack.push(s);
       }
     }
-    rows[g].push(makeUnit(arrange(component.sort(compare), spouses, initialRank)));
+    rows[g].push(makeUnit(arrange(component.sort(compare), spouses, initialRank), (a, b) => marriages.get(junctionId(a, b))?.gap ?? SPOUSE_GAP));
   }
   const unitGroup = (u: Unit) => Math.min(...u.members.map((m) => group.get(m) ?? 0));
   for (const row of rows) row.sort((a, b) => unitGroup(a) - unitGroup(b) || compare(a.key, b.key));
@@ -287,8 +295,8 @@ export function layoutTree(input: LayoutInput): Layout {
   rows.forEach((row, g) => {
     for (const u of row) {
       const x0 = left.get(u)! - minX + MARGIN;
-      u.members.forEach((m, i) => {
-        const x = round(x0 + i * (NODE_W + SPOUSE_GAP));
+      u.members.forEach((m) => {
+        const x = round(x0 + u.offset.get(m)! - NODE_W / 2);
         nodes.set(m, { id: m, x, y: MARGIN + g * ROW_H, gen: g });
         width = Math.max(width, x + NODE_W + MARGIN);
       });

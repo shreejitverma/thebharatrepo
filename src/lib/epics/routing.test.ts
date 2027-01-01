@@ -17,14 +17,14 @@ interface Segment {
   y2: number;
 }
 
-/** The straight runs of a path of M, V and H. */
+/** The straight runs of a path of M, V, H and C. */
 function segments(d: string): Segment[] {
   const out: Segment[] = [];
   let x = 0;
   let y = 0;
-  for (const [, command, args] of d.matchAll(/([MVH])([^MVH]*)/g)) {
+  for (const [, command, args] of d.matchAll(/([MVHC])([^MVHC]*)/g)) {
     const n = args.trim().split(/\s+/).map(Number);
-    if (command === 'M') [x, y] = n;
+    if (command === 'M' || command === 'C') [x, y] = n.slice(-2);
     else {
       const next = command === 'V' ? { x, y: n[0] } : { x: n[0], y };
       out.push({ x1: x, y1: y, x2: next.x, y2: next.y });
@@ -82,7 +82,7 @@ function route(input: LayoutInput) {
   const descents: Descent[] = [...parents].flatMap(([child, ps]) => (ps.length === 2 && married.has(junctionId(ps[0], ps[1])) ? [{ parents: ps, child }] : ps.map((p) => ({ parents: [p], child }))));
   const placed = layoutTree(input);
   const routed = routeTree(placed, descents);
-  const lines = descents.map((d, i) => ({ source: d.parents.length === 2 ? junctionId(d.parents[0], d.parents[1]) : d.parents[0], child: d.child, parents: d.parents, d: routed.paths[i] }));
+  const lines = descents.map((d, i) => ({ source: d.parents.length === 2 ? junctionId(d.parents[0], d.parents[1]) : d.parents[0], child: d.child, parents: d.parents, d: routed.paths[i].d }));
   return { placed, routed, lines, problems: misleading(routed.layout.nodes.values(), lines, lanesOf(routed.layout)) };
 }
 

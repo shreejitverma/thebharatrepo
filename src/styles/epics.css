@@ -679,12 +679,6 @@
   stroke-width: 2;
 }
 
-.tree__junction.is-variant {
-  fill: var(--bg-elev);
-  stroke: var(--ink-soft);
-  stroke-width: 1.5;
-}
-
 .tree__keys {
   margin: 8px 0 0;
   font-size: 0.82rem;

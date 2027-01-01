@@ -5,9 +5,10 @@ import type { PageI18n } from '@/i18n/server';
 import type { Parentage } from '@/lib/content/labels';
 import { langAttr, type LocalizedGraph } from '@/lib/content/translations';
 import { NODE_H, NODE_W } from '@/lib/epics/layout';
+import { badgeWidth, TOGGLE } from '@/lib/epics/marks';
 import { tellersOf } from '@/lib/epics/spoken';
 import { boxBaselines, boxText } from '@/lib/epics/text';
-import { badgeWidth, EDGE_STYLES, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
+import { EDGE_STYLES, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
 import { fullName, personRef, saidBy, tellingLabeller } from '@/lib/epics/view';
 import StaticMarkup from '@/components/StaticMarkup';
 import Cite from './Cite';
@@ -95,8 +96,8 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
             </g>
           ) : null}
           <g className="tree__junctions">
-            {model.junctions.map((j) => (
-              <circle key={j.id} className={j.variant ? 'tree__junction is-variant' : 'tree__junction'} cx={j.x} cy={j.y} r={4.5} data-t={j.tellings.join(' ')} data-h={j.hiddenBy.join(' ') || undefined} />
+            {model.junctions.filter((j) => !j.variant).map((j) => (
+              <circle key={j.id} className="tree__junction" cx={j.x} cy={j.y} r={4.5} data-t={j.tellings.join(' ')} data-h={j.hiddenBy.join(' ') || undefined} />
             ))}
           </g>
           <g className="tree__nodes">
@@ -125,9 +126,9 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
                   </NodeBox>
                   {n.collapsible ? (
                     <g className="tree__toggle" role="button" tabIndex={0} aria-expanded="true" data-toggle={n.id} aria-label={fmt(x.collapse, { name: p.name })} data-collapse-label={fmt(x.collapse, { name: p.name })} data-expand-label={fmt(x.expand, { name: p.name })}>
-                      <circle cx={n.x + NODE_W - 12} cy={n.y + NODE_H} r={10} />
-                      <path className="tree__toggle-minus" d={`M${n.x + NODE_W - 17} ${n.y + NODE_H}h10`} />
-                      <path className="tree__toggle-plus" d={`M${n.x + NODE_W - 12} ${n.y + NODE_H - 5}v10`} />
+                      <circle cx={n.x + TOGGLE.dx} cy={n.y + TOGGLE.dy} r={TOGGLE.r} />
+                      <path className="tree__toggle-minus" d={`M${n.x + TOGGLE.dx - 5} ${n.y + TOGGLE.dy}h10`} />
+                      <path className="tree__toggle-plus" d={`M${n.x + TOGGLE.dx} ${n.y + TOGGLE.dy - 5}v10`} />
                     </g>
                   ) : null}
                 </g>
