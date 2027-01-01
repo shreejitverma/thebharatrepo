@@ -318,6 +318,29 @@ test.describe('war', () => {
     await expect(page.locator('article#fixture-war-day-01 h4', { hasText: 'फिक्स्चर चंद्र पक्ष' })).toHaveCount(1);
     await axeClean(page, 'main');
   });
+
+  test('shows the notes of each order of battle in Hindi where they are translated, else in English and marked so', async ({ page, request }) => {
+    // The fixture's notes are never translated; the real war's are while the export lists them (a note added in English
+    // sets the whole translation aside until it is updated).
+    const exported = await request.get('/data/translations/hi/order-of-battle.json');
+    const translated: { id: string; unit?: string }[] = exported.ok() ? (await exported.json()).translations : [];
+    await page.goto('/hi/mahabharata/war');
+    const orders = page.locator('.war-order');
+    expect(await orders.count()).toBeGreaterThan(0);
+    for (const order of await orders.all()) {
+      const war = (await order.getAttribute('aria-labelledby'))!.replace(/^war-(.*)-order$/, 'event.$1');
+      const t = translated.find((x) => x.id === war);
+      const notes = order.locator('.war-leader__note');
+      await expect(order.locator('.war-leader__note[lang="en"]')).toHaveCount(t ? 0 : await notes.count());
+      if (t?.unit) await expect(order.locator('.war-order__unit')).toContainText(t.unit);
+      // The Markdown page of a war with a record in the archive has the same notes, in English and in Hindi.
+      if (!t) continue;
+      const markdown = await (await request.get(`/archive/${war.replace('.', '/')}.md`)).text();
+      expect(markdown).toContain('## Order of battle');
+      if (t.unit) expect(markdown).toContain(`- हिंदी: ${t.unit}`);
+    }
+    await expect(page.locator('#war-fixture-war-order ~ .war-order__unit > p span[lang="en"]')).toHaveText('One akshauhini of the Fixture epic is a hundred invented chariots.');
+  });
 });
 
 test.describe('source page', () => {

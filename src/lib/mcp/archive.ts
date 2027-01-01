@@ -1,5 +1,5 @@
 /**
- * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 7, the
+ * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 8, the
  * same file anyone can download) indexed in memory for lookups, search and timelines, plus the one fact the export
  * does not carry, which identifiers of each source passed the verification gate (build/cloudflare/mcp.json, written
  * by scripts/build-cloudflare.ts from content/verification.json).
@@ -163,7 +163,7 @@ export interface ExportArticleTranslation { ref: string; title: string; summary:
  * The archive.json schema version this module reads: DATA_SCHEMA_VERSION of src/lib/content/open-data.ts, repeated
  * here because that module is not bundled into the Worker. A test holds the two together.
  */
-export const ARCHIVE_SCHEMA_VERSION = 7;
+export const ARCHIVE_SCHEMA_VERSION = 8;
 
 export interface ArchiveExport {
   schemaVersion: number;
@@ -360,7 +360,7 @@ export class Archive {
 
   /** The files that hold the Hindi text the server answers with: names, summaries and notes of entities and articles. */
   hindiFiles(): TranslationFileRef[] {
-    return this.data.translationFiles.filter((f) => f.language === 'hi' && f.records !== 'source' && f.records !== 'learning-path');
+    return this.data.translationFiles.filter((f) => f.language === 'hi' && (f.records === 'article' || (ENTITY_TYPES as readonly string[]).includes(f.records)));
   }
 
   get hasHindi(): boolean {

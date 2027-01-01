@@ -12,7 +12,9 @@
 import YAML from 'yaml';
 import type { Article, ContentGraph, DebateDoc, LearningPathDoc } from '../content/load';
 import { CITATION_GROUP, extractCitations, parseCitationGroup } from '../content/load';
-import type { CitationRef, Dating, Entity, Source } from '../content/schema';
+import type { CitationRef, Dating, Entity, Leader, OrderOfBattle, Source } from '../content/schema';
+import { applyOrderTranslation } from '../content/translations';
+import { LOCALES } from '../../i18n/locales';
 import {
   CATEGORY_LABELS,
   BOND_INBOUND_LABELS,
@@ -246,6 +248,52 @@ function fmtTold(telling: string): string {
   return `As told in ${escapeMarkdown(telling)}`;
 }
 
+/**
+ * The order of battle of a war, on the page of its event: what the war view of its hub shows. The notes are in English
+ * and, under each, in every language that has them (translations.ts), since the renditions are in English only and no
+ * other text of the page depends on the language.
+ */
+function orderSection(ctx: MarkdownContext, e: Entity, refs: References): string[] {
+  const g = ctx.graph;
+  const order = g.ordersOfBattle.get(e.id);
+  if (!order) return [];
+  const translated = [...g.translations].flatMap(([locale, set]) => {
+    const t = set.ordersOfBattle.get(order.war);
+    return t ? [{ name: LOCALES[locale].name, stale: t.stale, order: applyOrderTranslation(order, t.data) }] : [];
+  });
+  const first = order.sides[0].leaders[0]?.telling ?? order.sides[0].strength[0]?.telling;
+  const label = (telling: string) => g.tellings.get(telling)?.label ?? telling;
+  /** Named only where it is not the telling the section opens with. */
+  const told = (telling: string) => (telling === first ? '' : ` ${fmtTold(label(telling))}.`);
+  const notes = (note: string | undefined, of: (o: OrderOfBattle) => string | undefined) =>
+    note ? [`  - Note: ${escapeMarkdown(note)}`, ...translated.map((t) => `  - ${t.name}${t.stale ? ' (the English has changed since)' : ''}: ${escapeMarkdown(of(t.order)!)}`)] : [];
+  const row = (l: Pick<Leader, 'person' | 'name' | 'realm' | 'telling' | 'sources' | 'command' | 'akshauhinis' | 'note'>, of: (o: OrderOfBattle) => string | undefined) => {
+    const who = l.person ? link(ctx, g.entities.get(l.person)!.names.en, entityHref(l.person)) : escapeMarkdown(l.name!.en);
+    const facts = [
+      ...(l.command ? [`commands ${l.command.of === 'host' ? 'the host' : 'a division'} ${refs.marker(l.command.sources)}`] : []),
+      ...(l.akshauhinis ? [`brings ${akshauhinis(l.akshauhinis.count)} ${refs.marker(l.akshauhinis.sources)}`] : []),
+    ];
+    return [`- ${who}${l.realm ? ` of ${escapeMarkdown(l.realm.en)}` : ''}${l.sources ? ` ${refs.marker(l.sources)}` : ''}${facts.length ? `: ${facts.join('; ')}` : ''}.${told(l.telling)}`, ...notes(l.note, of)];
+  };
+  return [
+    '## Order of battle',
+    '',
+    `As told in ${escapeMarkdown(label(first))}, unless a line names another telling. A total is the telling's own and is never added up from the parts; a name without a link has no record in the archive.`,
+    '',
+    ...(order.unit ? [`- One akshauhini ${refs.marker(order.unit.sources)}.${told(order.unit.telling)}`, ...notes(order.unit.note, (o) => o.unit?.note), ''] : []),
+    ...order.sides.flatMap((side, i) => [
+      `### ${escapeMarkdown(side.name.en)}`,
+      '',
+      ...side.strength.flatMap((t, j) => [`- Strength: ${akshauhinis(t.akshauhinis)} ${refs.marker(t.sources)}.${told(t.telling)}`, ...notes(t.note, (o) => o.sides[i].strength[j].note)]),
+      ...side.leaders.flatMap((l, j) => row(l, (o) => o.sides[i].leaders[j].note)),
+      '',
+    ]),
+    ...(order.apart.length ? ['### Who joined neither side', '', ...order.apart.flatMap((l, j) => row(l, (o) => o.apart[j].note)), ''] : []),
+  ];
+}
+
+const akshauhinis = (n: number) => `${n} akshauhini${n === 1 ? '' : 's'}`;
+
 export function entityMarkdown(ctx: MarkdownContext, e: Entity): string {
   const g = ctx.graph;
   const path = entityHref(e.id);
@@ -297,6 +345,7 @@ export function entityMarkdown(ctx: MarkdownContext, e: Entity): string {
     }
   }
   body.push(...familySection(ctx, e, refs));
+  body.push(...orderSection(ctx, e, refs));
   const debates = publishedDebates(g.debates).filter((d) => d.relatedEntities.includes(e.id));
   if (debates.length) body.push('## Debates', '', ...debates.map((d) => `- ${link(ctx, d.title, debateHref(d))}: ${escapeMarkdown(d.question)}`), '');
   const paths = pathsForEntity(g, e.id);

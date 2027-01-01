@@ -354,8 +354,8 @@ describe('the Hindi translation files', () => {
     await load('hi');
     expect(load.fetched).toEqual([ARCHIVE_PATH, ...a.hindiFiles().map((f) => `/data/${f.file}`)]);
     expect(new Set(load.fetched).size).toBe(load.fetched.length);
-    expect(load.fetched.some((p) => /source|learning-path/.test(p))).toBe(false);
-    expect(a.hiEntities.size).toBe(a.data.translationFiles.filter((f) => !['article', 'source', 'learning-path'].includes(f.records)).reduce((n, f) => n + f.count, 0));
+    expect(load.fetched.some((p) => /source|learning-path|order-of-battle/.test(p))).toBe(false);
+    expect(a.hiEntities.size).toBe(a.data.translationFiles.filter((f) => !['article', 'source', 'learning-path', 'order-of-battle'].includes(f.records)).reduce((n, f) => n + f.count, 0));
   });
 
   it('keeps only the text the server answers with', async () => {
@@ -406,7 +406,7 @@ describe('a Worker and assets from different builds', () => {
     expect(res.status).toBe(503);
     const a2a = (await endpoints[A2A_PATH](new Request(`${SITE}${A2A_PATH}`, { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'message/send', params: { message: { messageId: 'm', role: 'user', parts: [{ kind: 'text', text: 'ashoka' }] } } }) }), fakeAssets({ [ARCHIVE_PATH]: old }), {}))!;
     expect(a2a.status).toBe(500);
-    expect(errors).toEqual(Array(2).fill('archive.json schema version 6; this server reads version 7'));
+    expect(errors).toEqual(Array(2).fill('archive.json schema version 6; this server reads version 8'));
   });
 
   it('refuses a missing or different translation file, keeps answering in English, and recovers when the assets agree', async () => {

@@ -43,8 +43,11 @@ import { parseTranslationFileName, type TranslatedRecords } from './translation-
  * the file of their type, and `sources`, `learningPaths` and `articles` in source.json, learning-path.json and
  * article.json. manifest.json lists the files in `sha256`, and gained `bytes`, the size of every file. Every other field
  * of version 6 is unchanged.
+ *
+ * Version 8 added the record type `order-of-battle` to `translationFiles`: translations/hi/order-of-battle.json holds the
+ * notes of each war's order of battle in Hindi, keyed by side and leader. Every field of version 7 is unchanged.
  */
-export const DATA_SCHEMA_VERSION = 7;
+export const DATA_SCHEMA_VERSION = 8;
 export { DATA_LICENSE, DATA_LICENSE_URL };
 
 /** How the /data page writes a record count: Indian digit grouping, as in "1,027" and "1,02,700". */

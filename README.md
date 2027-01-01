@@ -297,10 +297,10 @@ Every entity page draws its relations as a tree, merging both declarations of on
 `npm run build` regenerates it and then runs `npm run data:verify-export`, so no build ships a bundle that fails the round trip.
 `npm run dev` regenerates it first as well.
 
-- `archive.json` includes schema version 7, tellings, lineages, wheel clusters, story corpora, houses, dating profiles, orders of battle, the kinship `bonds` of each entity, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translationFiles` where the translations are.
+- `archive.json` includes schema version 8, tellings, lineages, wheel clusters, story corpora, houses, dating profiles, orders of battle, the kinship `bonds` of each entity, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translationFiles` where the translations are.
   A debate with `published: false` is never exported: the archive schema rejects it, so neither the export nor a re-import can carry a draft.
   `npm run content:review-queue` still lists every unpublished debate, marked as awaiting owner approval.
-- `translations/<locale>/<type>.json` holds every usable translation of one type of record: an entity type (`event`, `person` and so on), `source`, `learning-path` or `article`.
+- `translations/<locale>/<type>.json` holds every usable translation of one type of record: an entity type (`event`, `person` and so on), `source`, `learning-path`, `article` or `order-of-battle`.
   Entities, source notes and learning paths are in full; articles are title and summary, without the body, as for English.
   A language and type with no translation has no file.
   `translationFiles` gives each file's path, record count, size and SHA-256, so a reader that checks the digest cannot mix two versions of the export.
@@ -308,6 +308,7 @@ Every entity page draws its relations as a tree, merging both declarations of on
   Version 7 moved `translations` out of `archive.json`, which was at 90% of the 25 MiB Cloudflare allows a file, into the files above; `manifest.json` lists them and gained `bytes`, the size of every file.
   To read version 7 as version 6: `translations.<locale>.entities` is the `translations` of every entity type's file together, sorted by `id`, and `sources`, `learningPaths` and `articles` are those of `source.json`, `learning-path.json` and `article.json`.
   Every other field of version 6 is unchanged.
+  Version 8 added the record type `order-of-battle` to the translation files and changed nothing else.
 - `entities.csv` covers core entity fields plus `primaryDate`, the entity's primary dating as the site writes it.
 - `datings.csv` has one row per entity dating, with a 1-based ordinal, a `primary` flag set by the shared ranking rule (`primaryDating` in `src/lib/content/lens.ts`), and a JSON-encoded sources field.
 - `schema.json` is generated from the archive's Zod schemas and describes the exported JSON structure, with that of a translation file under `$defs.translationFile`.

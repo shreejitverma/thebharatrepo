@@ -122,7 +122,7 @@ export type Dating = z.infer<typeof DatingSchema>;
 /** A telling id, as registered in content/tellings.yaml: "valmiki-ce", "kamban". */
 const TellingRef = z.string().regex(slug, 'a telling id from content/tellings.yaml, such as valmiki-ce');
 const PersonRef = z.string().regex(/^person\.[a-z0-9]+(?:-[a-z0-9]+)*$/, 'a person id, such as person.someone');
-const EVENT_ID = /^event\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const EVENT_ID = /^event\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const ClaimSchema = z.strictObject({
   text: z.string().min(10),
@@ -1061,7 +1061,7 @@ export type Neutral = z.infer<typeof NeutralSchema>;
 export const OrderOfBattleSchema = z
   .strictObject({
     /** The event that is the war, which its days are `part-of`. */
-    war: z.string().regex(/^event\.[a-z0-9]+(?:-[a-z0-9]+)*$/, 'the war is an event id, such as event.something'),
+    war: z.string().regex(EVENT_ID, 'the war is an event id, such as event.something'),
     /** What the telling counts as one akshauhini. */
     unit: z.strictObject({ telling: TellingRef, sources: Located, note: z.string().min(3) }).optional(),
     sides: z.array(BattleSideSchema).min(2, 'a war has at least two sides'),

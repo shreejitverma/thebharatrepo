@@ -7,6 +7,7 @@
  *   content/i18n/<locale>/sources/<slug>.yaml            translates a source's note
  *   content/i18n/<locale>/learning/<slug>.yaml           translates a learning path and its quiz
  *   content/i18n/<locale>/articles/<category>/<slug>.md  translates _content/<category>/<slug>.md
+ *   content/i18n/<locale>/orders-of-battle/<slug>.yaml   translates the notes of a war's order of battle
  *
  * A translation carries text only. Datings, grades, sources, relations, bonds and every other fact stay in the
  * English record and are never repeated, so a translation cannot change what the archive claims.
@@ -25,7 +26,9 @@ import { z } from 'zod';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../i18n/locales';
 import { internalLinks } from './links';
 import type { Article, ArticleMetadata, ContentGraph, ContentProblem, LearningPathDoc } from './load';
-import { ENTITY_ID, LEARNING_ID, ReviewSchema, SOURCE_ID, type Entity, type LearningPath, type Source } from './schema';
+import { registryKey } from './corpus-rules';
+import { noteKeys } from './order-of-battle';
+import { ENTITY_ID, EVENT_ID, LEARNING_ID, ReviewSchema, SOURCE_ID, type Entity, type LearningPath, type OrderOfBattle, type Source } from './schema';
 
 /* ---------- The translatable text of a record ---------- */
 
@@ -72,6 +75,22 @@ export function learningPathText(p: LearningPath) {
     goals: p.goals,
     steps: p.steps.map((s) => compact({ title: s.title, note: s.note })),
     quiz: p.quiz.length ? p.quiz.map((q) => ({ question: q.question, choices: q.choices.map((c) => ({ text: c.text, explanation: c.explanation })) })) : undefined,
+  });
+}
+
+/** The notes of rows that have one, by key. */
+const notesBy = (keys: readonly string[], rows: readonly { note?: string }[]) => compact(Object.fromEntries(rows.map((r, i) => [keys[i], r.note])));
+const tellingsOf = (strength: OrderOfBattle['sides'][number]['strength']) => strength.map((t) => t.telling);
+
+/**
+ * The notes of an order of battle, which are all of it a translation replaces: its names carry their own Devanagari
+ * form. Keyed by side, then by the telling of a total or by who a row names (noteKeys), and only where there is a note.
+ */
+export function orderText(o: OrderOfBattle) {
+  return compact({
+    unit: o.unit?.note,
+    sides: compact(Object.fromEntries(o.sides.map((s) => [s.side, compact({ strength: notesBy(tellingsOf(s.strength), s.strength), leaders: notesBy(noteKeys(s.leaders), s.leaders) })]))),
+    apart: notesBy(noteKeys(o.apart), o.apart),
   });
 }
 
@@ -145,6 +164,22 @@ export const LearningPathTranslationSchema = z.strictObject({
 });
 export type LearningPathTranslation = z.infer<typeof LearningPathTranslationSchema>;
 
+const NotesByKey = z.record(text(), text(3));
+/** The notes of a war's order of battle (content/mahabharata/order-of-battle.yaml), each under the key orderText gives it. */
+export const OrderOfBattleTranslationSchema = z.strictObject({
+  /** The war: the `war` of the English record. */
+  id: z.string().regex(EVENT_ID),
+  basis: Basis,
+  /** `unit.note`. */
+  unit: text(3).optional(),
+  /** By side slug: the notes of its totals by telling, and of its leaders by person id, or by English name for one without a record. */
+  sides: z.record(text(), z.strictObject({ strength: NotesByKey.optional(), leaders: NotesByKey.optional() })).optional(),
+  /** The notes of those who joined neither side, keyed as the leaders are. */
+  apart: NotesByKey.optional(),
+  review: ReviewSchema,
+});
+export type OrderOfBattleTranslation = z.infer<typeof OrderOfBattleTranslationSchema>;
+
 export const ArticleTranslationFrontmatterSchema = z.strictObject({
   basis: Basis,
   title: text(3),
@@ -162,7 +197,7 @@ export interface ArticleTranslation extends ArticleTranslationFrontmatter {
   links: string[];
 }
 
-export const TRANSLATION_KINDS = ['entities', 'sources', 'learning', 'articles'] as const;
+export const TRANSLATION_KINDS = ['entities', 'sources', 'learning', 'articles', 'orders-of-battle'] as const;
 export type TranslationKind = (typeof TRANSLATION_KINDS)[number];
 
 /** One parsed translation file, before it is checked against the record it translates. */
@@ -171,6 +206,7 @@ export type TranslationRecord = { locale: Locale; file: string } & (
   | { kind: 'sources'; data: SourceTranslation }
   | { kind: 'learning'; data: LearningPathTranslation }
   | { kind: 'articles'; data: ArticleTranslation }
+  | { kind: 'orders-of-battle'; data: OrderOfBattleTranslation }
 );
 
 /** A translation that passed its checks. `stale`: the English text changed after it was made. */
@@ -186,12 +222,19 @@ export interface TranslationSet {
   sources: Map<string, Checked<SourceTranslation>>;
   learningPaths: Map<string, Checked<LearningPathTranslation>>;
   articles: Map<string, Checked<ArticleTranslation>>;
+  /** By the war's event id. */
+  ordersOfBattle: Map<string, Checked<OrderOfBattleTranslation>>;
 }
 
 export type Translations = Map<Locale, TranslationSet>;
 
-function emptySet(): TranslationSet {
-  return { entities: new Map(), sources: new Map(), learningPaths: new Map(), articles: new Map() };
+export function emptyTranslations(): TranslationSet {
+  return { entities: new Map(), sources: new Map(), learningPaths: new Map(), articles: new Map(), ordersOfBattle: new Map() };
+}
+
+/** Every translation of a language, of every kind. */
+export function allTranslations(set: TranslationSet): Checked<{ review: z.infer<typeof ReviewSchema> }>[] {
+  return Object.values(set).flatMap((kind: TranslationSet[keyof TranslationSet]) => [...kind.values()]);
 }
 
 /* ---------- Checks ---------- */
@@ -239,7 +282,7 @@ function listDiff(expected: string[], actual: string[], noun: string): string[] 
   return out;
 }
 
-type Graph = Pick<ContentGraph<ArticleMetadata>, 'entities' | 'sources' | 'articles' | 'learningPaths'>;
+type Graph = Pick<ContentGraph<ArticleMetadata>, 'entities' | 'sources' | 'articles' | 'learningPaths' | 'ordersOfBattle'>;
 
 /** The fields of a translation file that are text, without its bookkeeping (id, basis, review). */
 function textOf(data: object): TextTree {
@@ -258,7 +301,7 @@ export function assembleTranslations(records: readonly TranslationRecord[], g: G
   const pathById = new Map(g.learningPaths.map((p) => [p.id, p]));
 
   for (const r of records) {
-    const set = out.get(r.locale) ?? emptySet();
+    const set = out.get(r.locale) ?? emptyTranslations();
     out.set(r.locale, set);
     const problem = (message: string) => errors.push({ file: r.file, message });
     const lang = LOCALES[r.locale].name;
@@ -305,6 +348,14 @@ export function assembleTranslations(records: readonly TranslationRecord[], g: G
         const { ok, stale } = admit(learningPathText(p), textOf(r.data), r.data.basis);
         if (ok) set.learningPaths.set(p.id, { file: r.file, data: r.data, stale });
       }
+    } else if (r.kind === 'orders-of-battle') {
+      const o = g.ordersOfBattle.get(r.data.id);
+      if (!o) problem(`translates the order of battle of ${r.data.id}, which has none`);
+      else if (set.ordersOfBattle.has(o.war)) problem(`duplicate translation of the order of battle of ${o.war} (also ${set.ordersOfBattle.get(o.war)!.file})`);
+      else {
+        const { ok, stale } = admit(orderText(o), textOf(r.data), r.data.basis);
+        if (ok) set.ordersOfBattle.set(o.war, { file: r.file, data: r.data, stale });
+      }
     } else {
       const a = articleByRef.get(r.data.ref);
       if (!a) problem(`translates unknown article ${r.data.ref}`);
@@ -349,7 +400,7 @@ export type TranslationState =
  */
 export interface LocalizedGraph<T extends ArticleMetadata = Article> extends ContentGraph<T> {
   locale: Locale;
-  /** State of an entity (by id), source (id), learning path (id) or article ("<category>/<slug>"). */
+  /** State of an entity (by id), source (id), learning path (id), article ("<category>/<slug>") or order of battle (orderKey). */
   state(key: string): TranslationState;
   /** BCP 47 tag of the language a record's text is actually in: the page language, or English for a fallback. */
   lang(key: string): string;
@@ -384,6 +435,19 @@ export function applyEntityTranslation(e: Entity, t: EntityTranslation): Entity 
   };
 }
 
+/** The key of a war's order of battle in LocalizedGraph: the war's own id is its event record's. */
+export const orderKey = (war: string) => registryKey('order-of-battle', war);
+
+export function applyOrderTranslation(o: OrderOfBattle, t: OrderOfBattleTranslation): OrderOfBattle {
+  const noted = <R extends { note?: string }>(rows: readonly R[], keys: readonly string[], notes: Record<string, string> | undefined): R[] => rows.map((r, i) => (r.note ? { ...r, note: notes?.[keys[i]] ?? r.note } : r));
+  return {
+    ...o,
+    ...(o.unit ? { unit: { ...o.unit, note: t.unit ?? o.unit.note } } : {}),
+    sides: o.sides.map((s) => ({ ...s, strength: noted(s.strength, tellingsOf(s.strength), t.sides?.[s.side]?.strength), leaders: noted(s.leaders, noteKeys(s.leaders), t.sides?.[s.side]?.leaders) })),
+    apart: noted(o.apart, noteKeys(o.apart), t.apart),
+  };
+}
+
 export function applyLearningPathTranslation<P extends LearningPath>(p: P, t: LearningPathTranslation): P {
   return {
     ...p,
@@ -406,7 +470,7 @@ export function localizeGraph<T extends ArticleMetadata>(g: ContentGraph<T>, loc
   if (locale === DEFAULT_LOCALE) {
     return { ...g, locale, state: () => 'source', lang: () => tag, translationReview: () => undefined, sourceEntities: g.entities };
   }
-  const set = g.translations.get(locale) ?? emptySet();
+  const set = g.translations.get(locale) ?? emptyTranslations();
   const used = new Map<string, Checked<{ review: z.infer<typeof ReviewSchema> }>>();
 
   const entities = new Map<string, Entity>();
@@ -439,9 +503,17 @@ export function localizeGraph<T extends ArticleMetadata>(g: ContentGraph<T>, loc
     if (t) used.set(p.id, t);
     return t ? applyLearningPathTranslation(p, t.data) : p;
   });
+  const ordersOfBattle = new Map(
+    [...g.ordersOfBattle].map(([war, o]) => {
+      const t = set.ordersOfBattle.get(war);
+      if (t) used.set(orderKey(war), t);
+      return [war, t ? applyOrderTranslation(o, t.data) : o];
+    }),
+  );
 
   return {
     ...g,
+    ordersOfBattle,
     entities,
     sources,
     articles,

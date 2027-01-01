@@ -25,6 +25,7 @@ import { rich } from '@/i18n/rich';
 import { alternates, metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
 import { breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { debateHref, visibleDebates } from '@/lib/content/debates';
+import { kinshipOf } from '@/lib/content/kinship';
 import { alignLineages } from '@/lib/content/lineages';
 import { getGraph } from '@/lib/content/site';
 import type { LocalizedGraph } from '@/lib/content/translations';
@@ -36,7 +37,7 @@ import { inCorpus, tellingsOf } from '@/lib/epics/corpus';
 import { hubData, hubHasContent, lineageSummary, type HubData } from '@/lib/epics/hub-data';
 import { COMPARE_SEGMENT, compareHref, lineageHref, slugOf, treeHref, warHref, type Hub } from '@/lib/epics/hubs';
 import { hubJourneys, isJourney } from '@/lib/epics/summary';
-import { warDayCount, warHasContent } from '@/lib/epics/war';
+import { corpusWars, warDayCount, warHasContent } from '@/lib/epics/war';
 import { houseLabel, memberAnchor, personRef, tellingLabeller } from '@/lib/epics/view';
 import { socialMetadata } from '@/lib/seo/metadata';
 import { hubOg } from '@/lib/seo/og';
@@ -786,6 +787,8 @@ export function warRoute(hub: Hub) {
     const s = strings(i18n, hub);
     const g = getGraph(locale);
     const d = data(hub);
+    // From this language's graph, unlike the hub's own: the view shows the notes of the days, the deaths and the order of battle.
+    const wars = corpusWars(g, kinshipOf(g), hub.corpus);
     return (
       <div className="main-content war-page">
         <JsonLd data={breadcrumbJsonLd(locale, [{ name: s.name, path: hub.path }, { name: x.title, path: warHref(hub) }])} />
@@ -794,7 +797,7 @@ export function warRoute(hub: Hub) {
         <h1>{x.title}</h1>
         <p className="lede">{x.lede}</p>
         <p className="hub__note">{t.epic.hub.storyNote}</p>
-        {warHasContent(d.wars) ? <WarView wars={d.wars} g={g} i18n={i18n} primary={d.primary} /> : <p className="muted">{fmt(x.empty, { hub: s.name })}</p>}
+        {warHasContent(wars) ? <WarView wars={wars} g={g} i18n={i18n} primary={d.primary} path={warHref(hub)} /> : <p className="muted">{fmt(x.empty, { hub: s.name })}</p>}
       </div>
     );
   }

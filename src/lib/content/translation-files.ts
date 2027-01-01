@@ -14,7 +14,7 @@ import type { Locale } from '../../i18n/locales';
 import { ENTITY_TYPES } from './labels';
 
 /** The record types translations are filed under: an entity's type, or the kind of any other translated record. */
-export const TRANSLATED_RECORDS = [...ENTITY_TYPES, 'article', 'source', 'learning-path'] as const;
+export const TRANSLATED_RECORDS = [...ENTITY_TYPES, 'article', 'source', 'learning-path', 'order-of-battle'] as const;
 export type TranslatedRecords = (typeof TRANSLATED_RECORDS)[number];
 
 /** The directory of translation files, under /data/. The export owns everything in it. */

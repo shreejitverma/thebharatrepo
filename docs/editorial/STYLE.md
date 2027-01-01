@@ -433,6 +433,7 @@ This standard applies to a translation exactly as to the original.
 - A translation carries text only: it never states a grade, a source, a year range or a relation, and the validator rejects one that tries.
 - Of a bond (section 18) only the `note` and the `marriage` text are translated, by position in the entity's `bonds` list; relation notes are not translated.
 - An entity's `names.qualifier`, the note of its `origin` and the note of its `battle` block are translated as `qualifier`, `originNote` and `battleNote`.
+- Of an order of battle (section 28) only the notes are translated, each under its side and its leader.
 - Translate faithfully: keep every hedge ("about", "earliest known", "tradition holds"), every number and every named proponent, and add nothing.
 - Tradition stays tradition and scholarship stays scholarship in every language.
 - An article translation keeps every citation with its locator and every internal link; the validator rejects an added, dropped or changed one.
@@ -1086,7 +1087,7 @@ names:
 
 ## 27. Kinship on the machine surfaces
 
-- The open data export `archive.json` is schema version 7.
+- The open data export `archive.json` is schema version 8.
   It carries each entity's `bonds`, `origin`, `corpus`, `attested`, `sequence`, `battle` and `datingProfile` as authored, with a profile line already expanded into datings, and the lists `tellings`, `lineages`, `clusters`, `corpora`, `houses`, `datingProfiles` and `ordersOfBattle`.
   It carries nothing derived, and no locator shape.
   Translations, a bond's notes included, are in `translations/<language>/<type>.json` beside it.
@@ -1138,5 +1139,5 @@ names:
 - `realm` is a name only.
   It never links to a historical polity of the same name.
 - The `side` slugs are the ones the `battle` blocks of the war's days use, and a day that names any other side is rejected.
-- Notes are not translatable yet, and a page in Hindi marks them as English.
+- Notes are translatable, in a file of the war's own (`docs/i18n.md`, Order of battle).
   A `native` name is shown there in place of the English one, so it has the Hindi spelling (`docs/i18n.md`, Rules).

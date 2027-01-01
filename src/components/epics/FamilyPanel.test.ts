@@ -18,7 +18,7 @@ import { hubHears } from '@/lib/epics/houses';
 import { hubData } from '@/lib/epics/hub-data';
 import { HUBS } from '@/lib/epics/hubs';
 import { spokenKin } from '@/lib/epics/spoken';
-import { localizeGraph, type EntityTranslation } from '@/lib/content/translations';
+import { emptyTranslations, localizeGraph, type EntityTranslation } from '@/lib/content/translations';
 import { MAIN, epicGraph, f } from '@/lib/content/__fixtures__/fixture-epic';
 import FamilyPanel from './FamilyPanel';
 
@@ -128,7 +128,7 @@ describe('the family panel', () => {
     } as unknown as EntityTranslation;
     const graph: ContentGraph = {
       ...base,
-      translations: new Map([['hi', { entities: new Map([[calen.id, { file: 'test', data, stale: false }]]), sources: new Map(), learningPaths: new Map(), articles: new Map() }]]),
+      translations: new Map([['hi', { ...emptyTranslations(), entities: new Map([[calen.id, { file: 'test', data, stale: false }]]) }]]),
     };
     const span = (html: string, text: string) => html.match(new RegExp(`<span class="kin__term"( lang="[^"]*")?>${text}</span>`));
     const translated = span(render(graph, 'calen', 'hi'), HINDI);

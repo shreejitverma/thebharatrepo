@@ -14,7 +14,9 @@ import type { ContentCommitDate } from '../../../scripts/content-commit-date';
 import { createA2AServer } from '../a2a/server';
 import { entityMarkdown, type MarkdownContext } from '../agents/markdown';
 import { fixtureGraph } from '../agents/__fixtures__/graph';
-import { EDITION, LUNAR, MAIN, RIVAL, VARIANT, epicGraph, f } from '../content/__fixtures__/fixture-epic';
+import { EDITION, LUNAR, MAIN, RIVAL, VARIANT, epicGraph, epicRecords, f } from '../content/__fixtures__/fixture-epic';
+import { assembleContent } from '../content/load';
+import { basisOf, orderText } from '../content/translations';
 import { nodeRef } from '../content/kinship';
 import { DATA_SCHEMA_VERSION } from '../content/open-data';
 import { buildCitationIndex } from '../content/references';
@@ -50,7 +52,7 @@ const names = (lines: Line[]) => lines.map((l) => l.name);
 describe('the open data export from schema version 4 on', () => {
   it('the Worker reads the version the exporter writes', () => {
     expect(ARCHIVE_SCHEMA_VERSION).toBe(DATA_SCHEMA_VERSION);
-    expect(exported.schemaVersion).toBe(7);
+    expect(exported.schemaVersion).toBe(8);
   });
 
   it('carries the registries of corpora, houses and dating profiles', () => {
@@ -184,6 +186,53 @@ describe('Family section of a Markdown page', () => {
     const ulan = section(md(f('ulan')));
     expect(ulan).toContain('- Child: Fixture Second Son, by birth. As told in');
     expect(ulan).toContain('- Child: [Fixture Tovan]');
+  });
+});
+
+describe('the order of battle and its Hindi notes', () => {
+  const order = graph.ordersOfBattle.get('event.fixture-war')!;
+  const data = {
+    id: order.war,
+    basis: basisOf(orderText(order)),
+    unit: 'एक अक्षौहिणी सौ रथ है।',
+    sides: { 'fixture-lunar': { strength: { [VARIANT]: 'वन की सेना भी गिनी गई है।' }, leaders: { 'Fixture Sumar': 'संख्या नहीं दी गई।' } } },
+    apart: { [f('hesh')]: 'वे नदी को जाते हैं।' },
+    review: { status: 'draft' as const, author: 'test', reviewer: null, lastReviewed: null },
+  };
+  const translated = assembleContent({ ...epicRecords(), translations: [{ locale: 'hi', kind: 'orders-of-battle', file: 'content/i18n/hi/orders-of-battle/fixture-war.yaml', data }] }, []);
+  const md = (g: typeof graph) => entityMarkdown({ graph: g, citedBy: buildCitationIndex(g), markdownPaths: new Set([...g.entities.keys()].map((e) => `/archive/${e.replace('.', '/')}`)) }, g.entities.get(order.war)!);
+
+  it("are on the Markdown page of the war, each note in English and under it in Hindi", () => {
+    const page = md(translated);
+    const section = page.slice(page.indexOf('## Order of battle'), page.indexOf('## Sources'));
+    expect(section).toContain('As told in Fixture epic, main telling (test fixture), unless a line names another telling.');
+    expect(section).toMatch(/- One akshauhini \[\d+, 1\.1\.60\]\.\n {2}- Note: One akshauhini of the Fixture epic is a hundred invented chariots\.\n {2}- हिंदी: एक अक्षौहिणी सौ रथ है।/);
+    expect(section).toMatch(/### Fixture Lunar host\n\n- Strength: 2 akshauhinis \[\d+, 1\.1\.61\]\.\n- Strength: 3 akshauhinis \[\d+, 1\.1\.62\]\. As told in Fixture epic, a regional variant \(test fixture\)\./);
+    expect(section).toMatch(/- \[Fixture Kesh\]\([^)]*\/fixture-kesh\.md\) of Fixture hills: commands a division \[\d+, 1\.1\.63\]; brings 1 akshauhini \[\d+, 1\.1\.64\]\./);
+    expect(section).toMatch(/- Fixture Sumar of Fixture shore \[\d+, 1\.1\.65\]\.\n {2}- Note: The epic gives his troops no number\.\n {2}- हिंदी: संख्या नहीं दी गई।/);
+    expect(section).toMatch(/### Who joined neither side\n\n- \[Fixture Hesh\]/);
+  });
+
+  it('show English alone without a translation, and no other event has the section', () => {
+    expect(md(graph)).toContain('  - Note: He goes to the river instead.');
+    expect(md(graph)).not.toContain('हिंदी');
+    const g = translated;
+    expect(entityMarkdown({ graph: g, citedBy: buildCitationIndex(g), markdownPaths: new Set() }, g.entities.get('event.fixture-war-day-01')!)).not.toContain('## Order of battle');
+  });
+
+  it('are a translation file of the export, which round-trips and which the Worker does not read', () => {
+    expect(translated.errors).toEqual([]);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bharat-order-'));
+    try {
+      const manifest = writeDataExport(dir, translated, known);
+      expect(JSON.parse(fs.readFileSync(path.join(dir, 'translations/hi/order-of-battle.json'), 'utf8'))).toMatchObject({ records: 'order-of-battle', translations: [data] });
+      expect(verifyDataExport(dir, translated, known)).toEqual(manifest);
+      const archive = JSON.parse(fs.readFileSync(path.join(dir, 'archive.json'), 'utf8')) as ArchiveExport;
+      expect(archive.translationFiles.map((t) => t.records)).toEqual(['order-of-battle']);
+      expect(new Archive(archive).hindiFiles()).toEqual([]);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

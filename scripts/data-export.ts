@@ -18,7 +18,7 @@ import {
   ORDER_OF_BATTLE_FILE, OrderOfBattleSchema, SLUG, SOURCE_ID, SourceSchema, TellingSchema,
 } from '../src/lib/content/schema';
 import {
-  ArticleTranslationFrontmatterSchema, EntityTranslationSchema, LearningPathTranslationSchema, SourceTranslationSchema,
+  ArticleTranslationFrontmatterSchema, EntityTranslationSchema, LearningPathTranslationSchema, OrderOfBattleTranslationSchema, SourceTranslationSchema,
   type TranslationSet, type TranslationRecord,
 } from '../src/lib/content/translations';
 import { ARTICLE_REF, ENTITY_TYPES } from '../src/lib/content/schema';
@@ -73,6 +73,7 @@ const TranslationFileSchema = z.discriminatedUnion('records', [
   translationFile(z.literal('article'), ArticleTranslationMetadataSchema),
   translationFile(z.literal('source'), SourceTranslationSchema),
   translationFile(z.literal('learning-path'), LearningPathTranslationSchema),
+  translationFile(z.literal('order-of-battle'), OrderOfBattleTranslationSchema),
 ]);
 type TranslationFile = z.infer<typeof TranslationFileSchema>;
 
@@ -168,6 +169,8 @@ function translationsOf(set: TranslationSet, records: TranslatedRecords): unknow
       return [...set.sources.values()].map((t) => t.data).sort(byId);
     case 'learning-path':
       return [...set.learningPaths.values()].map((t) => t.data).sort(byId);
+    case 'order-of-battle':
+      return [...set.ordersOfBattle.values()].map((t) => t.data).sort(byId);
     default:
       return [...set.entities.values()].map((t) => t.data).filter((t) => t.id.startsWith(`${records}.`)).sort(byId);
   }
@@ -347,6 +350,8 @@ function translationRecords(file: TranslationFile): TranslationRecord[] {
       return file.translations.map((data) => ({ locale, kind: 'sources', file: `${dir}/sources/${data.id.slice(4)}.yaml`, data }));
     case 'learning-path':
       return file.translations.map((data) => ({ locale, kind: 'learning', file: `${dir}/learning/${data.id.slice('learn.'.length)}.yaml`, data }));
+    case 'order-of-battle':
+      return file.translations.map((data) => ({ locale, kind: 'orders-of-battle', file: `${dir}/orders-of-battle/${data.id.slice('event.'.length)}.yaml`, data }));
     default:
       return file.translations.map((data) => ({ locale, kind: 'entities', file: `${dir}/entities/${data.id.replace('.', '/')}.yaml`, data }));
   }

@@ -44,6 +44,7 @@ import {
   ArticleTranslationFrontmatterSchema,
   EntityTranslationSchema,
   LearningPathTranslationSchema,
+  OrderOfBattleTranslationSchema,
   SourceTranslationSchema,
   TRANSLATION_KINDS,
   assembleTranslations,
@@ -961,7 +962,7 @@ export function assembleContent<T extends ArticleMetadata>(
   const warnings = [...relations.warnings, ...bondProblems.filter((b) => b.warning)].map((w) => ({ file: entityFile.get(w.id) ?? w.id, message: w.message })).concat(clusterCheck.warnings.map((message) => ({ file: clusterFile, message })));
   warnings.push(...filed([...names.warnings, ...orders.warnings]));
   for (const id of unusedShapes) warnings.push({ file: shapeFile.get(id)!, message: `no source names locator shape ${id} (locatorShape: ${id}), so nothing is checked against it` });
-  const translations = assembleTranslations(records.translations ?? [], { entities, sources, articles, learningPaths }, errors, warnings);
+  const translations = assembleTranslations(records.translations ?? [], { entities, sources, articles, learningPaths, ordersOfBattle }, errors, warnings);
 
   return { entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, ordersOfBattle, articlesByEntity, inbound, aliases, sourceAliases, translations, errors, warnings, relationStats: relations.stats };
 }
@@ -1127,6 +1128,7 @@ function loadTranslations(roots: string[], errors: ContentProblem[], strays: str
       for (const [sub, prefix, schema, kind] of [
         ['sources', 'src', SourceTranslationSchema, 'sources'],
         ['learning', 'learn', LearningPathTranslationSchema, 'learning'],
+        ['orders-of-battle', 'event', OrderOfBattleTranslationSchema, 'orders-of-battle'],
       ] as const) {
         for (const file of walk(path.join(localeDir, sub), '.yaml', strays)) {
           const raw = readYaml(file, errors);

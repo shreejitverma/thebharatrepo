@@ -3,12 +3,12 @@
  *
  *   npm run i18n:status [-- <locale>] [--missing <kind>] [--limit <n>]
  *       Coverage of each language: translated records per kind, stale translations, and what awaits review.
- *       --missing lists the records of one kind (entities, sources, learning, articles) that have no translation.
+ *       --missing lists the records of one kind (entities, sources, learning, articles, orders-of-battle) that have no translation.
  *
  *   npm run i18n:scaffold -- <locale> <id>... [--out <content root>] [--force]
  *       Writes a translation file for each record, filled with the English text to replace and the `basis`
  *       digest of that text. An id is an entity id (person.ashoka), a source id (src.x), a learning path id
- *       (learn.x) or an article reference (history/maurya-empire). --out writes into another content root,
+ *       (learn.x), an article reference (history/maurya-empire) or order-of-battle:<the war's event id>. --out writes into another content root,
  *       relative to the repository root or absolute, for example staging/<batch> (default: content).
  *
  * The file formats and the workflow are in docs/i18n.md.
@@ -20,7 +20,7 @@ import matter from 'gray-matter';
 import YAML from 'yaml';
 import { ROOT, loadContentUncached, type ContentGraph } from '../src/lib/content/load';
 import { awaitingReview } from '../src/lib/content/labels';
-import { TRANSLATION_KINDS, articleText, basisOf, entityText, learningPathText, sourceText, type TextTree, type TranslationKind } from '../src/lib/content/translations';
+import { TRANSLATION_KINDS, articleText, basisOf, entityText, learningPathText, orderKey, orderText, sourceText, type TextTree, type TranslationKind } from '../src/lib/content/translations';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, isLocale, type Locale } from '../src/i18n/locales';
 
 const TARGETS = LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE);
@@ -41,10 +41,12 @@ function translatable(g: ContentGraph, kind: TranslationKind): Map<string, TextT
       return new Map(g.learningPaths.map((p) => [p.id, learningPathText(p)]));
     case 'articles':
       return new Map(g.articles.map((a) => [`${a.category}/${a.slug}`, articleText(a)]));
+    case 'orders-of-battle':
+      return new Map([...g.ordersOfBattle].map(([war, o]) => [war, orderText(o)]));
   }
 }
 
-const setKey = { entities: 'entities', sources: 'sources', learning: 'learningPaths', articles: 'articles' } as const;
+const setKey = { entities: 'entities', sources: 'sources', learning: 'learningPaths', articles: 'articles', 'orders-of-battle': 'ordersOfBattle' } as const;
 
 function status(args: string[]) {
   const flag = (name: string) => {
@@ -113,11 +115,12 @@ function scaffold(args: string[]) {
   for (const id of ids) {
     let file: string;
     let body: string;
-    const yaml = (text: object) => YAML.stringify({ id, basis: basisOf(text as TextTree), ...text, review }, { lineWidth: 100 });
+    const yaml = (text: object, of = id) => YAML.stringify({ id: of, basis: basisOf(text as TextTree), ...text, review }, { lineWidth: 100 });
     const entity = g.entities.get(id);
     const source = g.sources.get(id);
     const lp = g.learningPaths.find((p) => p.id === id);
     const article = g.articles.find((a) => `${a.category}/${a.slug}` === id);
+    const order = [...g.ordersOfBattle.values()].find((o) => orderKey(o.war) === id);
     if (entity) {
       file = path.join(dir, 'entities', `${id.replace('.', '/')}.yaml`);
       body = yaml(entityText(entity));
@@ -131,7 +134,10 @@ function scaffold(args: string[]) {
     } else if (article) {
       file = path.join(dir, 'articles', `${id}.md`);
       body = matter.stringify(article.body, { basis: basisOf(articleText(article)), title: article.title, summary: article.summary, review });
-    } else fail(`${id} is not an entity id, source id, learning path id or article reference (<category>/<slug>)`, 1);
+    } else if (order) {
+      file = path.join(dir, 'orders-of-battle', `${order.war.slice('event.'.length)}.yaml`);
+      body = yaml(orderText(order), order.war);
+    } else fail(`${id} is not an entity id, source id, learning path id, article reference (<category>/<slug>) or order of battle (${orderKey('event.<slug>')})`, 1);
     if (fs.existsSync(file) && !force) fail(`${path.relative(ROOT, file)} exists; edit it, or pass --force to replace it with a fresh scaffold`, 1);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, body);
