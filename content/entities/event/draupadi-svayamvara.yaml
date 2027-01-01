@@ -65,6 +65,11 @@ relations:
   - { kind: related-to, target: person.yudhishthira }
   - { kind: related-to, target: person.bhima }
   - { kind: related-to, target: person.krishna }
+image:
+  commons: "File:Arjuna wins Draupadi.jpg"
+  alt: Kalighat painting of about 1885 showing Arjuna drawing his bow at the fish above the wheel while Draupadi stands beside him
+  credit: Unknown artist, Victoria and Albert Museum
+  license: Public domain
 tags:
   - mahabharata
   - panchala

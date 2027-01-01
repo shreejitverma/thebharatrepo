@@ -68,6 +68,11 @@ relations:
   - { kind: related-to, target: person.duryodhana }
   - { kind: related-to, target: event.kurukshetra-war }
   - { kind: related-to, target: person.sanjaya, note: "Holds the fallen king and calms him (11.11.20)" }
+image:
+  commons: "File:Dhitrastra crushes statue of bhima.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 by Sangha showing Dhritarashtra crushing the iron image of Bhima in his arms before the Pandavas
+  credit: Sangha, Free Library of Philadelphia
+  license: CC BY-SA 4.0
 tags:
   - mahabharata
   - kuru

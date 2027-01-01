@@ -45,6 +45,11 @@ relations:
   - { kind: related-to, target: person.pandu }
   - { kind: related-to, target: person.kindama }
   - { kind: preceded, target: event.pandu-dies }
+image:
+  commons: "File:Pandu Shoots the Ascetic Kindama.jpg"
+  alt: Kangra painting of about 1800 to 1815 showing Pandu standing by his horse in the forest before the wounded ascetic Kindama
+  credit: Unknown artist, Philadelphia Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - kuru

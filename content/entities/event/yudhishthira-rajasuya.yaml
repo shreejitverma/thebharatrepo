@@ -38,5 +38,10 @@ relations:
   - { kind: related-to, target: person.yudhishthira }
   - { kind: related-to, target: person.bhishma }
   - { kind: related-to, target: person.sahadeva }
+image:
+  commons: "File:King Yudhisthira Performs the Rajasuya Sacrifice.png"
+  alt: Kangra painting of about 1825 to 1850 showing Yudhishthira's royal sacrifice, with priests, fires and guests spread over a field by the river
+  credit: Unknown artist, Norton Simon Museum
+  license: Public domain
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

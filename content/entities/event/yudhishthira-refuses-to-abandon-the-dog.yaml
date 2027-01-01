@@ -64,6 +64,11 @@ relations:
   - { kind: related-to, target: person.draupadi }
   - { kind: related-to, target: event.yaksha-questions-yudhishthira, note: "Dharma recalls his earlier test of Yudhishthira at the lake (17.3.18-19)." }
   - { kind: preceded, target: event.yudhishthira-sees-hell-and-heaven }
+image:
+  commons: "File:Myths of the Hindus & Buddhists - Yudhishthira.jpg"
+  alt: Plate by Nandalal Bose in a book of 1914 showing Yudhishthira with a halo, his hand held out over the dog beside him
+  credit: Nandalal Bose
+  license: Public domain
 tags:
   - mahabharata
   - kuru

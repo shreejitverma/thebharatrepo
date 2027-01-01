@@ -67,6 +67,11 @@ relations:
   - { kind: related-to, target: person.vyasa }
   - { kind: related-to, target: person.shiva }
   - { kind: succeeded, target: event.draupadi-svayamvara }
+image:
+  commons: "File:The Pandavas in King Drupad's Court, Folio from a Mahabharata ((War of the) Great Bharatas) LACMA AC1999.127.37.jpg"
+  alt: Kangra painting of about 1775 to 1800 showing the Pandavas received and feasted at the court of King Drupada
+  credit: Unknown artist, Los Angeles County Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - panchala

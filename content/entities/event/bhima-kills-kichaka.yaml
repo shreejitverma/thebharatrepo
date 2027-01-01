@@ -76,6 +76,11 @@ relations:
   - { kind: related-to, target: person.surya }
   - { kind: related-to, target: polity.matsya }
   - { kind: succeeded, target: event.pandavas-in-disguise-at-virata-court }
+image:
+  commons: "File:Bhima Kills Kichaka and his brothers, signed by Dhannu - Mughal Miniature Painting, circa 1598-99.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 by Dhannu showing Bhima killing Kichaka and his brothers before a palace gate
+  credit: Dhannu
+  license: Public domain
 tags:
   - mahabharata
   - virata

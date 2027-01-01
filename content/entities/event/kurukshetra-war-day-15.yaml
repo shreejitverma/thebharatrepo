@@ -93,6 +93,11 @@ relations:
   - { kind: related-to, target: person.drupada }
   - { kind: related-to, target: person.virata }
   - { kind: related-to, target: person.ashvatthaman }
+image:
+  commons: 'File:"Asvatthama Fires the Narayana Weapon (Cosmic Fire) at the Pandavas", Folio from a Razmnama MET DP372510.jpg'
+  alt: Folio of a Mughal Razmnama of 1616-17, the Persian Mahabharata, showing Ashvatthaman loosing the fire of the Narayana weapon at the Pandavas
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: CC0
 tags:
   - itihasa
   - mahabharata

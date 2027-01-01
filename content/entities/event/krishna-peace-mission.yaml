@@ -56,5 +56,10 @@ relations:
   - { kind: related-to, target: event.kurukshetra-war }
   - { kind: related-to, target: person.duryodhana }
   - { kind: related-to, target: person.dhritarashtra }
+image:
+  commons: "File:Sri Krishna as Envoy.jpg"
+  alt: Painting by Raja Ravi Varma showing Krishna seated at the Kaurava court as envoy, holding back Satyaki, who has drawn his sword
+  credit: Raja Ravi Varma
+  license: Public domain
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

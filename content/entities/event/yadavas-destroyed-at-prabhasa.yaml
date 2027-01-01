@@ -81,6 +81,11 @@ relations:
   - { kind: related-to, target: person.narada }
   - { kind: preceded, target: event.balarama-and-krishna-depart }
   - { kind: located-at, target: site.prabhasa, note: "Where the Yadavas camp and drink (16.4.9)" }
+image:
+  commons: "File:Yadavas killing each other - Illustrations from the Barddhaman edition of Mahabharata.jpg"
+  alt: Wood engraving from the 19th-century Burdwan edition of the Mahabharata showing the Yadavas striking one another down beside their tents
+  credit: Unknown engraver
+  license: Public domain
 tags:
   - mahabharata
   - yadava
