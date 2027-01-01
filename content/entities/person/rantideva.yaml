@@ -1,0 +1,63 @@
+id: person.rantideva
+type: person
+kind: person
+names:
+  en: Rantideva
+  iast: Rantideva
+  native: रन्तिदेव
+  qualifier: "king of the line of Samkriti, famed for feeding his guests"
+summary: >-
+  Rantideva, called Samkritya after Samkriti, is a king whom the epic remembers as a giver of food. Narada
+  says that Indra granted him plenty to eat, guests to share it and never having to beg. The river
+  Charmanvati is said to have flowed from the hides of the animals killed at his house, and other speakers
+  praise him for gifts of plain water.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In the consolation that Krishna repeats to Yudhishthira, Narada says that Rantideva worshipped
+      Indra and won a boon: much food, guests, faith that does not leave him, and never having to beg
+      from anyone. The pots, pans and dishes of his house were all of gold.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.113-114" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.118" }
+  - text: >-
+      Narada adds that animals came to him of their own accord, that the river Charmanvati flowed from
+      the wet heap of their hides, and that for a night at his house twenty thousand one hundred cattle
+      were slaughtered. The hunter of Mithila says that two thousand animals were killed each day for
+      his kitchen, and that always giving food with meat won him matchless fame.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.115-119" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.199.7-8" }
+  - text: >-
+      Others remember plainer gifts. The god Dharma says that Rantideva, who owned nothing, gave water
+      with a pure mind and went to heaven. Vyasa says that he gave Vasishtha water, cool and warm, and
+      Parashara that he honoured the sages with fruit, leaves and roots.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.93.72" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.226.17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.281.7" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.166" }
+bonds:
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.113-114" }
+    note: >-
+      Food, guests, faith and never having to beg from anyone.
+tags:
+  - mahabharata
+  - royal-seer
+  - giving
+  - hospitality
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,80 @@
+id: person.srinjaya-son-of-shvitya
+type: person
+kind: person
+names:
+  en: Srinjaya (son of Shvitya)
+  iast: Sṛñjaya Śvaitya
+  native: सृञ्जय
+  shared:
+    - Srinjaya
+  qualifier: "king whom Narada consoles for the death of his son"
+summary: >-
+  Srinjaya is a king who keeps the seers Narada and Parvata in his house and gives Narada his only daughter.
+  Parvata grants him the son he asks for, one to match Indra, and Indra has the child killed. Narada
+  consoles the father with tales of great kings who also died, and Krishna repeats them to Yudhishthira
+  after the war.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Krishna tells how the two seers came to live with Srinjaya, and how the king told his only
+      daughter, Sukumari, to serve them as she would gods. Narada fell in love with her and afterwards
+      married her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.9-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.29" }
+  - text: >-
+      When the seers were leaving, Narada says, Parvata offered the king a boon. He asked for a brave,
+      long-lived son with the splendour of Indra. Parvata granted the son but not the long life, because
+      the wish was aimed at overcoming Indra. Narada promised to give the boy back after his death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.6-21" }
+  - text: >-
+      The boy was killed at about five years old. Srinjaya took the blood-covered body on his lap and
+      thought of Narada, who came. He told him of kings greater than himself and his son who had died
+      all the same, and then brought the boy back to life with Indra's consent.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.12-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.32-41" }
+  - text: >-
+      A long passage that the critical edition prints in an appendix to the Drona Parvan has Vyasa tell
+      it otherwise: Narada grants a son whose very sweat is gold, and robbers carry the boy off and cut
+      him open, finding no gold.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.8.303-322" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.166" }
+bonds:
+  - bond: boon-from
+    target: person.parvata-seer
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.141" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.10-17" }
+    note: >-
+      A son, who Parvata says will not live long.
+  - bond: boon-from
+    target: person.narada
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.141" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.20-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.41" }
+    note: >-
+      The son given back to life, with Indra's consent.
+tags:
+  - mahabharata
+  - grief
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

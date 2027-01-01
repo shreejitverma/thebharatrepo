@@ -101,6 +101,40 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.137" }
+  - bond: boon-from
+    target: person.dattatreya
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.137.5-10" }
+    note: >-
+      A thousand arms when among his troops, conquest of the earth, just rule over it, and correction by
+      the good if he goes wrong.
+  - bond: boon-from
+    target: person.dattatreya
+    telling: mbh-ce
+    speaker: person.vayu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.138.12" }
+    note: >-
+      The wind god says that his kingdom, strength and learning came by the seer's favour.
+  - bond: boon-from
+    target: person.dattatreya
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.139-142" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.97-99" }
+    note: >-
+      Four boons, the first a thousand arms and the last death in battle at the hands of a stronger man.
+  - bond: cursed-by
+    target: person.vasishtha
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.35-37" }
+    note: >-
+      Krishna calls the seer Apava, son of Varuna. For the burning of his forest, Rama will cut off the
+      king's arms.
 tags:
   - ramayana
   - mahabharata

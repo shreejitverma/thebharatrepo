@@ -49,6 +49,8 @@ corpus:
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.18.2" }
   - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.18.2" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.23" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.124" }
 bonds:
   - bond: pupil-of
     target: person.samvarta
@@ -58,6 +60,23 @@ bonds:
       - { id: src.shah-1975-uttarakanda, locator: "7.81.14" }
     note: >-
       Samvarta is his guru at 7.18.16 and he is Samvarta's pupil (śiṣya) at 7.81.14.
+  - bond: child-of
+    target: person.avikshit
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.19-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.5.11-12" }
+  - bond: child-of
+    target: person.avikshit
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.124" }
 tags:
   - ramayana
 review:

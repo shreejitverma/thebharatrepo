@@ -1,0 +1,72 @@
+id: person.gaya-son-of-amurtarayas
+type: person
+kind: person
+names:
+  en: Gaya (son of Amurtarayas)
+  iast: Gaya Āmūrtarayasa
+  native: गय
+  shared:
+    - Gaya
+  qualifier: "royal seer whose sacrifices left mountains of food"
+summary: >-
+  Gaya, son of Amurtarayas, is a royal seer whose sacrifices become the measure of royal giving. Lomasha
+  tells of his seven golden horse sacrifices on the river Payoshni, and the ascetic Shamatha of hills of
+  food beside the lake Brahmasaras. In Narada's account he wins from Agni wealth that giving does not use
+  up.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      On the Payoshni, Lomasha tells Yudhishthira, Gaya feasted Indra with soma at seven horse
+      sacrifices. Everything of wood or clay that the rite needs was made of gold, and the gods
+      themselves set up the shining posts. He gave the priests wealth past counting and reached Indra's
+      worlds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.121.3-13" }
+  - text: >-
+      At the lake Brahmasaras, near the hill Gaya honoured, Shamatha tells the Pandavas of his sacrifice
+      there: hundreds of hills of food, streams of ghee and rivers of curds, and twenty-five hills still
+      left when all had eaten. No one before him had done as much, the people sang, and no one after him
+      would.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.93.9-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.93.16-27" }
+  - text: >-
+      Narada says that Gaya ate only what was left from the offerings for a hundred years. Offered boons
+      by Agni, he asked that his wealth not fail while he gave, that his faith in dharma grow and that
+      his mind delight in truth. At his horse sacrifice he gave the priests an earth made of gold.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.104-110" }
+  - text: >-
+      Vaishampayana names Gaya's great sacrifice at Gaya among those to which the river Sarasvati came
+      when she was called; there the seers name her Vishala.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.37.19-20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.168" }
+relations:
+  - { kind: related-to, target: event.pandavas-pilgrimage-with-lomasha, note: "The Pandavas hear of his sacrifices on their way (3.93, 3.121)." }
+bonds:
+  - bond: boon-from
+    target: person.agni
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.105-106" }
+    note: >-
+      Wealth that does not fail while he gives, growing faith in dharma and a mind that delights in
+      truth.
+tags:
+  - mahabharata
+  - royal-seer
+  - giving
+  - sacrifice
+review:
+  status: draft
+  author: claude-opus-5-6

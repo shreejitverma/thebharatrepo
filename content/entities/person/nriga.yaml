@@ -1,0 +1,71 @@
+id: person.nriga
+type: person
+kind: person
+names:
+  en: Nriga
+  iast: Nṛga
+  native: नृग
+  qualifier: "king who becomes a lizard for giving away another man's cow"
+summary: >-
+  Nriga is a royal seer who gives away countless cows and falls through one of them. It had strayed into his
+  herd from an absent brahmin, and he gave it to another. He lives for a thousand years as a huge lizard in
+  a well, until Krishna lifts him out and he goes to heaven. Elsewhere he is the king at whose sacrifice
+  Indra was drunk with soma.
+summaries:
+  kids: >-
+    King Nriga gave away thousands of cows. Once, by mistake, he gave away a cow that belonged to someone
+    else, and neither man would take another cow in her place. Because of this Nriga became a huge lizard
+    in a well. After a very long time Krishna lifted him out, and he went to heaven.
+  teen: >-
+    Nriga's fault is an accident: a stray cow is counted into his herd and given away. Yama still holds
+    him to account, because a king has promised to guard what people own. Asked whether he wants his
+    punishment or his reward first, he takes the punishment and falls into a well as a lizard, remembering
+    everything, until Krishna pulls him out.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells how, when Dvaraka was being settled, men looking for water found a great lizard in
+      an overgrown well. Thousands of them pulled and could not move it, so they told Krishna. He lifted
+      it out, and it said that it was Nriga, a king who had once offered a thousand sacrifices.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.69.2-7" }
+  - text: >-
+      Nriga explains that a cow of an absent brahmin strayed into his herd, was counted with it, and was
+      given by him to another brahmin. When the owner found her, both men came to him. He offered both
+      of them cows in great numbers in exchange. The one would not part with her and the other would
+      take no gift from a king.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.69.10-19" }
+  - text: >-
+      After his death Yama honours him, but tells him that he has failed in his promise to protect and
+      has taken a brahmin's property, though he did not know it. Nriga chooses to suffer first and enjoy
+      his merit later. He falls into the well as a lizard and keeps his memory.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.69.20-29" }
+  - text: >-
+      Lomasha points out to Yudhishthira the place on the river Payoshni where Nriga sacrificed and
+      Indra had his fill of soma and grew drunk. Dhaumya calls the Payoshni Nriga's river.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.121.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.86.4-6" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.50.5" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 105.19" }
+relations:
+  - { kind: related-to, target: person.krishna, note: "Krishna lifts him out of the well (13.69.7-29)." }
+  - { kind: related-to, target: site.dvaraka, note: "The well is found while the city is being settled (13.69.2)." }
+tags:
+  - mahabharata
+  - royal-seer
+  - giving
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

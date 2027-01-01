@@ -71,6 +71,16 @@ bonds:
     note: >-
       To look like a monkey from his wedding on, for hiding his love; the two later withdraw their curses
       (12.30.37).
+  - bond: kin-of
+    target: person.srinjaya-son-of-shvitya
+    relation: parent-in-law
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.9-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.29" }
+    note: >-
+      He marries the king's daughter Sukumari.
 tags:
   - ramayana
   - rishi
