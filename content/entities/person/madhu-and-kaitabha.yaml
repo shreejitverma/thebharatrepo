@@ -58,7 +58,7 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.14-33" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.13-33" }
   - text: >-
       Bhishma, telling Yudhishthira of the creation, names Madhu alone: he is the asura born of darkness whom
       the god kills to honour Brahma, and gods, danavas and men have called the god Madhusudana since.
@@ -88,7 +88,8 @@ bonds:
     telling: harivamsha-ce
     speaker: person.bhumi
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.30" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.13" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.27-30" }
   - bond: boon-from
     target: person.vishnu
     telling: mbh-ce

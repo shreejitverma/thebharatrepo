@@ -77,6 +77,7 @@ bonds:
     telling: mbh-ce
     speaker: person.nahusha
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.176.13-14" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.178.37-41" }
   - bond: cursed-by
     target: person.agastya

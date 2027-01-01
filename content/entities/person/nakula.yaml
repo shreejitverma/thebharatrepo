@@ -30,7 +30,8 @@ claims:
       Nakula and the younger Sahadeva.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.16-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.34-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.15-21" }
   - text: >-
       In the dice game Nakula is the first of the brothers Yudhishthira stakes, and Shakuni wins him.
     grade: D
@@ -83,6 +84,7 @@ bonds:
     relation: maternal-uncle
     telling: mbh-ce
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.1" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.18" }
   - bond: pupil-of
@@ -108,10 +110,10 @@ bonds:
     telling: mbh-ce
     speaker: person.kunti
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.116.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.88.2-4" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.88.39-41" }
-    note: Before entering the fire Madri asks Kunti to treat her two sons as her own. Kunti
-      later calls Nakula her child, brought up in comfort.
+    note: Before entering the fire Madri asks Kunti to treat her two sons as her own (1.116.28). Kunti later calls
+      Nakula her child, brought up in comfort.
 tags:
   - mahabharata
   - kuru

@@ -126,6 +126,7 @@ bonds:
     telling: valmiki-ce
     speaker: person.brahma
     sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.11" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.25-26" }
       - { id: src.shah-1975-uttarakanda, locator: "7.100.6-7" }
   - bond: spouse-of

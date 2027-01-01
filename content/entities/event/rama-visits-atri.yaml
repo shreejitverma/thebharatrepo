@@ -47,7 +47,7 @@ claims:
       Sita tells her the story of her birth from the earth and of her svayamvara.
     grade: D
     sources:
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.17-21" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.13-21" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.26-39" }
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
