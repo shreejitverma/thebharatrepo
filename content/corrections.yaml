@@ -4476,3 +4476,31 @@
   reason: The two announce Draupadi as alms, and Kunti answers from inside the hut before she sees her (1.182.1-2).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.dvaraka-submerged
+  before: A claim said that the sea advances on Dvaraka while the people are leaving it.
+  after: It says that the sea floods the city once they have gone out, and that they see it and hurry on.
+  reason: The ocean floods Dvaraka when the people have gone out (16.8.40-41). The verse in which it takes each stretch of ground as Arjuna leaves it is a passage of some manuscripts only (16*41).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.galava-and-madhavi
+  before: The text for children said that the eight hundred horses were found.
+  after: It says that only six hundred could be found.
+  reason: Garuda tells Galava that the other horses were lost in the Vitasta and cannot be had (5.117.7-9), and Galava brings Vishvamitra six hundred (5.117.11).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.gandhari-curses-krishna
+  before: The text for children said that Gandhari cursed Krishna with a family that would fight and be lost, and that he listened calmly.
+  after: It says that by her curse he would destroy his own family in the thirty-sixth year after the war and then die too, and that he smiled a little.
+  reason: Gandhari says that Krishna will kill his own kinsmen (11.25.40-41). That the Yadavas will die at one another's hands is his answer, which he gives with a faint smile (11.25.43-45).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.house-of-lac
+  before: The text for children said that the house was built from wax.
+  after: It says that it was built with lac, resin and other things that burn easily.
+  reason: Duryodhana orders hemp and resin, and walls plastered with clay mixed with ghee, oil and lac (1.132.9-11).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
