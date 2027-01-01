@@ -186,6 +186,72 @@ test.describe('two fathers in the tree', () => {
   });
 });
 
+test.describe('qualifiers', () => {
+  // Fixture Ivar is "son of Fixture Elin and the sky god"; Fixture Garen has no qualifier.
+  const QUALIFIER = 'son of Fixture Elin and the sky god';
+
+  test('tell the persons of a hub, a tree and its list apart, the whole of each in the accessible name', async ({ page }) => {
+    await page.goto('/mahabharata');
+    // The fixture's persons are in none of the tellings shown first.
+    await page.locator('section[aria-labelledby="characters"] .telling-filter label', { hasText: 'All tellings' }).click();
+    const card = page.locator('.hub__people a[href="/archive/person/fixture-ivar"]');
+    await expect(card).toHaveAccessibleName(`Fixture Ivar, ${QUALIFIER}`);
+    await expect(card.locator('.qualifier')).toBeVisible();
+    await expect(page.locator('.hub__people a[href="/archive/person/fixture-garen"]')).toHaveText('Fixture Garen');
+
+    await page.goto('/mahabharata/tree/fixture-lunar');
+    await expect(node(page, f('ivar')).locator('title')).toHaveText(`Fixture Ivar, ${QUALIFIER}`);
+    await expect(node(page, f('ivar')).locator('.tree__qualifier')).toHaveText(['son of Fixture Elin and', 'the sky god']);
+    await expect(node(page, f('garen')).locator('.tree__qualifier')).toHaveCount(0);
+    await expect(page.locator('.tree-list li[data-id="person.fixture-ivar"] > a')).toHaveAccessibleName(`Fixture Ivar, ${QUALIFIER}`);
+    // The focus view names the person without it.
+    await page.evaluate((id) => (window.location.hash = `#focus=${id}`), f('ivar'));
+    await expect(page.locator('.tree__focus h2')).toHaveText('Line of descent of Fixture Ivar');
+  });
+
+  test('stay inside their boxes in every tree, in both languages, whatever the archive holds', async ({ page }) => {
+    for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree', '/ramayana/tree', '/hi/ramayana/tree']) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const { qualified, outside } = await page.evaluate(() => {
+        const nodes = [...document.querySelectorAll<SVGGElement>('.tree__node')];
+        return {
+          qualified: nodes.filter((n) => n.querySelector('.tree__qualifier')).length,
+          outside: nodes.flatMap((n) => {
+            const box = n.querySelector('rect')!.getBBox();
+            const text = n.querySelector('text')!.getBBox();
+            return text.x < box.x + 2 || text.x + text.width > box.x + box.width - 2 || text.y < box.y || text.y + text.height > box.y + box.height ? [n.dataset.name] : [];
+          }),
+        };
+      });
+      expect(outside, path).toEqual([]);
+      if (path.endsWith('/mahabharata/tree')) expect(qualified, path).toBeGreaterThan(0);
+    }
+  });
+
+  test('are legible in a fitted tree and in the small drawing of a person on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/mahabharata/tree');
+    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    /** The size of the small text on the screen: its font size by the scale of the drawing. */
+    const size = (selector: string) =>
+      page.locator(selector).first().evaluate((el) => {
+        const svg = (el as SVGTSpanElement).ownerSVGElement!;
+        return parseFloat(getComputedStyle(el).fontSize) * svg.getScreenCTM()!.a;
+      });
+    expect(await size('.tree__qualifier')).toBeGreaterThanOrEqual(10.5);
+    await page.goto('/archive/person/fixture-ivar');
+    const focus = '.family-mini__svg--narrow .family-mini__box--focus';
+    await expect(page.locator(`${focus} .family-mini__qualifier`).first()).toBeVisible();
+    await expect(page.locator(`${focus} title`)).toHaveText(`Fixture Ivar, ${QUALIFIER}`);
+    expect(await size(`${focus} .family-mini__qualifier`)).toBeGreaterThanOrEqual(10.5);
+    // The drawing is decoration to assistive technology; the link of a relative beside it says the same.
+    await page.goto('/archive/person/fixture-garen');
+    await expect(page.locator('section.family .kin a[href="/archive/person/fixture-ivar"]').first()).toHaveAttribute('title', QUALIFIER);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  });
+});
+
 test.describe('line of descent', () => {
   test('climbs each recitation to its root, side by side, the begetter beside the father in law', async ({ page }) => {
     await page.goto('/archive/person/fixture-calen');

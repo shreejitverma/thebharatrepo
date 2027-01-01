@@ -12,7 +12,7 @@ import type { Locale } from '@/i18n/locales';
 import { MAIN, VARIANT, epicGraph, f } from '@/lib/content/__fixtures__/fixture-epic';
 import { deriveKinship } from '@/lib/content/kinship';
 import type { ContentGraph } from '@/lib/content/load';
-import { localizeGraph } from '@/lib/content/translations';
+import { emptyTranslations, localizeGraph, type EntityTranslation } from '@/lib/content/translations';
 import { hubData } from '@/lib/epics/hub-data';
 import { MAHABHARATA } from '@/lib/epics/hubs';
 import { buildTree, type TreeModel } from '@/lib/epics/tree';
@@ -144,6 +144,43 @@ describe('the tree drawing', () => {
 
   it('is translated', () => {
     expect(render('hi')).toContain('विधिक पिता से भिन्न जनक से उत्पन्न');
+  });
+
+  describe('a person with a qualifier', () => {
+    // Fixture Ivar is "son of Fixture Elin and the sky god" (fixture-ivar.yaml); Fixture Garen has none.
+    const nodeOf = (out: string, who: string) => new RegExp(`<g class="tree__node" data-id="${f(who)}"[\\s\\S]*?</text>`).exec(out)![0];
+    const small = (node: string) => [...node.matchAll(/<tspan class="tree__qualifier"[^>]*>([^<]*)<\/tspan>/g)].map((m) => unescape(m[1]));
+
+    it('shows it under the name in the box, and in full in the accessible name', () => {
+      const ivar = nodeOf(html, 'ivar');
+      expect(ivar).toContain('<title>Fixture Ivar, son of Fixture Elin and the sky god</title>');
+      expect(small(ivar)).toEqual(['son of Fixture Elin and', 'the sky god']);
+      // The focus view names the person alone.
+      expect(ivar).toContain('data-name="Fixture Ivar"');
+      const garen = nodeOf(html, 'garen');
+      expect(garen).toContain('<title>Fixture Garen</title>');
+      expect(small(garen)).toEqual([]);
+    });
+
+    it('shows it in full in the list, inside the link of the name', () => {
+      const list = /<section class="tree__list"[\s\S]*$/.exec(html)![0];
+      const link = (who: string) => new RegExp(`<li data-id="${f(who)}"><a([^>]*)>([\\s\\S]*?)</a>`).exec(list)!;
+      const [, attributes, shown] = link('ivar');
+      expect(attributes).toContain('aria-label="Fixture Ivar, son of Fixture Elin and the sky god"');
+      expect(text(shown)).toBe('Fixture Ivar son of Fixture Elin and the sky god');
+      expect(link('garen')[1]).not.toContain('aria-label');
+      expect(text(link('garen')[2])).toBe('Fixture Garen');
+    });
+
+    it('shows the qualifier of the translation in another language', () => {
+      const graph = epicGraph();
+      const ivar = graph.entities.get(f('ivar'))!;
+      const data = { id: ivar.id, name: 'फिक्स्चर इवार', summary: ivar.summary, qualifier: 'एलिन और आकाश देवता के पुत्र' } as EntityTranslation;
+      const translations = new Map([['hi' as const, { ...emptyTranslations(), entities: new Map([[ivar.id, { file: 'ivar.yaml', data, stale: false }]]) }]]);
+      const out = render('hi', { ...graph, translations }, hubData(graph, MAHABHARATA).combined);
+      expect(nodeOf(out, 'ivar')).toContain('<title>फिक्स्चर इवार, एलिन और आकाश देवता के पुत्र</title>');
+      expect(small(nodeOf(out, 'ivar')).join(' ')).toBe('एलिन और आकाश देवता के पुत्र');
+    });
   });
 
   describe('a line only a character tells', () => {

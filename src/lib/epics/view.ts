@@ -25,6 +25,8 @@ export function tellingLabeller(g: Graph): (id: string) => TellingLabel {
 export interface PersonRef {
   id: string;
   name: string;
+  /** The few words that tell them from a namesake (names.qualifier), in the same language as the name. */
+  qualifier?: string;
   /** Path of the person's page in the page's language; for a name-only member of a lineage, its place on the lineage's page, if a hub shows that lineage. */
   href?: string;
   lang?: string;
@@ -55,7 +57,12 @@ export function personRef(g: Graph, id: string, href: (path: string) => string):
     };
   }
   const e = g.entities.get(id);
-  return { id, name: e?.names.en ?? id, href: href(entityHref(id)), lang: e ? langAttr(g, id) : undefined };
+  return { id, name: e?.names.en ?? id, ...(e?.names.qualifier ? { qualifier: e.names.qualifier } : {}), href: href(entityHref(id)), lang: e ? langAttr(g, id) : undefined };
+}
+
+/** A person in full, as an accessible name gives them: "Bahlika (son of Pratipa), elder brother of Shantanu". */
+export function fullName(p: Pick<PersonRef, 'name' | 'qualifier'>): string {
+  return p.qualifier ? `${p.name}, ${p.qualifier}` : p.name;
 }
 
 /**

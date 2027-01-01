@@ -128,7 +128,7 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
                       <li key={entry.key} className="kin" data-t={entry.telling}>
                         {/* A bond reads as a phrase before the other person ("slew X", "devotee of X"); a kin term after ("X, father"). */}
                         {PHRASED.has(group) ? <span className="kin__term">{entry.term}</span> : null}
-                        <PersonLink person={entry.person} />
+                        <PersonLink person={entry.person} described />
                         {entry.term && !PHRASED.has(group) ? <span className="kin__term">{entry.term}</span> : null}
                         {entry.said ? <span className="kin__term">{entry.said}</span> : null}
                         {entry.marriage ? (

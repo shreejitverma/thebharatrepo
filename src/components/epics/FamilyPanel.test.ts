@@ -70,6 +70,23 @@ describe('the family panel', () => {
     }
   });
 
+  it('shows a qualifier under a name in the drawing, in full in its title and in that of the link beside it', () => {
+    // Fixture Elin's son Fixture Ivar is "son of Fixture Elin and the sky god" (fixture-ivar.yaml).
+    const html = render(epicGraph(), 'ivar', 'en');
+    const figure = /<figure class="family-mini">[\s\S]*?<\/figure>/.exec(html)![0];
+    const boxes = [...figure.matchAll(/<g class="family-mini__box family-mini__box--focus"><title>([^<]*)<\/title>[\s\S]*?<\/text>/g)];
+    expect(boxes.map((m) => m[1])).toEqual(['Fixture Ivar, son of Fixture Elin and the sky god', 'Fixture Ivar, son of Fixture Elin and the sky god']);
+    for (const [box] of boxes) expect([...box.matchAll(/family-mini__qualifier[^>]*>([^<]*)</g)].map((m) => m[1]).join(' ')).toMatch(/^son of Fixture Elin/);
+    // A drawing whose persons have none keeps its lower boxes.
+    const heights = (of: string) => new Set([...of.matchAll(/<rect [^>]*height="(\d+)"/g)].map((m) => m[1]));
+    expect(heights(figure)).toEqual(new Set(['56']));
+    const graph = epicGraph();
+    const ivar = graph.entities.get(f('ivar'))!;
+    const plain = { ...graph, entities: new Map([...graph.entities, [ivar.id, { ...ivar, names: { ...ivar.names, qualifier: undefined } }]]) };
+    expect(heights(/<figure class="family-mini">[\s\S]*?<\/figure>/.exec(render(plain, 'ivar', 'en'))![0])).toEqual(new Set(['40']));
+    expect(render(epicGraph(), 'garen', 'en')).toMatch(/<a [^>]*title="son of Fixture Elin and the sky god"[^>]*>Fixture Ivar<\/a>/);
+  });
+
   it('draws a family for a person known only from what a character says', () => {
     const graph = epicGraph();
     const tovan = graph.entities.get(f('tovan'))!;

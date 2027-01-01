@@ -6,9 +6,9 @@ import type { Parentage } from '@/lib/content/labels';
 import type { LocalizedGraph } from '@/lib/content/translations';
 import { NODE_H, NODE_W } from '@/lib/epics/layout';
 import { tellersOf } from '@/lib/epics/spoken';
-import { nameLines } from '@/lib/epics/text';
+import { boxBaselines, boxText } from '@/lib/epics/text';
 import { EDGE_STYLES, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
-import { personRef, saidBy, tellingLabeller } from '@/lib/epics/view';
+import { fullName, personRef, saidBy, tellingLabeller } from '@/lib/epics/view';
 import StaticMarkup from '@/components/StaticMarkup';
 import Cite from './Cite';
 import SpokenMark, { SpokenMarkShape } from './SpokenMark';
@@ -18,6 +18,12 @@ import PersonLink from './PersonLink';
 
 /** Houses beyond the palette's length share its colours, in order. */
 export const HOUSE_COLOURS = 6;
+
+/** Characters a line of a box holds, and its height: of the name at 13 px and of the qualifier at 11 px (epics.css). */
+const NAME_CHARS = 19;
+const NAME_LINE = 16;
+const QUALIFIER_CHARS = 23;
+const QUALIFIER_LINE = 13;
 
 /**
  * A family tree: the drawing (static SVG, laid out at build time, made pannable, zoomable and collapsible by a small
@@ -96,20 +102,25 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
           <g className="tree__nodes">
             {model.nodes.map((n) => {
               const p = person(n.id);
-              const [first, second] = nameLines(p.name, 19);
+              const text = boxText(p, NAME_CHARS, QUALIFIER_CHARS);
+              const at = boxBaselines(text, NODE_H, NAME_LINE, QUALIFIER_LINE);
               const cx = n.x + NODE_W / 2;
               return (
-                <g key={n.id} className="tree__node" data-id={n.id} data-t={n.tellings.join(' ') || undefined} data-h={n.hiddenBy.join(' ') || undefined} data-hc={n.house === undefined ? undefined : n.house % HOUSE_COLOURS}>
+                <g key={n.id} className="tree__node" data-id={n.id} data-name={p.name} data-t={n.tellings.join(' ') || undefined} data-h={n.hiddenBy.join(' ') || undefined} data-hc={n.house === undefined ? undefined : n.house % HOUSE_COLOURS}>
                   <NodeBox href={p.href}>
-                    <title>{p.name}</title>
+                    <title>{fullName(p)}</title>
                     <rect x={n.x} y={n.y} width={NODE_W} height={NODE_H} rx={7} />
-                    <text x={cx} y={n.y + (second ? 20 : 28)} textAnchor="middle" lang={p.lang}>
-                      <tspan x={cx}>{first}</tspan>
-                      {second ? (
-                        <tspan x={cx} dy={16}>
-                          {second}
+                    <text textAnchor="middle" lang={p.lang}>
+                      {text.name.map((line, i) => (
+                        <tspan key={i} x={cx} y={n.y + at.name[i]}>
+                          {line}
                         </tspan>
-                      ) : null}
+                      ))}
+                      {text.qualifier.map((line, i) => (
+                        <tspan key={`q${i}`} className="tree__qualifier" x={cx} y={n.y + at.qualifier[i]}>
+                          {line}
+                        </tspan>
+                      ))}
                     </text>
                   </NodeBox>
                   {n.collapsible ? (
@@ -456,7 +467,7 @@ function TreeList({
       const kids = (children.get(id) ?? []).sort(order);
       return (
         <li key={id} data-id={id}>
-          <PersonLink person={p} className="tree-list__name" />
+          <PersonLink person={p} className="tree-list__name" qualified />
           {asChild.length || asSpouse.length ? (
             <ul className="tree-list__links">
               {asChild.map((e) => (

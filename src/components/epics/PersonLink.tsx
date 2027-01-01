@@ -1,15 +1,28 @@
 import Link from 'next/link';
-import type { PersonRef } from '@/lib/epics/view';
+import { fullName, type PersonRef } from '@/lib/epics/view';
+import Qualifier from './Qualifier';
 
-/** A person's name, linked to their page, or to their place on a lineage's page; a name with neither is plain text. */
-export default function PersonLink({ person, className }: { person: PersonRef; className?: string }) {
+/**
+ * A person's name, linked to their page, or to their place on a lineage's page; a name with neither is plain text.
+ * `qualified` shows the person's qualifier after the name, and the link is then named "Lava, son of Rama and Sita"; `described` leaves it to the link's title, where the
+ * drawing beside a list already shows it.
+ */
+export default function PersonLink({ person, className, qualified, described }: { person: PersonRef; className?: string; qualified?: boolean; described?: boolean }) {
+  const content = qualified ? (
+    <>
+      <span>{person.name}</span>
+      <Qualifier text={person.qualifier} />
+    </>
+  ) : (
+    person.name
+  );
   return person.href ? (
-    <Link href={person.href} prefetch={false} lang={person.lang} className={className}>
-      {person.name}
+    <Link href={person.href} prefetch={false} lang={person.lang} className={className} title={described ? person.qualifier : undefined} aria-label={qualified && person.qualifier ? fullName(person) : undefined}>
+      {content}
     </Link>
   ) : (
     <span lang={person.lang} className={className}>
-      {person.name}
+      {content}
     </span>
   );
 }

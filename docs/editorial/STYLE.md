@@ -1072,7 +1072,9 @@ Two entities that hold the same such name cannot both be pinned.
   The entity's page lists it, and a search for exactly that name puts everyone who bears it before partial matches, after the entity the name means alone.
   It may not also be the entity's own English name, IAST name or an alternate.
 - `names.qualifier` is a few words, 3 to 80 characters, that tell an entity from others of the same name, such as "son of X and Y".
-  It shows on the entity's page and in search results.
+  It shows on the entity's page, in search results, on the cards of an epic hub and under the name in its trees.
+  A tree's box holds about 45 characters of it, so put what tells the entity apart first.
+  There it also stands in for the parenthesis of a title such as "<Name> (son of X)".
   It is translatable.
 
 ```yaml

@@ -43,6 +43,7 @@ import { socialMetadata } from '@/lib/seo/metadata';
 import { hubOg } from '@/lib/seo/og';
 import type { Messages } from '@/i18n/messages';
 import PersonLink from './PersonLink';
+import Qualifier from './Qualifier';
 import TellingFilter from './TellingFilter';
 import TreeView from './TreeView';
 import WarView from './WarView';
@@ -207,6 +208,7 @@ export function hubRoute(hub: Hub) {
                           <li key={id}>
                             <Link href={href(entityHref(id))} prefetch={false} lang={langAttr(g, id)}>
                               {e.names.en}
+                              <Qualifier text={e.names.qualifier} />
                             </Link>
                           </li>
                         );
@@ -237,12 +239,12 @@ export function hubRoute(hub: Hub) {
                     )}{' '}
                     <span className="muted">{plural(locale, h.members.length, x.members)}</span>
                   </h3>
-                  <ul className="relations">
+                  <ul className="hub__people">
                     {h.members.map((id) => {
                       const e = g.entities.get(id);
                       return (
                         <li key={id} data-t={e ? [...tellingsOf(e)].join(' ') || undefined : undefined}>
-                          <PersonLink person={person(id)} />
+                          <PersonLink person={person(id)} qualified />
                         </li>
                       );
                     })}
@@ -324,6 +326,7 @@ export function hubRoute(hub: Hub) {
                     <li key={e.id}>
                       <Link className="card" href={href(entityHref(e.id))} prefetch={false} lang={langAttr(g, e.id)}>
                         <h3>{e.names.en}</h3>
+                        {e.names.qualifier ? <p>{e.names.qualifier}</p> : null}
                         {(e.routes ?? [])
                           .filter(isJourney)
                           .map((r, i) => (
@@ -364,6 +367,7 @@ export function hubRoute(hub: Hub) {
                 <li key={e.id}>
                   <Link className="card" href={href(entityHref(e.id))} prefetch={false} lang={langAttr(g, e.id)}>
                     <h3>{e.names.en}</h3>
+                    {e.names.qualifier ? <p>{e.names.qualifier}</p> : null}
                     {e.names.iast ? (
                       <p className="muted" lang="sa-Latn">
                         {e.names.iast}

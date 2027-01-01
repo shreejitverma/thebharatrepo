@@ -339,6 +339,13 @@
   font-weight: 600;
 }
 
+/* What tells a person from a namesake, under the name. */
+.family-mini .family-mini__qualifier {
+  fill: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 400;
+}
+
 .family-mini__lines path {
   fill: none;
   stroke: var(--line-strong);
@@ -472,11 +479,15 @@
   font-size: 13px;
 }
 
+.tree__node .tree__qualifier {
+  fill: var(--ink-soft);
+  font-size: 11px;
+}
+
 .tree__node a:hover rect {
   stroke: var(--accent);
   stroke-width: 2;
 }
-
 
 /* House colours: the border of each box, in the pigments of the wheel's kinds. */
 .tree [data-hc='0'] { --house: var(--k-person); }
@@ -801,6 +812,16 @@
   font-size: 1.05rem;
 }
 
+/* An inline block, so the underline of the name's link does not run under it. */
+.tree-list__name .qualifier {
+  display: inline-block;
+  margin-left: 8px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
 /* One link per line: a parent line and a marriage never run together on a phone. */
 .tree-list .tree-list__links {
   display: grid;
@@ -1121,6 +1142,46 @@
 .hub__house h3 .muted {
   font-family: var(--font-ui);
   font-size: 0.85rem;
+}
+
+/* One card a person: the name and, under it, what tells them from a namesake. */
+.hub__people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub__people li > * {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.hub__people a:hover {
+  border-color: var(--accent);
+}
+
+.hub__people .qualifier,
+.hub__episodes .qualifier {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.hub__episodes .qualifier {
+  display: block;
 }
 
 .hub__cards {
