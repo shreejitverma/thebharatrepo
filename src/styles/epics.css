@@ -954,6 +954,17 @@
   font-size: 0.8rem;
 }
 
+/* A phone has no room for the links as a column: a long name would fall under its own while a short one stands beside. */
+@media (max-width: 600px) {
+  .lineage-members__link {
+    min-width: 0;
+  }
+
+  .lineage-members__link:empty {
+    display: none;
+  }
+}
+
 .lineage-members__name {
   font-family: var(--font-display);
 }

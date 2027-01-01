@@ -679,7 +679,7 @@ export function lineagesRoute(hub: Hub) {
           <ol className="lineage-members">
             {l.members.map((m, i) => (
               <li key={i} id={'node' in m ? memberAnchor(m.node) : undefined}>
-                <span className="lineage-members__link">{m.link ? t.labels.lineageLink[m.link] : null}</span>
+                {l.kind === 'catalogue' ? null : <span className="lineage-members__link">{m.link ? t.labels.lineageLink[m.link] : null}</span>}
                 <Member g={g} i18n={i18n} m={m} />
               </li>
             ))}
