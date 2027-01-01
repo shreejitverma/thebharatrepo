@@ -1,0 +1,66 @@
+id: person.matanga-royal-seer
+type: person
+kind: person
+names:
+  en: Matanga (royal seer)
+  iast: Mataṅga Rājarṣi
+  native: मतङ्ग
+  shared:
+    - Matanga
+  qualifier: "royal seer turned hunter who kept Vishvamitra's wife in a famine"
+summary: >-
+  Matanga is a righteous royal seer who has become a hunter. In a time of famine he supports the wife of
+  Vishvamitra, and when it is over the seer himself conducts a sacrifice for him. Menaka tells of it when Indra
+  sends her to tempt Vishvamitra.
+summaries:
+  kids: >-
+    Long ago there was a terrible famine, and food was very hard to find. The great seer Vishvamitra was away. A good
+    king named Matanga, who had become a hunter, looked after the seer's wife until the bad time was over. When
+    Vishvamitra came home he was very pleased. To thank Matanga, he led a sacrifice for him. Even the god Indra came
+    to it, because he was afraid of the seer!
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Menaka is afraid to tempt Vishvamitra and lists his deeds to Indra. Once, in a hard time, the righteous royal
+      seer Matanga, who had become a hunter, kept the great man's wife. When the famine was past, Vishvamitra came
+      back to his hermitage and, well pleased, himself conducted a sacrifice for Matanga. Indra, she says, came to
+      drink the soma there out of fear of the seer.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.65.27-33" }
+  - text: >-
+      The Harivamsha tells much the same of Satyavrata, the prince later called Trishanku. Cast out by his father,
+      he hunts during twelve years without rain and hangs the meat near Vishvamitra's hermitage for the seer's
+      family, and Vishvamitra afterwards makes him king and sacrifices for him. Neither text says that Matanga is
+      this prince.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.91-99" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 10.1-3" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 10.18-20" }
+  - text: >-
+      Other passages name a Matanga without saying which one. Narada sees him in Yama's hall, Dhaumya speaks of
+      his great hermitage at Kedara, and Parashara counts him among those who were born low and rose by austerity.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.85.19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.285.12-16" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.65.31" }
+relations:
+  - { kind: related-to, target: person.vishvamitra, note: "He keeps the seer's wife in a famine, and the seer sacrifices for him (1.65.31-33)." }
+  - { kind: related-to, target: person.menaka, note: "She tells the story to Indra (1.65.27-33)." }
+  - { kind: related-to, target: person.trishanku, note: "The Harivamsha tells a like deed of him (HV 10.1-20)." }
+tags:
+  - mahabharata
+  - royal-seer
+  - famine
+  - hospitality
+review:
+  status: draft
+  author: claude-opus-5-6

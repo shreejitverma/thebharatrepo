@@ -1,0 +1,47 @@
+id: person.vyushitashva
+type: person
+kind: person
+names:
+  en: Vyushitashva
+  iast: Vyuṣitāśva
+  native: व्युषिताश्व
+  qualifier: "king of Puru's line who gives his wife sons after his death"
+summary: >-
+  Vyushitashva is a king of Puru's line, a conqueror and a great sacrificer, who dies of a wasting disease. In
+  the old tale that Kunti tells Pandu, his widow Bhadra embraces his body, a hidden voice promises her children, and
+  she bears seven sons by the dead king.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Kunti says that the gods, with Indra, and the great seers came to his sacrifice, where Indra grew drunk on the
+      soma and the brahmins on their fees. He had the strength of ten elephants, subdued the kings of the
+      east, the north, the middle country and the south and, as an old verse sung of him has it, protected every class of people as a father does his sons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.112.7-14" }
+  - text: >-
+      In his passion for his wife Bhadra he falls ill with consumption and soon dies without a son. As she holds his
+      body and laments, a hidden voice tells her to rise and grants her a boon: "I shall beget children in you." She
+      does as it says, and by the dead king she bears three Shalvas and four Madras.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.112.15-33" }
+  - text: >-
+      Pandu does not dispute the tale. Vyushitashva did this long ago, he answers, but he was like an immortal.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.1-2" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.112.7" }
+relations:
+  - { kind: related-to, target: person.kunti, note: "She tells his story to Pandu (1.112.6-34)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - puru
+review:
+  status: draft
+  author: claude-opus-5-6

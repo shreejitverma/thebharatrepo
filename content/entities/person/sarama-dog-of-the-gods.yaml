@@ -1,0 +1,73 @@
+id: person.sarama-dog-of-the-gods
+type: person
+kind: person
+names:
+  en: Sarama (dog of the gods)
+  iast: Saramā Devaśunī
+  native: सरमा
+  shared:
+    - Sarama
+  qualifier: "divine dog whose son was beaten at Janamejaya's sacrifice"
+summary: >-
+  Sarama is the dog of the gods and the mother of dogs. When the brothers of King Janamejaya beat her son at a
+  sacrifice, though he has done nothing wrong, she goes there and tells the king that a danger he does not see
+  will come upon him. Shaken, he looks for a priest who can undo the wrong.
+summaries:
+  kids: >-
+    A dog came to King Janamejaya's great sacrifice, and the king's brothers beat him. He ran crying to his mother,
+    Sarama, the dog of the gods. "You must have done something wrong," she said. "No! I did not lick the offerings. I
+    did not even look at them." So Sarama went and asked the king why her son had been beaten. Now, she said, a danger
+    you cannot see will come to you. The king was very worried.
+  teen: >-
+    An early scene of the Mahabharata is about a beaten dog. Sarama does not simply take her son's side: she
+    first asks him what he did. Only when he says that he never touched or even looked at the offerings does she go to
+    the king. Nobody at the sacrifice is said to answer her. Janamejaya did not strike the dog himself, but it is to
+    him that she speaks of the danger to come, and he takes her words seriously enough to search for a priest.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      While Janamejaya and his three brothers hold a long sacrifice at Kurukshetra, a dog, Sarama's son, comes
+      near, and the brothers beat him. He runs howling to his mother. She supposes that he has done something
+      wrong. He answers that he neither looked at the offerings nor licked them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.1-6" }
+  - text: >-
+      Grieving for her son, Sarama goes to the sacrifice and asks in anger why he was beaten when he had done no
+      wrong. Because of it, she says, a danger that the king does not see will come upon him. Janamejaya is
+      shaken and downcast, and when the session is over he takes great pains to find a priest who can quiet the
+      effect of his wrongdoing. The passage does not say what the danger is.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.7-10" }
+  - text: >-
+      Narada names a Sarama beside Aditi, Diti and Surabhi in the hall of Brahma. Markandeya calls Sarama the
+      divine mother of dogs and lists her among the beings who seize children: she takes the unborn children of
+      women.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.11.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.219.33" }
+  - text: >-
+      The name is much older than the epic. In Rigveda 10.108 Sarama comes to the Panis as Indra's messenger,
+      looking for their hidden cattle, and refuses when they offer to make her their sister. The hymn itself
+      does not say that she is a dog.
+    grade: A
+    sources:
+      - { id: src.jamison-brereton-2014-rigveda, locator: "10.108" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.7" }
+relations:
+  - { kind: related-to, target: person.somashravas, note: "The priest Janamejaya finds after her warning (1.3.10-17)." }
+  - { kind: related-to, target: text.rigveda, note: "She speaks with the Panis in hymn 10.108." }
+tags:
+  - mahabharata
+  - deity
+  - animal
+  - frame-story
+review:
+  status: draft
+  author: claude-opus-5-6

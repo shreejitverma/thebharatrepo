@@ -112,6 +112,14 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.122.10-14" }
     note: >-
       Vasuhoma teaches him how the rod of punishment came into being.
+  - bond: kin-of
+    target: person.shashabindu-son-of-chitraratha
+    relation: parent-in-law
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.84-85" }
+    note: >-
+      The father of his wife Bindumati.
 tags:
   - ramayana
   - ikshvaku

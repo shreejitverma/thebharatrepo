@@ -1,0 +1,70 @@
+id: person.bhadra-kakshivati
+type: person
+kind: person
+names:
+  en: Bhadra Kakshivati
+  iast: Bhadrā Kākṣīvatī
+  native: भद्रा काक्षीवती
+  shared:
+    - Bhadra
+  qualifier: "widow of King Vyushitashva, in a tale Kunti tells"
+summary: >-
+  Bhadra Kakshivati is the wife of King Vyushitashva, unmatched in beauty. When he dies and leaves her childless she
+  laments over his body and asks to follow him, until a hidden voice promises her children. She bears seven sons by
+  the dead king. Kunti tells her story to Pandu as a reason not to turn to another man.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Kunti says that Bhadra and her husband longed for each other, and that he wasted away in his passion and died.
+      Sonless and in great grief, she says that a wife without her husband is better dead, and begs him to take her
+      with him, since she will follow him like a shadow.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.112.15-28" }
+  - text: >-
+      As she embraces the body a hidden voice tells her to rise and go. It promises to beget children in her if, once
+      she has bathed after her season, she lies in her own bed on the eighth or the fourteenth day of the moon. She
+      does so, and by the corpse she bears three Shalvas and four Madras.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.112.29-33" }
+  - text: >-
+      Pandu, who cannot beget children, has asked Kunti to have a son by a brahmin. She tells this tale to refuse:
+      he too, she says, can beget sons in her by his mind alone, through the power of his austerity.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.111.32-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.112.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.112.34" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.112.15" }
+relations:
+  - { kind: related-to, target: person.kunti, note: "She tells Bhadra's story to Pandu (1.112.6-34)." }
+  - { kind: related-to, target: person.kakshivat, note: "Kakshivati means a daughter or descendant of a Kakshivat; the text does not say which one (1.112.15)." }
+bonds:
+  - bond: spouse-of
+    target: person.vyushitashva
+    telling: mbh-ce
+    speaker: person.kunti
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.112.15" }
+  - bond: boon-from
+    target: person.vyushitashva
+    telling: mbh-ce
+    speaker: person.kunti
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.112.29-33" }
+    note: >-
+      Children after his death. The verse says only that a hidden voice spoke; the sons are then born of the dead
+      king.
+tags:
+  - mahabharata
+  - women
+  - sub-tale
+  - grief
+review:
+  status: draft
+  author: claude-opus-5-6

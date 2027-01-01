@@ -1,0 +1,102 @@
+id: person.ambarisha-son-of-nabhaga
+type: person
+kind: person
+names:
+  en: Ambarisha (son of Nabhaga)
+  iast: Ambarīṣa Nābhāga
+  native: अम्बरीष
+  alternates:
+    - Ambarisha Nabhaga
+  shared:
+    - Ambarisha
+  qualifier: "son of Nabhaga, a great sacrificer and model king"
+summary: >-
+  Ambarisha, son of Nabhaga, is a king whom the Mahabharata holds up as a model ruler and sacrificer. In heaven he
+  asks Indra why his own general rides above him, and old verses said to be his call greed the last enemy a king
+  must kill. The Bhagavata Purana tells of him as a devotee of Vishnu who is saved from the anger of Durvasas.
+summaries:
+  kids: >-
+    King Ambarisha had beaten all his enemies. But in an old song he says that one is still left: greed, the wish for
+    more and more. That is the enemy a king must really beat! Another book, the Bhagavata Purana, tells how the angry
+    seer Durvasas sent a monster against him. Vishnu's fiery discus burned the monster and chased the seer. Then
+    Ambarisha kindly prayed for the seer to be safe.
+  teen: >-
+    Ambarisha does everything a king should, and in the Mahabharata he still has something to learn. In heaven he finds
+    his own general riding above him and asks Indra why. In the verses given as his own, he has beaten every enemy
+    but greed. The Bhagavata Purana tells another story. There the seer Durvasas attacks him over a broken courtesy,
+    and when Vishnu's discus hunts the seer across the worlds, it is Ambarisha who asks it to stop.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Narada names Ambarisha among the great kings who died all the same, when he consoles Srinjaya for his son.
+      The people chose him as their protector, and his sacrifice was praised as one that no one before him had
+      made and no one after him would make. Lomasha says that he sacrificed along the Yamuna and reached the
+      highest perfection by sacrifice and austerity.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.93-97" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.129.2" }
+  - text: >-
+      Bhishma tells how Ambarisha reaches heaven and sees his general Sudeva in a shining car, going far above
+      him. He tells Indra how he himself ruled, studied and sacrificed, and asks why this man surpasses him.
+      Indra answers that Sudeva held the sacrifice of battle, and Ambarisha accepts it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.2-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.50" }
+  - text: >-
+      In the Anugita a brahmin quotes verses sung by a King Ambarisha, whose father he does not name. When wrongs
+      were rife and good people were being killed, this king took the kingdom by force. He says that he has
+      overcome most faults and killed all his enemies, but that one fault is left, greed, and it must be cut
+      down; to rule oneself is the true kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.31.4-13" }
+  - text: >-
+      The constituted text of the epic does not tell of a quarrel between Ambarisha and Durvasas. A passage that
+      the critical edition prints in an appendix only alludes to it: when Durvasas and his pupils cannot eat the
+      meal they asked of the Pandavas, he remembers the power of the royal seer Ambarisha and is afraid of
+      people who take refuge at Hari's feet.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.25.114-121" }
+  - text: >-
+      The Bhagavata Purana tells the story. Ambarisha must end a fast before the twelfth day of the moon is over,
+      but his guest Durvasas is still at the river, so he sips only water. The angry seer makes a fiery demoness
+      from a lock of his hair. Vishnu's discus burns her and hunts Durvasas through all the worlds. Vishnu sends
+      him back to the king, and at Ambarisha's prayer the discus leaves him in peace.
+    grade: D
+    telling: bhagavata-purana
+    sources:
+      - { id: src.gretil-bhagavata-purana-9, locator: "9.4.29-51" }
+      - { id: src.gretil-bhagavata-purana-9, locator: "9.4.60-71" }
+      - { id: src.gretil-bhagavata-purana-9, locator: "9.5.1-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.167" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.25.120" }
+  - { telling: bhagavata-purana, source: src.gretil-bhagavata-purana-9, locator: "9.4.13" }
+relations:
+  - { kind: related-to, target: person.srinjaya-son-of-shvitya, note: "Narada names Ambarisha to him among the kings who died (12.29.93-97)." }
+  - { kind: related-to, target: person.durvasas, note: "His attack on the king is told in the Bhagavata Purana (9.4.35-9.5.22)." }
+  - { kind: related-to, target: event.durvasa-visits-pandavas-in-forest, note: "Durvasas remembers Ambarisha there (3 App.I.25.120)." }
+bonds:
+  - bond: devotee-of
+    target: person.vishnu
+    telling: bhagavata-purana
+    sources:
+      - { id: src.gretil-bhagavata-purana-9, locator: "9.4.13" }
+      - { id: src.gretil-bhagavata-purana-9, locator: "9.4.18-29" }
+    note: >-
+      Pleased with his devotion, Vishnu gives him his discus to protect him.
+tags:
+  - mahabharata
+  - royal-seer
+  - sub-tale
+  - heaven
+review:
+  status: draft
+  author: claude-opus-5-6

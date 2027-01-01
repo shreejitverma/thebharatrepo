@@ -38,15 +38,14 @@ members:
     link: child
     parent: rushadgu
     locator: "HV 26.3"
-  - node: shashabindu-son-of-chitraratha
-    name: { en: "Shashabindu", iast: "Śaśabindu", native: "शशबिन्दु" }
+  - entity: person.shashabindu-son-of-chitraratha
     link: child
     parent: chitraratha-son-of-rushadgu
     locator: "HV 26.4"
   - node: prithushravas-son-of-shashabindu
     name: { en: "Prithushravas", iast: "Pṛthuśravas", native: "पृथुश्रवा" }
     link: child
-    parent: shashabindu-son-of-chitraratha
+    parent: person.shashabindu-son-of-chitraratha
     locator: "HV 26.5"
   - node: antara
     name: { en: "Antara", iast: "Antara", native: "अंतर" }
