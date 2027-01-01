@@ -124,6 +124,17 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.1-2" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.5-7" }
+  - bond: pupil-of
+    target: person.sandipani
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 79.3-6" }
+  - bond: pupil-of
+    target: person.sandipani
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.857-869" }
 tags:
   - mahabharata
   - yadava

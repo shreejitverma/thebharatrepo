@@ -1,0 +1,97 @@
+id: person.mayavati
+type: person
+kind: person
+names:
+  en: Mayavati
+  iast: Māyāvatī
+  native: मायावती
+  alternates:
+    - Rati
+  qualifier: "wife of Shambara and then of Pradyumna, called Rati by Krishna"
+summary: >-
+  Mayavati is the childless wife of the asura Shambara in the Harivamsha. He gives her the stolen infant
+  Pradyumna to raise; when he is grown she falls in love with him and tells him who he is, and he kills
+  Shambara and brings her to Dvaraka. Krishna says that she is Rati, wife of the love god, who deceived
+  Shambara with a body made of illusion.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      She rears the boy as her own and teaches him all the spells of the danavas. When she courts him,
+      Pradyumna is shocked that she has put aside a mother's feeling. She answers that he is not her son or
+      Shambara's: he is the son of Krishna and Rukmini, whom her husband carried off from the birth chamber,
+      and his mother still grieves for him.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.5-25" }
+  - text: >-
+      Pradyumna kills Shambara and flies with her to Krishna's palace. Krishna tells Rukmini that this is
+      their son's wife and must not be thought of as Shambara's: when the love god was destroyed and lost his
+      body, his wife Rati took on a form of illusion and deluded the asura, and she was never in Shambara's
+      power.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.26-30" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.42-49" }
+  - text: >-
+      Most manuscripts add that she knew the infant at once as her husband, whom Shiva had made bodiless, and
+      gave him to a nurse because she could not suckle him as a mother. In the appendix Indra tells how Shiva,
+      won over by Rati, sent her to Shambara's house to raise Kama when he was born again as Krishna's son.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.7*1109" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.30.42-60" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.6" }
+bonds:
+  - bond: spouse-of
+    target: person.shambara
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.6" }
+    note: >-
+      Krishna says that she was never in his power (HV 99.47).
+  - bond: spouse-of
+    target: person.pradyumna
+    telling: harivamsha-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.45" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.48" }
+  - bond: spouse-of
+    target: person.pradyumna
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.39.34-35" }
+  - bond: spouse-of
+    target: person.kama
+    telling: harivamsha-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.46" }
+  - bond: kin-of
+    target: person.krishna
+    relation: parent-in-law
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.42" }
+  - bond: kin-of
+    target: person.rukmini
+    relation: parent-in-law
+    telling: harivamsha-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.48" }
+tags:
+  - mahabharata
+  - harivamsha
+  - women
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-6

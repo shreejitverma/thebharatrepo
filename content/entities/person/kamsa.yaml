@@ -120,6 +120,31 @@ bonds:
     telling: mbh-ce-apparatus
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.61*559" }
+  - bond: child-of
+    target: person.drumila
+    role: father
+    parentage: begetter
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 73.18-36" }
+  - bond: child-of
+    target: person.ugrasena-son-of-ahuka
+    role: father
+    parentage: legal
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 73.36" }
+    note: Kamsa calls himself the son of Ugrasena whom another begot on his wife (kshetraja).
+  - bond: child-of
+    target: person.drumila
+    role: father
+    parentage: begetter
+    telling: harivamsha-ce-apparatus
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.14.31-32" }
 tags:
   - mahabharata
   - yadava

@@ -31,6 +31,14 @@ claims:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.39" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+  - text: >-
+      Narada tells Vishnu that the daitya once called Khara is this Dhenuka. Kamsa, troubled by what he hears
+      from the cowherd settlement, counts Dhenuka's fall from the top of the palm among the deeds of Krishna.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.72" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 65.29-32" }
 corpus:
   - mahabharata
 attested:
@@ -61,6 +69,12 @@ bonds:
     speaker: person.vidura
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 65.29-32" }
 tags:
   - mahabharata
   - asura

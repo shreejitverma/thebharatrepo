@@ -1,0 +1,94 @@
+id: person.mura
+type: person
+kind: person
+names:
+  en: Mura
+  iast: Mura
+  native: मुर
+  alternates:
+    - Muru
+  qualifier: "danava who guards Naraka's border with thousands of nooses"
+summary: >-
+  Mura is a danava who guards the border of Naraka, lord of Pragjyotisha, with razor-edged nooses. Krishna
+  cuts the nooses and kills him on the way to Naraka. The Mahabharata recalls it in Arjuna's message to the
+  Kauravas and in its account of how Krishna came by the bow Sharnga.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      In the message that Sanjaya repeats, Arjuna says that at Nirmochana Krishna killed six thousand, cut the
+      razor-edged nooses and killed Mura before he fought Naraka. Vaishampayana says in brief that Krishna cut
+      Mura's nooses, killed him, defeated Naraka, and won the earrings, sixteen thousand women, jewels and the
+      bow Sharnga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.77-79" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.8-9" }
+  - text: >-
+      In the Harivamsha he is one of Naraka's four frontier guards, with Hayagriva, Nisunda and Panchajana.
+      His ten sons help to watch over the women whom Naraka has carried off and keeps in Mura's country.
+      Krishna finds six thousand of his nooses, cuts them all and kills him with his whole clan.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.12-15" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.18-20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.44-45" }
+  - text: >-
+      Narayana tells Narada that, living at Dvaraka, he will kill Naraka, Mura and the danava Pitha. Krishna
+      also tells Yudhishthira that King Bhagadatta rules over Mura and Naraka, two lords of the Yavanas, and
+      does not say whether he means the danavas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.84" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.13-14" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.13" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.14" }
+bonds:
+  - bond: servant-of
+    target: person.naraka-of-pragjyotisha
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.18-19" }
+    note: >-
+      One of the four guards of Naraka's frontier.
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.8-9" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.arjuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.77-79" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.5" }
+  - bond: slain-by
+    target: person.krishna
+    status: foretold
+    telling: mbh-ce
+    speaker: person.vishnu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.82-84" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.45" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - pragjyotisha
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -54,6 +54,14 @@ bonds:
     note: >-
       Krishna says that Ahuka's daughter Sutanu was given to Akrura. The Harivamsha names a Sutanu among
       Ugrasena's daughters (HV 27.29).
+  - bond: child-of
+    target: person.shvaphalka
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.8" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.37-38" }
 tags:
   - mahabharata
   - yadava
