@@ -85,17 +85,17 @@ bonds:
     role: father
     parentage: unstated
     telling: harivamsha-ce
-    speaker: person.ila
+    speaker: person.mitra
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.7-11" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.9-11" }
   - bond: child-of
     target: person.varuna
     role: father
     parentage: unstated
     telling: harivamsha-ce
-    speaker: person.ila
+    speaker: person.varuna
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.7-11" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.9-11" }
 tags:
   - ramayana
 review:
