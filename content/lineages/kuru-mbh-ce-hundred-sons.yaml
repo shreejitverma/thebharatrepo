@@ -23,294 +23,294 @@ members:
   - entity: person.duhsaha
     locator: "1.108.2"
   - node: duhshala-dhritarashtra-son
-    name: { en: "Duhshala (son)", iast: "Duḥśala" }
+    name: { en: "Duhshala (son)", iast: "Duḥśala", native: "दुःशल (पुत्र)" }
     locator: "1.108.2"
   - node: jalasandha-kaurava-1
-    name: { en: "Jalasandha (1st)", iast: "Jalasaṃdha" }
+    name: { en: "Jalasandha (1st)", iast: "Jalasaṃdha", native: "जलसंध (प्रथम)" }
     locator: "1.108.2"
   - node: sama-kaurava-1
-    name: { en: "Sama (1st)", iast: "Sama" }
+    name: { en: "Sama (1st)", iast: "Sama", native: "सम (प्रथम)" }
     locator: "1.108.2"
   - node: saha
-    name: { en: "Saha", iast: "Saha" }
+    name: { en: "Saha", iast: "Saha", native: "सह" }
     locator: "1.108.2"
   - node: vinda-kaurava
-    name: { en: "Vinda", iast: "Vinda" }
+    name: { en: "Vinda", iast: "Vinda", native: "विंद" }
     locator: "1.108.3"
   - node: anuvinda-kaurava
-    name: { en: "Anuvinda", iast: "Anuvinda" }
+    name: { en: "Anuvinda", iast: "Anuvinda", native: "अनुविंद" }
     locator: "1.108.3"
   - node: durdharsha
-    name: { en: "Durdharsha", iast: "Durdharṣa" }
+    name: { en: "Durdharsha", iast: "Durdharṣa", native: "दुर्धर्ष" }
     locator: "1.108.3"
   - node: subahu-kaurava
-    name: { en: "Subahu", iast: "Subāhu" }
+    name: { en: "Subahu", iast: "Subāhu", native: "सुबाहु" }
     locator: "1.108.3"
   - node: dushpradharshana
-    name: { en: "Dushpradharshana", iast: "Duṣpradharṣaṇa" }
+    name: { en: "Dushpradharshana", iast: "Duṣpradharṣaṇa", native: "दुष्प्रधर्षण" }
     locator: "1.108.3"
   - entity: person.durmarshana
     locator: "1.108.3"
   - entity: person.durmukha-son-of-dhritarashtra
     locator: "1.108.3"
   - node: dushkarna
-    name: { en: "Dushkarna", iast: "Duṣkarṇa" }
+    name: { en: "Dushkarna", iast: "Duṣkarṇa", native: "दुष्कर्ण" }
     locator: "1.108.3"
   - node: karna-dhritarashtra-son
-    name: { en: "Karna (son of Dhritarashtra)", iast: "Karṇa" }
+    name: { en: "Karna (son of Dhritarashtra)", iast: "Karṇa", native: "कर्ण (धृतराष्ट्र के पुत्र)" }
     locator: "1.108.3"
   - entity: person.vivimshati
     locator: "1.108.4"
   - entity: person.vikarna
     locator: "1.108.4"
   - node: jalasandha-kaurava-2
-    name: { en: "Jalasandha (2nd)", iast: "Jalasaṃdha" }
+    name: { en: "Jalasandha (2nd)", iast: "Jalasaṃdha", native: "जलसंध (द्वितीय)" }
     locator: "1.108.4"
   - node: sulochana
-    name: { en: "Sulochana", iast: "Sulocana" }
+    name: { en: "Sulochana", iast: "Sulocana", native: "सुलोचन" }
     locator: "1.108.4"
   - node: chitra-kaurava
-    name: { en: "Chitra", iast: "Citra" }
+    name: { en: "Chitra", iast: "Citra", native: "चित्र" }
     locator: "1.108.4"
   - node: upachitra
-    name: { en: "Upachitra", iast: "Upacitra" }
+    name: { en: "Upachitra", iast: "Upacitra", native: "उपचित्र" }
     locator: "1.108.4"
   - node: chitraksha
-    name: { en: "Chitraksha", iast: "Citrākṣa" }
+    name: { en: "Chitraksha", iast: "Citrākṣa", native: "चित्राक्ष" }
     locator: "1.108.4"
   - node: charuchitra
-    name: { en: "Charuchitra", iast: "Cārucitra" }
+    name: { en: "Charuchitra", iast: "Cārucitra", native: "चारुचित्र" }
     locator: "1.108.4"
   - node: sharasana
-    name: { en: "Sharasana", iast: "Śarāsana" }
+    name: { en: "Sharasana", iast: "Śarāsana", native: "शरासन" }
     locator: "1.108.4"
   - node: durmada
-    name: { en: "Durmada", iast: "Durmada" }
+    name: { en: "Durmada", iast: "Durmada", native: "दुर्मद" }
     locator: "1.108.5"
   - node: dushpragaha
-    name: { en: "Dushpragaha", iast: "Duṣpragāha" }
+    name: { en: "Dushpragaha", iast: "Duṣpragāha", native: "दुष्प्रगाह" }
     locator: "1.108.5"
   - node: vivitsu
-    name: { en: "Vivitsu", iast: "Vivitsu" }
+    name: { en: "Vivitsu", iast: "Vivitsu", native: "विवित्सु" }
     locator: "1.108.5"
   - node: vikata
-    name: { en: "Vikata", iast: "Vikaṭa" }
+    name: { en: "Vikata", iast: "Vikaṭa", native: "विकट" }
     locator: "1.108.5"
   - node: sama-kaurava-2
-    name: { en: "Sama (2nd)", iast: "Sama" }
+    name: { en: "Sama (2nd)", iast: "Sama", native: "सम (द्वितीय)" }
     locator: "1.108.5"
   - node: urnanabha
-    name: { en: "Urnanabha", iast: "Ūrṇanābha" }
+    name: { en: "Urnanabha", iast: "Ūrṇanābha", native: "ऊर्णनाभ" }
     locator: "1.108.5"
   - node: sunabha
-    name: { en: "Sunabha", iast: "Sunābha" }
+    name: { en: "Sunabha", iast: "Sunābha", native: "सुनाभ" }
     locator: "1.108.5"
   - node: nanda-kaurava
-    name: { en: "Nanda", iast: "Nanda" }
+    name: { en: "Nanda", iast: "Nanda", native: "नंद" }
     locator: "1.108.5"
   - node: upanandaka
-    name: { en: "Upanandaka", iast: "Upanandaka" }
+    name: { en: "Upanandaka", iast: "Upanandaka", native: "उपनंदक" }
     locator: "1.108.5"
   - node: senapati-kaurava
-    name: { en: "Senapati", iast: "Senāpati" }
+    name: { en: "Senapati", iast: "Senāpati", native: "सेनापति" }
     locator: "1.108.6"
   - node: sushena-kaurava
-    name: { en: "Sushena", iast: "Suṣeṇa" }
+    name: { en: "Sushena", iast: "Suṣeṇa", native: "सुषेण" }
     locator: "1.108.6"
   - node: kundodara-dhritarashtra-son
-    name: { en: "Kundodara", iast: "Kuṇḍodara" }
+    name: { en: "Kundodara", iast: "Kuṇḍodara", native: "कुंडोदर" }
     locator: "1.108.6"
   - node: mahodara
-    name: { en: "Mahodara", iast: "Mahodara" }
+    name: { en: "Mahodara", iast: "Mahodara", native: "महोदर" }
     locator: "1.108.6"
   - node: chitrabana
-    name: { en: "Chitrabana", iast: "Citrabāṇa" }
+    name: { en: "Chitrabana", iast: "Citrabāṇa", native: "चित्रबाण" }
     locator: "1.108.6"
   - node: chitravarman
-    name: { en: "Chitravarman", iast: "Citravarman" }
+    name: { en: "Chitravarman", iast: "Citravarman", native: "चित्रवर्मा" }
     locator: "1.108.6"
   - node: suvarman
-    name: { en: "Suvarman", iast: "Suvarman" }
+    name: { en: "Suvarman", iast: "Suvarman", native: "सुवर्मा" }
     locator: "1.108.6"
   - node: durvimochana
-    name: { en: "Durvimochana", iast: "Durvimocana" }
+    name: { en: "Durvimochana", iast: "Durvimocana", native: "दुर्विमोचन" }
     locator: "1.108.6"
   - node: ayobahu
-    name: { en: "Ayobahu", iast: "Ayobāhu" }
+    name: { en: "Ayobahu", iast: "Ayobāhu", native: "अयोबाहु" }
     locator: "1.108.7"
   - node: mahabahu-kaurava-1
-    name: { en: "Mahabahu (1st)", iast: "Mahābāhu" }
+    name: { en: "Mahabahu (1st)", iast: "Mahābāhu", native: "महाबाहु (प्रथम)" }
     locator: "1.108.7"
   - node: chitranga
-    name: { en: "Chitranga", iast: "Citrāṅga" }
+    name: { en: "Chitranga", iast: "Citrāṅga", native: "चित्रांग" }
     locator: "1.108.7"
   - node: chitrakundala
-    name: { en: "Chitrakundala", iast: "Citrakuṇḍala" }
+    name: { en: "Chitrakundala", iast: "Citrakuṇḍala", native: "चित्रकुंडल" }
     locator: "1.108.7"
   - node: bhimavega
-    name: { en: "Bhimavega", iast: "Bhīmavega" }
+    name: { en: "Bhimavega", iast: "Bhīmavega", native: "भीमवेग" }
     locator: "1.108.7"
   - node: bhimabala
-    name: { en: "Bhimabala", iast: "Bhīmabala" }
+    name: { en: "Bhimabala", iast: "Bhīmabala", native: "भीमबल" }
     locator: "1.108.7"
   - node: balakin
-    name: { en: "Balakin", iast: "Balākin" }
+    name: { en: "Balakin", iast: "Balākin", native: "बलाकी" }
     locator: "1.108.7"
   - node: balavardhana
-    name: { en: "Balavardhana", iast: "Balavardhana" }
+    name: { en: "Balavardhana", iast: "Balavardhana", native: "बलवर्धन" }
     locator: "1.108.7"
   - node: ugrayudha
-    name: { en: "Ugrayudha", iast: "Ugrāyudha" }
+    name: { en: "Ugrayudha", iast: "Ugrāyudha", native: "उग्रायुध" }
     locator: "1.108.8"
   - node: bhimakarman
-    name: { en: "Bhimakarman", iast: "Bhīmakarman" }
+    name: { en: "Bhimakarman", iast: "Bhīmakarman", native: "भीमकर्मा" }
     locator: "1.108.8"
   - node: kanakayus
-    name: { en: "Kanakayus", iast: "Kanakāyus" }
+    name: { en: "Kanakayus", iast: "Kanakāyus", native: "कनकायु" }
     locator: "1.108.8"
   - node: dridhayudha
-    name: { en: "Dridhayudha", iast: "Dṛḍhāyudha" }
+    name: { en: "Dridhayudha", iast: "Dṛḍhāyudha", native: "दृढ़ायुध" }
     locator: "1.108.8"
   - node: dridhavarman
-    name: { en: "Dridhavarman", iast: "Dṛḍhavarman" }
+    name: { en: "Dridhavarman", iast: "Dṛḍhavarman", native: "दृढ़वर्मा" }
     locator: "1.108.8"
   - node: dridhakshatra
-    name: { en: "Dridhakshatra", iast: "Dṛḍhakṣatra" }
+    name: { en: "Dridhakshatra", iast: "Dṛḍhakṣatra", native: "दृढ़क्षत्र" }
     locator: "1.108.8"
   - node: somakirti
-    name: { en: "Somakirti", iast: "Somakīrti" }
+    name: { en: "Somakirti", iast: "Somakīrti", native: "सोमकीर्ति" }
     locator: "1.108.8"
   - node: anudara
-    name: { en: "Anudara", iast: "Anūdara" }
+    name: { en: "Anudara", iast: "Anūdara", native: "अनूदर" }
     locator: "1.108.8"
   - node: dridhasandha
-    name: { en: "Dridhasandha", iast: "Dṛḍhasaṃdha" }
+    name: { en: "Dridhasandha", iast: "Dṛḍhasaṃdha", native: "दृढ़संध" }
     locator: "1.108.9"
   - node: jarasandha-dhritarashtra-son
-    name: { en: "Jarasandha (son of Dhritarashtra)", iast: "Jarāsaṃdha" }
+    name: { en: "Jarasandha (son of Dhritarashtra)", iast: "Jarāsaṃdha", native: "जरासंध (धृतराष्ट्र के पुत्र)" }
     locator: "1.108.9"
   - node: satyasandha
-    name: { en: "Satyasandha", iast: "Satyasaṃdha" }
+    name: { en: "Satyasandha", iast: "Satyasaṃdha", native: "सत्यसंध" }
     locator: "1.108.9"
   - node: sadahsuvak
-    name: { en: "Sadahsuvak", iast: "Sadaḥsuvāc" }
+    name: { en: "Sadahsuvak", iast: "Sadaḥsuvāc", native: "सदःसुवाक" }
     locator: "1.108.9"
   - node: ugrashravas-dhritarashtra-son
-    name: { en: "Ugrashravas (son of Dhritarashtra)", iast: "Ugraśravas" }
+    name: { en: "Ugrashravas (son of Dhritarashtra)", iast: "Ugraśravas", native: "उग्रश्रवा (धृतराष्ट्र के पुत्र)" }
     locator: "1.108.9"
   - node: ashvasena-kaurava
-    name: { en: "Ashvasena", iast: "Aśvasena" }
+    name: { en: "Ashvasena", iast: "Aśvasena", native: "अश्वसेन" }
     locator: "1.108.9"
   - node: senani
-    name: { en: "Senani", iast: "Senānī" }
+    name: { en: "Senani", iast: "Senānī", native: "सेनानी" }
     locator: "1.108.9"
   - node: dushparajaya
-    name: { en: "Dushparajaya", iast: "Duṣparājaya" }
+    name: { en: "Dushparajaya", iast: "Duṣparājaya", native: "दुष्पराजय" }
     locator: "1.108.9"
   - node: aparajita
-    name: { en: "Aparajita", iast: "Aparājita" }
+    name: { en: "Aparajita", iast: "Aparājita", native: "अपराजित" }
     locator: "1.108.10"
   - node: panditaka
-    name: { en: "Panditaka", iast: "Paṇḍitaka" }
+    name: { en: "Panditaka", iast: "Paṇḍitaka", native: "पंडितक" }
     locator: "1.108.10"
   - node: vishalaksha
-    name: { en: "Vishalaksha", iast: "Viśālākṣa" }
+    name: { en: "Vishalaksha", iast: "Viśālākṣa", native: "विशालाक्ष" }
     locator: "1.108.10"
   - node: duravara
-    name: { en: "Duravara", iast: "Durāvara" }
+    name: { en: "Duravara", iast: "Durāvara", native: "दुरावर" }
     locator: "1.108.10"
   - node: dridhahasta
-    name: { en: "Dridhahasta", iast: "Dṛḍhahasta" }
+    name: { en: "Dridhahasta", iast: "Dṛḍhahasta", native: "दृढ़हस्त" }
     locator: "1.108.10"
   - node: suhasta
-    name: { en: "Suhasta", iast: "Suhasta" }
+    name: { en: "Suhasta", iast: "Suhasta", native: "सुहस्त" }
     locator: "1.108.10"
   - node: vatavega
-    name: { en: "Vatavega", iast: "Vātavega" }
+    name: { en: "Vatavega", iast: "Vātavega", native: "वातवेग" }
     locator: "1.108.10"
   - node: suvarchas
-    name: { en: "Suvarchas", iast: "Suvarcas" }
+    name: { en: "Suvarchas", iast: "Suvarcas", native: "सुवर्चा" }
     locator: "1.108.10"
   - node: adityaketu
-    name: { en: "Adityaketu", iast: "Ādityaketu" }
+    name: { en: "Adityaketu", iast: "Ādityaketu", native: "आदित्यकेतु" }
     locator: "1.108.11"
   - node: bahvashin
-    name: { en: "Bahvashin", iast: "Bahvāśin" }
+    name: { en: "Bahvashin", iast: "Bahvāśin", native: "बह्वाशी" }
     locator: "1.108.11"
   - node: nagadanta
-    name: { en: "Nagadanta", iast: "Nāgadanta" }
+    name: { en: "Nagadanta", iast: "Nāgadanta", native: "नागदंत" }
     locator: "1.108.11"
   - node: ugrayayin
-    name: { en: "Ugrayayin", iast: "Ugrayāyin" }
+    name: { en: "Ugrayayin", iast: "Ugrayāyin", native: "उग्रयायी" }
     locator: "1.108.11"
   - node: kavachin
-    name: { en: "Kavachin", iast: "Kavacin" }
+    name: { en: "Kavachin", iast: "Kavacin", native: "कवची" }
     locator: "1.108.11"
   - node: nishangin
-    name: { en: "Nishangin", iast: "Niṣaṅgin" }
+    name: { en: "Nishangin", iast: "Niṣaṅgin", native: "निषंगी" }
     locator: "1.108.11"
   - node: pashin
-    name: { en: "Pashin", iast: "Pāśin" }
+    name: { en: "Pashin", iast: "Pāśin", native: "पाशी" }
     locator: "1.108.11"
   - node: dandadhara-kaurava
-    name: { en: "Dandadhara", iast: "Daṇḍadhāra" }
+    name: { en: "Dandadhara", iast: "Daṇḍadhāra", native: "दंडधार" }
     locator: "1.108.11"
   - node: dhanurgraha
-    name: { en: "Dhanurgraha", iast: "Dhanurgraha" }
+    name: { en: "Dhanurgraha", iast: "Dhanurgraha", native: "धनुर्ग्रह" }
     locator: "1.108.11"
   - node: ugra
-    name: { en: "Ugra", iast: "Ugra" }
+    name: { en: "Ugra", iast: "Ugra", native: "उग्र" }
     locator: "1.108.12"
   - node: bhimaratha
-    name: { en: "Bhimaratha", iast: "Bhīmaratha" }
+    name: { en: "Bhimaratha", iast: "Bhīmaratha", native: "भीमरथ" }
     locator: "1.108.12"
   - node: vira-kaurava
-    name: { en: "Vira", iast: "Vīra" }
+    name: { en: "Vira", iast: "Vīra", native: "वीर" }
     locator: "1.108.12"
   - node: virabahu
-    name: { en: "Virabahu", iast: "Vīrabāhu" }
+    name: { en: "Virabahu", iast: "Vīrabāhu", native: "वीरबाहु" }
     locator: "1.108.12"
   - node: alolupa
-    name: { en: "Alolupa", iast: "Alolupa" }
+    name: { en: "Alolupa", iast: "Alolupa", native: "अलोलुप" }
     locator: "1.108.12"
   - node: abhaya
-    name: { en: "Abhaya", iast: "Abhaya" }
+    name: { en: "Abhaya", iast: "Abhaya", native: "अभय" }
     locator: "1.108.12"
   - node: raudrakarman
-    name: { en: "Raudrakarman", iast: "Raudrakarman" }
+    name: { en: "Raudrakarman", iast: "Raudrakarman", native: "रौद्रकर्मा" }
     locator: "1.108.12"
   - node: dridharatha-kaurava
-    name: { en: "Dridharatha", iast: "Dṛḍharatha" }
+    name: { en: "Dridharatha", iast: "Dṛḍharatha", native: "दृढ़रथ" }
     locator: "1.108.12"
   - node: anadhrishya
-    name: { en: "Anadhrishya", iast: "Anādhṛṣya" }
+    name: { en: "Anadhrishya", iast: "Anādhṛṣya", native: "अनाधृष्य" }
     locator: "1.108.13"
   - node: kundabhedin
-    name: { en: "Kundabhedin", iast: "Kuṇḍabhedin" }
+    name: { en: "Kundabhedin", iast: "Kuṇḍabhedin", native: "कुंडभेदी" }
     locator: "1.108.13"
   - node: viravin
-    name: { en: "Viravin", iast: "Virāvin" }
+    name: { en: "Viravin", iast: "Virāvin", native: "विरावी" }
     locator: "1.108.13"
   - node: dirghalochana
-    name: { en: "Dirghalochana", iast: "Dīrghalocana" }
+    name: { en: "Dirghalochana", iast: "Dīrghalocana", native: "दीर्घलोचन" }
     locator: "1.108.13"
   - node: dirghabahu
-    name: { en: "Dirghabahu", iast: "Dīrghabāhu" }
+    name: { en: "Dirghabahu", iast: "Dīrghabāhu", native: "दीर्घबाहु" }
     locator: "1.108.13"
   - node: mahabahu-kaurava-2
-    name: { en: "Mahabahu (2nd)", iast: "Mahābāhu" }
+    name: { en: "Mahabahu (2nd)", iast: "Mahābāhu", native: "महाबाहु (द्वितीय)" }
     locator: "1.108.13"
   - node: vyudhoru
-    name: { en: "Vyudhoru", iast: "Vyūḍhoru" }
+    name: { en: "Vyudhoru", iast: "Vyūḍhoru", native: "व्यूढोरु" }
     locator: "1.108.13"
   - node: kanakadhvaja
-    name: { en: "Kanakadhvaja", iast: "Kanakadhvaja" }
+    name: { en: "Kanakadhvaja", iast: "Kanakadhvaja", native: "कनकध्वज" }
     locator: "1.108.13"
   - node: kundashin
-    name: { en: "Kundashin", iast: "Kuṇḍāśin" }
+    name: { en: "Kundashin", iast: "Kuṇḍāśin", native: "कुंडाशी" }
     locator: "1.108.14"
   - node: virajas-kaurava
-    name: { en: "Virajas", iast: "Virajas" }
+    name: { en: "Virajas", iast: "Virajas", native: "विरजा" }
     locator: "1.108.14"
   - entity: person.duhshala
     locator: "1.108.14"

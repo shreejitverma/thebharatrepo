@@ -30,97 +30,97 @@ members:
     mother: { entity: person.rukmini }
     locator: "HV 98.5"
   - node: charubhadra
-    name: { en: "Charubhadra", iast: "Cārubhadra" }
+    name: { en: "Charubhadra", iast: "Cārubhadra", native: "चारुभद्र" }
     link: child
     parent: person.krishna
     mother: { entity: person.rukmini }
     locator: "HV 98.6"
   - node: bhadracharu
-    name: { en: "Bhadracharu", iast: "Bhadracāru" }
+    name: { en: "Bhadracharu", iast: "Bhadracāru", native: "भद्रचारु" }
     link: child
     parent: person.krishna
     mother: { entity: person.rukmini }
     locator: "HV 98.6"
   - node: sudamshtra-son-of-krishna
-    name: { en: "Sudamshtra", iast: "Sudaṃṣṭra" }
+    name: { en: "Sudamshtra", iast: "Sudaṃṣṭra", native: "सुदंष्ट्र" }
     link: child
     parent: person.krishna
     mother: { entity: person.rukmini }
     locator: "HV 98.6"
   - node: druma-son-of-krishna
-    name: { en: "Druma", iast: "Druma" }
+    name: { en: "Druma", iast: "Druma", native: "द्रुम" }
     link: child
     parent: person.krishna
     mother: { entity: person.rukmini }
     locator: "HV 98.6"
   - node: sushena-son-of-krishna
-    name: { en: "Sushena", iast: "Suṣeṇa" }
+    name: { en: "Sushena", iast: "Suṣeṇa", native: "सुषेण" }
     link: child
     parent: person.krishna
     mother: { entity: person.rukmini }
     locator: "HV 98.6"
   - node: charugupta
-    name: { en: "Charugupta", iast: "Cārugupta" }
+    name: { en: "Charugupta", iast: "Cārugupta", native: "चारुगुप्त" }
     link: child
     parent: person.krishna
     mother: { entity: person.rukmini }
     locator: "HV 98.6"
   - node: charuvinda
-    name: { en: "Charuvinda", iast: "Cāruvinda" }
+    name: { en: "Charuvinda", iast: "Cāruvinda", native: "चारुविंद" }
     link: child
     parent: person.krishna
     mother: { entity: person.rukmini }
     locator: "HV 98.6"
   - node: charubahu
-    name: { en: "Charubahu", iast: "Cārubāhu" }
+    name: { en: "Charubahu", iast: "Cārubāhu", native: "चारुबाहु" }
     link: child
     parent: person.krishna
     mother: { entity: person.rukmini }
     locator: "HV 98.6"
   - node: charumati
-    name: { en: "Charumati", iast: "Cārumatī" }
+    name: { en: "Charumati", iast: "Cārumatī", native: "चारुमती" }
     link: child
     parent: person.krishna
     mother: { entity: person.rukmini }
     locator: "HV 98.6"
   - node: bhanu-son-of-krishna
-    name: { en: "Bhanu", iast: "Bhānu" }
+    name: { en: "Bhanu", iast: "Bhānu", native: "भानु" }
     link: child
     parent: person.krishna
     mother: { entity: person.satyabhama }
     locator: "HV 98.7"
   - node: bhimaratha-son-of-krishna
-    name: { en: "Bhimaratha", iast: "Bhimaratha" }
+    name: { en: "Bhimaratha", iast: "Bhimaratha", native: "भिमरथ" }
     link: child
     parent: person.krishna
     mother: { entity: person.satyabhama }
     locator: "HV 98.7"
   - node: kshupa
-    name: { en: "Kshupa", iast: "Kṣupa" }
+    name: { en: "Kshupa", iast: "Kṣupa", native: "क्षुप" }
     link: child
     parent: person.krishna
     mother: { entity: person.satyabhama }
     locator: "HV 98.7"
   - node: rohita-son-of-krishna
-    name: { en: "Rohita", iast: "Rohita" }
+    name: { en: "Rohita", iast: "Rohita", native: "रोहित" }
     link: child
     parent: person.krishna
     mother: { entity: person.satyabhama }
     locator: "HV 98.7"
   - node: diptiman
-    name: { en: "Diptiman", iast: "Dīptimat" }
+    name: { en: "Diptiman", iast: "Dīptimat", native: "दीप्तिमान" }
     link: child
     parent: person.krishna
     mother: { entity: person.satyabhama }
     locator: "HV 98.7"
   - node: tamrajaksha
-    name: { en: "Tamrajaksha", iast: "Tāmrajākṣa" }
+    name: { en: "Tamrajaksha", iast: "Tāmrajākṣa", native: "ताम्रजाक्ष" }
     link: child
     parent: person.krishna
     mother: { entity: person.satyabhama }
     locator: "HV 98.7"
   - node: jalantaka
-    name: { en: "Jalantaka", iast: "Jalāntaka" }
+    name: { en: "Jalantaka", iast: "Jalāntaka", native: "जलांतक" }
     link: child
     parent: person.krishna
     mother: { entity: person.satyabhama }
@@ -131,142 +131,142 @@ members:
     mother: { entity: person.jambavati }
     locator: "HV 98.8"
   - node: mitravat
-    name: { en: "Mitravat", iast: "Mitravat" }
+    name: { en: "Mitravat", iast: "Mitravat", native: "मित्रवान" }
     link: child
     parent: person.krishna
     locator: "HV 98.8"
   - node: mitravinda-son-of-krishna
-    name: { en: "Mitravinda", iast: "Mitravinda" }
+    name: { en: "Mitravinda", iast: "Mitravinda", native: "मित्रविंद" }
     link: child
     parent: person.krishna
     locator: "HV 98.8"
   - node: mitravati
-    name: { en: "Mitravati", iast: "Mitravatī" }
+    name: { en: "Mitravati", iast: "Mitravatī", native: "मित्रवती" }
     link: child
     parent: person.krishna
     locator: "HV 98.8"
   - node: mitravaha
-    name: { en: "Mitravaha", iast: "Mitravāha" }
+    name: { en: "Mitravaha", iast: "Mitravāha", native: "मित्रवाह" }
     link: child
     parent: person.krishna
     locator: "HV 98.9"
   - node: sunitha-son-of-krishna
-    name: { en: "Sunitha", iast: "Sunītha" }
+    name: { en: "Sunitha", iast: "Sunītha", native: "सुनीथ" }
     link: child
     parent: person.krishna
     locator: "HV 98.9"
   - node: bhadrakara
-    name: { en: "Bhadrakara", iast: "Bhadrakāra" }
+    name: { en: "Bhadrakara", iast: "Bhadrakāra", native: "भद्रकार" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Nagnajiti" } }
+    mother: { name: { en: "Nagnajiti", native: "नग्नजिती" } }
     locator: "HV 98.9"
   - node: bhadravinda
-    name: { en: "Bhadravinda", iast: "Bhadravinda" }
+    name: { en: "Bhadravinda", iast: "Bhadravinda", native: "भद्रविंद" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Nagnajiti" } }
+    mother: { name: { en: "Nagnajiti", native: "नग्नजिती" } }
     locator: "HV 98.9"
   - node: bhadravati-daughter-of-krishna
-    name: { en: "Bhadravati", iast: "Bhadravatī" }
+    name: { en: "Bhadravati", iast: "Bhadravatī", native: "भद्रवती" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Nagnajiti" } }
+    mother: { name: { en: "Nagnajiti", native: "नग्नजिती" } }
     locator: "HV 98.9"
   - node: samgramajit
-    name: { en: "Samgramajit", iast: "Saṃgrāmajit" }
+    name: { en: "Samgramajit", iast: "Saṃgrāmajit", native: "संग्रामजित" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Sudatta Shaibya" } }
+    mother: { name: { en: "Sudatta Shaibya", native: "सुदत्ता शैब्या" } }
     locator: "HV 98.10"
   - node: satyajit-son-of-krishna
-    name: { en: "Satyajit", iast: "Satyajit" }
+    name: { en: "Satyajit", iast: "Satyajit", native: "सत्यजित" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Sudatta Shaibya" } }
+    mother: { name: { en: "Sudatta Shaibya", native: "सुदत्ता शैब्या" } }
     locator: "HV 98.10"
   - node: senajit-son-of-krishna
-    name: { en: "Senajit", iast: "Senajit" }
+    name: { en: "Senajit", iast: "Senajit", native: "सेनजित" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Sudatta Shaibya" } }
+    mother: { name: { en: "Sudatta Shaibya", native: "सुदत्ता शैब्या" } }
     locator: "HV 98.10"
   - node: sapatnajit
-    name: { en: "Sapatnajit", iast: "Sapatnajit" }
+    name: { en: "Sapatnajit", iast: "Sapatnajit", native: "सपत्नजित" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Sudatta Shaibya" } }
+    mother: { name: { en: "Sudatta Shaibya", native: "सुदत्ता शैब्या" } }
     locator: "HV 98.10"
   - node: vrikashva
-    name: { en: "Vrikashva", iast: "Vṛkāśva" }
+    name: { en: "Vrikashva", iast: "Vṛkāśva", native: "वृकाश्व" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Subhima of Madra" } }
+    mother: { name: { en: "Subhima of Madra", native: "मद्र की सुभीमा" } }
     locator: "HV 98.11"
   - node: vrikanirvriti
-    name: { en: "Vrikanirvriti", iast: "Vṛkanirvṛti" }
+    name: { en: "Vrikanirvriti", iast: "Vṛkanirvṛti", native: "वृकनिर्वृति" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Subhima of Madra" } }
+    mother: { name: { en: "Subhima of Madra", native: "मद्र की सुभीमा" } }
     locator: "HV 98.11"
   - node: vrikadipti
-    name: { en: "Vrikadipti", iast: "Vṛkadīpti" }
+    name: { en: "Vrikadipti", iast: "Vṛkadīpti", native: "वृकदीप्ति" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Subhima of Madra" } }
+    mother: { name: { en: "Subhima of Madra", native: "मद्र की सुभीमा" } }
     locator: "HV 98.11"
   - node: gatravat
-    name: { en: "Gatravat", iast: "Gātravat" }
+    name: { en: "Gatravat", iast: "Gātravat", native: "गात्रवान" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Lakshmana" } }
+    mother: { name: { en: "Lakshmana", native: "लक्ष्मणा" } }
     locator: "HV 98.12"
   - node: gatragupta
-    name: { en: "Gatragupta", iast: "Gātragupta" }
+    name: { en: "Gatragupta", iast: "Gātragupta", native: "गात्रगुप्त" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Lakshmana" } }
+    mother: { name: { en: "Lakshmana", native: "लक्ष्मणा" } }
     locator: "HV 98.12"
   - node: gatravinda
-    name: { en: "Gatravinda", iast: "Gātravinda" }
+    name: { en: "Gatravinda", iast: "Gātravinda", native: "गात्रविंद" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Lakshmana" } }
+    mother: { name: { en: "Lakshmana", native: "लक्ष्मणा" } }
     locator: "HV 98.12"
   - node: gatravanti
-    name: { en: "Gatravanti", iast: "Gātravantī" }
+    name: { en: "Gatravanti", iast: "Gātravantī", native: "गात्रवंती" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Lakshmana" } }
+    mother: { name: { en: "Lakshmana", native: "लक्ष्मणा" } }
     locator: "HV 98.12"
   - node: ashruta
-    name: { en: "Ashruta", iast: "Aśruta" }
+    name: { en: "Ashruta", iast: "Aśruta", native: "अश्रुत" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Kalindi" } }
+    mother: { name: { en: "Kalindi", native: "कालिन्दी" } }
     locator: "HV 98.13"
   - entity: person.aniruddha
     link: child
     parent: person.pradyumna
-    mother: { name: { en: "the princess of Vidarbha" } }
+    mother: { name: { en: "the princess of Vidarbha", native: "विदर्भ की राजकुमारी" } }
     locator: "HV 98.19"
   - node: suparshva-son-of-samba
-    name: { en: "Suparshva", iast: "Supārśva" }
+    name: { en: "Suparshva", iast: "Supārśva", native: "सुपार्श्व" }
     link: child
     parent: person.samba
-    mother: { name: { en: "a princess of Kashi" } }
+    mother: { name: { en: "a princess of Kashi", native: "काशी की एक राजकुमारी" } }
     locator: "HV 98.24"
   - entity: person.vajra-of-indraprastha
     link: child
     parent: person.aniruddha
     locator: "HV 98.24"
   - node: prativaha-son-of-vajra
-    name: { en: "Prativaha", iast: "Prativaha" }
+    name: { en: "Prativaha", iast: "Prativaha", native: "प्रतिवह" }
     link: child
     parent: person.vajra-of-indraprastha
     locator: "HV 98.25"
   - node: sucharu-son-of-prativaha
-    name: { en: "Sucharu", iast: "Sucāru" }
+    name: { en: "Sucharu", iast: "Sucāru", native: "सुचारु" }
     link: child
     parent: prativaha-son-of-vajra
     locator: "HV 98.25"
