@@ -48,7 +48,8 @@ claims:
       find it in the morning.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.148.3-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.148.1-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.149.1-20" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.151.1-24" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.152.6-8" }
 relations:

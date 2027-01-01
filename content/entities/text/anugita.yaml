@@ -18,8 +18,8 @@ summaries:
     is a little cross, but he teaches him again, this time by telling three old stories.
   teen: >-
     The Mahabharata contains its own sequel to the Gita. Arjuna admits that he has forgotten it, and Krishna
-    says that he could not repeat it even if he wished. The new teaching uses stories inside stories, and at
-    the end Krishna reveals that their characters were his own mind and understanding.
+    says that he could not repeat it even if he wished. The new teaching uses stories inside stories, and Krishna
+    reveals that the Brahmin and his wife in one of them are his own mind and understanding.
 region: "Pan-Indian (Sanskrit epic)"
 datings:
   - method: textual-internal
@@ -62,10 +62,12 @@ claims:
   - text: >-
       The third is between a teacher and a pupil and treats of the gunas, the elements and the ways of life.
       At its end Krishna says that he is the teacher and his mind the pupil, that he told this same thing
-      when the battle was at hand, and that he now wishes to go home and see his father.
+      when the battle was at hand, and that he now wishes to see his father.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.35.1-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.35.1-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.36.1-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.42.1-4" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.50.44-49" }
   - text: >-
       Telang notes that some manuscripts and commentators call only the first four chapters Anugita and name
