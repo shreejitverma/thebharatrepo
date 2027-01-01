@@ -9,17 +9,17 @@
 |---|---|
 | Chunks planned | 201 |
 | Chunks: reviewed | 201 |
-| Rows read from the chunks (beings, kinship, lineage members) | 48,529, 34,622, 27,726 |
-| Beings, places, things and stories after merging | 16,246 |
-| Kinship statements after merging | 18,369 |
-| Kinship rows that repeat a statement made elsewhere | 16,253 |
+| Rows read from the chunks (beings, kinship, lineage members) | 48,529, 34,665, 27,726 |
+| Beings, places, things and stories after merging | 16,243 |
+| Kinship statements after merging | 18,614 |
+| Kinship rows that repeat a statement made elsewhere | 16,051 |
 | Recitations | 2,967 (298 with a line of descent, the rest lists) |
-| References rewritten through aliases.csv or splits.csv | 808 |
+| References rewritten through aliases.csv or splits.csv | 927 |
 | Keys used but defined nowhere | 0 |
 | Keys of being rows that no key list registers | 217 |
 | `Differs` notes that name a row no chunk has | 0 |
 | Keys the pilot split that other chunks use bare | 0 |
-| Decisions applied: keys merged, uses of a key split off | 312, 43 |
+| Decisions applied: keys merged, uses of a key split off | 316, 44 |
 | Decisions read: one being after all, beings kept apart | 133, 81 pairs |
 | Open questions of identity | 37 |
 | Undecided: keys that may stand for two beings | 0 |
@@ -80,11 +80,11 @@ The verses do not settle these; the keys stay as they are until a reader or the 
 | group | 1632 | 0 | 430 | 1202 |
 | object | 376 | 0 | 156 | 220 |
 | other | 831 | 0 | 243 | 588 |
-| person | 6161 | 57 | 1381 | 4723 |
+| person | 6159 | 57 | 1381 | 4721 |
 | place | 1599 | 0 | 264 | 1335 |
 | polity | 307 | 0 | 22 | 285 |
 | tale | 635 | 0 | 560 | 75 |
-| weapon | 256 | 0 | 64 | 192 |
+| weapon | 255 | 0 | 63 | 192 |
 
 ## By book
 
@@ -92,47 +92,47 @@ A row counts in the book where it is first named; a statement in the book that f
 
 | Book | First named | Statements first made |
 |---|---|---|
-| 1 Adi | 3960 | 5883 |
-| 2 Sabha | 1199 | 524 |
-| 3 Vana | 2024 | 1422 |
-| 4 Virata | 246 | 257 |
-| 5 Udyoga | 774 | 1011 |
-| 6 Bhishma | 774 | 435 |
-| 7 Drona | 722 | 967 |
-| 8 Karna | 387 | 524 |
-| 9 Shalya | 713 | 664 |
+| 1 Adi | 3959 | 5826 |
+| 2 Sabha | 1197 | 513 |
+| 3 Vana | 2024 | 1398 |
+| 4 Virata | 246 | 248 |
+| 5 Udyoga | 774 | 992 |
+| 6 Bhishma | 774 | 431 |
+| 7 Drona | 722 | 955 |
+| 8 Karna | 387 | 521 |
+| 9 Shalya | 713 | 663 |
 | 10 Sauptika | 43 | 46 |
-| 11 Stri | 46 | 56 |
-| 12 Shanti | 1060 | 1026 |
-| 13 Anushasana | 1047 | 818 |
+| 11 Stri | 46 | 55 |
+| 12 Shanti | 1060 | 1018 |
+| 13 Anushasana | 1047 | 811 |
 | 14 Ashvamedhika | 185 | 150 |
-| 15 Ashramavasika | 49 | 60 |
+| 15 Ashramavasika | 49 | 59 |
 | 16 Mausala | 44 | 40 |
 | 17 Mahaprasthanika | 24 | 4 |
-| 18 Svargarohana | 18 | 20 |
-| Harivamsha | 2931 | 4462 |
+| 18 Svargarohana | 18 | 19 |
+| Harivamsha | 2931 | 4865 |
 
 ## By bond
 
 | Bond | Statements |
 |---|---|
-| child-of | 8,280 |
-| slain-by | 2,371 |
-| kin-of | 1,444 |
-| spouse-of | 1,115 |
-| pupil-of | 923 |
-| ally-of | 695 |
-| servant-of | 695 |
-| boon-from | 623 |
-| cursed-by | 420 |
-| incarnation-of | 356 |
-| charioteer-of | 330 |
-| friend-of | 288 |
+| child-of | 8,517 |
+| slain-by | 2,412 |
+| kin-of | 1,371 |
+| spouse-of | 1,096 |
+| pupil-of | 926 |
+| ally-of | 723 |
+| servant-of | 696 |
+| boon-from | 631 |
+| cursed-by | 421 |
+| incarnation-of | 369 |
+| charioteer-of | 332 |
+| friend-of | 276 |
 | devotee-of | 271 |
-| descended-from | 227 |
-| minister-of | 157 |
+| descended-from | 240 |
+| minister-of | 158 |
 | purohita-of | 102 |
-| reborn-as | 67 |
+| reborn-as | 68 |
 | sworn-friend-of | 5 |
 
 ## Keys that may stand for two beings
@@ -143,6 +143,16 @@ None is left: every doubt the checks raised was read.
 
 None is left: every doubt the checks raised was read.
 
+## Records that two keys share
+
+Each record below tells of more than one key, which was read and is meant: two names kept apart in the text, or two beings in one record.
+
+| Record | Keys |
+|---|---|
+| person.shrutasena-son-of-sahadeva | `shrutakarman`, `shrutasena~sahadeva-son` |
+| person.surya | `savitr`, `surya` |
+| person.yama | `antaka`, `yama` |
+
 ## Statements made most often
 
 | Statement | Telling | Rows | First row |
@@ -150,23 +160,23 @@ None is left: every doubt the checks raised was read.
 | `duryodhana` child-of `dhritarashtra` | mbh-ce | 173 | m000-K0591 |
 | `yudhishthira` child-of `pandu` | mbh-ce | 138 | m000-K0413 |
 | `arjuna~pandava` child-of `pandu` | mbh-ce | 124 | m000-K0423 |
+| `yudhishthira` kin-of `bhima~pandava` | mbh-ce | 120 | m000-K0488 |
 | `hundred-sons-of-dhritarashtra` child-of `dhritarashtra` | mbh-ce | 120 | m009-K0358 |
 | `ashvatthaman` child-of `drona` | mbh-ce | 115 | m000-K0540 |
+| `yudhishthira` kin-of `arjuna~pandava` | mbh-ce | 113 | m000-K0489 |
 | `bhima~pandava` child-of `pandu` | mbh-ce | 108 | m000-K0418 |
 | `yudhishthira` child-of `kunti` | mbh-ce | 106 | m000-K0805 |
 | `nakula` child-of `pandu` | mbh-ce | 99 | m000-K0428 |
 | `sahadeva~pandava` child-of `pandu` | mbh-ce | 98 | m000-K0433 |
 | `krishna` child-of `vasudeva~krishna-father` (patronymic) | mbh-ce | 96 | m000-K0073 |
 | `nakula` kin-of `sahadeva~pandava` | mbh-ce | 96 | m000-K0095 |
+| `yudhishthira` kin-of `nakula` | mbh-ce | 93 | m000-K0490 |
+| `yudhishthira` kin-of `sahadeva~pandava` | mbh-ce | 92 | m000-K0491 |
 | `sahadeva~pandava` child-of `madri` | mbh-ce | 85 | m004-K1012 |
 | `yudhishthira` child-of `dharma` | mbh-ce | 84 | m009-K0016 |
 | `arjuna~pandava` child-of `kunti` | mbh-ce | 83 | m004-K0923 |
 | `nakula` child-of `madri` | mbh-ce | 82 | m004-K1011 |
 | `yudhishthira` child-of `kunti` (patronymic) | mbh-ce | 68 | m011-K0006 |
-| `duryodhana` child-of `dhritarashtra` | mbh-ce-apparatus | 67 | m000-K0577 |
-| `bhima~pandava` kin-of `yudhishthira` | mbh-ce | 66 | pilot-K2520 |
-| `arjuna~pandava` kin-of `yudhishthira` | mbh-ce | 64 | m000-K0496 |
-| `vritra` slain-by `indra` | mbh-ce | 63 | m001-K0080 |
 
 ## Chunks
 
@@ -357,9 +367,9 @@ None is left: every doubt the checks raised was read.
 | m181 | 16.1-16.9 | 273 | claude | claude56 | reviewed | 214 | 101 | 87 |
 | m182 | 17.1-17.3 | 106 | claude | claude56 | reviewed | 109 | 53 | 26 |
 | m183 | 18.1-18.5 | 194 | opus | claude56 | reviewed | 199 | 85 | 117 |
-| h000 | HV 1-7 | 392 | claude | claude56 | reviewed | 784 | 881 | 571 |
-| h001 | HV 8-13 | 385 | claude | gemini | reviewed | 472 | 397 | 307 |
-| h002 | HV 14-23 | 494 | claude | gemini | reviewed | 835 | 994 | 599 |
+| h000 | HV 1-7 | 392 | claude | claude56 | reviewed | 784 | 893 | 571 |
+| h001 | HV 8-13 | 385 | claude | gemini | reviewed | 472 | 399 | 307 |
+| h002 | HV 14-23 | 494 | claude | gemini | reviewed | 835 | 1023 | 599 |
 | h003 | HV 24-31 | 406 | claude | claude56 | reviewed | 632 | 541 | 459 |
 | h004 | HV 32-38 | 395 | claude | claude56 | reviewed | 141 | 49 | 70 |
 | h005 | HV 39-45 | 370 | claude | claude56 | reviewed | 204 | 100 | 105 |

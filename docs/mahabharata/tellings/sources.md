@@ -22,7 +22,7 @@ A telling is never described as a deviation from the epic: a sweep says only whe
 `<telling>.csv`: `row, name_en, name_telling, kind, subkind, first_locator, ledger_row, entity_or_node, tier, status, notes`.
 `<telling>-kinship.csv`: `stmt, subject_row, subject, bond, role, parentage, target_row, target, locator, speaker, ce_stmt, relation_to_ce, notes`.
 
-- `ledger_row` is empty, because the ledger of the critical text is not yet in this repository.
+- `ledger_row` is empty: the sweeps were made before [the ledger](../ledger.md) was committed, and have not been mapped to its keys.
 - `ce_stmt` therefore holds the critical text's own locators for the same bond, as the archive's records cite them, and not a statement number.
 - `entity_or_node` is an archive id, or `node:<slug>` for a figure, place or episode without a record.
 - `speaker` is a person id, or a name where the character has no record.

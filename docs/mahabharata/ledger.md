@@ -13,8 +13,8 @@ Every chunk is drafted and reviewed.
 <!-- figures:files -->
 | File | What it holds | Rows | Size |
 |---|---|---|---|
-| `ledger.csv` | One row per named being, group, place, object, tale or event. | 16,246 | 3.14 MB |
-| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 18,369 | 2.29 MB |
+| `ledger.csv` | One row per named being, group, place, object, tale or event. | 16,243 | 3.17 MB |
+| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 18,614 | 2.33 MB |
 | `lineages.csv` | One row per recited genealogy or list, with its members in order. | 2,967 | 0.63 MB |
 <!-- /figures:files -->
 
@@ -28,11 +28,12 @@ One script writes all four and the figures on this page; none of them is edited 
 - `name_en`, `name_iast`, `other_names_iast`: the archive's English spelling, the IAST form as the text prints it, and the other names and epithets the chunks met.
 - `kind`: `person`, `deity`, `group`, `place`, `polity`, `object`, `weapon`, `tale`, `event` or `other`.
 - `qualifier`: what tells the being from its namesakes, where the key list says it.
-- `first_locator`: the first place recorded for the being, in the critical text where any row has one, otherwise in the apparatus or the Harivamsha.
+- `first_locator`: the first place at which a chunk recorded the being by name, in the critical text where any row has one, otherwise in the apparatus or the Harivamsha.
+  A statement of `kinship.csv` may refer to the being at an earlier place, by a patronymic, as one of a group or in a range.
   It may be a range, several places separated by `; `, or a whole chapter or passage (`6.42-43`, `1 App.I.28`).
 - `role`: what the being does, from the first chunk that gives it more than a mention, cut to about 160 characters.
-- `kinship`: how many statements of `kinship.csv` have the being as subject.
-- `tellings`: every telling that names the being or makes a statement about it: `mbh-ce` (the constituted text), `mbh-ce-apparatus` (star passages and Appendix I) and `harivamsha-ce`.
+- `kinship`: how many statements of `kinship.csv` have the being as subject, or as either party where the bond reads the same both ways.
+- `tellings`: every telling that names the being or makes a statement about it: `mbh-ce` (the constituted text), `mbh-ce-apparatus` (its star passages and Appendix I), `harivamsha-ce` and `harivamsha-ce-apparatus` in the same way.
 - `tier`: 1 for the principals (so far the persons the archive tells at three reading levels), 2 for every other being with a role, 3 for a being that is only listed or mentioned in passing.
 - `entity_id`, `status`: the archive's record of the being, and how sure the match is: `exists` (a verse or a bond in common, or read by a person), `by name` (only the name agrees, or another being has a better claim to the record) or `none`.
   Events, tales and objects are matched by name only, and the ledger often names an event otherwise than the archive does, so `none` on such a row does not mean that the archive lacks it.
@@ -43,17 +44,20 @@ One script writes all four and the figures on this page; none of them is edited 
 ### `kinship.csv` columns
 
 One row is one statement, however many verses make it.
+A bond that reads the same both ways (`spouse-of`, `ally-of`, `friend-of`, `sworn-friend-of`, and `kin-of` for siblings, twins, cousins and siblings-in-law) is one row, whichever party a verse names first.
 A statement is distinct by all of the columns from `subject` to `telling`, so what the constituted text and the apparatus both say, or what is said once outright and once by a patronymic, has a row for each.
 
 - `stmt`: the id of the statement, which is the id of its first row in the chunks (`m050-K0002`).
 - `subject`, `bond`, `target`, `role`, `parentage`, `patronymic`, `portion`, `kin_relation`, `status`, `telling`: who is what to whom, in the vocabulary of STYLE.md section 18.
+  One bond is the ledger's own: `descended-from`, for descent that the text states without naming the parent.
   `patronymic` is `true` when only a patronymic says so, and `status` separates what is stated from what is denied, contested, conditional or foretold.
-- `event`: for `slain-by`, the event in which it happens; several are separated by `;`.
+- `event`: the event or tale in which it happens, mostly for `slain-by`, also for curses, boons and births; several are separated by `;`.
 - `stated_at`: every place that makes the statement, separated by `; `.
   `@` and a key name the character who says it (`1.177.14@dhrishtadyumna`); a place without `@` is the narrator's.
   Places joined by a comma were recorded together for one reading of the statement, and a speaker after the last of them goes for all (`1.140.4-6,1.142.7@hidimba~rakshasi`).
   A star or Appendix number without a line (`1.48.6*435`) means the whole passage, and a letter belongs to the number (`4 App.I.4D`).
-- `differs`: the statements it disagrees with; each of them names it in turn.
+- `differs`: the statements it disagrees with, each of which names it in turn: those a chunk noted, and two fathers or two mothers by birth in one telling.
+  An empty cell does not prove agreement: other disagreements, and those between tellings, are listed only where a chunk saw them.
   Both are kept, each with its own places.
 - `review`: as in `ledger.csv`.
 
@@ -62,7 +66,7 @@ A statement is distinct by all of the columns from `subject` to `telling`, so wh
 One row is one recitation: a genealogy, or a list such as the hundred sons of Dhritarashtra.
 Two recitations of one line are never merged, even where they agree.
 
-- `recitation_id`, `recitation`: its id, and its kind where the chunks give one (`verse-genealogy`, `prose-genealogy`, `catalogue`, `incarnation-list`), otherwise `genealogy` or `list`.
+- `recitation_id`, `recitation`: its id, and its kind where the chunks give one (`verse-genealogy`, `prose-genealogy`, `catalogue`, `incarnation-list` or `narrative`, several joined by `;` where its parts differ), otherwise `genealogy` or `list`.
 - `locators`: its first and last place.
 - `members`: `position=key` in the order recited.
   A key alone is the first member or a child, `~` before it marks a descendant and `+` the next in a list or a succession.
@@ -102,9 +106,9 @@ The chunks' notes quote words of the electronic texts, so they stay in the desk'
 <!-- /figures:progress -->
 
 <!-- figures:summary -->
-The 201 drafted chunks name 16,246 beings, places, things and stories, of which 8,997 are persons, deities or groups.
-They hold 34,622 kinship rows, which make 18,369 distinct statements; a character makes at least one of the rows in 10,210 of them.
-16,246 rows of `ledger.csv` rest on reviewed chunks only, 0 on some, and 0 on none.
+The 201 drafted chunks name 16,243 beings, places, things and stories, of which 8,995 are persons, deities or groups.
+They hold 34,665 kinship rows, which make 18,614 distinct statements; a character makes at least one of the rows in 10,209 of them.
+16,243 rows of `ledger.csv` rest on reviewed chunks only, 0 on some, and 0 on none.
 <!-- /figures:summary -->
 
 ### Reviewers
