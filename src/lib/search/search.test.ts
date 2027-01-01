@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import { LOCALE_CODES } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
+import { fnv1a } from '../hash';
 import { ALIAS_MARK, EXACT_ATTRIBUTE, aliasValue, exactValues, exactHash, exactKey, exactKeys, foldNasals, lookupValues, nameOnlyValues, nasalSpellings, normaliseWord, sharedNames } from './normalise';
 import { exactHits, excerptParts, excerptWithEllipses, facetCounts, isGenuineMatch, matchedWords, pinExact } from './pagefind';
 
@@ -193,11 +194,12 @@ describe('the two spellings of a nasal in Devanagari', () => {
 describe('the exact values written at index time', () => {
   const valuesIn = (html: string) => (new RegExp(`${EXACT_ATTRIBUTE}="([^"]*)"`).exec(html)?.[1] ?? '').split(' ').filter(Boolean);
 
-  it('hashes keys with 32-bit FNV-1a, matching the published test vectors', () => {
-    expect(exactHash('')).toBe((0x811c9dc5).toString(36));
-    expect(exactHash('a')).toBe((0xe40c292c).toString(36));
-    expect(exactHash('foobar')).toBe((0xbf9cf968).toString(36));
-    expect(exactHash('ashoka')).toMatch(/^[0-9a-z]{1,7}$/);
+  it('hashes keys in 64 bits, so that no two of an archive many times this size are likely to share one', () => {
+    expect(exactHash('ashoka')).toMatch(/^[0-9a-z]{8,14}$/);
+    // Two names that share their first 32 bits, found in an archive of 15,000 records.
+    const [a, b] = [exactKey('दिल्ली सल्तनत की स्थापना'), exactKey('Natarikapa: Chhau Dance of Purulia')];
+    expect(fnv1a(a)).toBe(fnv1a(b));
+    expect(exactHash(a)).not.toBe(exactHash(b));
   });
 
   it('carries the hashed title and the marked hashed alternate names, which the query hash matches', () => {

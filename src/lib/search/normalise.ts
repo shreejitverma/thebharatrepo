@@ -128,9 +128,12 @@ export function exactKeys(names: (string | null | undefined)[]): string[] {
   return [...new Set(names.map((n) => exactKey(n ?? '')).filter(Boolean))];
 }
 
-/** 32-bit FNV-1a of a key's UTF-8 bytes, in base 36 (at most 7 characters). */
+/**
+ * A 64-bit hash of a key in base 36 (at most 14 characters), from two 32-bit ones. One alone was enough for 13,000 names; an archive of 15,000 records
+ * has 42,000 in Hindi, among which two with the same 32 bits are likely sooner or later (it happened in the trial), and the build then fails.
+ */
 export function exactHash(key: string): string {
-  return fnv1a(key).toString(36);
+  return fnv1a(key).toString(36) + fnv1a(key, 0x9747b28c).toString(36).padStart(7, '0');
 }
 
 /** The exact value of an alternate name's key: its hash, marked so a lookup can tell it from a title. */

@@ -31,6 +31,7 @@ import {
   isGenuineResult,
   loadPagefind,
   matchedWords,
+  pageLocale,
   pagefindDirectory,
   exactHits,
   pinExact,
@@ -55,7 +56,11 @@ const TYPING_DEBOUNCE_MS = 180;
 // Start loading the index as soon as this module runs in the browser, before hydration finishes, so the
 // index entry and WebAssembly are on their way while React hydrates. The page also modulepreloads
 // pagefind.js. Errors surface through the loadPagefind() call in the component, which retries.
-if (typeof window !== 'undefined') loadPagefind().catch(() => undefined);
+if (typeof window !== 'undefined') {
+  loadPagefind().catch(() => undefined);
+  // And who bears the name a link to results asks for, which needs nothing of Pagefind.
+  loadNamePack(pagefindDirectory(pageLocale()), new URLSearchParams(window.location.search).get('q') ?? '')?.catch(() => undefined);
+}
 
 /** The search interface's strings in the page language. */
 export type SearchTerms = Messages['search']['ui'];

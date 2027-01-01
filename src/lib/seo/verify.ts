@@ -26,6 +26,7 @@
  */
 
 import { decodeEntities } from './audit';
+import { detach } from './detach';
 
 export const SITEMAP_MAX_URLS = 50_000;
 export const SITEMAP_MAX_BYTES = 50 * 1024 * 1024;
@@ -56,12 +57,12 @@ export function readIndexing(url: string, html: string): PageIndexing {
     const href = attr(l, 'href');
     if (lang && href) hreflang.push([lang, href]);
   }
-  return {
+  return detach({
     url,
     noindex: robots.some((m) => /noindex/i.test(attr(m, 'content') ?? '')),
     canonicals: links.filter((l) => attr(l, 'rel') === 'canonical').map((l) => attr(l, 'href') ?? ''),
     hreflang,
-  };
+  });
 }
 
 export interface SitemapUrl {

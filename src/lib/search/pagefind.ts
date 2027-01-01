@@ -75,7 +75,7 @@ export interface PagefindHandle {
 const loading = new Map<Locale, Promise<PagefindHandle>>();
 
 /** The language of the page, as its <html lang> says it: the index a search on it uses. */
-function pageLocale(): Locale {
+export function pageLocale(): Locale {
   const lang = document.documentElement.lang;
   return isLocale(lang) ? lang : DEFAULT_LOCALE;
 }

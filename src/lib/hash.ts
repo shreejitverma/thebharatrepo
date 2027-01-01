@@ -2,9 +2,9 @@
 
 const encoder = new TextEncoder();
 
-/** 32-bit FNV-1a of a string's UTF-8 bytes. */
-export function fnv1a(text: string): number {
-  let h = 0x811c9dc5;
+/** 32-bit FNV-1a of a string's UTF-8 bytes; another `basis` than the standard one gives an independent hash of the same text. */
+export function fnv1a(text: string, basis = 0x811c9dc5): number {
+  let h = basis;
   for (const byte of encoder.encode(text)) {
     h ^= byte;
     h = Math.imul(h, 0x01000193) >>> 0;

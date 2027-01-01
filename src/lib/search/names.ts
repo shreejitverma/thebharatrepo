@@ -4,7 +4,7 @@
  *
  * It was a Pagefind filter until 2027-01-01. Every search downloads the whole filter file first, and it grew with the
  * number of names: 75 KB in English and 99 KB in Hindi at 3,445 records, more than 200 KB at 10,000. Now the names are in
- * 256 packs, filed by a hash of the name (packOf in ../hash.ts), and a search reads the one pack its query is in.
+ * 1,024 packs, filed by a hash of the name (packOf in ../hash.ts), and a search reads the one pack its query is in.
  *
  * scripts/build-search.ts writes the packs beside Pagefind's index, from the values each page declares (SearchIndexMeta)
  * and the ids Pagefind gave the pages. Client-safe: no node APIs.
@@ -15,7 +15,7 @@ import { FACETS, type FacetSelection } from './facets';
 import { exactHash, exactKey, lookupValues } from './normalise';
 import type { FilterCounts, PagefindResult, PagefindResultData } from './pagefind';
 
-export const NAME_PACKS = 256;
+export const NAME_PACKS = 1024;
 /** Directory of the packs, inside a language's Pagefind directory. */
 export const NAMES_DIRECTORY = 'names';
 
@@ -52,7 +52,7 @@ export function startOf(content: string): string {
 /** The packs of a language, by name; every pack exists, so a miss is an empty answer and not a 404. */
 export function packNames(records: Iterable<{ record: NamedRecord; values: readonly string[] }>): Map<string, NamePack> {
   const packs = new Map<string, NamePack & { places: Map<string, number> }>(
-    Array.from({ length: NAME_PACKS }, (_, i) => [i.toString(16).padStart(2, '0'), { values: {}, records: [], places: new Map() }]),
+    Array.from({ length: NAME_PACKS }, (_, i) => [i.toString(16).padStart(3, '0'), { values: {}, records: [], places: new Map() }]),
   );
   for (const { record, values } of records) {
     for (const value of new Set(values)) {
