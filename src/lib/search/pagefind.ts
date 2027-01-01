@@ -104,12 +104,15 @@ export async function prepareQuery(pagefind: Pagefind, query: string): Promise<s
 }
 
 /**
- * The spelling of a word's nasals that most pages of the index have; the first that begins an indexed word when none is
- * a whole one, as while a reader types; else the word as given. A quoted search has no fallback to shorter words.
+ * The spelling of a word's nasals, with its nuktas or without, that most pages of the index have; the first that begins
+ * an indexed word when none is a whole one, as while a reader types; else the word as given. A quoted search has no
+ * fallback to shorter words.
  * A namesake (NAMESAKES) is another word in each spelling, so it keeps the spelling typed whenever the index has it.
+ * The indexer records a word with a nukta that a danda follows ("पड़ा।") only without the nukta, so the spelling as typed
+ * can miss pages that have it. Neither form finds them all for every word, so the index decides here too.
  */
 async function indexedSpelling(pagefind: Pagefind, word: string): Promise<string> {
-  const spellings = nasalSpellings(word);
+  const spellings = [...new Set(nasalSpellings(word).flatMap((s) => [s, foldNukta(s)]))];
   if (spellings.length === 1) return word;
   const found = await Promise.all(spellings.map(async (s) => (await pagefind.search(`"${s.replace(/"/g, '')}"`)).results.length));
   if (found[0] && NAMESAKES.has(foldNasals(normaliseWord(word)))) return word;

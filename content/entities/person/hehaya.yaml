@@ -1,0 +1,64 @@
+id: person.hehaya
+type: person
+kind: person
+names:
+  en: Hehaya
+  iast: Hehaya
+  native: हेहय
+  shared:
+    - Haihaya
+  qualifier: "king from whom the Haihayas take their name"
+summary: >-
+  Hehaya is the king from whom the Haihayas, enemies of Kashi and the people of Kartavirya Arjuna, take
+  their name. The Harivamsha makes him a great-grandson of Yayati through Yadu. Bhishma gives him another
+  descent, from Sharyati, son of Manu, and a hundred warrior sons by ten wives.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Bhishma tells Yudhishthira that Hehaya and Talajangha were two kings of Sharyati's line among the
+      Vatsas. Hehaya's hundred sons, alike in form and might, were learned in the Veda and in archery
+      and never turned back from battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.6-9" }
+  - text: >-
+      The Hehayas, whom the same story also calls the heirs of Vitahavya, killed King Haryashva of
+      Kashi, defeated his son Sudeva and drove out Divodasa, whose son Pratardana at last destroyed
+      them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.10-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.34-41" }
+  - text: >-
+      In the Harivamsha Hehaya is the son of Sahasrada, the first named of Yadu's five sons. From his
+      son Dharmanetra the line comes down through Kanta to Kritavirya and his son, the thousand-armed
+      Arjuna.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.134-138" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.7" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.63" }
+relations:
+  - { kind: related-to, target: person.divodasa-of-kashi, note: "His sons drive Divodasa from the field (13.31.19-22)." }
+bonds:
+  - bond: kin-of
+    target: person.yadu
+    relation: grandparent
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.134-135" }
+    note: >-
+      Through his father Sahasrada, who has no record of his own.
+tags:
+  - mahabharata
+  - haihaya
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

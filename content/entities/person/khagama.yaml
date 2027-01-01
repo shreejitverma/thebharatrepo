@@ -1,0 +1,48 @@
+id: person.khagama
+type: person
+kind: person
+names:
+  en: Khagama
+  iast: Khagama
+  native: खगम
+  qualifier: "ascetic who curses his friend for a prank with a grass snake"
+summary: >-
+  Khagama is an ascetic of strict speech and great power of penance. As a boy his friend Sahasrapat
+  frightens him with a snake made of grass while he tends the sacred fire, and Khagama turns him into a
+  snake as harmless as the toy. He cannot take the words back, but he names the man who will end the curse.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Sahasrapat, now a dundubha snake, tells Ruru that Khagama fainted at the sight of the grass snake.
+      When he came to himself he said, as if burning with anger: you shall be a snake with just as much
+      power as the one you made to frighten me.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.11.1-4" }
+  - text: >-
+      His friend begged for pardon, saying that he had meant it as a joke. Khagama sighed, deeply
+      shaken, and answered that what he had said could not be made false, but that when Ruru, son of
+      Pramati, was born, the sight of him would bring release.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.11.5-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.11.1" }
+bonds:
+  - bond: friend-of
+    target: person.sahasrapat
+    telling: mbh-ce
+    speaker: person.sahasrapat
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.11.1" }
+tags:
+  - mahabharata
+  - rishi
+  - curse
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

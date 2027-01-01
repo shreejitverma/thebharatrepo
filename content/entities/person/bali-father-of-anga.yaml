@@ -1,0 +1,63 @@
+id: person.bali-father-of-anga
+type: person
+kind: person
+names:
+  en: Bali (father of Anga)
+  iast: Bali (Rājan)
+  native: बलि
+  shared:
+    - Bali
+  qualifier: "king who asks the seer Dirghatamas to give him sons"
+summary: >-
+  Bali is a king who finds the blind seer Dirghatamas drifting down the Ganga, takes him in and asks him to
+  give his wives sons. From Queen Sudeshna comes Anga. The Harivamsha makes him a great yogin and the father
+  of five kings with a country each. It remarks that he was born of a human womb; neither work says that he
+  is the asura Bali.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells Satyavati that Bali, bathing, saw the seer carried near him by the current and took
+      him home. He sent his queen, but she sent her nurse's daughter in her place. Learning of it, Bali
+      won the seer over again and sent the queen once more, and she bore Anga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.20-32" }
+  - text: >-
+      In the Harivamsha Bali, son of Sutapas, is the king with the golden quiver. He has five sons,
+      Anga, Vanga, Suhma, Pundra and Kalinga, and a line of brahmins and kshatriyas bears his name.
+      Brahma grants him mastery of yoga, a life as long as an aeon and the founding of the four classes.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.27-31" }
+  - text: >-
+      Lines that the editions leave in the apparatus join the two accounts: the five sons are the great
+      seer's, born in the king's line.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.32*1042" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.21" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.27" }
+relations:
+  - { kind: related-to, target: person.dirghatamas, note: "He takes the blind seer from the river (1.98.21-22)." }
+bonds:
+  - bond: boon-from
+    target: person.brahma
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.30" }
+    note: >-
+      Mastery of yoga, a life as long as an aeon and the founding of the four classes.
+tags:
+  - mahabharata
+  - anga
+  - niyoga
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

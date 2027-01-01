@@ -8,6 +8,8 @@ names:
   alternates:
     - Vashishtha
     - Vasistha
+  shared:
+    - Apava
   qualifier: family priest of the Ikshvakus
 summary: >-
   Vasishtha, called a son of Brahma, is the family priest of Dasharatha's house in the Valmiki Ramayana. He
@@ -66,6 +68,15 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.64.15-16" }
+  - text: >-
+      In the Mahabharata he is also called Apava, a son of Varuna. Krishna tells how the fire, fed by
+      Kartavirya Arjuna, burns the empty hermitage and forest of Varuna's son, and how Apava in anger
+      curses the king that Rama will cut off his arms in battle.
+    grade: D
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.32-37" }
 corpus:
   - ramayana
 attested:
@@ -112,6 +123,26 @@ bonds:
     speaker: person.bhishma
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.75.6-7" }
+  - bond: child-of
+    target: person.varuna
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    speaker: person.ganga
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.4-5" }
+    note: >-
+      Ganga tells Shantanu that this son of Varuna, Vasishtha, is known as Apava.
+  - bond: child-of
+    target: person.varuna
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.35-36" }
+    note: >-
+      Krishna names him only as Varuna's son and as Apava.
 tags:
   - ramayana
   - rishi

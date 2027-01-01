@@ -1,0 +1,69 @@
+id: person.suvarnashthivin
+type: person
+kind: person
+names:
+  en: Suvarnashthivin
+  iast: Suvarṇaṣṭhīvin
+  native: सुवर्णष्ठीविन्
+  alternates:
+    - Svarnashthivin
+  qualifier: "son of Srinjaya, whose spittle is gold"
+summary: >-
+  Suvarnashthivin, "he who spits gold", is the son whom the seer Parvata grants to King Srinjaya. Indra,
+  afraid that the boy will surpass him, sends his thunderbolt in the shape of a tiger to kill him at about
+  the age of five. Narada brings him back to life, and he rules after his father.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Narada tells Yudhishthira how Indra watched for an opening and told his thunderbolt to become a
+      tiger and kill the prince. The boy ran off to play in the woods by the Ganga with only his nurse.
+      The tiger sprang up, crushed him and vanished.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.25-34" }
+  - text: >-
+      Brought back to life, he comforts his father and mother, reigns for eleven hundred years after his
+      father goes to heaven, offers great sacrifices, has many sons and dies in his time.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.41-45" }
+  - text: >-
+      A passage that the critical edition prints only in an appendix gives him another death. Robbers
+      hear that everything his body gives off is gold, seize him from the palace, kill him and find
+      nothing. Narada restores him there as well.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.8.305-327" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.8.887-891" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.141" }
+bonds:
+  - bond: child-of
+    target: person.srinjaya-son-of-shvitya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.141" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.23" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.27-34" }
+    note: >-
+      By the thunderbolt Indra sends, in the shape of a tiger. Narada brings him back to life.
+tags:
+  - mahabharata
+  - sub-tale
+  - grief
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,78 @@
+id: person.kushika
+type: person
+kind: person
+names:
+  en: Kushika
+  iast: Kuśika
+  native: कुशिक
+  qualifier: "king to whom Indra is born as his son Gadhi"
+summary: >-
+  Kushika is the king from whom Vishvamitra's line, the Kaushikas, takes its name. He does fierce penance
+  for an unconquered son, and Indra himself is born to him as Gadhi. Bhishma tells how the seer Chyavana
+  comes to destroy his house, tries him and his queen almost past bearing, finds no anger in them and
+  blesses the line instead.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Krishna tells how Kushika practised austerity to gain an unconquered son. Seeing his fierce
+      penance, Indra came himself and became that son, Gadhi. In the Harivamsha Indra does so out of
+      fear, and Kushika is a hunter who grew up with Pahlavas and forest people.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.3-6" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.82-84" }
+  - text: >-
+      Chyavana has foreseen that the two houses will be mixed and means to burn the Kushikas. He sleeps
+      for twenty-one days while the king and queen rub his feet, fasting, then does it again. He sets
+      fire to the meal they bring and has them draw his war chariot through the city under a sharp goad.
+      Chyavana sees no change in them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.52.8-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.55.10-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.52.30-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.53.4-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.53.26-48" }
+  - text: >-
+      The wounds vanish and the two are young again. Shown a vision of heaven in a wood by the Ganga,
+      Kushika says that to be a brahmin is harder to win than a kingdom. Chyavana grants that his line
+      will reach it in the third generation: his grandson will be Vishvamitra, and his granddaughter
+      will marry a Bhrigu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.53.59-62" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.54.1-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.55.25-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.56.9-18" }
+  - text: >-
+      The tellers give him different fathers. Krishna names Ballava, grandson of Jahnu, and Bhishma
+      names Vallabha, whom he puts three generations after Jahnu. The Harivamsha says Balakashva.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.4.3-5" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.81-82" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.3" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.82" }
+bonds:
+  - bond: boon-from
+    target: person.chyavana
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.55.34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.56.16-18" }
+    note: >-
+      That his house become brahmin and its mind be on dharma.
+tags:
+  - mahabharata
+  - kushika
+  - royal-seer
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

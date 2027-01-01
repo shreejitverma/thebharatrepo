@@ -1,0 +1,66 @@
+id: person.bhangashvana
+type: person
+kind: person
+names:
+  en: Bhangashvana
+  iast: Bhaṅgāśvana
+  native: भङ्गाश्वन
+  qualifier: "king turned into a woman, who bears a hundred more sons"
+summary: >-
+  Bhangashvana is a royal seer who gains a hundred sons by a sacrifice that Indra hates. In revenge Indra
+  confuses him on a hunt, and a lake in which he bathes turns him into a woman. She bears a hundred sons to
+  an ascetic. Offered manhood again, she chooses to stay a woman. Bhishma tells the story when Yudhishthira
+  asks whether men or women have more pleasure in love.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Confused by Indra while hunting, thirsty and alone, the king waters his horse in a lovely lake,
+      bathes, and comes out a woman. Ashamed, he rides home, tells his wives and people what happened,
+      makes his sons kings and goes to the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.12.3-20" }
+  - text: >-
+      She bears a hundred sons to an ascetic and brings them to the city to share the kingdom with the
+      first hundred. Indra comes as a brahmin and sets the two groups against each other by saying that
+      the kingdom of one father is being enjoyed by another man's sons. They kill one another in battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.12.21-28" }
+  - text: >-
+      Indra makes himself known to the weeping woman. She falls at his feet and explains that the rite
+      was only for sons. Told to choose which hundred shall live, she asks for those she bore as a
+      woman, since a woman's love for her children is greater. Pleased, Indra gives back both hundreds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.12.29-43" }
+  - text: >-
+      He then offers her whichever sex she wishes. She chooses to remain a woman, and when Indra asks
+      why, answers that a woman has the greater delight in union with a man and that she is content.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.12.44-49" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.12.2" }
+relations:
+  - { kind: related-to, target: text.danadharma-parvan, note: "The story is told there (13.12)." }
+bonds:
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.12.38-49" }
+    note: >-
+      The life of all her sons, and to remain a woman.
+tags:
+  - mahabharata
+  - royal-seer
+  - gender
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

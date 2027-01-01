@@ -1,0 +1,75 @@
+id: person.alarka
+type: person
+kind: person
+names:
+  en: Alarka
+  iast: Alarka
+  native: अलर्क
+  qualifier: "royal seer and king of Kashi who conquers his senses"
+summary: >-
+  Alarka is a royal seer who, having won the whole earth with his bow, turns to what is subtle. He wants to
+  shoot his mind and senses with arrows, and each of them warns him that he would only pierce himself. Yoga
+  does what arrows cannot. The Harivamsha makes him a king of Kashi who stays young for an immense age.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The ancestors tell this story to Parashurama to turn him from killing kshatriyas. Sitting under a
+      tree, Alarka aims in turn at mind, nose, tongue, skin, ear, eye and understanding. Each answers
+      that his arrows will not reach it but will strike his own vitals.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.30.1-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.30.30" }
+  - text: >-
+      After fierce austerity he finds no arrow strong enough for those seven. Then he makes his mind
+      one-pointed, holds still in yoga and strikes down the senses with that single arrow. He sings that
+      he had wasted himself on a kingdom, and that there is no happiness beyond yoga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.30.26-29" }
+  - text: >-
+      Markandeya names him to Yudhishthira as a truthful king of the Kashis and Karushas who left
+      kingdom and wealth behind.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.26.12" }
+  - text: >-
+      In the Harivamsha King Alarka of Kashi is young and handsome for sixty-six thousand years by the
+      favour of Lopamudra. At the end of that time he kills the rakshasa Kshemaka and settles Varanasi
+      again.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.66-68" }
+  - text: >-
+      The Markandeya Purana tells of an Alarka who is the youngest son of Madalasa. She teaches him the
+      duties of a king, and when he has lost everything the seer Dattatreya teaches him yoga. The
+      Mahabharata's story names no teacher.
+    grade: D
+    sources:
+      - { id: src.pargiter-1904-markandeya-purana, locator: "Cantos 26-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.17" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.63" }
+relations:
+  - { kind: related-to, target: site.varanasi, note: "He settles the city again in the Harivamsha (HV 23.68)." }
+bonds:
+  - bond: boon-from
+    target: person.lopamudra
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.67" }
+    note: >-
+      The Harivamsha calls it her favour, by which he reached the longest life.
+tags:
+  - mahabharata
+  - royal-seer
+  - yoga
+  - kashi
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

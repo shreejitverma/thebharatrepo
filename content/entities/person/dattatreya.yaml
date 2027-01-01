@@ -1,0 +1,88 @@
+id: person.dattatreya
+type: person
+kind: person
+names:
+  en: Dattatreya
+  iast: Dattātreya
+  native: दत्तात्रेय
+  qualifier: "seer of Atri's line who gives Kartavirya his thousand arms"
+summary: >-
+  Dattatreya is a seer born in the line of Atri. Kartavirya Arjuna, king of Mahishmati, serves him and wins
+  four boons, among them a thousand arms in battle. The constituted text of the Mahabharata does not call
+  him a form of Vishnu; the Harivamsha does, and credits him with bringing back the Vedas and the rites when
+  they had been lost.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells how Kartavirya gave his wealth to Dattatreya and served him. Offered three boons,
+      the king asked for a thousand arms when among his troops, for conquest of the whole earth and for
+      ruling it with dharma. He asked for a fourth, that the good should correct him if he went wrong,
+      and the seer granted them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.137.5-10" }
+  - text: >-
+      The wind god Vayu reminds the proud king that his kingdom, strength and learning came to him by
+      Dattatreya's favour.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.138.12" }
+  - text: >-
+      Bhishma makes him the father of Nimi, the ascetic who, grieving for a dead son of his own, held
+      the first rite for the dead and then feared that he had done something no sage had done before.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.91.4-17" }
+  - text: >-
+      The Harivamsha counts him among the manifestations of Vishnu. When the gods, rites and sacrifices
+      were lost, the four classes were mixed and truth had perished, he brought back the Vedas with
+      their sacrifices.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.93-97" }
+  - text: >-
+      The Markandeya Purana makes him the son of Atri and Anasuya, Vishnu born beside his brothers Soma
+      and Durvasas, who are Brahma and Shiva. There he teaches yoga to King Alarka.
+    grade: D
+    sources:
+      - { id: src.pargiter-1904-markandeya-purana, locator: "Cantos 17-19 and 37-43" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.91.4" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.139" }
+bonds:
+  - bond: child-of
+    target: person.atri
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.139" }
+    note: >-
+      The word is atrisambhava, "sprung from Atri". The Mahabharata says only that he was in Atri's line
+      (13.91.4).
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.93-100" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.375-376" }
+    note: >-
+      A passage of the Southern manuscripts, which the edition prints in an appendix.
+tags:
+  - mahabharata
+  - rishi
+  - yoga
+  - vishnu
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

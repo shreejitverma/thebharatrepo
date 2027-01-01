@@ -1,0 +1,62 @@
+id: person.padmanabha-naga
+type: person
+kind: person
+names:
+  en: Padmanabha (the naga)
+  iast: Padmanābha (Nāga)
+  native: पद्मनाभ
+  shared:
+    - Padmanabha
+    - Padma
+  qualifier: "naga of the Gomati who draws the chariot of the Sun"
+summary: >-
+  Padmanabha, also called Padma, is a righteous naga who lives with his family in a city by the Gomati, in
+  Naimisha, and takes his turn at drawing the one-wheeled chariot of the Sun. A brahmin in doubt about the
+  best way to live fasts by the river until he comes home. The tale closes the Mokshadharma.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      A guest tells the brahmin to ask this naga, who never lies, gives to all who come and bears no one
+      malice. The naga is away with the Sun's chariot. His wife receives the brahmin, and the whole
+      family begs him to eat, but he keeps his fast on the sandbank until the naga returns.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.343.2-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.345.3-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.346.1-13" }
+  - text: >-
+      Told that a man wishes to see him, the naga bristles with the pride of his kind. His wife tells
+      him to give up the anger he was born with, for no one should crush another's hope. He says that her words have
+      burnt his anger away, counts himself fortunate in such a wife, and goes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.347.13-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.348.1-20" }
+  - text: >-
+      Asked what wonder he has seen, he tells of a second sun that crossed the sky and merged with the
+      first. The Sun said that this was no god but a brahmin who had lived by gleaning fallen grain. The
+      visitor has his answer without asking his question and takes up the gleaner's vow.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.350.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.350.8-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.351.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.352.1-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.343.4" }
+relations:
+  - { kind: related-to, target: site.naimisharanya, note: "His city is at Naimisha on the Gomati (12.343.2)." }
+  - { kind: related-to, target: person.surya, note: "He draws the chariot of the Sun in his turn (12.345.8, 12.350.1)." }
+  - { kind: related-to, target: text.mokshadharma-parvan, note: "His tale closes it (12.340-353)." }
+tags:
+  - mahabharata
+  - naga
+  - naimisha
+  - moksha
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6
