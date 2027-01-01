@@ -51,6 +51,15 @@ claims:
     grade: C
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Dvaita-vana" }
+  - text: >-
+      The Pandavas are living in Dvaitavana again when Yudhishthira finds his four brothers lying dead by a lake. A
+      yaksha says that he will be the fifth if he does not answer his questions. When he has answered and asks for
+      Nakula's life before Bhima's or Arjuna's, so that Madri too may keep a son, all four are restored.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.295.2-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.1-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.65-74" }
 relations:
   - { kind: related-to, target: site.kamyaka-forest, note: "The Pandavas move between the two forests." }
   - { kind: related-to, target: event.yaksha-questions-yudhishthira, note: "Told of the brothers while they live in this forest (3.295.3-5; 3.297.11-62)." }

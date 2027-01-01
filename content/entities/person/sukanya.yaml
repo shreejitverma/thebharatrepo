@@ -36,6 +36,12 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.122.5-27" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.123.1-19" }
+  - text: >-
+      Chyavana has stood so long in one place that he has become an anthill, covered with creepers and swarming
+      with ants, when Sukanya comes upon him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.122.1-7" }
 corpus:
   - mahabharata
 attested:

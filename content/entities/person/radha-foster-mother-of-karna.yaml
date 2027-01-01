@@ -37,6 +37,13 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.5-7" }
+  - text: >-
+      Krishna tells Karna that he was born to Kunti before her marriage, that he is therefore by law Pandu's son
+      and the eldest of the brothers, and asks him to come over to them and be king. Karna's answer names Radha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.138.8-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.5-7" }
 corpus:
   - mahabharata
 attested:

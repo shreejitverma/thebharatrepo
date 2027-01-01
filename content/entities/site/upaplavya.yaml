@@ -43,6 +43,14 @@ claims:
     sources:
       - { id: src.law-1954-historical-geography, locator: "p. 333" }
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Upaplavya" }
+  - text: >-
+      Krishna comes there with Balarama, Satyaki and others, bringing Abhimanyu and his mother for the wedding.
+      When peace has failed, the army sets out from the town with Bhima and the twins in front and Yudhishthira in
+      the middle. Draupadi stays behind there with the women.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.20-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.47-56" }
 relations:
   - { kind: related-to, target: person.virata, note: "The town is in his kingdom." }
   - { kind: related-to, target: site.bairat, note: "Virata's capital, near which Nilakantha places the town." }

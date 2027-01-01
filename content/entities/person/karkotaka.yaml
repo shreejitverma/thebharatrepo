@@ -38,6 +38,13 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.4-5" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.1-9" }
+  - text: >-
+      Nala hears someone call his name from the middle of a forest fire, goes in and finds the naga king coiled up.
+      Karkotaka says that a seer whom he had deceived has cursed him, so that he cannot move a step. He makes
+      himself as small as a thumb, and Nala carries him to a place free of fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.63.1-9" }
 corpus:
   - mahabharata
 attested:

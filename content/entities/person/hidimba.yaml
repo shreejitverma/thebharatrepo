@@ -41,6 +41,13 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.36-37" }
+  - text: >-
+      Sent by her brother to the sleepers, she sees Bhima on watch and wants him for her husband. Love for a
+      husband, she says to herself, is stronger than love for a brother. She takes a human form, warns Bhima of her
+      brother and offers to save him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.139.11-26" }
 corpus:
   - mahabharata
 attested:
