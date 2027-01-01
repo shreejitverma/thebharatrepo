@@ -14,8 +14,8 @@ summary: >-
 summaries:
   kids: >-
     Yayati was a king who married Devayani, the daughter of a powerful teacher. When he went against what her
-    father had told him, he was cursed to grow old at once. His youngest son Puru kindly took the old age in
-    his place, so Yayati made Puru king.
+    father had told him, he was cursed to grow old at once. His youngest son Puru agreed to take the old age in his
+    place, so Yayati made Puru king.
   teen: >-
     Yayati's story turns on desire and duty. Cursed with old age by Shukra for his secret sons by Sharmishtha, he
     is allowed to pass it to a willing son. Four sons refuse and are cursed; Puru accepts. After a thousand years
@@ -75,6 +75,7 @@ bonds:
     telling: mbh-ce
     marriage: given to him by her father Shukra after she chose him
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.76.29-30" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8" }
   - bond: spouse-of
     target: person.sharmishtha
