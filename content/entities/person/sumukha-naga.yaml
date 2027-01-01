@@ -88,6 +88,32 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.17" }
     note: >-
       Matali has chosen him for a son-in-law. Kanva later says that he has taken a wife and does not name her.
+  - bond: child-of
+    target: person.chikura-naga
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.24" }
+  - bond: child-of
+    target: person.chikura-naga
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.aryaka
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.14" }
+    note: >-
+      Aryaka calls him "my son, who gave Sumukha his body", without the name.
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.kanva-of-the-kuru-assembly
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.27" }
+    note: >-
+      Long life, but not the amrita.
 tags:
   - mahabharata
   - naga

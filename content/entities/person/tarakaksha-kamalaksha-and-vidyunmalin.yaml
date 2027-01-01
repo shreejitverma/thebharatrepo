@@ -1,0 +1,92 @@
+id: person.tarakaksha-kamalaksha-and-vidyunmalin
+type: person
+kind: person
+names:
+  en: Tarakaksha, Kamalaksha and Vidyunmalin
+  iast: Tārakākṣa, Kamalākṣa, Vidyunmālin
+  native: तारकाक्ष, कमलाक्ष, विद्युन्माली
+  alternates:
+    - Tarakaksha
+    - Kamalaksha
+    - Lords of Tripura
+  shared:
+    - Vidyunmalin
+  qualifier: "three sons of Taraka, lords of the three flying cities"
+summary: >-
+  Tarakaksha, Kamalaksha and Vidyunmalin are the three asura brothers who rule Tripura, the three cities of
+  gold, silver and iron that Maya builds for them in heaven, in the air and on earth. By Brahma's boon only one
+  who strikes the cities with a single arrow, when they meet after a thousand years, can destroy them. Shiva
+  does so.
+summaries:
+  kids: >-
+    Three asura brothers asked Brahma to let them live for ever. He said no one could have that. So they asked
+    for three cities that could travel through the world, one of gold, one of silver and one of iron. Only a
+    single arrow, shot when all three met once in a thousand years, could end them. Then they became cruel, and
+    Shiva waited for that very moment.
+  teen: >-
+    Duryodhana tells this tale to talk King Shalya into driving Karna's chariot. Brahma himself drove for Shiva
+    against the three cities, he says, so a great man loses nothing by holding the reins for a fighter. The
+    brothers' boon is a riddle that seems to make them safe: one arrow, one moment in a thousand years. Shiva
+    solves it by patience and aim.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      After the daityas' first defeat Taraka's three sons win Brahma's favour by harsh penance. Refused freedom
+      from death, they ask for three cities and name the only way to destroy them. Maya builds them, each a
+      hundred yojanas across: gold for Tarakaksha, silver for Kamalaksha, iron for Vidyunmalin. Asuras by the
+      million gather there, and Maya's magic gives them whatever they wish.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.3-22" }
+  - text: >-
+      Tarakaksha's son Hari obtains a pool whose water brings the slain back to life. Past harm, the asuras lose
+      all shame, drive the gods from place to place and lay waste groves, hermitages and sacrificial posts,
+      until the gods go to Brahma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.23-31" }
+  - text: >-
+      With Brahma for his charioteer, Shiva waits with drawn bow until the three cities become one, looses his
+      arrow and burns them with all their people. Vyasa tells Arjuna the same story more briefly. In his version
+      the iron city is Tarakaksha's and the golden one Vidyunmalin's.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.108-121" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.173.52-58" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.173.53" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.4" }
+bonds:
+  - bond: child-of
+    target: person.taraka
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.duryodhana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.4" }
+    note: >-
+      The passage does not say whether this Taraka is the one whom Skanda killed.
+  - bond: boon-from
+    target: person.brahma
+    telling: mbh-ce
+    speaker: person.duryodhana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.6-12" }
+  - bond: slain-by
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.duryodhana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.119-121" }
+tags:
+  - mahabharata
+  - asura
+  - sub-tale
+  - tripura
+review:
+  status: draft
+  author: claude-opus-5-6

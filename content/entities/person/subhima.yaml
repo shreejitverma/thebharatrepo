@@ -1,0 +1,53 @@
+id: person.subhima
+type: person
+kind: person
+names:
+  en: Subhima
+  iast: Subhīmā
+  native: सुभीमा
+  qualifier: "Madra princess, one of Krishna's eight chief queens"
+summary: >-
+  Subhima is the Madra woman among Krishna's eight chief queens in the Harivamsha, and the mother of Vrikashva,
+  Vrikanirvriti and Vrikadipti. Her palace at Dvaraka is the lotus-coloured Padmakuta. An earlier list speaks of
+  a daughter of the Madra king without giving her name.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The list of the queens with children calls her a Madra woman and gives her three sons whose names all
+      begin with the word for wolf. The description of Dvaraka gives her a great and much honoured palace, the
+      lotus-coloured Padmakuta.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2-4" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.11" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 93.45" }
+  - text: >-
+      The list of Krishna's marriages has in her place the Madra king's daughter, well behaved and bright-eyed,
+      and seems to name Lakshmana apart from her, though it then has eight queens where it promises seven. In
+      the Bhagavata Purana the Madra king's daughter is Lakshmana herself, so that the two queens of the
+      Harivamsha are one there.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.42" }
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.58.57" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 93.45" }
+bonds:
+  - bond: spouse-of
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2-4" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - madra
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

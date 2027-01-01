@@ -75,13 +75,6 @@ bonds:
     event: event.shishupala-slain
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.21-25" }
-  - bond: kin-of
-    target: person.shura
-    relation: grandparent
-    telling: harivamsha-ce
-    sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19-20" }
-    note: His mother Shrutashrava is Shura's daughter.
   - bond: ally-of
     target: person.jarasandha
     telling: mbh-ce
@@ -118,6 +111,25 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.20-21" }
+  - bond: child-of
+    target: person.shrutashrava
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.20-21" }
+  - bond: child-of
+    target: person.shrutashrava
+    role: mother
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.16.2" }
+    note: >-
+      Krishna calls him Shrautashrava, the son of Shrutashrava.
 tags:
   - mahabharata
   - chedi

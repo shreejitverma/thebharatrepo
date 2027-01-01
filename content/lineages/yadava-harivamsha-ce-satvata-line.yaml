@@ -232,8 +232,7 @@ members:
     parent: satvata
     mother: { name: { en: "Kausalya" } }
     locator: "HV 27.1-2"
-  - node: devavridha
-    name: { en: "Devavridha", iast: "Devāvṛdha" }
+  - entity: person.devavridha
     link: child
     parent: satvata
     mother: { name: { en: "Kausalya" } }
@@ -307,8 +306,8 @@ members:
   - node: babhru-son-of-devavridha
     name: { en: "Babhru", iast: "Babhru" }
     link: child
-    parent: devavridha
-    mother: { name: { en: "Parnasha" } }
+    parent: person.devavridha
+    mother: { entity: person.parnasha }
     locator: "HV 27.11"
   - node: kukura
     name: { en: "Kukura", iast: "Kukura" }

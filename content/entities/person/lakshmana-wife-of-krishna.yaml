@@ -1,0 +1,55 @@
+id: person.lakshmana-wife-of-krishna
+type: person
+kind: person
+names:
+  en: Lakshmana (wife of Krishna)
+  iast: Lakṣmaṇā Kṛṣṇapatnī
+  native: लक्ष्मणा
+  qualifier: "one of Krishna's eight chief queens"
+summary: >-
+  Lakshmana of the sweet smile is one of Krishna's eight chief queens in the Harivamsha and the mother of
+  Gatravat, Gatragupta, Gatravinda and their sister Gatravanti. Her palace at Dvaraka is Suryaprabha. That she
+  was a Madra princess, won by shooting a fish seen only in water, is told in the Bhagavata Purana.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Both lists of the queens give her the same epithet, sweet of smile. The second adds her children, three
+      sons and a younger sister born with them. Krishna assigned her the palace Suryaprabha, Light of the Sun,
+      which has every comfort.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.42" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.3" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.11-12" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 93.46" }
+  - text: >-
+      In the Bhagavata Purana she is the daughter of the Madra king, and she tells Draupadi how her father set
+      up a hidden fish that could be seen only in water. Kings failed, and Arjuna's arrow only grazed it.
+      Krishna shot it down, she put the garland on him, and he beat off the kings who pursued them.
+    grade: D
+    telling: bhagavata-purana
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.58.57" }
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.83.17-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.42" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1256" }
+bonds:
+  - bond: spouse-of
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.40-42" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2-3" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

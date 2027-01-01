@@ -1,0 +1,46 @@
+id: person.druma-kimpurusha
+type: person
+kind: person
+names:
+  en: Druma
+  iast: Druma
+  native: द्रुम
+  qualifier: "Kimpurusha of Gandhamadana, teacher of Rukmin"
+summary: >-
+  Druma is the lion of the Kimpurushas, a people of Mount Gandhamadana, and the teacher of Krishna's
+  brother-in-law Rukmin. From him Rukmin learns the whole science of the bow and receives Vijaya, Indra's bow,
+  one of the three great bows of heaven. He never appears in person: the texts name him for his pupil's sake or
+  in lists.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      When Rukmin comes to offer his help before the war, the narrator introduces him as the pupil of the lion
+      of the Kimpurushas who lives on Gandhamadana, from whom he learned archery in all its four parts. Gandiva
+      is Varuna's bow, Sharnga Vishnu's and Vijaya Indra's; Arjuna had the first from Agni, and Rukmin the third
+      from Druma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.1-7" }
+  - text: >-
+      The Harivamsha says that Rukmin had divine weapons from Druma and the Brahma weapon from Rama Jamadagnya,
+      and at his death calls him the equal of both teachers. Jarasandha sends a Druma with other kings against
+      the western gate of Mathura; the word Kimpurusha beside the name may belong to him or to another man.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.13" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.50" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.39" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.3" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.39" }
+tags:
+  - mahabharata
+  - kimpurusha
+  - teacher
+review:
+  status: draft
+  author: claude-opus-5-6

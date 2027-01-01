@@ -159,91 +159,91 @@ members:
     name: { en: "Bhadrakara", iast: "Bhadrakāra" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Nagnajiti" } }
+    mother: { entity: person.satya-nagnajiti }
     locator: "HV 98.9"
   - node: bhadravinda
     name: { en: "Bhadravinda", iast: "Bhadravinda" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Nagnajiti" } }
+    mother: { entity: person.satya-nagnajiti }
     locator: "HV 98.9"
   - node: bhadravati-daughter-of-krishna
     name: { en: "Bhadravati", iast: "Bhadravatī" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Nagnajiti" } }
+    mother: { entity: person.satya-nagnajiti }
     locator: "HV 98.9"
   - node: samgramajit
     name: { en: "Samgramajit", iast: "Saṃgrāmajit" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Sudatta Shaibya" } }
+    mother: { entity: person.sudatta-shaibya }
     locator: "HV 98.10"
   - node: satyajit-son-of-krishna
     name: { en: "Satyajit", iast: "Satyajit" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Sudatta Shaibya" } }
+    mother: { entity: person.sudatta-shaibya }
     locator: "HV 98.10"
   - node: senajit-son-of-krishna
     name: { en: "Senajit", iast: "Senajit" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Sudatta Shaibya" } }
+    mother: { entity: person.sudatta-shaibya }
     locator: "HV 98.10"
   - node: sapatnajit
     name: { en: "Sapatnajit", iast: "Sapatnajit" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Sudatta Shaibya" } }
+    mother: { entity: person.sudatta-shaibya }
     locator: "HV 98.10"
   - node: vrikashva
     name: { en: "Vrikashva", iast: "Vṛkāśva" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Subhima of Madra" } }
+    mother: { entity: person.subhima }
     locator: "HV 98.11"
   - node: vrikanirvriti
     name: { en: "Vrikanirvriti", iast: "Vṛkanirvṛti" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Subhima of Madra" } }
+    mother: { entity: person.subhima }
     locator: "HV 98.11"
   - node: vrikadipti
     name: { en: "Vrikadipti", iast: "Vṛkadīpti" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Subhima of Madra" } }
+    mother: { entity: person.subhima }
     locator: "HV 98.11"
   - node: gatravat
     name: { en: "Gatravat", iast: "Gātravat" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Lakshmana" } }
+    mother: { entity: person.lakshmana-wife-of-krishna }
     locator: "HV 98.12"
   - node: gatragupta
     name: { en: "Gatragupta", iast: "Gātragupta" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Lakshmana" } }
+    mother: { entity: person.lakshmana-wife-of-krishna }
     locator: "HV 98.12"
   - node: gatravinda
     name: { en: "Gatravinda", iast: "Gātravinda" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Lakshmana" } }
+    mother: { entity: person.lakshmana-wife-of-krishna }
     locator: "HV 98.12"
   - node: gatravanti
     name: { en: "Gatravanti", iast: "Gātravantī" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Lakshmana" } }
+    mother: { entity: person.lakshmana-wife-of-krishna }
     locator: "HV 98.12"
   - node: ashruta
     name: { en: "Ashruta", iast: "Aśruta" }
     link: child
     parent: person.krishna
-    mother: { name: { en: "Kalindi" } }
+    mother: { entity: person.kalindi-wife-of-krishna }
     locator: "HV 98.13"
   - entity: person.aniruddha
     link: child

@@ -1,0 +1,75 @@
+id: person.madhumati
+type: person
+kind: person
+names:
+  en: Madhumati
+  iast: Madhumatī
+  native: मधुमती
+  qualifier: "daughter of Madhu, wife of Haryashva, mother of a Yadu"
+summary: >-
+  Madhumati is the daughter of the daitya Madhu and the wife of Haryashva, a prince of Ikshvaku's line, in a
+  speech of Vikadru in the appendix of the Harivamsha. When his elder brother drives him out of Ayodhya, she
+  persuades him to leave his claim behind and go with her to her father, who gives him a kingdom. Their son is
+  Yadu, from whom, in this account, the Yadavas have their name.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Vikadru, who says he heard it from Vyasa, calls her dearer to Haryashva than his life. In the forest she
+      tells him to stop longing for the kingdom, scorns his brother's pride and the shame of living on others
+      like a servant, and asks him to come to Madhuvana. Her advice pleases him.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.24-51" }
+  - text: >-
+      Madhu welcomes the pair, hands over his realm and goes to the sea to practise austerity. There she bears
+      Haryashva his only son, Yadu. Elsewhere, in the epic and in the Harivamsha's own genealogy, Yadu is the
+      son of Yayati and Devayani.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.52-75" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.86-97" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.27" }
+bonds:
+  - bond: child-of
+    target: person.madhu-rakshasa
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    speaker: person.vikadru
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.26-27" }
+  - bond: child-of
+    target: person.madhu-rakshasa
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    speaker: person.madhumati
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.39" }
+  - bond: kin-of
+    target: person.lavana
+    relation: sibling
+    telling: harivamsha-ce-apparatus
+    speaker: person.madhumati
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.43" }
+  - bond: spouse-of
+    target: person.haryashva-father-of-yadu
+    telling: harivamsha-ce-apparatus
+    speaker: person.vikadru
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.26-27" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

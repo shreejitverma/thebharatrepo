@@ -1,0 +1,46 @@
+id: person.haryashva-father-of-yadu
+type: person
+kind: person
+names:
+  en: Haryashva (father of a Yadu)
+  iast: Haryaśva Madhumatīpati
+  native: हर्यश्व
+  shared:
+    - Haryashva
+  qualifier: "exiled Ikshvaku prince, husband of Madhumati"
+summary: >-
+  Haryashva is a prince of Ikshvaku's line, husband of the daitya's daughter Madhumati, in Vikadru's account of
+  where the Yadavas come from. Driven from Ayodhya by his elder brother, he receives a kingdom by the sea from
+  his father-in-law Madhu, founds a hill city there and has one son, Yadu. Only the appendix of the Harivamsha
+  tells this.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      His elder brother, whom he trusted, casts him out of the kingdom. He leaves Ayodhya with few attendants
+      and lives in the forest with his wife until she persuades him to go to her father's city.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.33-53" }
+  - text: >-
+      Madhu gives him the land by the sea and foretells that it will be the great realm of Anarta and Surashtra.
+      Haryashva builds a city on the mountain, rules justly for ten thousand years and goes to heaven, and his
+      son Yadu follows him as king.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.54-97" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.25" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - king
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-6
