@@ -67,6 +67,11 @@ bonds:
     event: event.bhima-kills-kichaka
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.21.55-62" }
+image:
+  commons: "File:Bhima Kills Kichaka and his brothers, signed by Dhannu - Mughal Miniature Painting, circa 1598-99.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 by Dhannu showing Bhima killing Kichaka and his brothers before a palace gate
+  credit: Dhannu
+  license: Public domain
 tags:
   - mahabharata
   - matsya
