@@ -54,7 +54,7 @@ bonds:
     target: person.shiva
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.9-10" }
     note: A hundred sons, as Bhishma hears from brahmins.
   - bond: boon-from
     target: person.vyasa

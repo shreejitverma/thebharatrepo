@@ -4054,3 +4054,17 @@
   reason: Vasishtha sends them when Dasharatha is already dead (2.62.1-9).
   sources:
     - src.bhatt-1960-valmiki-ramayana
+- date: 2027-01-01
+  target: person.garuda
+  before: The bond for the boon from Indra gave Indra as the speaker.
+  after: The bond has no speaker.
+  reason: The narrator himself tells that Indra consents (1.30.11-13).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.hiranyakashipu
+  before: The bond for his death at the hands of Vishnu gave Sanjaya as the speaker of 7.164.146.
+  after: The bond has no speaker.
+  reason: Sanjaya is the narrator of the battle books and says this in his narration.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition

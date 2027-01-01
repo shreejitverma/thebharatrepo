@@ -42,8 +42,8 @@ claims:
       compares Dhrishtadyumna rushing at Drona to Vishnu at that killing.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.20" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.146" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.18-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.143-146" }
   - text: >-
       In a story Krishna tells Arjuna, he changes his priest for Vishvarupa, and Vasishtha curses him: his
       sacrifice will not be finished, and he will be killed by a being such as never existed before.
@@ -88,7 +88,6 @@ bonds:
   - bond: slain-by
     target: person.vishnu
     telling: mbh-ce
-    speaker: person.sanjaya
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.146" }
   - bond: slain-by
