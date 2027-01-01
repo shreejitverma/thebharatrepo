@@ -37,6 +37,7 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.22-25" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.40" }
 corpus:
   - mahabharata

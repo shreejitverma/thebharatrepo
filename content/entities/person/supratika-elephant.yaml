@@ -35,8 +35,8 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.91.23-54" }
   - text: >-
-      On the twelfth day it rushes at Bhima with ears spread and trunk curled, and the army cries that he is
-      dead. It rips open the Dasharna king's elephant, seizes Satyaki's chariot and throws it, sprays Bhima's
+      On the twelfth day it rushes at Bhima with its trunk drawn in and its eyes rolling, and the army cries that he
+      is dead. It rips open the Dasharna king's elephant, seizes Satyaki's chariot and throws it, sprays Bhima's
       horses with water from its trunk so that they bolt, and kills the driver of Yuyutsu.
     grade: D
     sources:
@@ -48,6 +48,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.16-17" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.36-43" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.161" }
 corpus:
