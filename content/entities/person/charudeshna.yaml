@@ -60,7 +60,6 @@ bonds:
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.22-26" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.16-17" }
   - bond: child-of
     target: person.rukmini
     role: mother
@@ -86,6 +85,22 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.36-37" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.5" }
+  - bond: child-of
+    target: person.krishna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.jambavati
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.16-17" }
+  - bond: child-of
+    target: person.rukmini
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.jambavati
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.16-17" }
 tags:
   - mahabharata
   - yadava

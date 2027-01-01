@@ -11,9 +11,8 @@ names:
     - Kaurava
   qualifier: "son of Dhritarashtra and gambler, killed by Bhima"
 summary: >-
-  Chitrasena is one of the four whom the prose genealogy calls the chief sons of Dhritarashtra. He is a
-  practised gambler, and one of the players who wait for Yudhishthira in the hall. In the war he fights beside
-  his brothers from the first morning, and Bhima kills him on the fourteenth day.
+  Chitrasena is one of the four whom the prose genealogy calls the chief sons of Dhritarashtra. He is a practised
+  gambler. In the war he fights beside his brothers from the first morning, and Bhima kills him on the fourteenth day.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -25,12 +24,12 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.62" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.2-14" }
   - text: >-
-      Vidura names him among the gamblers whom Yudhishthira will meet in the hall. Years later Yudhishthira
-      sends him greetings through Sanjaya as a man without equal in cheating and at dice, who hides his tricks
-      and is hard to beat.
+      Before the war Yudhishthira sends him greetings through Sanjaya as a man without equal in cheating and at dice,
+      who hides his tricks and is hard to beat. Vidura had named a King Chitrasena among the gamblers waiting in the
+      hall, but in answer to a question about players other than Dhritarashtra's sons.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.52.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.52.12-13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.30.18" }
   - text: >-
       On the seventh day, when Bhima's mace comes at him and the other Kauravas scatter, he keeps his head and
@@ -62,7 +61,7 @@ attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.62" }
 relations:
   - { kind: related-to, target: event.gandharvas-capture-duryodhana, note: "The gandharvas carry him off with Vivimshati (3.231.8)." }
-  - { kind: related-to, target: event.pandavas-lose-dice-game, note: "One of the gamblers waiting in the hall (2.52.13)." }
+  - { kind: related-to, target: event.pandavas-lose-dice-game, note: "Vidura names a King Chitrasena among the gamblers in the hall (2.52.13)." }
 bonds:
   - bond: child-of
     target: person.dhritarashtra

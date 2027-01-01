@@ -1210,7 +1210,7 @@ export const LocatorShapeSchema: z.ZodType<LocatorShape> = z.strictObject({
   basis: z.string().min(10),
   chapters: z.record(z.string().regex(new RegExp(`^${BOOK_KEY}\\.[1-9]\\d*$`), 'chapter keys look like "1.57" or "HV.23"'), Count),
   stars: z.record(z.string().regex(new RegExp(`^${BOOK_KEY}$`), 'star keys are a book, such as "1" or "HV"'), Count).optional(),
-  appendices: z.record(z.string().regex(new RegExp(`^${BOOK_KEY}\\.(?:I|II)\\.[1-9]\\d*$`), 'appendix keys look like "1.I.63" or "HV.I.29"'), Count).optional(),
+  appendices: z.record(z.string().regex(new RegExp(`^${BOOK_KEY}\\.(?:I|II)\\.[1-9]\\d*[A-Z]?$`), 'appendix keys look like "1.I.63", "4.I.4D" or "HV.I.29"'), Count).optional(),
 });
 
 export { slug as SLUG };

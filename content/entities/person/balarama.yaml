@@ -61,7 +61,7 @@ claims:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.30-31" }
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.2-7" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.2-7; HV 49.1" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.45" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.33-49" }
   - text: >-
@@ -83,7 +83,7 @@ origin:
   mode: other
   telling: harivamsha-ce
   sources:
-    - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.30-31; HV 48.1-7" }
+    - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.30-31; HV 48.1-7; HV 49.1" }
   note: >-
     Conceived as Devaki's seventh embryo, he is drawn into Rohini's womb in the seventh month at Vishnu's command,
     and Rohini bears him.
