@@ -1,0 +1,84 @@
+id: person.nisunda
+type: person
+kind: person
+names:
+  en: Nisunda
+  iast: Nisunda
+  native: निसुन्द
+  qualifier: "asura guard of Naraka's border, killed by Krishna"
+summary: >-
+  Nisunda is one of the four guards of Naraka's border in the Harivamsha, an asura who alone had battered all
+  the gods for a thousand years. Krishna strikes him down after Mura, on the way to Pragjyotisha. In the
+  Mahabharata Arjuna counts the killing of Nisunda and Naraka among Krishna's deeds.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He guards Naraka's frontier with Hayagriva, Panchajana and Mura. Krishna cuts Mura's nooses, kills Mura,
+      passes over the heaps of rock and strikes down Nisunda, who once by himself had beaten all the gods for
+      a thousand years.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.18-20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.45" }
+  - text: >-
+      In the forest Arjuna praises Krishna: Mura's nooses are broken, Nisunda and Naraka are killed, and the
+      road to Pragjyotisha is safe again. In the Harivamsha Narada says the same to the Yadavas in the same
+      words.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.26" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.1" }
+  - text: >-
+      A passage added in many manuscripts tells the fight at length. Nisunda covers Krishna with arrows until
+      the sun cannot be seen; Krishna cuts down his umbrella, horses, charioteer and banner and then his head.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.45*1051" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.26" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.19" }
+bonds:
+  - bond: servant-of
+    target: person.naraka-of-pragjyotisha
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.18-19" }
+    note: >-
+      One of the four guards of Naraka's frontier.
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.45" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.66" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.1" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.anadhrishti
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 109.40" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.arjuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.26" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - pragjyotisha
+review:
+  status: draft
+  author: claude-opus-5-6

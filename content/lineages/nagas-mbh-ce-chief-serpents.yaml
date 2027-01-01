@@ -26,8 +26,7 @@ members:
   - node: dhananjaya-naga
     name: { en: "Dhananjaya", iast: "Dhanaṃjaya" }
     locator: "1.31.5"
-  - node: kaliya-naga
-    name: { en: "Kaliya", iast: "Kāliya" }
+  - entity: person.kaliya
     locator: "1.31.6"
   - node: maninaga-naga
     name: { en: "Maninaga", iast: "Maṇināga" }
