@@ -64,9 +64,10 @@ async function main() {
   const started: Awaited<ReturnType<typeof unstable_startWorker>>[] = [];
   const urls = new Map<string, URL>();
   // In the order they are deployed: a Worker that another one calls is there first. They find each other through `registry`, a directory of this build's own.
+  // Nothing is kept between runs: none of them stores anything, and several would lock each other out of the one local database Wrangler keeps.
   for (const { id, config } of stamp.workers) {
     const own = !proxied && id === 'site' ? port() : 0;
-    const worker = await unstable_startWorker({ config: path.join(BUILD_DIR, config), dev: { watch: false, server: { hostname: 'localhost', port: own }, inspector: false, logLevel: 'warn', registry: path.join(BUILD_DIR, 'dev-registry') } });
+    const worker = await unstable_startWorker({ config: path.join(BUILD_DIR, config), dev: { watch: false, server: { hostname: 'localhost', port: own }, inspector: false, logLevel: 'warn', persist: false, registry: path.join(BUILD_DIR, 'dev-registry') } });
     await worker.ready;
     started.push(worker);
     urls.set(id, await worker.url);
