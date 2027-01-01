@@ -126,6 +126,20 @@ bonds:
     event: event.indra-slays-vritra
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.273.5-9" }
+  - bond: child-of
+    target: person.anayus
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.32" }
+  - bond: child-of
+    target: person.anayus
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.283" }
 tags:
   - ramayana
   - asura

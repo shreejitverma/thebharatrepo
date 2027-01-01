@@ -1,0 +1,75 @@
+id: person.shanaishchara
+type: person
+kind: person
+names:
+  en: Shanaishchara
+  iast: Śanaiścara
+  native: शनैश्चर
+  alternates:
+    - Shani
+    - Shanaishcara
+  qualifier: "the planet Saturn, son of the Sun"
+summary: >-
+  Shanaishchara, the Slow-goer, is the planet Saturn and a son of the Sun. In the Mahabharata he is mostly a
+  sign in the sky: before the war both Karna and Vyasa read his place among the stars as a warning. The
+  Harivamsha makes him the brother of Savarna Manu.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Karna tells Krishna of the signs that foretell the defeat of Duryodhana, and among them the fierce
+      planet Shanaishchara torments the star of Prajapati and living beings with it. Vyasa warns
+      Dhritarashtra that Shanaishchara stands oppressing Rohini, and that he and Brihaspati stand blazing
+      near Vishakha for a year.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.141.5-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.2.32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.3.25" }
+  - text: >-
+      In the Narayaniya the god tells Apantaratamas that Shanaishchara, son of the Sun, will be a great
+      Manu, and that in his age Apantaratamas, who is to be born as Vyasa, will stand at the head of the
+      seven seers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.41-54" }
+  - text: >-
+      The Harivamsha calls him the brother of Savarna Manu and the second son, who attained the rank of a
+      planet. It does not name his mother in so many words. Savarna is the son whom the Sun begot on the
+      double that his wife Samjna had left in her place.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 8.8-17" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 8.43-47" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.11.20" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 8.44" }
+bonds:
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 8.44-47" }
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.vishnu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.52" }
+    note: >-
+      Called son of the Sun in the prophecy that he will be a Manu.
+tags:
+  - mahabharata
+  - deity
+  - graha
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

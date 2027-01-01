@@ -1,0 +1,145 @@
+id: person.narasimha
+type: person
+kind: person
+names:
+  en: Narasimha
+  iast: Narasiṃha
+  native: नरसिंह
+  alternates:
+    - Nrisimha
+    - Narasingha
+    - Narsimha
+  qualifier: "man-lion form of Vishnu, who kills Hiranyakashipu"
+summary: >-
+  Narasimha is the form, half man and half lion, in which Vishnu kills the daitya king Hiranyakashipu. The
+  Mahabharata only mentions the deed, and the Harivamsha tells it briefly. The pillar from which the
+  man-lion bursts, and the devotion of Prahlada, belong to later Puranas.
+summaries:
+  kids: >-
+    The demon king Hiranyakashipu was promised that no god, no human and no weapon could kill him. So Vishnu
+    came to his hall half man and half lion, and killed him with one hand. A later story tells how the
+    man-lion burst from a pillar to save the king's son Prahlada, who loved Vishnu.
+  teen: >-
+    The story grew over time. The Mahabharata gives it a line or two. In the Harivamsha the king asks to be
+    safe from gods, humans, weapons and things dry or wet, and a being who is neither man nor lion kills him
+    with one hand. The Bhagavata Purana adds the best known scene: Prahlada says that Vishnu is everywhere,
+    and the man-lion comes out of a pillar.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: "The Harivamsha's setting in a Krita Yuga (Krita of the current mahayuga)"
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.32" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      The Harivamsha sets Hiranyakashipu's penance, which leads to his death, in a Krita Yuga of old. The
+      text does not say which cycle of ages it means; this range is the Krita (Satya) Yuga of the present,
+      28th mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story and is not a
+      date for the text.
+claims:
+  - text: >-
+      In a tale of Lomasha the gods praise Vishnu for having killed the mighty first daitya, Hiranyakashipu,
+      in the body of a man-lion. In the Narayaniya Narayana tells Narada that he will take that body for the
+      sake of the gods and kill Hiranyakashipu, the destroyer of sacrifices.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.18-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.73" }
+  - text: >-
+      In the Harivamsha Brahma grants Hiranyakashipu that no god, demon, human, weapon, rock or tree, and
+      nothing dry or wet, shall kill him. Vishnu comes to his hall with a body half man and half lion, dark
+      as a storm cloud and roaring like one, and kills him with one hand.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.41-46" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.64-67" }
+  - text: >-
+      A long passage printed in the Harivamsha's appendix has Prahlada see the gods, the seas and the three
+      worlds in the lion's body and say that it seems to foretell the end of the daityas. The man-lion
+      breaks up the hall and tears Hiranyakashipu open with his claws. Vishnu then leaves that body on the
+      north shore of the ocean of milk.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42A.200-234" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42A.515-520" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42A.578-581" }
+  - text: >-
+      Neither the constituted Mahabharata nor the constituted Harivamsha mentions a pillar or makes the
+      killing an answer to Prahlada's devotion. The Vishnu Purana tells of his devotion at length, and the
+      Bhagavata Purana brings the man-lion out of a pillar.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.64-67" }
+      - { id: src.taylor-2021-visnu-purana, locator: "1.16-20" }
+      - { id: src.gretil-bhagavata-purana-7, locator: "7.8" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.20" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.31" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42A.82" }
+relations:
+  - { kind: related-to, target: event.narasimha-defends-prahlada, note: "The story as the Bhagavata Purana tells it." }
+  - { kind: related-to, target: person.hiranyakashipu, note: "The daitya king he kills (HV 31.64-67)." }
+  - { kind: related-to, target: concept.avatara, note: "The man-lion is one of the forms listed there." }
+bonds:
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.18-20" }
+    note: >-
+      The gods say it, in the tale that Lomasha tells.
+  - bond: incarnation-of
+    target: person.vishnu
+    status: foretold
+    telling: mbh-ce
+    speaker: person.vishnu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.73" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.31" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.64-67" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce
+    speaker: person.janamejaya-son-of-parikshit
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 30.13" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce
+    speaker: person.kalanemi
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 38.19" }
+    note: >-
+      Kalanemi calls Hiranyakashipu his father and gives the form no name.
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 65.37" }
+    note: >-
+      Kamsa speaks of the form of a lion.
+tags:
+  - mahabharata
+  - deity
+  - avatara
+  - vishnu
+  - narasimha
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,109 @@
+id: person.hayashiras
+type: person
+kind: person
+names:
+  en: Hayashiras
+  iast: Hayaśiras
+  native: हयशिरस्
+  shared:
+    - Ashvashiras
+    - Hayagriva
+  qualifier: "horse-headed form of Vishnu, who brings back the Vedas"
+summary: >-
+  Hayashiras, the Horse-headed, is a form of Vishnu told of in the Narayaniya. When Madhu and Kaitabha steal
+  the Vedas from Brahma and carry them down to the underworld, the god takes a body with a horse's head,
+  goes down after them and gives the Vedas back.
+summaries:
+  kids: >-
+    Two demons snatched the Vedas, the sacred books, from Brahma and hid them deep below the sea. Vishnu
+    took a shining body with the head of a horse and went down. He sang the sound Om. The demons ran to find
+    out who was singing, and he picked up the Vedas and took them home.
+  teen: >-
+    In this story of the creation the Vedas are living beings that can be stolen. Brahma, without them, says
+    that he is blind and cannot make the worlds. The god answers with a body made of the universe itself:
+    the starry sky is its head and the moon and sun are its eyes. He wins the Vedas back with a trick of
+    sound before any fight begins.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: "The Mahabharata's setting in a Krita Yuga (Krita of the current mahayuga)"
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.94" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      Narayana names Hayashiras among his past appearances and says that he brought back the lost Vedas in a
+      Krita age of old. The text does not say which cycle of ages it means; this range is the Krita (Satya)
+      Yuga of the present, 28th mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the
+      story and is not a date for the text.
+claims:
+  - text: >-
+      Vyasa tells Yudhishthira how Brahma, robbed of the Vedas by Madhu and Kaitabha, praises the god who
+      sleeps on the waters. The god wakes, takes a second body with the white head of a horse, enters the
+      underworld and sounds the syllable Om. The two asuras leave the Vedas and run towards the sound, and
+      he takes the Vedas up and gives them back to Brahma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.335.25-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.335.43-53" }
+  - text: >-
+      The body is the universe: the sky with its stars is his head, the earth his forehead, the moon and the
+      sun his eyes and the night of time, Kalaratri, his neck. Afterwards he leaves the horse's head in the
+      north-eastern ocean, as the home of the Vedas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.335.45-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.335.54" }
+  - text: >-
+      In another scene of the Narayaniya the god shows himself to Brahma alone with the great horse's head,
+      reciting the Vedas with their branches, a waterpot and a rosary in his hands. He gives the care of the
+      worlds into Brahma's charge and vanishes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.80-86" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.122.46" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.41.1422" }
+relations:
+  - { kind: related-to, target: person.madhu-and-kaitabha, note: "They steal the Vedas that he brings back (12.335.25-53)." }
+  - { kind: related-to, target: text.narayaniya, note: "Tells his story (12.335)." }
+  - { kind: related-to, target: concept.avatara, note: "The horse-headed form is named there." }
+bonds:
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.vishnu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.56" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.94" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.330.36" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.335.43-54" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.41.1422-1423" }
+tags:
+  - mahabharata
+  - deity
+  - avatara
+  - vishnu
+  - vedas
+review:
+  status: draft
+  author: claude-opus-5-6

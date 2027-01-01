@@ -1,0 +1,134 @@
+id: person.mahisha
+type: person
+kind: person
+names:
+  en: Mahisha
+  iast: Mahiṣa
+  native: महिष
+  alternates:
+    - Mahishasura
+  qualifier: "asura whose name means buffalo, killed by Skanda in the Mahabharata"
+summary: >-
+  Mahisha, whose name means buffalo, is a danava who scatters the army of the gods and seizes the chariot of
+  Shiva. In the Mahabharata it is Skanda who kills him, with a spear, in his first battle. His death at the
+  hands of the Goddess, the story best known today, is told in the Devi Mahatmya.
+summaries:
+  kids: >-
+    A demon named Mahisha threw a whole mountain at the army of the gods and then grabbed the chariot of
+    Shiva. The gods were terrified. Then the young war god Skanda came, shining like the sun, in red clothes
+    and golden armour, and killed Mahisha with his spear. In another famous story it is the goddess Durga
+    who defeats him.
+  teen: >-
+    Most people know Mahisha as the buffalo demon under the foot of Durga. The Mahabharata tells it
+    differently: Skanda, the newly made general of the gods, kills him while Shiva looks on. Hymns to the
+    Goddess found in some manuscripts of the epic already call her the slayer of Mahisha, and the Devi
+    Mahatmya tells that story in full.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Markandeya tells how the danava Mahisha comes out of the host of daityas with a mountain in his hands
+      and hurls it, crushing ten thousand of the gods' soldiers. The gods scatter, and he runs up and seizes
+      the pole of Shiva's chariot. Shiva does not kill him himself but thinks of Skanda, who is to be his
+      death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.221.52-60" }
+  - text: >-
+      Skanda comes in red clothes and golden armour and throws a blazing spear that splits Mahisha's great
+      head. Indra embraces him and says that Mahisha had a gift from Brahma and held the gods as cheap as
+      straw, and that this will be known as Skanda's first deed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.221.62-66" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.221.72-76" }
+  - text: >-
+      Vaishampayana, telling of Skanda in the Shalya Parvan, has him kill Mahisha in battle among eight
+      padmas of followers, after the daitya lord Taraka.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.45.64-65" }
+  - text: >-
+      The constituted texts of the Mahabharata and the Harivamsha do not say that the Goddess killed him.
+      Hymns to her printed in their appendices call her his slayer, and the Devi Mahatmya tells the story at
+      length.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4 App.I.4D.29" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.30.371" }
+      - { id: src.coburn-1991-encountering-the-goddess, locator: "Devi Mahatmya, chapters 2-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.221.52" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4 App.I.4D.29" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.30.371" }
+relations:
+  - { kind: related-to, target: event.durga-kills-mahishasura, note: "The story as the Devi Mahatmya tells it." }
+bonds:
+  - bond: slain-by
+    target: person.kartikeya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.45.64-65" }
+  - bond: slain-by
+    target: person.kartikeya
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.221.65-66" }
+  - bond: slain-by
+    target: person.kartikeya
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.221.72-73" }
+  - bond: slain-by
+    target: person.kartikeya
+    telling: mbh-ce
+    speaker: person.ghatotkacha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.141.15" }
+    note: >-
+      In a comparison, as he threatens Ashvatthaman.
+  - bond: boon-from
+    target: person.brahma
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.221.73" }
+  - bond: slain-by
+    target: person.durga
+    telling: mbh-ce-apparatus
+    speaker: person.yudhishthira
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4 App.I.4D.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4 App.I.4F.32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4 App.I.4G.34" }
+    note: >-
+      The hymn calls her destroyer of the asura Mahisha.
+  - bond: slain-by
+    target: person.durga
+    telling: harivamsha-ce-apparatus
+    speaker: person.pradyumna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.30.371" }
+    note: >-
+      Pradyumna's hymn calls the goddess Katyayani slayer of the asura Mahisha.
+  - bond: slain-by
+    target: person.shiva
+    telling: mbh-ce-apparatus
+    speaker: person.upamanyu-devotee-of-shiva
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13 App.I.6.45" }
+    note: >-
+      A name of Shiva in a hymn: slayer of Mahisha.
+tags:
+  - mahabharata
+  - asura
+  - danava
+  - skanda
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

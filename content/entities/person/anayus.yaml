@@ -1,0 +1,74 @@
+id: person.anayus
+type: person
+kind: person
+names:
+  en: Anayus
+  iast: Anāyus
+  native: अनायुस्
+  alternates:
+    - Anayusha
+  qualifier: "daughter of Daksha, mother of Vritra and Bala"
+summary: >-
+  Anayus is one of the daughters of Daksha from whom, by Kashyapa, the Mahabharata derives all creatures.
+  She is the mother of four asuras, one of them Vritra, the great enemy of Indra.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births names her fifth among thirteen daughters of Daksha and gives her four asura sons,
+      Vikshara, Bala, Vira and Vritra. The account of the portions calls Vikshara the chief of the four and
+      names the kings as whom they were born.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.11-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.39-42" }
+  - text: >-
+      The constituted text of the Harivamsha leaves her out of its list of Kashyapa's wives. Passages in its
+      appendix include her among the daughters whom Daksha gave him. One says that her children are the
+      diseases of body and mind, and another that Vritra was made king of her sons.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.45" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.41.497-502" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.41.559" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.341-343" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.452" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.12" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.41.497" }
+bonds:
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.11-13" }
+  - bond: spouse-of
+    target: person.kashyapa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.11-13" }
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.41.497-499" }
+  - bond: spouse-of
+    target: person.kashyapa
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.41.497-502" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

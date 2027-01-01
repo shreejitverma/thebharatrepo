@@ -1,0 +1,85 @@
+id: person.parjanya
+type: person
+kind: person
+names:
+  en: Parjanya
+  iast: Parjanya
+  native: पर्जन्य
+  qualifier: "god of rain"
+summary: >-
+  Parjanya is the god of rain. In the Mahabharata his name is mostly an image: living things depend on him
+  as a people on its king, and archers pour out arrows as he pours out rain. Uttanka meets him without
+  knowing it, in a vision in the world of the nagas.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In the world of the nagas Uttanka praises a handsome man whom he sees there, near a wheel that six
+      boys turn. The man is pleased and asks what he can do for him, and Uttanka asks for power over the
+      nagas. At his word Uttanka blows on a horse, and the smoke and fire that come from it make Takshaka
+      give back the stolen earrings. Veda explains later that the man was Parjanya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.148-159" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.173" }
+  - text: >-
+      He is named with the Adityas who stand in the sky at Arjuna's birth, although the list of the twelve
+      Adityas leaves him out. In the procession of Shiva that Markandeya describes, he bows to the god and
+      follows him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.55-56" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.221.18" }
+  - text: >-
+      Vyasa tells his son Shuka that the wind Udvaha joins the clouds with water and hands them to Parjanya.
+      He tells Ashvatthaman that in a country where the Brahmashiras weapon is struck down by a greater one,
+      Parjanya sends no rain for twelve years.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.315.27-40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.15.19-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.173" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 1.34" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.358" }
+bonds:
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: emanation
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 1.31-34" }
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.357-359" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.357-359" }
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: emanation
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 8.35*158" }
+    note: >-
+      In this star passage the twelve Adityas come from the redness that fell from the face of the Sun.
+tags:
+  - mahabharata
+  - deity
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

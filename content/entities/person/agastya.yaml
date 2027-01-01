@@ -67,6 +67,29 @@ corpus:
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.24.9" }
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.14" }
+bonds:
+  - bond: child-of
+    target: person.mitra
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.201.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.151.33" }
+    note: >-
+      Called the son of Mitra and Varuna together.
+  - bond: child-of
+    target: person.varuna
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.201.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.151.33" }
+    note: >-
+      Called the son of Mitra and Varuna together.
 tags:
   - ramayana
   - rishi

@@ -1,0 +1,61 @@
+id: person.dyaus-vasu
+type: person
+kind: person
+names:
+  en: Dyaus (the Vasu)
+  iast: Dyaus (Vasu)
+  native: द्यौः
+  shared:
+    - Dyaus
+  qualifier: "Vasu who takes Vasishtha's cow and is born as Bhishma"
+summary: >-
+  Dyaus is the Vasu who carries off the cow of the seer Vasishtha to please his wife. The seer curses all
+  the Vasus to be born among men. Seven are soon set free, but Dyaus, who did the deed, must live long on
+  earth. Ganga, who tells the story, says that he is the son she is keeping alive, the later Bhishma.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Ganga tells Shantanu that the Vasus came with their wives to the forest where Vasishtha lived. The
+      wife of one of them saw his wonderful cow. Dyaus told her that a mortal who drank its milk would stay
+      young for ten thousand years, and she wanted it for her human friend Jinavati, daughter of Ushinara.
+      To please her he took the cow and its calf with the help of his brothers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.11-27" }
+  - text: >-
+      Vasishtha cursed the Vasus to be born among men. When they begged for mercy he let the other seven go
+      free within a year, but said that Dyaus would live long among men for his own deed, without children,
+      devoted to his father's good and giving up the love of women. Ganga says that he alone will remain on
+      earth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.28-42" }
+  - text: >-
+      The epic gives more than one account. The Vasus themselves tell Ganga that Vasishtha cursed them
+      because they had passed too close to him as he sat hidden at twilight. The list of the eight Vasus in
+      the book of births does not have the name Dyaus.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.91.11-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.16-17" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.17" }
+bonds:
+  - bond: cursed-by
+    target: person.vasishtha
+    telling: mbh-ce
+    speaker: person.ganga
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.30-38" }
+    note: >-
+      To live long among men, without children.
+tags:
+  - mahabharata
+  - deity
+  - vasu
+review:
+  status: draft
+  author: claude-opus-5-6
