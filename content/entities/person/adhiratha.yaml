@@ -37,6 +37,14 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.1-4" }
+  - text: >-
+      Before the duel Kripa asks Karna to name his mother, father and family, and Karna hangs his head. Duryodhana
+      then makes him king of Anga. When Bhima sees Adhiratha embrace him, he takes Karna for a charioteer's son and
+      speaks to him with a laugh.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.126.31-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.4-7" }
 corpus:
   - mahabharata
 attested:

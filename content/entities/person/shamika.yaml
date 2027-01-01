@@ -10,6 +10,17 @@ summary: >-
   Shamika keeps a vow of silence among the cattle. When he does not answer Parikshit's question about a wounded
   deer, the king lays a dead snake on his shoulder. Shamika forgives the insult, rebukes his son Shringin for
   cursing the king and sends his pupil Gauramukha to warn Parikshit.
+summaries:
+  kids: >-
+    Shamika was an old sage who had promised not to speak. King Parikshit came by, tired and hungry, and asked him
+    about a deer he was hunting. Shamika did not answer. The king was angry, picked up a dead snake with the tip of
+    his bow and put it on the sage's shoulder. Shamika just sat there. He forgave the king. When his son cursed the
+    king in anger, Shamika scolded him and sent the king a warning.
+  teen: >-
+    Shamika is insulted and is the only one who stays calm. The king did not know about my vow, he tells his son;
+    he was hungry and worn out, and we live safely because he protects us. Anger, he says, eats up all that an
+    ascetic has gained. He knows that his son's curse cannot fail. So he does the one thing left to do: he sends
+    his pupil Gauramukha to warn Parikshit that Takshaka will come within seven nights.
 datings:
   - { profile: mbh-war, phase: parikshit-reign }
 claims:
@@ -23,6 +34,13 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.20-27" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.3-14" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.16-21" }
+  - text: >-
+      Parikshit, hunting a wounded deer that has escaped him, asks the seer whether he has seen it. Shamika, under
+      his vow, says nothing. The angry king lifts a dead snake with the end of his bow and lays it on the seer's
+      shoulder, and then goes home troubled, while Shamika stays as he was.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.17-20" }
 corpus:
   - mahabharata
 attested:

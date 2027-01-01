@@ -49,6 +49,13 @@ claims:
     grade: C
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kamyaka-vana" }
+  - text: >-
+      The deer that come to Yudhishthira in a dream in Dvaitavana say that so many of them have been killed that
+      only a few are left to breed. He tells his brothers that they must take pity on them, and they go back to
+      Kamyaka.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.244.2-16" }
 relations:
   - { kind: related-to, target: event.pandavas-go-into-exile, note: "The first home of the exile." }
   - { kind: related-to, target: event.arjuna-in-indras-heaven, note: "Arjuna sets out from the forest to seek weapons from Indra (3.161.15-16)." }

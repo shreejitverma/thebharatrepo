@@ -48,6 +48,16 @@ claims:
     grade: C
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Govardhan" }
+  - text: >-
+      In the Harivamsha the cowherds are preparing Indra's festival when Krishna asks what it is for. He answers
+      that they live by their cattle, so that cows, hills and forests are their gods. When his festival is stopped,
+      Indra in anger orders the storm clouds to torment the herds with rain and wind for seven nights.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 59.1-10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 59.20-23" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 61.1-7" }
 relations:
   - { kind: related-to, target: event.govardhana-lifted, note: "Krishna has the cowherds keep a festival of the hill in place of the one for Indra (HV 59.57-59; HV 60.9-10), and then lifts it." }
   - { kind: related-to, target: site.vrindavana, note: "The hill stands near the forest." }

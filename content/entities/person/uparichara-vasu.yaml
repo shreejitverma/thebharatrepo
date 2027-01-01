@@ -58,6 +58,13 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.324.23-38" }
+  - text: >-
+      The girl he gives to the fisherman is Satyavati, who bears Vyasa to the seer Parashara on an island in the
+      Yamuna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.54-55" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.69-73" }
 corpus:
   - mahabharata
 attested:

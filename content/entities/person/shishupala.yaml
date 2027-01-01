@@ -65,6 +65,14 @@ claims:
     sources:
       - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.42-52" }
       - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.66-73" }
+  - text: >-
+      At the Rajasuya Yudhishthira asks Bhishma who should receive the guest gift of honour. Bhishma names Krishna,
+      and Sahadeva brings it to him. Shishupala will not bear it: he reproaches Bhishma and Yudhishthira in the
+      assembly and says that Krishna, who is no king, does not deserve a king's honour among so many kings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.33.26-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.34.1-5" }
 corpus:
   - mahabharata
 attested:

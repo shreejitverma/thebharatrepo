@@ -57,6 +57,13 @@ claims:
     telling: villiputturar-bharatam
     sources:
       - { id: src.subrahmanya-kavirayar-1907-villiputturar-mahabharatam, locator: "pp. 307-308" }
+  - text: >-
+      In Indra's heaven he greets Arjuna with folded hands, tells him that he is his son and how his parents met.
+      Arjuna embraces him and asks him to give his help when the war comes. Iravat promises it, and comes with many
+      horses.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.10-15" }
 corpus:
   - mahabharata
 attested:

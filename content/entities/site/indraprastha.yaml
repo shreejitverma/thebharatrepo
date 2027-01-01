@@ -56,6 +56,13 @@ claims:
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Indraprastha" }
       - { id: src.law-1954-historical-geography, locator: "p. 86" }
+  - text: >-
+      Called to Hastinapura by Dhritarashtra, Yudhishthira stakes his city, his land and his people against Shakuni
+      at dice and loses them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.52.20-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.7-8" }
 relations:
   - { kind: related-to, target: event.indraprastha-founded, note: "The founding of the city." }
   - { kind: related-to, target: event.yudhishthira-rajasuya, note: "The sacrifice is held there." }

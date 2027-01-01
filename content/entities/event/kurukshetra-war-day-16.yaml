@@ -55,6 +55,12 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.15.32-43" }
+  - text: >-
+      Before the war Karna had promised Kunti that he would not kill Yudhishthira, Bhima or the twins in battle
+      even when he could, but would fight Arjuna, so that she would still have five sons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.144.20-22" }
 corpus:
   - mahabharata
 attested:

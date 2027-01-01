@@ -67,6 +67,14 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1-3; 1.1.15-19" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.93.1-2" }
+  - text: >-
+      Valmiki comes to the sacrifice with his pupils and tells two of them to sing the whole Ramayana before Rama
+      and his guests. They sing it, and from the song Rama learns that Kusha and Lava are the sons of Sita.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.84.1-5" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.85.1-11" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.86.1-2" }
 relations:
   - { kind: related-to, target: event.rama-ashvamedha }
   - { kind: related-to, target: event.lava-kusha-recite }

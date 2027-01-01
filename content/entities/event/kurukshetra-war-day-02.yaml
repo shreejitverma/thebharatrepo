@@ -53,6 +53,13 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.15-22" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.61-70" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.111-113" }
+  - text: >-
+      Toward evening Arjuna's arrows fill the sky, and horsemen, elephant riders and chariot fighters flee from him
+      on all sides. Bhishma tells Drona that Arjuna cannot be beaten today and that the army can no longer be
+      turned back.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.51.22-39" }
 corpus:
   - mahabharata
 attested:

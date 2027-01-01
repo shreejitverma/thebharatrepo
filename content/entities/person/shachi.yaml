@@ -53,6 +53,15 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.113.36" }
+  - text: >-
+      In the Mahabharata Shalya tells how Nahusha, ruling heaven while Indra is gone, demands Shachi. She takes
+      refuge with Brihaspati and says that she does not want Nahusha. When the gods ask for her to be handed over,
+      Brihaspati refuses to give up one who has come to him in fear, and advises that she ask Nahusha for time.
+    grade: D
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.11.13-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.12.10-25" }
 corpus:
   - ramayana
 attested:

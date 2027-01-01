@@ -65,6 +65,14 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.47" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.86-87" }
+  - text: >-
+      In the Harivamsha Usha secretly brings Aniruddha, whom she loves, into her rooms in the palace. Bana's guards
+      discover them together, and Bana, who holds that his house has been dishonoured, sends his troops to kill
+      him.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 108.8-18" }
 corpus:
   - mahabharata
 attested:

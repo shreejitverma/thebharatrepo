@@ -50,6 +50,15 @@ claims:
     grade: C
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Baranavata" }
+  - text: >-
+      Entering the house, Yudhishthira smells fat, ghee and lac and tells Bhima that it is made to burn. On the
+      night of the escape a Nishada woman and her five sons, drunk after Kunti's feast for brahmins, sleep in the
+      house, and Bhima sets the fire where Purochana lies. The townspeople believe that the Pandavas were burnt
+      with him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.134.13-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.136.5-14" }
 relations:
   - { kind: related-to, target: event.house-of-lac, note: "Purochana has the house of lac built in the town on the orders of Duryodhana (1.132.6-19)." }
   - { kind: related-to, target: site.hastinapura, note: "The Pandavas are sent there from the capital." }

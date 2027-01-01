@@ -42,6 +42,15 @@ claims:
     grade: C
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Ekachakra" }
+  - text: >-
+      In the brahmin's house Kunti learns that the town must send the rakshasa Baka food and a person, house by
+      house. Bhima goes in the family's place, kills him and leaves the body at the town gate, where the people
+      find it in the morning.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.148.3-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.151.1-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.152.6-8" }
 relations:
   - { kind: related-to, target: event.house-of-lac, note: "The Pandavas come there after escaping the fire." }
   - { kind: related-to, target: person.vyasa, note: "Lodges them there." }

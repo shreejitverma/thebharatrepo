@@ -53,6 +53,13 @@ claims:
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Raivata" }
       - { id: src.law-1954-historical-geography, locator: "p. 294" }
+  - text: >-
+      Walking about at the festival with Krishna, Arjuna sees Subhadra among her friends. Krishna notices it, says
+      that she is his sister, and advises him to carry her off, since nobody can know whom she would choose at a
+      svayamvara.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.211.13-23" }
 relations:
   - { kind: related-to, target: site.dvaraka, note: "The hill stands near the city." }
   - { kind: related-to, target: person.subhadra, note: "Carried off from the hill." }

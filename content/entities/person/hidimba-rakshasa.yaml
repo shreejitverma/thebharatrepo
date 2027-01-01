@@ -51,6 +51,12 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.1-8" }
+  - text: >-
+      Bhima crushes him on the ground, holds him fast with his arms and breaks him in the middle, and his cry fills
+      the whole forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.142.28-31" }
 corpus:
   - mahabharata
 attested:
