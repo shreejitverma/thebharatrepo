@@ -295,7 +295,9 @@ The trees therefore draw a bond with a `speaker`, and never as the narrator's.
 1. Shared schema, validator, loader, export, tests, fixtures, STYLE.md, CONTRIBUTING.md and this document.
 2. Tree view, family panel, hub shells for both epics and the war view, against the fixtures.
 3. Sources and the ledger, `docs/mahabharata/ledger.csv`: the critical edition upaparvan by upaparvan, then the Harivamsha, then apparatus and vulgate passages, then each retelling.
-   [`ledger.md`](ledger.md) describes the method, the columns and the state of the sweep; every chunk is reviewed and the files are committed; the vulgate and the retellings are not swept.
+   [`ledger.md`](ledger.md) describes the method, the columns and the state of the sweep; every chunk is reviewed and the files are committed.
+   The vulgate is not swept.
+   The sweeps of later tellings are separate files, described in [`tellings/sources.md`](tellings/sources.md), and not yet mapped to the ledger's keys.
 4. Houses, one pull request each.
 5. Events by parvan, the war by day, places, routes, objects and ideas; the existing events are rewired to the profile and to bonds.
 6. Sub-tales and the teaching books.

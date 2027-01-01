@@ -74,6 +74,7 @@ Two recitations of one line are never merged, even where they agree.
 - `members`: `position=key` in the order recited.
   A key alone is the first member or a child, `~` before it marks a descendant and `+` the next in a list or a succession.
   `<` and a number give the position of the parent where the chunk records it, and `mother:` and `begetter:` name them where the recitation does, several joined by `+` when it gives them together.
+  After `+`, `<` and a number give the member it follows or belongs to, which is not a parent unless `kinship.csv` has a `child-of` or `descended-from` statement for the two.
 - `review`: as in `ledger.csv`.
 
 ## Text basis
