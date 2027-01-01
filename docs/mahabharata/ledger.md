@@ -74,6 +74,7 @@ Two recitations of one line are never merged, even where they agree.
 - `members`: `position=key` in the order recited.
   A key alone is the first member or a child, `~` before it marks a descendant and `+` the next in a list or a succession.
   `<` and a number give the position of the parent where the chunk records it, and `mother:` and `begetter:` name them where the recitation does, several joined by `+` when it gives them together.
+  After `~`, `<` and a number give the forebear the member descends from, with the generations between left out, who is a parent only where `kinship.csv` has a `child-of` statement for the two.
   After `+`, `<` and a number give the member it follows or belongs to, which is not a parent unless `kinship.csv` has a `child-of` or `descended-from` statement for the two.
 - `review`: as in `ledger.csv`.
 
@@ -136,7 +137,8 @@ In 165 of the 201 reviewed chunks the reviewer was another model of the drafter'
   A statement taken from the ledger into the archive is read again in the edition, like any other claim.
 - Chunks were drafted side by side, so one being can have two keys and one key can hold two beings.
   The doubtful keys were decided by the verses, never by spelling alone, and two fathers for one man in two passages count as a disagreement of the text, not as two men.
-  A Claude model made these decisions; on 2027-01-01 a Codex model read all 606 of them against the verses and disputed 11, and after a second reading all 11 were changed.
+  A Claude model made these decisions; on 2027-01-01 a Codex model read the 606 made by then against the verses and disputed 11, and after a second reading all 11 were changed.
+  The nine decisions added in later rewrites, also made by a Claude model, were not part of that reading.
   `ledger-stats.md` lists the questions the verses leave open and the doubts nobody has read; the checks see shared parents, spouses and killers, spellings, kinds and sexes, and miss a namesake who differs in none of these.
 - `role`, `name_en` and `first_locator` come from single chunks, and the first chunk to give a role is not always the one that matters most.
 - `mentions` depends on how many statements the chunks wrote, so it ranks beings only roughly.
