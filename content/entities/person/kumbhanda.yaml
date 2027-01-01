@@ -1,0 +1,92 @@
+id: person.kumbhanda
+type: person
+kind: person
+names:
+  en: Kumbhanda
+  iast: Kumbhāṇḍa
+  native: कुम्भाण्ड
+  qualifier: "minister and friend of the asura Bana"
+summary: >-
+  Kumbhanda is the minister and friend of the asura Bana in the Harivamsha. He reads as signs of ruin the
+  omens that delight Bana, and when Bana orders the captured Aniruddha to be killed he argues that they must
+  first learn who the prisoner is. His daughter is one of Usha's friends.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      When Bana comes to him laughing with good news, Kumbhanda hopes that Shiva has promised them the rule of
+      the three worlds. Told that it is a great battle, he says that this is not well. The omens make him fear
+      the ruin of the danavas, though he takes some hope from Shiva and Skanda living in their city.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 106.20-38" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 106.51-63" }
+  - text: >-
+      He holds the reins of Bana's chariot against Aniruddha and urges the fainting Bana to fight by magic and
+      kill him before he destroys them all. Once Aniruddha lies bound with serpent arrows, Bana tells
+      Kumbhanda to have him killed. Kumbhanda answers that so brave a fighter deserves honour, and that they
+      should first find out whose he is and who brought him. Bana goes home and leaves him alive.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 108.52" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 108.75-98" }
+  - text: >-
+      When the danavas run from Krishna he calls after them that Bana, Shiva and Skanda are still standing in
+      the fight. He holds the horses when Skanda drives against Krishna, Balarama and Pradyumna.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 112.12-13" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 112.33" }
+  - text: >-
+      In the appendix he brings the things needed for Aniruddha's wedding and asks Krishna for protection.
+      Krishna praises him, gives him the kingdom and holds the wedding there. Kumbhanda then tells Krishna of
+      Bana's cows, which are in Varuna's keeping.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.38.21-33" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.38.44-49" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 106.20" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.38.21" }
+bonds:
+  - bond: minister-of
+    target: person.bana-son-of-bali
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 106.51" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 112.12" }
+  - bond: friend-of
+    target: person.bana-son-of-bali
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 112.12" }
+  - bond: charioteer-of
+    target: person.bana-son-of-bali
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 108.52" }
+  - bond: charioteer-of
+    target: person.kartikeya
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 112.33" }
+  - bond: boon-from
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.38.26-31" }
+    note: >-
+      Safety and a kingdom.
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

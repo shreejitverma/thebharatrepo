@@ -117,6 +117,23 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.37" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.2" }
+  - bond: child-of
+    target: person.mayavati
+    role: mother
+    parentage: foster
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.7-8" }
+  - bond: child-of
+    target: person.mayavati
+    role: mother
+    parentage: birth
+    status: denied
+    telling: harivamsha-ce
+    speaker: person.mayavati
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.17" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.23-25" }
 tags:
   - mahabharata
   - yadava
