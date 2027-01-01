@@ -160,12 +160,13 @@ export function removeUnrequestedPayloadCopies(outDir: string): number {
 const SEGMENT_PREFIX = '__next.';
 
 /**
- * The sections whose pages no link prefetches: the archive (every record, the listings and the index) and the source
- * records, which are nearly every page of the site. Every <Link> to one of them says `prefetch={false}`, so the
+ * The sections whose pages no link prefetches: the archive (every record, the listings and the index), the sources and
+ * their lists, which are nearly every page of the site, and the pages every page links in its header or footer that few
+ * readers open next (the corrections log, the methodology, the open data). Every <Link> to one of them says `prefetch={false}`, so the
  * router fetches the page's `<page>.txt` on a click and never asks for its segment files, three per page.
  * docs/deploy/cloudflare.md, "Which links prefetch", has the reasons and the measurements.
  */
-export const UNPREFETCHED_SECTIONS: readonly string[] = ['archive', 'sources'];
+export const UNPREFETCHED_SECTIONS: readonly string[] = ['archive', 'sources', 'corrections', 'methodology', 'data'];
 
 function isUnprefetched(route: string): boolean {
   const [first, second] = route.split(/[?#]/)[0].split('/').filter(Boolean);

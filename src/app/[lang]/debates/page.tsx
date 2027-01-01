@@ -44,7 +44,7 @@ export default async function DebatesPage({ params }: { params: Params }) {
         {x.lede}
       </p>
       <p className="section-note">
-        {x.approvalNote} <Link href={href('/methodology')}>{x.howGraded}</Link>
+        {x.approvalNote} <Link href={href('/methodology')} prefetch={false}>{x.howGraded}</Link>
       </p>
       {preview ? (
         <p className="unpublished-banner" role="note">

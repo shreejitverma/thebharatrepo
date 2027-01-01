@@ -58,7 +58,7 @@ export default async function Home({ params }: { params: Params }) {
             <Link href={href('/kaalchakra')} prefetch={false} className="btn btn--primary">
               {h.enter}
             </Link>
-            <Link href={href('/methodology')} className="btn">
+            <Link href={href('/methodology')} prefetch={false} className="btn">
               {h.howWeKnow}
             </Link>
           </div>

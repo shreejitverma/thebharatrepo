@@ -59,7 +59,7 @@ export default function EvidenceSummary({ summary, references, datingsHref, i18n
         <a href="#refs">
           {plural(locale, references, t.references)}
         </a>
-        <Link href={href('/methodology#grades')}>{t.howGradesWork}</Link>
+        <Link href={href('/methodology#grades')} prefetch={false}>{t.howGradesWork}</Link>
       </p>
     </aside>
   );
