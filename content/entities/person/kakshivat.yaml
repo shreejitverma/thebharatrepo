@@ -1,0 +1,95 @@
+id: person.kakshivat
+type: person
+kind: person
+names:
+  en: Kakshivat
+  iast: Kakṣīvat
+  native: कक्षीवत्
+  shared:
+    - Aushija
+  qualifier: "seer, son of Dirghatamas and a Shudra woman"
+summary: >-
+  Kakshivat is the first of eleven sons whom the blind seer Dirghatamas begets on a Shudra woman, the
+  nurse's daughter whom Queen Sudeshna sent in her own place. King Bali claims the boys and their father
+  refuses him. The epic remembers Kakshivat as one of the seven seers of the east, who rose above his birth
+  by austerity.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells how Bali saw Kakshivat and the other boys at their studies and said that they were
+      his. Dirghatamas answered that they were his own, born of a Shudra woman, because the queen had
+      scorned a blind old man and sent her nurse's daughter to him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.25-29" }
+  - text: >-
+      Krishna, on the way to Jarasandha's city, points to the place where the seer Gautama begot
+      Kakshivat and other sons on a Shudra woman, whom he calls Aushinari. He also makes Kakshivat, whom
+      he calls a Gautama, the father of the seer Chandakaushika, to whom the childless king of Magadha
+      turns for a son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.19.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.21-24" }
+  - text: >-
+      Bhishma names him among the seven seers of the east. Parashara counts him among those who won
+      perfection by praising Vishnu with Vedic verses, and among the sons whom sages begot on women of
+      any birth and who reached their station by austerity.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.201.25-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.281.15-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.285.13-16" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.166" }
+relations:
+  - { kind: related-to, target: person.ghosha-kakshivati, note: "Her patronymic means a daughter or descendant of a Kakshivat." }
+bonds:
+  - bond: child-of
+    target: person.dirghatamas
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.25-26" }
+  - bond: child-of
+    target: person.bali-father-of-anga
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    speaker: person.bali-father-of-anga
+    status: contested
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.27" }
+    note: >-
+      Bali says that the boys are his; the seer refuses him (1.98.28).
+  - bond: child-of
+    target: person.dirghatamas
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.dirghatamas
+    status: contested
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.28" }
+    note: >-
+      Born of a Shudra woman, he tells Bali, and not yours.
+  - bond: devotee-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.parashara
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.281.15-17" }
+    note: >-
+      He is one of many seers in this list.
+tags:
+  - mahabharata
+  - rishi
+  - angirasa
+review:
+  status: draft
+  author: claude-opus-5-6

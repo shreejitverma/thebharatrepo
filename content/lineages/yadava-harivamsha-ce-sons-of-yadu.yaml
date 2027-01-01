@@ -38,8 +38,7 @@ members:
     link: child
     parent: person.yadu
     locator: "HV 23.134"
-  - node: hehaya
-    name: { en: "Hehaya", iast: "Hehaya" }
+  - entity: person.hehaya
     link: child
     parent: sahasrada
     locator: "HV 23.135"
@@ -56,7 +55,7 @@ members:
   - node: dharmanetra
     name: { en: "Dharmanetra", iast: "Dharmanetra" }
     link: child
-    parent: hehaya
+    parent: person.hehaya
     locator: "HV 23.136"
   - node: kanta-son-of-dharmanetra
     name: { en: "Kanta", iast: "Kānta" }
