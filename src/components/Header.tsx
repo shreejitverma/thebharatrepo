@@ -25,20 +25,12 @@ export default function Header({ locale, switchTo }: { locale: Locale; /** Where
   const t = getMessages(locale);
   // As in the footer, the debates index is linked only once it lists something.
   const debates = visibleDebates(getGraph().debates).length > 0;
-  /**
-   * `path` is the locale-free route, which NavLinks compares with the current page. Every page shows these links,
-   * so a prefetched one is downloaded on every visit, which a phone on 4G pays for. /kaalchakra is not prefetched:
-   * its RSC payload is small (about 6.5 KB compressed), but prefetching it also fetches its two client chunks
-   * (about 30 KB) and, through the page's preload hints, the Kaalchakra core /data/kaalchakra.json (about 108 KB at
-   * 2,116 entries, growing with the archive; measured 2026-12-06) and, in another language, its names file.
-   * /archive is not prefetched because its payload lists every entry (about 205 KB compressed). Measured on a
-   * production build, 2026-12-05.
-   */
+  // `path` is the locale-free route, which NavLinks compares with the current page.
   const links: NavLink[] = [
-    { path: '/kaalchakra', label: t.common.nav.kaalchakra, primary: true, prefetch: false },
-    { path: '/archive', label: t.common.nav.archive, prefetch: false },
-    { path: '/learn', label: t.common.nav.learn, prefetch: false },
-    ...(debates ? [{ path: '/debates', label: t.common.nav.debates, prefetch: false as const }] : []),
+    { path: '/kaalchakra', label: t.common.nav.kaalchakra, primary: true },
+    { path: '/archive', label: t.common.nav.archive },
+    { path: '/learn', label: t.common.nav.learn },
+    ...(debates ? [{ path: '/debates', label: t.common.nav.debates }] : []),
     ...CATEGORIES.map((c) => ({ path: `/${c}`, label: t.labels.category[c] })),
   ];
   return (

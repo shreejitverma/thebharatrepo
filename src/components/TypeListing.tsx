@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
+import Pager, { joinRange } from '@/components/Pager';
 import { breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { ENTITY_TYPES, type EntityType } from '@/lib/content/labels';
 import { datingSummary, primaryDating } from '@/lib/content/lens';
@@ -55,51 +56,6 @@ export function listingMetadata(locale: Locale, type: EntityType, page: number):
   };
 }
 
-/** Links to every page of the listing, each with the letters it spans, and to the pages either side of this one. */
-function Pager({ type, page, ranges, i18n: { t, href } }: { type: EntityType; page: number; ranges: { first: string; last: string; firstName: string; lastName: string }[]; i18n: PageI18n }) {
-  const x = t.archive.listing;
-  const pages = ranges.length;
-  return (
-    <nav className="pager" aria-label={x.pages} data-pagefind-ignore>
-      {page > 1 ? (
-        <Link className="pager__step" href={href(typeListingHref(type, page - 1))} prefetch={false} rel="prev">
-          {x.previous}
-        </Link>
-      ) : null}
-      <ol className="pager__pages">
-        {ranges.map((r, i) => {
-          const n = i + 1;
-          const label = fmt(x.pageRange, { page: n, first: r.firstName, last: r.lastName });
-          const body = (
-            <>
-              <span className="pager__num">{n}</span>
-              <span className="pager__range">{r.first === r.last ? r.first : `${r.first}–${r.last}`}</span>
-            </>
-          );
-          return (
-            <li key={n}>
-              {n === page ? (
-                <span className="pager__page" aria-current="page" title={label}>
-                  {body}
-                </span>
-              ) : (
-                <Link className="pager__page" href={href(typeListingHref(type, n))} prefetch={false} title={label}>
-                  {body}
-                </Link>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-      {page < pages ? (
-        <Link className="pager__step" href={href(typeListingHref(type, page + 1))} prefetch={false} rel="next">
-          {x.next}
-        </Link>
-      ) : null}
-    </nav>
-  );
-}
-
 /**
  * One page of a record type's A to Z listing (src/lib/content/listing.ts): plain links to the records, grouped under
  * their filing letters, with the other types and every page of this type linked above and below.
@@ -115,11 +71,17 @@ export default function TypeListing({ type, page, i18n: i }: { type: EntityType;
   const index = getIndex(locale);
   const count = pages.reduce((n, p) => n + p.entries.length, 0);
   const label = a.types[type];
-  const ranges = pages.map((p) => {
-    const first = p.entries[0];
-    const last = p.entries[p.entries.length - 1];
-    return { first: filingPrefix(first.name), last: filingPrefix(last.name), firstName: first.name, lastName: last.name };
-  });
+  const pager = (
+    <Pager
+      page={page}
+      pageHref={(n) => typeListingHref(type, n)}
+      ranges={pages.map(({ entries }) => {
+        const [first, last] = [entries[0].name, entries[entries.length - 1].name];
+        return { range: joinRange(filingPrefix(first), filingPrefix(last)), first, last };
+      })}
+      i18n={i}
+    />
+  );
   const crumbs = [
     { name: t.common.nav.archive, path: '/archive' },
     { name: label, path: typeListingHref(type) },
@@ -153,7 +115,7 @@ export default function TypeListing({ type, page, i18n: i }: { type: EntityType;
           );
         })}
       </nav>
-      {pages.length > 1 ? <Pager type={type} page={page} ranges={ranges} i18n={i} /> : null}
+      {pager}
       {byLetter(current.entries).map((group, n) => (
         <section key={`${group.letter}-${n}`} className="az-group" aria-labelledby={`az-${n}`}>
           <h2 id={`az-${n}`} className="az-group__letter">{group.letter}</h2>
@@ -170,7 +132,7 @@ export default function TypeListing({ type, page, i18n: i }: { type: EntityType;
           </ul>
         </section>
       ))}
-      {pages.length > 1 ? <Pager type={type} page={page} ranges={ranges} i18n={i} /> : null}
+      {pager}
     </div>
   );
 }

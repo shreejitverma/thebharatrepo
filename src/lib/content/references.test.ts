@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { articleGradeSummary, buildCitationIndex, buildReferences, citedByCount, correctionAnchors, normalizeLocator, backlinkLabel } from './references';
+import { articleGradeSummary, buildCitationIndex, buildReferences, citedByCount, normalizeLocator, backlinkLabel } from './references';
+import { correctionAnchors } from './corrections';
 import { CorrectionSchema, EntitySchema, SourceSchema } from './schema';
 import type { Article, DebateDoc, LearningPathDoc } from './load';
 

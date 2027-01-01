@@ -9,22 +9,24 @@ export interface NavLink {
   path: string;
   label: string;
   primary?: boolean;
-  prefetch?: false;
 }
 
-/** The main navigation. The header builds `links` in the page's language; a link is current when the locale-free path matches. */
+/**
+ * The main navigation. The header builds `links` in the page's language; a link is current when the locale-free path matches.
+ *
+ * Nothing here is prefetched. The header is in view on every page, so a prefetched link is downloaded on every visit,
+ * which a phone on 4G pays for and few readers use: the three category links that were left cost 9 requests a page.
+ * Without it a click waits one round trip for the page's payload.
+ */
 export default function NavLinks({ locale, links, label }: { locale: Locale; links: NavLink[]; label: string }) {
   // splitLocale gives the same path for "/en/x" (prerendering) and "/x" (the browser), so hydration matches.
   const { path } = splitLocale(usePathname());
-  // On the search page nothing is prefetched: on a slow connection those requests queue ahead of the index
-  // and result downloads, and held the first result back by about 1.4 s in the Lighthouse profile.
-  const searching = path === '/search';
   return (
     <nav className="site-nav" aria-label={label}>
       {links.map((l) => {
         const active = path === l.path || path.startsWith(`${l.path}/`);
         return (
-          <Link key={l.path} href={localePath(locale, l.path)} prefetch={searching ? false : l.prefetch} aria-current={active ? 'page' : undefined} className={l.primary ? 'site-nav__primary' : undefined}>
+          <Link key={l.path} href={localePath(locale, l.path)} prefetch={false} aria-current={active ? 'page' : undefined} className={l.primary ? 'site-nav__primary' : undefined}>
             {l.label}
           </Link>
         );

@@ -54,11 +54,14 @@ const HINDI_ROUTES: { name: string; path: string | ((request: APIRequestContext)
   { name: 'category', path: '/hi/science', ready: 'a.card' },
   { name: 'archive', path: '/hi/archive', ready: 'a.card' },
   { name: 'archive listing', path: '/hi/archive/person', ready: '.az-list a', dark: true },
-  { name: 'sources', path: '/hi/sources' },
+  { name: 'archive listing by kind', path: '/hi/archive/by-kind/dharma', ready: '.az-list a' },
+  { name: 'sources', path: '/hi/sources', ready: '.biblio a', dark: true },
+  { name: 'sources of a type', path: '/hi/sources/by-type/inscription', ready: '.biblio a' },
   { name: 'source record', path: '/hi/sources/babur-1921-memoirs' },
   { name: 'learn', path: '/hi/learn', ready: 'a[href^="/hi/learn/"]' },
   { name: 'learning path', path: '/hi/learn/how-we-date-ashoka', dark: true },
-  { name: 'corrections', path: '/hi/corrections' },
+  { name: 'corrections', path: '/hi/corrections', ready: '.correction-list a', dark: true },
+  { name: 'corrections of a day', path: '/hi/corrections/2026-12-23', ready: '.correction' },
   { name: 'methodology', path: '/hi/methodology', dark: true },
   { name: 'open data', path: '/hi/data', ready: '.data-file' },
   { name: 'debates', path: '/hi/debates' },
@@ -72,8 +75,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
     test.use({ colorScheme });
     for (const r of HINDI_ROUTES.filter((route) => colorScheme === 'light' || route.dark)) {
       test(r.name, async ({ page, request }) => {
-        // A full-page axe scan scales with DOM size: the index pages list the whole corpus, and in Hindi most of their
-        // entries carry a lang attribute for axe to check as well. Firefox needs the most time, more so while recording a trace.
+        // A full-page axe scan scales with DOM size, and in Hindi most entries of a list carry a lang attribute for axe to
+        // check as well. Firefox needs the most time, more so while recording a trace.
         test.setTimeout(180_000);
         const path = typeof r.path === 'string' ? r.path : await r.path(request);
         const errors = collectErrors(page);
@@ -374,11 +377,20 @@ test.describe('translated and untranslated content', () => {
 
   test('lists mix translated and untranslated entries, each tagged with its own language', async ({ page, request }) => {
     const untranslated = await untranslatedEntity(request);
-    await page.goto('/hi/archive');
-    const translated = page.locator(`a.card[href="/hi${TRANSLATED_ENTITY}"] h3`);
+    /** The record's link in its type's list, on whichever page of it the record is. */
+    const inList = async (path: string) => {
+      const list = `/hi${path.slice(0, path.lastIndexOf('/'))}`;
+      const link = page.locator(`.az-list a[href="/hi${path}"]`);
+      for (let n = 1; ; n++) {
+        const res = await page.goto(n === 1 ? list : `${list}/page/${n}`);
+        expect(res?.status(), `${path} is on no page of ${list}`).toBe(200);
+        if (await link.count()) return link;
+      }
+    };
+    const translated = await inList(TRANSLATED_ENTITY);
     await expect(translated).toHaveText('अशोक');
     await expect(translated).not.toHaveAttribute('lang');
-    await expect(page.locator(`a.card[href="/hi${untranslated.path}"] h3`)).toHaveAttribute('lang', 'en');
+    await expect(await inList(untranslated.path)).toHaveAttribute('lang', 'en');
   });
 });
 
@@ -423,7 +435,7 @@ test.describe('search engines', () => {
     await expect(page.locator('.cited-by a[href^="/hi/archive/"]')).toHaveCount(hrefs.length);
     await expect(page.locator('#cited-by')).toBeVisible();
     // A work cited once, taken from the bibliography, which still links it: noindex, unchanged, and still served as Markdown.
-    const thin = (await (await request.get('/sources')).text()).match(/<a [^>]*href="(\/sources\/[a-z0-9-]+)"[^>]*>source record, cited by 1 item<\/a>/)?.[1];
+    const thin = (await (await request.get('/sources/by-letter/a')).text()).match(/<a [^>]*href="(\/sources\/[a-z0-9-]+)"[^>]*>source record, cited by 1 item<\/a>/)?.[1];
     expect(thin).toBeDefined();
     await page.goto(thin!);
     await expect(robots).toHaveAttribute('content', 'noindex, follow');

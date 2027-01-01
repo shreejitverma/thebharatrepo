@@ -12,7 +12,7 @@
  * 3. The 404 page: out/404.html stays (the Worker serves it for every path that matches no file); the export's internal
  *    /_not-found route is removed so that it is not a page. The whole-page segment copies no browser asks for
  *    (`__next._full.txt`, one per page) are removed too; see removeUnrequestedPayloadCopies. So are the segment files of
- *    the archive and source pages, which no link prefetches; see removeUnprefetchedSegments.
+ *    the pages no link prefetches (UNPREFETCHED_SECTIONS); see removeUnprefetchedSegments.
  * 4. Routing: out/_redirects and out/_headers, and build/cloudflare/routes.json for the Worker; and
  *    build/cloudflare/mcp.json, the verified source identifiers its MCP server reports (src/lib/mcp/).
  * 5. Limits: every file is checked against Cloudflare's limit on a file, with a warning above 80% of it (fileSizeCheck in
@@ -21,9 +21,11 @@
  *    room left; in GitHub Actions it is also an annotation on the run, a warning above 80% and an error above 90%.
  * 6. Indexing: the sitemaps, canonical URLs and hreflang alternates of the laid-out export are checked together
  *    (scripts/seo-verify.ts, src/lib/seo/verify.ts); any problem fails the build before it is stamped.
- * 7. Click depth: every indexable archive record must be within MAX_RECORD_DEPTH static-link clicks of the home pages
- *    (scripts/check-click-depth.ts); a record deeper fails the build before it is stamped.
- * 8. Stamp: build/cloudflare/build.json records whether this output may be deployed. Only a build made with
+ * 7. Click depth: every indexable archive record, source and correction must be within MAX_RECORD_DEPTH static-link clicks
+ *    of the home pages (scripts/check-click-depth.ts); one deeper fails the build before it is stamped.
+ * 8. Page weight: every page must be within the budget of src/lib/hosting/page-weight.ts (scripts/check-page-weight.ts); a
+ *    page over it fails a build made for deployment before it is stamped, and is only reported on any other.
+ * 9. Stamp: build/cloudflare/build.json records whether this output may be deployed. Only a build made with
  *    DEPLOY_TARGET=cloudflare may: that is the build next.config.ts guarded against the e2e fixture content and
  *    the debates preview, and scripts/cloudflare-deploy.ts refuses any other. As a second check the output itself
  *    must hold no page of an e2e fixture record or of an unpublished debate.
@@ -43,6 +45,7 @@ import { LIMITS, agentData, fileCountCheck, fileSizeCheck, headersFile, redirect
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
 import { MAX_RECORD_DEPTH } from '../src/lib/seo/click-depth';
 import { checkClickDepth } from './check-click-depth';
+import { checkPageWeight } from './check-page-weight';
 import { reportLines, verifyExport } from './seo-verify';
 
 export const OUT_DIR = path.join(ROOT, 'out');
@@ -160,12 +163,13 @@ export function removeUnrequestedPayloadCopies(outDir: string): number {
 const SEGMENT_PREFIX = '__next.';
 
 /**
- * The sections whose pages no link prefetches: the archive (every record, the listings and the index) and the source
- * records, which are nearly every page of the site. Every <Link> to one of them says `prefetch={false}`, so the
+ * The sections whose pages no link prefetches: the archive (every record, the listings and the index), the sources and
+ * their lists, which are nearly every page of the site, and the pages every page links in its header or footer that few
+ * readers open next (the corrections log, the methodology, the open data). Every <Link> to one of them says `prefetch={false}`, so the
  * router fetches the page's `<page>.txt` on a click and never asks for its segment files, three per page.
  * docs/deploy/cloudflare.md, "Which links prefetch", has the reasons and the measurements.
  */
-export const UNPREFETCHED_SECTIONS: readonly string[] = ['archive', 'sources'];
+export const UNPREFETCHED_SECTIONS: readonly string[] = ['archive', 'sources', 'corrections', 'methodology', 'data'];
 
 function isUnprefetched(route: string): boolean {
   const [first, second] = route.split(/[?#]/)[0].split('/').filter(Boolean);
@@ -344,9 +348,15 @@ function main() {
   // 7. Click depth: how far each indexable record is from the home pages over static links.
   const depth = checkClickDepth();
   for (const line of depth.lines) console.log(line);
-  if (depth.problems.length) fail(`${depth.problems.length} indexable record(s) deeper than ${MAX_RECORD_DEPTH} clicks from a home page, listed above`);
+  if (depth.problems.length) fail(`${depth.problems.length} page(s) deeper than ${MAX_RECORD_DEPTH} clicks from a home page, listed above`);
 
-  // 8. The stamp.
+  // 8. Page weight: what each page costs a phone to download, unpack and lay out. Only reported on a build that is not for
+  // deployment: the end-to-end fixtures add persons to the epic trees, which are held to their real size.
+  const weight = checkPageWeight();
+  for (const line of weight.lines) console.log(line);
+  if (weight.problems.length && deploymentHost() === 'Cloudflare') fail(`${weight.problems.length} page(s) over the weight budget, listed above (src/lib/hosting/page-weight.ts)`);
+
+  // 9. The stamp.
   const host = deploymentHost();
   let reason: string | null = host === 'Cloudflare' ? null : 'built without DEPLOY_TARGET=cloudflare, so the deploy guards did not run (an end-to-end or local build)';
   if (!reason && debatesPreview()) reason = 'built with DEBATES_PREVIEW=1';

@@ -74,7 +74,7 @@ export default function PanelIntro({ view, total, methodologyHref = '/methodolog
         <GradeBadge grade="E" t={enLabels} />
       </div>
       <p style={{ marginTop: 14 }}>
-        <Link href={methodologyHref}>Read the full methodology</Link>
+        <Link href={methodologyHref} prefetch={false}>Read the full methodology</Link>
       </p>
       <p className="muted" style={{ fontSize: '0.85rem' }}>
         {total} entries currently shown.

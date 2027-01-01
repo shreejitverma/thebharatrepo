@@ -8,9 +8,9 @@ import { listedTypes } from './TypeListing';
 import { LOCALES, LOCALE_CODES, localePath, pageHasFontsFor, type Locale } from '@/i18n/locales';
 import { getMessages, type Messages } from '@/i18n/messages';
 
-// The archive-wide index routes are not prefetched; see Header. Nor is /search: prefetching it also downloads Pagefind's
-// runtime and the search interface (about 22 KB compressed), which a short page, whose footer is in view on load, then
-// pays for on every visit (measured on the empty /ramayana/tree, 2026-12-15).
+// No link here is prefetched, as in the header (NavLinks): on a short page the footer is in view on load, so every visit
+// would pay for it. Prefetching /search also downloads Pagefind's runtime and the search interface (about 22 KB
+// compressed, measured on the empty /ramayana/tree, 2026-12-15).
 export default function Footer({ locale }: { locale: Locale }) {
   const { common: t, archive, epic } = getMessages(locale);
   const f = t.footer;
@@ -56,7 +56,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         <div>
           <h2>{f.howWeKnow}</h2>
           <ul>
-            <li><Link href={href('/methodology')}>{f.methodology}</Link></li>
+            <li><Link href={href('/methodology')} prefetch={false}>{f.methodology}</Link></li>
             <li><Link href={href('/sources')} prefetch={false}>{f.bibliography}</Link></li>
             <li><Link href={href('/corrections')} prefetch={false}>{f.corrections}</Link></li>
           </ul>
@@ -64,7 +64,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         <div>
           <h2>{f.open}</h2>
           <ul>
-            <li><Link href={href('/data')}>{f.openData}</Link></li>
+            <li><Link href={href('/data')} prefetch={false}>{f.openData}</Link></li>
             <li><a href={REPO_URL}>{f.sourceCode}</a></li>
             <li><a href={`${REPO_URL}/issues/new?labels=content`}>{f.reportError}</a></li>
             <li>{f.license}</li>

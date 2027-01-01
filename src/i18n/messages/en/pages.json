@@ -16,7 +16,26 @@
     "why": "Why:",
     "sources": "Sources:",
     "noSources": "No source cited for this correction.",
-    "metaTitle": "Corrections log: every substantive change"
+    "metaTitle": "Corrections log: every substantive change",
+    "days": "By day, newest first",
+    "dayCount": "{date} ({count})",
+    "dayAll": {
+      "one": "Read the {count} correction of {date}",
+      "other": "Read all {count} corrections of {date}"
+    },
+    "earlier": "Earlier days",
+    "day": {
+      "metaTitle": "Corrections of {date}",
+      "metaTitlePage": "Corrections of {date}, page {page} of {pages}",
+      "metaDescription": {
+        "one": "{count} correction made to The Bharat Repo on {date}, with what the archive said before, what it says now, the reason and the sources.",
+        "other": "{count} corrections made to The Bharat Repo on {date}, each with what the archive said before, what it says now, the reason and the sources."
+      },
+      "lede": {
+        "one": "{count} correction made on this day.",
+        "other": "{count} corrections made on this day, in the order of the records they correct."
+      }
+    }
   },
   "data": {
     "title": "Open data",

@@ -164,7 +164,7 @@ export default async function DataPage({ params }: { params: Params }) {
         <h2>{x.reading.heading}</h2>
         <ul>
           <li>{x.reading.years}</li>
-          <li>{rich(x.reading.grades, { grade: <Link href={href('/methodology')}>{x.reading.gradeLink}</Link> })}</li>
+          <li>{rich(x.reading.grades, { grade: <Link href={href('/methodology')} prefetch={false}>{x.reading.gradeLink}</Link> })}</li>
           <li>{rich(x.reading.primary, { primary: <code>primary</code>, primaryDate: <code>primaryDate</code> })}</li>
           <li>{rich(x.reading.review, { draft: <code>draft</code> })}</li>
           <li>{rich(x.reading.checksum, { command: <code>shasum -a 256 archive.json</code> })}</li>

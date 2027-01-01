@@ -7,6 +7,7 @@
 
 import { GRADES, isTraditional, type DatingMethod, type Grade } from './labels';
 import { rankDatings } from './lens';
+import { correctionAnchors, correctionHrefs } from './corrections';
 import { type Battle, type Bond, type CitationRef, type Claim, type Correction, type Dating, type Entity, type Extent, type Origin, type Route } from './schema';
 import type { Article, DebateDoc, LearningPathDoc } from './load';
 import { publishedDebates } from './debates';
@@ -132,7 +133,10 @@ export interface ArticleCitation {
 
 export interface CorrectionCitation {
   correction: Correction;
+  /** Its fragment id in the corrections log. */
   anchor: string;
+  /** The address it is shown at, fragment included, without a language prefix. */
+  href: string;
   locator?: string;
 }
 
@@ -171,31 +175,6 @@ export function emptyCitedBy(): CitedBy {
 
 export function citedByCount(c: CitedBy | undefined): number {
   return c ? c.entities.length + c.articles.length + c.corrections.length + c.quizzes.length + c.debates.length : 0;
-}
-
-/** 32-bit FNV-1a, hex. Stable across builds and platforms. */
-function fnv1a(s: string): string {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return h.toString(16).padStart(8, '0');
-}
-
-/**
- * Stable fragment ids for the corrections log, one per correction in the given order.
- * Derived from the correction's content, so adding a correction never moves another one's anchor.
- */
-export function correctionAnchors(corrections: Correction[]): string[] {
-  const used = new Map<string, number>();
-  return corrections.map((c) => {
-    const target = c.target.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const base = `correction-${c.date}-${target}-${fnv1a(`${c.before}\n${c.after}`).slice(0, 6)}`;
-    const n = (used.get(base) ?? 0) + 1;
-    used.set(base, n);
-    return n === 1 ? base : `${base}-${n}`;
-  });
 }
 
 /**
@@ -249,13 +228,14 @@ export function buildCitationIndex(g: {
   }
 
   const anchors = correctionAnchors(g.corrections);
+  const hrefs = correctionHrefs(g.corrections);
   g.corrections.forEach((c, i) => {
     const seen = new Set<string>();
     for (const ref of c.sources) {
       const use = toCitationUse(ref);
       if (seen.has(use.id)) continue;
       seen.add(use.id);
-      slot(use.id).corrections.push({ correction: c, anchor: anchors[i], locator: use.locator });
+      slot(use.id).corrections.push({ correction: c, anchor: anchors[i], href: hrefs.get(anchors[i])!, locator: use.locator });
     }
   });
 

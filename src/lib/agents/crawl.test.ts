@@ -78,7 +78,12 @@ describe('public pages', () => {
       '/archive',
       '/archive/event',
       '/archive/person',
+      // The one person and the one event, by kind; the one source, by letter and by type.
+      '/archive/by-kind/person',
+      '/archive/by-kind/event',
       '/sources',
+      '/sources/by-letter/j',
+      '/sources/by-type/book',
       '/learn',
       '/debates',
       '/methodology',
@@ -193,10 +198,10 @@ describe('sitemap.xml', () => {
 
   it('puts the archive, the source records and everything else in their own sections', () => {
     // By path, so any page under /archive that publicPages lists (a record, a listing page of one type) is picked up.
-    for (const path of ['/archive', '/archive/person/ashoka', '/archive/person', '/archive/person/page/2']) expect(sitemapSection(path), path).toBe('archive');
+    for (const path of ['/archive', '/archive/person/ashoka', '/archive/person', '/archive/person/page/2', '/archive/by-kind/person']) expect(sitemapSection(path), path).toBe('archive');
     expect(sitemapSection('/sources/doe-2001-a-book')).toBe('sources');
-    // The bibliography index is a site page, in every language; only the records are the sources section.
-    for (const path of ['/', '/kaalchakra', '/sources', '/history', '/history/maurya-empire', '/learn', '/learn/a-path', '/debates/a-question', '/methodology', '/corrections', '/data', '/archives']) {
+    // The bibliography's index and lists are site pages, in every language; only the records are the sources section.
+    for (const path of ['/', '/kaalchakra', '/sources', '/sources/by-letter/a', '/sources/by-type/book/page/2', '/corrections/2026-11-21', '/history', '/history/maurya-empire', '/learn', '/learn/a-path', '/debates/a-question', '/methodology', '/corrections', '/data', '/archives']) {
       expect(sitemapSection(path), path).toBe('articles');
     }
     expect(SITEMAP_SECTIONS).toEqual(['archive', 'articles', 'sources']);
@@ -292,6 +297,15 @@ describe('sitemap.xml', () => {
     const debate = await import('../../app/[lang]/debates/[slug]/page');
     const listing = await import('../../app/[lang]/archive/[type]/page');
     const listingNext = await import('../../app/[lang]/archive/[type]/page/[n]/page');
+    const lists = [
+      ['/archive/by-kind', await import('../../app/[lang]/archive/by-kind/[...path]/page')],
+      ['/sources/by-letter', await import('../../app/[lang]/sources/by-letter/[...path]/page')],
+      ['/sources/by-type', await import('../../app/[lang]/sources/by-type/[...path]/page')],
+      ['/corrections', await import('../../app/[lang]/corrections/[...path]/page')],
+    ] as const;
+    // So are the lists by kind, letter, type and day.
+    const paged = lists.flatMap(([base, route]) => route.generateStaticParams().map(({ path }) => `${base}/${path.join('/')}`));
+    expect([...paths].filter((p) => lists.some(([base]) => p.startsWith(`${base}/`))).sort()).toEqual([...paged].sort());
     const listings = [
       ...listing.generateStaticParams().map((p) => `/archive/${p.type}`),
       ...listingNext.generateStaticParams().map((p) => `/archive/${p.type}/page/${p.n}`),
@@ -300,6 +314,7 @@ describe('sitemap.xml', () => {
     expect(pages.filter((p) => /^\/archive\/[a-z]+(?:\/page\/\d+)?$/.test(p.path) && !g.entities.has(p.path.split('/').slice(2).join('.'))).map((p) => p.path).sort()).toEqual([...listings].sort());
     const built = [
       ...listings,
+      ...paged,
       ...entity.generateStaticParams().map((p) => `/archive/${p.type}/${p.slug}`),
       ...article.generateStaticParams().map((p) => `/${p.category}/${p.slug}`),
       ...category.generateStaticParams().map((p) => `/${p.category}`),
@@ -309,7 +324,7 @@ describe('sitemap.xml', () => {
     ];
     const missing = built.filter((p) => !paths.has(p));
     expect(missing).toEqual([]);
-    expect(built.length).toBe(listings.length + g.entities.size + g.articles.length + CATEGORIES.length + g.sources.size + g.learningPaths.length + g.debates.filter((d) => d.published).length);
+    expect(built.length).toBe(listings.length + paged.length + g.entities.size + g.articles.length + CATEGORIES.length + g.sources.size + g.learningPaths.length + g.debates.filter((d) => d.published).length);
     // The site's static pages, and nothing that is noindex or a draft.
     for (const p of ['/', '/kaalchakra', '/archive', '/sources', '/learn', '/debates', '/methodology', '/data', '/corrections']) expect(paths).toContain(p);
     const drafts = g.debates.filter((d) => !d.published);

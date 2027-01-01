@@ -3,7 +3,7 @@
   "metaDescription": "Every entry in The Bharat Repo by kind and in time order: people, events, texts, sites, dynasties, artifacts and ideas, each dated and graded by its evidence.",
   "eyebrow": "Archive",
   "title": "Everything in the archive",
-  "lede": "{count} entries, grouped by kind and ordered in time. Each one carries its datings, evidence grades and sources.",
+  "lede": "{count} entries, grouped by kind, each with its datings, evidence grades and sources. Every kind below opens with a few entries from different eras and leads to its full list.",
   "kinds": "On this page, by kind",
   "kindCount": "{kind} ({count})",
   "byType": "A to Z by type",
@@ -36,5 +36,22 @@
     "previous": "Previous page",
     "next": "Next page",
     "allTypes": "Record types"
+  },
+  "kindAll": "{kind}: all {count} in time order",
+  "byKind": {
+    "metaTitle": "{kind} in the archive in time order",
+    "metaTitlePage": "{kind} in the archive in time order, page {page} of {pages}",
+    "metaDescription": {
+      "one": "{kind} in The Bharat Repo in time order: {count} entry, linking to a page with its datings, evidence grades and sources.",
+      "other": "{kind} in The Bharat Repo in time order: {count} entries, each linking to a page with its datings, evidence grades and sources."
+    },
+    "title": "{kind}, in time order",
+    "lede": {
+      "one": "{count} entry with its primary dating.",
+      "other": "{count} entries, each with its primary dating."
+    },
+    "tradition": "Dated by tradition alone",
+    "traditionFirst": "Those dated by tradition alone come first, then the rest from the earliest to the latest.",
+    "eras": "Eras"
   }
 }

@@ -97,7 +97,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
   return (
     <div className="main-content">
       <nav className="breadcrumbs" aria-label={t.article.breadcrumb}>
-        <Link href={href(`/${a.category}`)}>{t.labels.category[a.category]}</Link>
+        <Link href={href(`/${a.category}`)} prefetch={false}>{t.labels.category[a.category]}</Link>
       </nav>
       <TranslationNotice state={g.state(ref)} path={`/${a.category}/${a.slug}`} i18n={i18n} />
       <JsonLd data={articleJsonLd(g, a, articleOg(getGraph, locale, a))} />

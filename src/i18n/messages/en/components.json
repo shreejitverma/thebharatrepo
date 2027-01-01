@@ -72,5 +72,21 @@
   "table": {
     "scrollable": "Scrollable table",
     "reference": "Reference {n}"
+  },
+  "indexSearch": {
+    "archive": {
+      "label": "Find an entry",
+      "placeholder": "Name, place or text"
+    },
+    "sources": {
+      "label": "Find a work in the bibliography",
+      "placeholder": "Author, title or subject"
+    },
+    "corrections": {
+      "label": "Find a record",
+      "placeholder": "Name, place or text",
+      "hint": "Search covers the records, articles and sources, not this log. The page of a source lists the corrections that cite it."
+    },
+    "submit": "Search"
   }
 }
