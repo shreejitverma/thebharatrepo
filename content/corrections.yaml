@@ -4532,3 +4532,38 @@
   reason: The verses tell of bathing at Naimisha and Prayaga (3.93.1-5), and at Gaya of the four-monthly rites and the great sacrifice of the seers (3.93.9-13).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.ushinara-and-the-dove
+  before: The children's text said that the king offered his own flesh, and a claim said that both gods reveal who they are and promise him lasting fame.
+  after: The hawk asks for the flesh and the king agrees, and the hawk alone names both gods and makes the promise.
+  reason: The hawk asks for the king's flesh and the king agrees (3.131.22-24), and only the hawk speaks at the end (3.131.28-30).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.yadavas-destroyed-at-prabhasa
+  before: The summary, the children's text and a claim said that the Yadavas who mock the sages are young.
+  after: They are called warriors, or simply Yadavas.
+  reason: The verse calls those who mock the sages warriors led by Sarana and says nothing of their age (16.2.4-5).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.samba
+  before: The summary and a claim said that the Vrishnis who dress Samba as a woman are young.
+  after: They are called Vrishni warriors.
+  reason: The verse calls those who mock the sages warriors led by Sarana and says nothing of their age (16.2.4-5).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.jara-the-hunter
+  before: A claim called the Yadavas who mock the seers youths.
+  after: It calls them warriors.
+  reason: The verse calls those who mock the sages warriors led by Sarana and says nothing of their age (16.2.4-5).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.yudhishthira-horse-sacrifice
+  before: The Hindi text said that the priests seat Draupadi beside the slain horse.
+  after: Both languages say that they have her lie down beside it.
+  reason: The verb of the verse means to cause to lie down beside (14.91.2).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
