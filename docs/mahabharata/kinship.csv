@@ -26,15 +26,15 @@ m000-K0021,unnamed~shatajyotis-sons,child-of,shatajyotis,father,unstated,,,,stat
 m000-K0022,unnamed~sahasrajyotis-sons,child-of,sahasrajyotis,father,unstated,,,,stated,mbh-ce,,1.1.44,,reviewed
 m000-K0023,kurus,descended-from,unnamed~solar-descendants,,,,,,stated,mbh-ce,,1.1.44,,reviewed
 m000-K0024,yadavas,descended-from,unnamed~solar-descendants,,,,,,stated,mbh-ce,,1.1.44,,reviewed
-m000-K0025,bharata-line,descended-from,unnamed~solar-descendants,,,,,,stated,mbh-ce,,1.1.44,,reviewed
+m000-K0025,bharatas,descended-from,unnamed~solar-descendants,,,,,,stated,mbh-ce,,1.1.44,,reviewed
 m000-K0028,kurus,descended-from,kuru,,,,,,stated,mbh-ce,,1.1.44; 1.159.3@chitraratha~gandharva; 15.15.23@samba~brahmin-spokesman,,reviewed
 m000-K0029,yadavas,descended-from,yadu,,,,,,stated,mbh-ce,,1.1.44; 1.80.26; 1.90.10; 5.147.7@dhritarashtra,,reviewed
-m000-K0030,bharata-line,descended-from,bharata~dushyanta-son,,,,,,stated,mbh-ce,,1.1.44; 2.16.1@krishna,,reviewed
+m000-K0030,bharatas,descended-from,bharata~dushyanta-son,,,,,,stated,mbh-ce,,1.1.44; 1.69.49-50; 2.16.1@krishna; 13.75.26@bhishma,,reviewed
 m000-K0026,yayati-line,descended-from,unnamed~solar-descendants,,,,,,stated,mbh-ce,,1.1.44-45,,reviewed
-m000-K0027,ikshvaku-vamsha,descended-from,unnamed~solar-descendants,,,,,,stated,mbh-ce,,1.1.44-45,,reviewed
+m000-K0027,ikshvakus,descended-from,unnamed~solar-descendants,,,,,,stated,mbh-ce,,1.1.44-45,,reviewed
 m000-K0031,yayati-line,descended-from,yayati,,,,,,stated,mbh-ce,,1.1.45,,reviewed
-m000-K0032,ikshvaku-vamsha,descended-from,ikshvaku,,,,,,stated,mbh-ce,,1.1.45; 1.166.1@chitraratha~gandharva; 2.13.4-5@krishna,,reviewed
-m000-K0033,bharata-line,descended-from,bharata~dushyanta-son,,,,,,stated,mbh-ce-apparatus,,1.1.47*24.1; 1.2.77*96.3,,reviewed
+m000-K0032,ikshvakus,descended-from,ikshvaku,,,,,,stated,mbh-ce,,1.1.45; 1.166.1@chitraratha~gandharva; 2.13.4-5@krishna; 3.190.3@markandeya,,reviewed
+m000-K0033,bharatas,descended-from,bharata~dushyanta-son,,,,,,stated,mbh-ce-apparatus,,1.1.47*24.1; 1.2.77*96.3,,reviewed
 m000-K0046,vyasa,child-of,satyavati,mother,unstated,,,,stated,mbh-ce,,1.1.52; 1.50.7@astika; 1.56.13; 1.189.40; 2.30.34; 3.37.20; 3.245.8; 6.2.1; 7.165.57; 11.8.48; 12.38.17; 12.234.12@bhishma; 12.311.1@bhishma; 12.334.8; 13.152.1; 14.10.36; 14.70.10; 14.90.11; 15.7.19; 15.15.17@samba~brahmin-spokesman; 15.35.1; 15.40.17; 16.9.1,,reviewed
 m000-K0047,vyasa,child-of,parashara,father,unstated,,,,stated,mbh-ce,,1.1.53; 7.173.107; 12.233.3@bhishma; 12.314.39@bhishma; 12.327.20@vaishampayana; 12.337.7@janamejaya~parikshit-son,m153-K0010,reviewed
 m000-K0056,dhritarashtra,child-of,vyasa,father,begetter,,,,stated,mbh-ce,,1.1.54-55; 1.2.82; 1.54.6; 1.57.95; 1.61.78; 1.90.60; 1.100.4-13; 1.100.27-30; 5.145.35-36@bhishma,,reviewed
@@ -338,7 +338,7 @@ m000-K0773,krishna,child-of,vasudeva~krishna-father,father,birth,,,,stated,mbh-c
 m000-K0774,krishna,child-of,nanda~cowherd,father,foster,,,,stated,mbh-ce-apparatus,,1.2.233*178.3; 2 App.I.21.745@bhishma,,reviewed
 m000-K0775,kamsa,slain-by,krishna,,,,,,stated,mbh-ce-apparatus,kamsa-death,"1.2.233*178.5; 2.13.33*157.1-2,2.17.24*197.1,2.17.25*199.1@krishna; 2 App.I.5.2-4@jarasandha; 2 App.I.6.63-68; 2 App.I.21.853@bhishma; 3 App.I.25.72; 12 App.I.6.31-32@bhishma; 13 App.I.16.236-237@bhishma; 16 App.I.1.3-4@devas; 18.5.23*28.6",,reviewed
 m000-K0776,kalinga~opponent,slain-by,krishna,,,,,,stated,mbh-ce-apparatus,kalinga-fight,1.2.233*178.9; 2 App.I.21.1563-1564@bhishma,,reviewed
-m000-K0777,dantavaktra,slain-by,krishna,,,,,,stated,mbh-ce-apparatus,kalinga-fight,1.2.233*178.9,,reviewed
+m000-K0777,dantavakra,slain-by,krishna,,,,,,stated,mbh-ce-apparatus,kalinga-fight,1.2.233*178.9,,reviewed
 m000-K0783,krishna,spouse-of,satyabhama,,,,,,stated,mbh-ce-apparatus,,1.2.233*178.10; 2 App.I.21.1152@bhishma,,reviewed
 m000-K0778,dhenuka,slain-by,krishna,,,,,,stated,mbh-ce-apparatus,krishna-victories,1.2.233*178.13-15; 7.10.2*82.2@dhritarashtra,,reviewed
 m000-K0779,naraka,slain-by,krishna,,,,,,stated,mbh-ce-apparatus,krishna-victories;naraka-death,1.2.233*178.13-15; 2 App.I.5.3-4@jarasandha; 2 App.I.21.1027@bhishma; 5.128.44*488.1@vidura; 7.28.35*219.2@krishna,,reviewed
@@ -544,7 +544,7 @@ m002-K0072,kadru,servant-of,vinata,,,,,,conditional,mbh-ce,,1.18.4@kadru; 1.18.5
 m002-K0075,kadraveyas,child-of,kadru,mother,unstated,,,,stated,mbh-ce,,1.18.6; 1.21.5; 1.21.6; 1.23.5; 1.30.11,,reviewed
 m002-K0077,kadraveyas,cursed-by,kadru,,,,,,stated,mbh-ce,,1.18.7; 1.18.8@kadru; 1.18.9,,reviewed
 m002-K0079,kadraveyas,slain-by,agni,,,,,,foretold,mbh-ce,snake-sacrifice,1.18.8@kadru,,reviewed
-m002-K0081,kashyapa~turned-back,boon-from,brahma,,,,,,stated,mbh-ce,,1.18.11,,reviewed
+m002-K0081,kashyapa~venom-art,boon-from,brahma,,,,,,stated,mbh-ce,,1.18.11,,reviewed
 m002-K0082,kadraveyas,child-of,kadru,mother,unstated,,,,stated,mbh-ce-apparatus,,1.18.11*285.1@brahma; 1.18.11*285.7@brahma; 1.22.5*305.3; 1 App.I.13.2@kadraveyas,,reviewed
 m002-K0083,kadraveyas,child-of,kashyapa,father,birth,,,,stated,mbh-ce-apparatus,,1.18.11*285.5-6@brahma,,reviewed
 m002-K0085,kadraveyas,cursed-by,kadru,,,,,,stated,mbh-ce-apparatus,,1.18.11*285.7@brahma; 1.18.11*286.1; 1 App.I.13.2-3@kadraveyas,,reviewed
@@ -1855,7 +1855,7 @@ pilot-K0070,kripi,child-of,sharadvant~gautama,father,birth,,,,stated,mbh-ce,,1.5
 pilot-K0071,ashvatthaman,child-of,drona,father,birth,,,,stated,mbh-ce,,1.57.90; 1.121.15; 5.54.47@duryodhana; 9.5.15,,reviewed
 pilot-K0072,ashvatthaman,child-of,kripi,mother,birth,,,,stated,mbh-ce,,1.57.90; 1.121.12; 9.5.15,,reviewed
 pilot-K1606,kripa,kin-of,kripi,,,,,twin,stated,mbh-ce,,1.57.90; 1.120.13,,reviewed
-pilot-K0075,nagnajit,pupil-of,prahrada,,,,,,stated,mbh-ce,,1.57.93,,reviewed
+pilot-K0075,nagnajit~prahrada-pupil,pupil-of,prahrada,,,,,,stated,mbh-ce,,1.57.93,,reviewed
 pilot-K0077,shakuni,child-of,subala,father,birth,,,,stated,mbh-ce,,1.57.94; 1.103.14,,reviewed
 pilot-K0078,gandhari,child-of,subala,father,birth,,,,stated,mbh-ce,,1.57.94; 1.61.98; 1.103.5-7@bhishma; 1.103.9; 1.103.11-12,,reviewed
 pilot-K0079,duryodhana,child-of,gandhari,mother,birth,,,,stated,mbh-ce,,"1.57.94; 1.90.61-62; 1.107.1,1.108.2; 1.107.3,1.108.2@janamejaya~parikshit-son; 1.107.11-21,1.108.2; 1.107.24; 1.115.3,1.108.2@madri; 5.123.19-21@vidura",,reviewed
@@ -1979,8 +1979,8 @@ pilot-K0100,vikarna,child-of,dhritarashtra,father,birth,,,,stated,mbh-ce-apparat
 pilot-K0101,chitrasena~dhritarashtra-son,child-of,dhritarashtra,father,birth,,,,stated,mbh-ce-apparatus,,"1.57.99*528.2; 1 App.I.63.1-5,1.90.61-62@janamejaya~parikshit-son",,reviewed
 pilot-K0102,vivimshati,child-of,dhritarashtra,father,birth,,,,stated,mbh-ce-apparatus,,"1.57.99*528.2; 1 App.I.41.3,1 App.I.41.6; 1 App.I.63.1-5,1.108.4@janamejaya~parikshit-son",,reviewed
 pilot-K0103,jaya~dhritarashtra-son,child-of,dhritarashtra,father,birth,,,,stated,mbh-ce-apparatus,,1.57.99*528.3,,reviewed
-pilot-K0104,satyavrata~dhritarashtra-son,child-of,dhritarashtra,father,birth,,,,stated,mbh-ce-apparatus,,1.57.99*528.3,,reviewed
-pilot-K0105,purumitra,child-of,dhritarashtra,father,birth,,,,stated,mbh-ce-apparatus,,1.57.99*528.3,,reviewed
+pilot-K0104,satyavrata~dhritarashtra-son,child-of,dhritarashtra,father,unstated,,,,stated,mbh-ce-apparatus,,1.57.99*528.3,,reviewed
+pilot-K0105,purumitra,child-of,dhritarashtra,father,unstated,,,,stated,mbh-ce-apparatus,,1.57.99*528.3,,reviewed
 pilot-K0106,yuyutsu,child-of,dhritarashtra,father,birth,,,,stated,mbh-ce-apparatus,,"1.57.99*528.4; 1 App.I.41.3,1 App.I.41.4; 1 App.I.63.1-3@janamejaya~parikshit-son",,reviewed
 pilot-K1607,yuyutsu,child-of,unnamed~yuyutsu-mother,mother,birth,,,,stated,mbh-ce-apparatus,,1.57.99*528.4; 1.107.37*1149.1; 1 App.I.41.1; 1 App.I.63.3@janamejaya~parikshit-son,,reviewed
 pilot-K0107,abhimanyu,child-of,arjuna~pandava,father,birth,,,,stated,mbh-ce,,1.57.100; 1.61.86; 1.90.85; 1.213.61; 7.50.48@arjuna~pandava,,reviewed
@@ -2484,7 +2484,7 @@ pilot-K0539,surasa~king,incarnation-of,krodhavasha-host,,,,,,stated,mbh-ce,,1.61
 pilot-K0540,nila~king,incarnation-of,krodhavasha-host,,,,,,stated,mbh-ce,,1.61.56,,reviewed
 pilot-K0541,viradhaman,incarnation-of,krodhavasha-host,,,,,,stated,mbh-ce,,1.61.56,,reviewed
 pilot-K0542,bhumipala,incarnation-of,krodhavasha-host,,,,,,stated,mbh-ce,,1.61.56,,reviewed
-pilot-K0543,dantavaktra,incarnation-of,krodhavasha-host,,,,,,stated,mbh-ce,,1.61.57,,reviewed
+pilot-K0543,dantavakra,incarnation-of,krodhavasha-host,,,,,,stated,mbh-ce,,1.61.57,,reviewed
 pilot-K0544,durjaya~king,incarnation-of,krodhavasha-host,,,,,,stated,mbh-ce,,1.61.57,,reviewed
 pilot-K0545,rukmin,incarnation-of,krodhavasha-host,,,,,,stated,mbh-ce,,1.61.57,,reviewed
 pilot-K0546,janamejaya~krodhavasha-king,incarnation-of,krodhavasha-host,,,,,,stated,mbh-ce,,1.61.57,,reviewed
@@ -2607,7 +2607,6 @@ pilot-K1699,ayu,child-of,urvashi,mother,birth,,,,stated,mbh-ce-apparatus,,1.69.4
 pilot-K1700,dushyanta,child-of,rathantari,mother,birth,,,,stated,mbh-ce-apparatus,,1.69.43*684.1,pilot-K2270,reviewed
 pilot-K1702,bharata~dushyanta-son,kin-of,rathantari,,,,,grandparent,stated,mbh-ce-apparatus,,1.69.43*684.1-3@dushyanta,,reviewed
 pilot-K1704,shakuntala,kin-of,rathantari,,,,,parent-in-law,stated,mbh-ce-apparatus,,1.69.43*684.4-5@dushyanta,,reviewed
-pilot-K0668,bharatas,descended-from,bharata~dushyanta-son,,,,,,stated,mbh-ce,,1.69.49-50; 13.75.26@bhishma,,reviewed
 pilot-K0669,daksha,child-of,pracetases,father,birth,,,,stated,mbh-ce,,1.70.4,,reviewed
 pilot-K1709,unnamed~daksha-thousand-sons,child-of,daksha,father,birth,,,,stated,mbh-ce,,1.70.5-6,,reviewed
 pilot-K1710,unnamed~daksha-thousand-sons,child-of,virini,mother,birth,,,,stated,mbh-ce,,1.70.5-6,,reviewed
@@ -6171,7 +6170,7 @@ m014-K0096,vamana,child-of,aditi,mother,birth,,,,stated,mbh-ce-apparatus,,2 App.
 m014-K0097,vamana,kin-of,indra,,,,,sibling,stated,mbh-ce-apparatus,,2 App.I.21.321@bhishma,,reviewed
 m014-K0098,vamana,incarnation-of,vishnu,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.325@bhishma; 3 App.I.27.64-81@shiva; 7.172.89*1442.4@vyasa; 12 App.I.6.19-20@bhishma; 12 App.I.7.9-10@bhishma; 13 App.I.14.192@vishnu,,reviewed
 m014-K0099,dattatreya,incarnation-of,vishnu,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.375-376@bhishma,,reviewed
-m014-K0100,kartavirya,boon-from,dattatreya,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.387@bhishma; 3 App.I.15.7@akritavrana,,reviewed
+m014-K0100,kartavirya,boon-from,dattatreya,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.387@bhishma; 2 App.I.39.31@duryodhana; 3 App.I.15.7@akritavrana; 12.49.30*106.1@krishna,,reviewed
 m014-K0101,kartavirya,child-of,kritavirya,father,unstated,,,,stated,mbh-ce-apparatus,,2 App.I.21.400@bhishma; 2 App.I.39.27@duryodhana,,reviewed
 m014-K0102,parashurama,incarnation-of,vishnu,,,,,,stated,mbh-ce-apparatus,,2 App.I.21.430@bhishma; 12 App.I.6.21-24@bhishma; 12 App.I.7.11-12@bhishma,,reviewed
 m014-K0104,kartavirya,slain-by,parashurama,,,,,,stated,mbh-ce-apparatus,kartavirya-death,2 App.I.21.434@bhishma; 2 App.I.39.85@duryodhana; 3.116.24*577@akritavrana; 3 App.I.15.5@akritavrana; 7 App.I.8.833@narada; 12 App.I.7.11-12@bhishma,,reviewed
@@ -6317,9 +6316,8 @@ m017-K0215,hehaya,child-of,cakradasa~haihaya-father,father,unstated,,,,stated,mb
 m017-K0216,dharmanetra~hehaya-son,child-of,hehaya,father,unstated,,,,stated,mbh-ce-apparatus,,2 App.I.39.25@duryodhana,,reviewed
 m017-K0217,karta~dharmanetra-son,child-of,dharmanetra~hehaya-son,father,unstated,,,,stated,mbh-ce-apparatus,,2 App.I.39.26@duryodhana,,reviewed
 m017-K0218,kritavirya,child-of,karta~dharmanetra-son,father,unstated,,,,stated,mbh-ce-apparatus,,2 App.I.39.26@duryodhana,,reviewed
-m017-K0220,datta~atreya,child-of,atri,father,unstated,,,,stated,mbh-ce-apparatus,,2 App.I.39.30@duryodhana,,reviewed
-m017-K0253,kartavirya,devotee-of,datta~atreya,,,,,,stated,mbh-ce-apparatus,,2 App.I.39.30@duryodhana,,reviewed
-m017-K0221,kartavirya,boon-from,datta~atreya,,,,,,stated,mbh-ce-apparatus,,2 App.I.39.31@duryodhana; 12.49.30*106.1@krishna,,reviewed
+m017-K0220,dattatreya,child-of,atri,father,unstated,,,,stated,mbh-ce-apparatus,,2 App.I.39.30@duryodhana,,reviewed
+m017-K0253,kartavirya,devotee-of,dattatreya,,,,,,stated,mbh-ce-apparatus,,2 App.I.39.30@duryodhana,,reviewed
 m017-K0255,parashurama,child-of,bhrigu,father,unstated,true,,,stated,mbh-ce-apparatus,,2 App.I.39.108@duryodhana; 3 App.I.14.20@lomasha; 8.24.146*291.1@duryodhana; 8.66.41*1123.2,,reviewed
 m017-K0256,karna,child-of,vikartana,father,unstated,true,,,stated,mbh-ce-apparatus,,2 App.I.39.125@duryodhana; 7.104.10*802.2; 7.150.2*1224@dhritarashtra; 7.164.151*1315.1; 8.38.3*501.2; 8.50.65*754.6@krishna; 8.67.23*1159.6,,reviewed
 m017-K0257,yakshas,slain-by,arjuna~pandava,,,,,,stated,mbh-ce-apparatus,khandava-burning,2 App.I.39.220@duryodhana,,reviewed
@@ -7013,7 +7011,6 @@ m034-K0002,markandeya,boon-from,vishnu,,,,,,stated,mbh-ce,,3.187.41@vishnu,,revi
 m034-K0004,markandeya,boon-from,krishna,,,,,,stated,mbh-ce,,3.187.51@markandeya,,reviewed
 m034-K0090,mlecchas,slain-by,kalki,,,,,,foretold,mbh-ce,kalki-foretold,3.188.93@markandeya,,reviewed
 m034-K0091,dasyus,slain-by,kalki,,,,,,foretold,mbh-ce,kalki-foretold,3.189.5-6@markandeya,,reviewed
-m034-K0092,ikshvakus,descended-from,ikshvaku,,,,,,stated,mbh-ce,,3.190.3@markandeya,,reviewed
 m034-K0009,parikshit~ikshvaku,spouse-of,sushobhana,,,,,,stated,mbh-ce,,3.190.18@markandeya,,reviewed
 m034-K0093,unnamed~parikshit-minister,minister-of,parikshit~ikshvaku,,,,,,stated,mbh-ce,,3.190.21@markandeya,,reviewed
 m034-K0094,mandukas,slain-by,parikshit~ikshvaku,,,,,,stated,mbh-ce,,3.190.30-31@markandeya,,reviewed
@@ -8203,7 +8200,7 @@ m052-K0029,pandya~krishna-victim,slain-by,krishna,,,,,,stated,mbh-ce,event-krish
 m052-K0030,ekalavya,slain-by,krishna,,,,,,stated,mbh-ce,event-ekalavya-slain-by-krishna,5.47.71@arjuna~pandava; 7.155.29@krishna,,reviewed
 m052-K0031,kamsa,child-of,ugrasena,father,unstated,,,,stated,mbh-ce,,5.47.72@arjuna~pandava; 5.126.37@krishna,,reviewed
 m052-K0060,balarama,ally-of,krishna,,,,,,stated,mbh-ce,,5.47.72@arjuna~pandava,,reviewed
-m052-K0034,mura,slain-by,krishna,,,,,,stated,mbh-ce,naraka-death,5.47.77@arjuna~pandava; 5.155.8; 8.4.52,,reviewed
+m052-K0034,mura,slain-by,krishna,,,,,,stated,mbh-ce,naraka-death,5.47.77@arjuna~pandava; 5.155.8; 7.10.5@dhritarashtra; 8.4.52,,reviewed
 m052-K0061,unnamed~nirmocana-asuras,slain-by,krishna,,,,,,stated,mbh-ce,naraka-death,5.47.77@arjuna~pandava,,reviewed
 m052-K0062,rakshasas,slain-by,krishna,,,,,,stated,mbh-ce,naraka-death,5.47.77@arjuna~pandava,,reviewed
 m052-K0036,krishna,boon-from,devas,,,,,,stated,mbh-ce,,5.47.80@arjuna~pandava,,reviewed
@@ -9392,7 +9389,7 @@ m078-K0078,kshatradeva~dhrishtadyumna-son,pupil-of,bhishma,,,,,,stated,mbh-ce,,7
 m078-K0080,kshatradharman,pupil-of,bhishma,,,,,,stated,mbh-ce,,7.9.48@dhritarashtra,,reviewed
 m078-K0075,kshatranjaya,child-of,dhrishtadyumna,father,unstated,,,,stated,mbh-ce,,7.9.49@dhritarashtra,,reviewed
 m078-K0077,kshatradeva~dhrishtadyumna-son,child-of,dhrishtadyumna,father,unstated,,,,stated,mbh-ce,,7.9.49@dhritarashtra,m078-K0088,reviewed
-m078-K0081,anadhrishti~pandava-ally,child-of,vriddhakshema,father,unstated,true,,,stated,mbh-ce,,7.9.51@dhritarashtra,,reviewed
+m078-K0081,vardhakshemi,child-of,vriddhakshema,father,unstated,true,,,stated,mbh-ce,,7.9.51@dhritarashtra; 7.20.50; 8.4.79,,reviewed
 m078-K0082,kekaya-five-brothers~dispossessed,kin-of,yudhishthira,,,,,cousin,stated,mbh-ce,,7.9.53@dhritarashtra,,reviewed
 m078-K0083,kekaya-five-brothers~dispossessed,kin-of,bhima~pandava,,,,,cousin,stated,mbh-ce,,7.9.53@dhritarashtra,,reviewed
 m078-K0084,kekaya-five-brothers~dispossessed,kin-of,arjuna~pandava,,,,,cousin,stated,mbh-ce,,7.9.53@dhritarashtra,,reviewed
@@ -9426,7 +9423,6 @@ m078-K0126,unnamed~bull-danava,slain-by,krishna,,,,,,stated,mbh-ce,,7.10.4@dhrit
 m078-K0127,pralamba,slain-by,krishna,,,,,,stated,mbh-ce,,7.10.5@dhritarashtra,,reviewed
 m078-K0129,jambha,slain-by,krishna,,,,,,stated,mbh-ce,,7.10.5@dhritarashtra,,reviewed
 m078-K0130,pitha,slain-by,krishna,,,,,,stated,mbh-ce,,7.10.5@dhritarashtra,,reviewed
-m078-K0131,muru,slain-by,krishna,,,,,,stated,mbh-ce,,7.10.5@dhritarashtra,,reviewed
 m078-K0133,jarasandha,ally-of,kamsa,,,,,,stated,mbh-ce,,7.10.6@dhritarashtra,,reviewed
 m078-K0097,sunaman~kamsa-brother,kin-of,kamsa,,,,,sibling,stated,mbh-ce,,7.10.7@dhritarashtra,,reviewed
 m078-K0099,krishna,boon-from,durvasas,,,,,,stated,mbh-ce,,7.10.9@dhritarashtra; 13.144.34-39@krishna,,reviewed
@@ -9456,7 +9452,6 @@ m080-K0007,dridhasena,slain-by,drona,,,,,,stated,mbh-ce,event-drona-suparna-day,
 m080-K0008,kshema~pandava-ally,slain-by,drona,,,,,,stated,mbh-ce,event-drona-suparna-day,7.20.41,,reviewed
 m080-K0009,vasudana,slain-by,drona,,,,,,stated,mbh-ce,event-drona-slaughters-panchalas-day15;event-drona-suparna-day;kurukshetra-war,7.20.43; 7.164.84; 8.4.86,,reviewed
 m080-K0010,unnamed~panchala-prince-day12,slain-by,drona,,,,,,stated,mbh-ce,event-drona-suparna-day,7.20.47,,reviewed
-m080-K0011,vardhakshemi,child-of,vriddhakshema,father,unstated,true,,,stated,mbh-ce,,7.20.50; 8.4.79,,reviewed
 m080-K0130,vardhakshemi,child-of,vriddhakshema,father,unstated,true,,,stated,mbh-ce-apparatus,,7.20.52*155.1,,reviewed
 m080-K0083,sucitra~pandava-ally,slain-by,drona,,,,,,stated,mbh-ce-apparatus,event-drona-suparna-day,7.20.52*155.10,,reviewed
 m080-K0085,kshatradharman,child-of,dhrishtadyumna,father,unstated,,,,stated,mbh-ce-apparatus,,7.22.2*160.5,,reviewed
@@ -11706,8 +11701,8 @@ m125-K0057,jamadagni,child-of,satyavati~gadhi-daughter,mother,birth,,,,stated,mb
 m125-K0058,jamadagni,child-of,bhrigu,father,unstated,true,,,stated,mbh-ce,,12.49.27@krishna; 13.97.6@bhishma,,reviewed
 m125-K0082,parashurama,boon-from,shiva,,,,,,stated,mbh-ce-apparatus,,12.49.29*105.1@krishna,,reviewed
 m125-K0062,kartavirya,child-of,kritavirya,father,unstated,,,,stated,mbh-ce,,12.49.30@krishna; 13.137.6@bhishma,,reviewed
-m125-K0063,apava,child-of,varuna,father,unstated,,,,stated,mbh-ce,,12.49.35@krishna,,reviewed
-m125-K0064,kartavirya,cursed-by,apava,,,,,,stated,mbh-ce,apava-curses-kartavirya,12.49.36@krishna,,reviewed
+m125-K0063,vasishtha,child-of,varuna,father,unstated,,,,stated,mbh-ce,,12.49.35@krishna,,reviewed
+m125-K0064,kartavirya,cursed-by,vasishtha,,,,,,stated,mbh-ce,apava-curses-kartavirya,12.49.36@krishna,,reviewed
 m125-K0127,unnamed~kartavirya-grandsons,kin-of,kartavirya,,,,,grandparent,stated,mbh-ce,,12.49.45@krishna,,reviewed
 m125-K0128,unnamed~kartavirya-grandsons,slain-by,parashurama,,,,,,stated,mbh-ce,kartavirya-sons-slain,12.49.45@krishna,,reviewed
 m125-K0068,haihayas,slain-by,parashurama,,,,,,stated,mbh-ce,kartavirya-sons-slain,12.49.46@krishna,,reviewed
@@ -11893,7 +11888,6 @@ m136-K0045,rajadharman~crane,friend-of,gautama~kritaghna,,,,,,stated,mbh-ce,,12.
 m136-K0046,rajadharman~crane,friend-of,virupaksha~meruvraja-king,,,,,,stated,mbh-ce,,12.164.15@rajadharman~crane; 12.165.8@virupaksha~meruvraja-king,,reviewed
 m136-K0084,unnamed~virupaksha-servants,servant-of,virupaksha~meruvraja-king,,,,,,stated,mbh-ce,,12.164.21@bhishma,,reviewed
 m136-K0035,gautama~kritaghna,spouse-of,unnamed~gautama-wife,,,,,,stated,mbh-ce,,12.165.5@gautama~kritaghna; 12.167.17@devas,,reviewed
-m136-K0049,virupaksha~meruvraja-king,kin-of,rajadharman~crane,,,,,sibling,stated,mbh-ce,,12.165.8@virupaksha~meruvraja-king,,reviewed
 m136-K0050,rajadharman~crane,slain-by,gautama~kritaghna,,,,,,stated,mbh-ce,event-gautama-kills-rajadharman,12.166.3@bhishma; 12.167.10@indra,,reviewed
 m136-K0059,rajadharman~crane,child-of,unnamed~rajadharman-mother,mother,unstated,,,,stated,mbh-ce-apparatus,,12.166.4*444.1@bhishma,,reviewed
 m136-K0051,unnamed~virupaksha-son,child-of,virupaksha~meruvraja-king,father,unstated,,,,stated,mbh-ce,,12.166.5@bhishma,,reviewed
@@ -11912,7 +11906,6 @@ m136-K0058,gautama~kritaghna,cursed-by,devas,,,,,,stated,mbh-ce,,12.167.17@bhish
 m136-K0064,gautama~kritaghna,friend-of,rajadharman~crane,,,,,,stated,mbh-ce-apparatus,,12.167.21*449.6@rajadharman~crane,,reviewed
 m136-K0093,rajadharman~crane,boon-from,indra,,,,,,stated,mbh-ce-apparatus,,12.167.21*449.6-8@bhishma,,reviewed
 m136-K0066,gautama~kritaghna,cursed-by,devas,,,,,,stated,mbh-ce-apparatus,,12.167.21*449.13@bhishma,,reviewed
-m136-K0062,virupaksha~meruvraja-king,kin-of,rajadharman~crane,,,,,sibling,stated,mbh-ce-apparatus,,12.167.21*449.20@virupaksha~meruvraja-king,,reviewed
 m136-K0063,rajadharman~crane,cursed-by,brahma,,,,,,stated,mbh-ce-apparatus,,12.167.21*449.22-27@indra,m136-K0054,reviewed
 m136-K0090,unnamed~gautama-sons,child-of,gautama~kritaghna,father,birth,,,,stated,mbh-ce-apparatus,,12.167.21*451.3@bhishma,,reviewed
 m136-K0091,unnamed~gautama-sons,child-of,unnamed~gautama-wife,mother,birth,,,,stated,mbh-ce-apparatus,,12.167.21*451.3@bhishma,,reviewed
@@ -12005,10 +11998,10 @@ m139-K0097,hiranyaksha,boon-from,brahma,,,,,,stated,mbh-ce-apparatus,event-hiran
 m139-K0085,unnamed~moksha-shishya,pupil-of,unnamed~varshneya-guru,,,,,,stated,mbh-ce,,12.203.3@bhishma,,reviewed
 m139-K0119,bhargava~nitishastra-12-203,child-of,bhrigu,father,unstated,true,,,stated,mbh-ce,,12.203.18@unnamed~varshneya-guru,,reviewed
 m139-K0100,unnamed~varshneya-guru,pupil-of,vyasa,,,,,,stated,mbh-ce-apparatus,,12.203.22*567.1@unnamed~varshneya-guru,,reviewed
-m140-K0004,pancashikha,incarnation-of,kapila~seer,,,,,,conditional,mbh-ce,,12.211.9@bhishma,,reviewed
+m140-K0004,pancashikha,incarnation-of,kapila~seer,,,,,,stated,mbh-ce,,12.211.9@bhishma,,reviewed
 m140-K0001,pancashikha,pupil-of,asuri,,,,,,stated,mbh-ce,,12.211.10@bhishma,,reviewed
 m140-K0002,pancashikha,child-of,kapila~pancashikha-nurse,mother,foster,,,,stated,mbh-ce,,12.211.14-15@bhishma,,reviewed
-m140-K0003,janaka,pupil-of,pancashikha,,,,,,stated,mbh-ce,,12.211.18-19@bhishma; 12.308.24@janaka; 12.308.163@sulabha,,reviewed
+m140-K0003,janaka~janadeva,pupil-of,pancashikha,,,,,,stated,mbh-ce,,12.211.18-19@bhishma,,reviewed
 m140-K0021,prahrada,devotee-of,vishnu,,,,,,stated,mbh-ce-apparatus,,12.215.7*634.1@bhishma,,reviewed
 m140-K0005,prahrada,child-of,hiranyakashipu,father,unstated,,,,stated,mbh-ce-apparatus,,12.215.7*634.2@bhishma,,reviewed
 m141-K0025,prithu~earth-lord-list,child-of,dakshayanis,mother,unstated,,,,stated,mbh-ce,,12.220.62@bali,,reviewed
@@ -12244,7 +12237,8 @@ m148-K0024,vishvavasu,pupil-of,yajnavalkya,,,,,,stated,mbh-ce,,12.306.67@yajnava
 m148-K0009,janaka~daivarati,pupil-of,yajnavalkya,,,,,,stated,mbh-ce,,12.306.91@bhishma,,reviewed
 m148-K0025,unnamed~daivarati-son,child-of,janaka~daivarati,father,unstated,,,,stated,mbh-ce,,12.306.94@bhishma,,reviewed
 m148-K0010,bhishma,pupil-of,janaka~daivarati,,,,,,stated,mbh-ce,,12.306.105@bhishma,,reviewed
-m149-K0088,unnamed~janaka-court,minister-of,janaka,,,,,,stated,mbh-ce,,12.308.15@bhishma,,reviewed
+m149-K0088,unnamed~janaka-court,minister-of,janaka~dharmadhvaja,,,,,,stated,mbh-ce,,12.308.15@bhishma,,reviewed
+m149-K0001,janaka~dharmadhvaja,pupil-of,pancashikha,,,,,,stated,mbh-ce,,12.308.24@janaka~dharmadhvaja; 12.308.163@sulabha,,reviewed
 m149-K0086,vyasa,devotee-of,shiva,,,,,,stated,mbh-ce,,12.310.26@bhishma,,reviewed
 m149-K0006,shuka,child-of,vyasa,father,boon,,,,foretold,mbh-ce,,12.310.27@shiva,,reviewed
 m149-K0005,vyasa,boon-from,shiva,,,,,,stated,mbh-ce,,12.311.1@bhishma; 12.320.33@shiva; 12.320.37@shiva; 13.18.3@vyasa,,reviewed
@@ -12466,7 +12460,6 @@ m153-K0063,ikshvaku,pupil-of,manu~vaivasvata,,,,,,stated,mbh-ce,,12.336.47,,revi
 m153-K0064,ikshvaku,child-of,manu~vaivasvata,father,unstated,,,,stated,mbh-ce,,12.336.47; 13.2.5@bhishma,m171-K0015,reviewed
 m153-K0011,vyasa,incarnation-of,vishnu,,,,partial,,stated,mbh-ce,,12.337.4,,reviewed
 m153-K0010,vyasa,child-of,vishnu,father,emanation,,,,stated,mbh-ce,,12.337.5,m000-K0047;m004-K0885,reviewed
-m153-K0088,apantaratamas,child-of,sarasvati,mother,unstated,true,,,stated,mbh-ce,,12.337.37@vyasa,,reviewed
 m153-K0023,apantaratamas,child-of,vishnu,father,emanation,,,,stated,mbh-ce,,12.337.38@vyasa,,reviewed
 m153-K0030,kurus,child-of,vyasa,father,unstated,,,,foretold,mbh-ce,,12.337.43@vishnu,,reviewed
 m153-K0021,shuka,child-of,vyasa,father,unstated,,,,foretold,mbh-ce,,12.337.46@vishnu,,reviewed
@@ -12533,7 +12526,7 @@ m139-K0111,narada,devotee-of,vishnu,,,,,,stated,mbh-ce-apparatus,,12 App.I.17B.1
 m139-K0114,bhishma,devotee-of,krishna,,,,,,stated,mbh-ce-apparatus,,12 App.I.17C.7@bhishma; 13.153.37*720.3@bhishma,,reviewed
 m139-K0116,garuda,servant-of,vishnu,,,,,,stated,mbh-ce-apparatus,,12 App.I.17C.43-45@garuda; 13 App.I.3A.116-125@garuda,,reviewed
 m139-K0121,garuda,devotee-of,vishnu,,,,,,stated,mbh-ce-apparatus,,12 App.I.17C.105@garuda; 13 App.I.3A.253@vishnu,,reviewed
-m140-K0009,janaka,boon-from,vishnu,,,,,,stated,mbh-ce-apparatus,event-lord-burns-mithila,12 App.I.19.38-40@bhishma,,reviewed
+m140-K0009,janaka~janadeva,boon-from,vishnu,,,,,,stated,mbh-ce-apparatus,event-lord-burns-mithila,12 App.I.19.38-40@bhishma,,reviewed
 m140-K0010,suvarcala,child-of,devala~suvarcala-father,father,unstated,,,,stated,mbh-ce-apparatus,,12 App.I.19.50@bhishma; 12 App.I.20.148@bhishma,,reviewed
 m140-K0020,unnamed~devala-pupils,pupil-of,devala~suvarcala-father,,,,,,stated,mbh-ce-apparatus,,12 App.I.19.65@bhishma,,reviewed
 m140-K0011,shvetaketu,child-of,uddalaka,father,unstated,,,,stated,mbh-ce-apparatus,,12 App.I.19.97@bhishma,,reviewed
@@ -13211,7 +13204,7 @@ m157-K0066,hiranyahasta,child-of,kalavriksha,father,birth,,,,stated,mbh-ce-appar
 m157-K0067,hiranyahasta,child-of,unnamed~hiranyahasta-mother,mother,birth,,,,stated,mbh-ce-apparatus,,13 App.I.7.46-47@bhishma,,reviewed
 m157-K0070,savarna~vivasvat-son,child-of,surya,father,birth,,,,stated,mbh-ce-apparatus,,13 App.I.7.50-51@bhishma,,reviewed
 m157-K0071,savarna~vivasvat-son,child-of,savarna~vivasvat-wife,mother,birth,,,,stated,mbh-ce-apparatus,,13 App.I.7.50-51@bhishma,,reviewed
-m157-K0072,shandilya,child-of,kashyapa,father,unstated,,,,stated,mbh-ce-apparatus,,13 App.I.7.52@bhishma,,reviewed
+m157-K0072,shandilya,child-of,kashyapa~shandilya-father,father,unstated,,,,stated,mbh-ce-apparatus,,13 App.I.7.52@bhishma,,reviewed
 m157-K0074,kripi,child-of,sharadvant~gautama,father,unstated,,,,stated,mbh-ce-apparatus,,13 App.I.7.53@bhishma,,reviewed
 m157-K0075,kripa,kin-of,kripi,,,,,twin,stated,mbh-ce-apparatus,,13 App.I.7.53@bhishma,,reviewed
 m157-K0076,renu~somapa-son,child-of,somapa~renuka-father,father,unstated,,,,stated,mbh-ce-apparatus,,13 App.I.7.54-55@bhishma,,reviewed
@@ -13446,7 +13439,6 @@ m171-K0020,khaninetra,child-of,vivimsha,father,unstated,,,,stated,mbh-ce,,14.4.7
 m171-K0021,khaninetra,kin-of,unnamed~vivimsha-sons,,,,,sibling,stated,mbh-ce,,14.4.7@vyasa,,reviewed
 m171-K0022,karandhama,child-of,khaninetra,father,unstated,,,,stated,mbh-ce,,14.4.9@vyasa,,reviewed
 m171-K0023,avikshit,child-of,karandhama,father,unstated,,,,stated,mbh-ce,,14.4.17@vyasa; 14.5.11@vyasa,,reviewed
-m171-K0024,angiras,purohita-of,avikshit,,,,,,stated,mbh-ce,,14.4.22@vyasa,,reviewed
 m171-K0025,marutta,child-of,avikshit,father,unstated,,,,stated,mbh-ce,,14.4.23@vyasa; 14.5.12@vyasa,,reviewed
 m171-K0026,devas,child-of,daksha,father,unstated,,,,stated,mbh-ce,,14.5.3@vyasa,,reviewed
 m171-K0027,asuras,child-of,daksha,father,unstated,,,,stated,mbh-ce,,14.5.3@vyasa,,reviewed
@@ -14077,7 +14069,7 @@ h000-K0295,kala~hrada-son,child-of,hrada~hrada-son,father,unstated,,,,stated,har
 h000-K0296,virocana,child-of,prahrada,father,unstated,true,,,stated,harivamsha-ce,,HV 3.60,,reviewed
 h000-K0297,bali,child-of,virocana,father,birth,,,,stated,harivamsha-ce,,HV 3.60,,reviewed
 h000-K0298,sunda~samhrada-son,child-of,samhrada,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV 3.60*70.1,,reviewed
-h000-K0299,nisunda,child-of,samhrada,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV 3.60*70.1,,reviewed
+h000-K0299,nisunda~samhrada-son,child-of,samhrada,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV 3.60*70.1,,reviewed
 h000-K0300,ayushmat~samhrada-son,child-of,samhrada,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV 3.60*71.1,,reviewed
 h000-K0301,shibi~daitya,child-of,samhrada,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV 3.60*71.1,,reviewed
 h000-K0302,bashkala,child-of,samhrada,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV 3.60*71.1,,reviewed
@@ -14760,7 +14752,7 @@ h001-K0250,susandhi,child-of,prasushruta,father,unstated,,,,stated,harivamsha-ce
 h001-K0251,marsha,child-of,susandhi,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV 10.77*230A.2,,reviewed
 h001-K0252,vishrutavat,child-of,marsha,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV 10.77*230A.3,,reviewed
 h001-K0254,nala,child-of,virasena,father,unstated,,,,stated,harivamsha-ce,,HV 10.78,,reviewed
-h001-K0255,ikshvakus,descended-from,ikshvaku,,,,,,stated,harivamsha-ce,,HV 10.79,,reviewed
+h001-K0255,ikshvakus,descended-from,ikshvaku,,,,,,stated,harivamsha-ce,,HV 10.79; HV 66.5@andhaka~kamsa-council,,reviewed
 h001-K0256,ikshvakus,descended-from,surya,,,,,,stated,harivamsha-ce,,HV 10.79,,reviewed
 h001-K0257,bhishma,child-of,shantanu,father,unstated,,,,stated,harivamsha-ce,,HV 11.16-17@bhishma; HV 11.21@shantanu,,reviewed
 h001-K0259,bhishma,boon-from,shantanu,,,,,,stated,harivamsha-ce,bhishma-pinda-on-kusha,HV 11.25-26@shantanu,,reviewed
@@ -15630,7 +15622,7 @@ h002-K0675,kerala~akrida-son,child-of,akrida,father,birth,,,,stated,harivamsha-c
 h002-K0676,kola~akrida-son,child-of,akrida,father,birth,,,,stated,harivamsha-ce,,HV 23.129,,reviewed
 h002-K0677,cola~akrida-son,child-of,akrida,father,birth,,,,stated,harivamsha-ce,,HV 23.129,,reviewed
 h002-K0679,pandyas,descended-from,pandya~akrida-son,,,,,,stated,harivamsha-ce,,HV 23.129,,reviewed
-h002-K0680,colas,descended-from,cola~akrida-son,,,,,,stated,harivamsha-ce,,HV 23.129,,reviewed
+h002-K0680,cholas,descended-from,cola~akrida-son,,,,,,stated,harivamsha-ce,,HV 23.129,,reviewed
 h002-K0681,keralas,descended-from,kerala~akrida-son,,,,,,stated,harivamsha-ce,,HV 23.129,,reviewed
 h002-K0682,babhrusena,child-of,druhyu,father,birth,,,,stated,harivamsha-ce,,HV 23.130,,reviewed
 h002-K0683,angarasetu,child-of,babhrusena,father,birth,,,,stated,harivamsha-ce,,HV 23.130,,reviewed
@@ -15675,18 +15667,18 @@ h002-K0705,kartavirya,child-of,kritavirya,father,birth,,,,stated,harivamsha-ce,,
 h002-K0972,kritaujas,child-of,kanaka,father,unstated,,,,stated,harivamsha-ce,,HV 23.137,h002-K0702,reviewed
 h002-K0973,kritadhanvan,child-of,kanaka,father,unstated,,,,stated,harivamsha-ce,,HV 23.137,h002-K0703,reviewed
 h002-K0974,kritagni,child-of,kanaka,father,unstated,,,,stated,harivamsha-ce,,HV 23.137,h002-K0704,reviewed
-h002-K0732,datta~atreya,child-of,atri,father,birth,,,,stated,harivamsha-ce,,HV 23.139,,reviewed
-h002-K0733,kartavirya,devotee-of,datta~atreya,,,,,,stated,harivamsha-ce,,HV 23.139,,reviewed
-h002-K0734,kartavirya,boon-from,datta~atreya,,,,,,stated,harivamsha-ce,,HV 23.140-142; HV 31.97,,reviewed
+h002-K0732,dattatreya,child-of,atri,father,birth,,,,stated,harivamsha-ce,,HV 23.139,,reviewed
+h002-K0733,kartavirya,devotee-of,dattatreya,,,,,,stated,harivamsha-ce,,HV 23.139,,reviewed
+h002-K0734,kartavirya,boon-from,dattatreya,,,,,,stated,harivamsha-ce,,HV 23.140-142; HV 31.97,,reviewed
 h002-K0735,narada~varidasa-son,child-of,varidasa,father,birth,,,,stated,harivamsha-ce,,HV 23.148,,reviewed
 h002-K0741,karkotaka-sons,child-of,karkotaka,father,birth,,,,stated,harivamsha-ce-apparatus,,HV 23.150*396.9,,reviewed
 h002-K0742,ravana,child-of,pulastya,father,unstated,true,,,stated,harivamsha-ce-apparatus,,HV 23.150*396.27; HV App.I.31.893,,reviewed
 h002-K0975,parashurama,child-of,bhrigu,father,unstated,true,,,stated,harivamsha-ce-apparatus,,HV 23.150*396.32; HV 65.43*750.1@kamsa,,reviewed
 h002-K0736,vibhavasu~kartavirya-alms,boon-from,kartavirya,,,,,,stated,harivamsha-ce,,HV 23.151,,reviewed
-h002-K0737,kartavirya,cursed-by,apava,,,,,,stated,harivamsha-ce,apava-curses-kartavirya,HV 23.151-153@apava,,reviewed
-h002-K0738,apava,child-of,varuna,father,birth,,,,stated,harivamsha-ce-apparatus,,HV 23.151*397.7-8,,reviewed
-h002-K0976,arjuna~pandava,child-of,kunti,mother,birth,,,,foretold,harivamsha-ce,,HV 23.152@apava,,reviewed
-h002-K0739,kartavirya,slain-by,parashurama,,,,,,foretold,harivamsha-ce,kartavirya-death,HV 23.153@apava,,reviewed
+h002-K0737,kartavirya,cursed-by,vasishtha,,,,,,stated,harivamsha-ce,apava-curses-kartavirya,HV 23.151-153@vasishtha,,reviewed
+h002-K0738,vasishtha,child-of,varuna,father,birth,,,,stated,harivamsha-ce-apparatus,,HV 23.151*397.7-8,,reviewed
+h002-K0976,arjuna~pandava,child-of,kunti,mother,birth,,,,foretold,harivamsha-ce,,HV 23.152@vasishtha,,reviewed
+h002-K0739,kartavirya,slain-by,parashurama,,,,,,foretold,harivamsha-ce,kartavirya-death,HV 23.153@vasishtha,,reviewed
 h002-K0740,kartavirya,slain-by,parashurama,,,,,,stated,harivamsha-ce,kartavirya-death,HV 23.155; HV 31.101,,reviewed
 h002-K0706,shurasena~kartavirya-son,child-of,kartavirya,father,birth,,,,stated,harivamsha-ce,,HV 23.157,,reviewed
 h002-K0707,shura~kartavirya-son,child-of,kartavirya,father,birth,,,,stated,harivamsha-ce,,HV 23.157,,reviewed
@@ -15805,8 +15797,8 @@ h003-K0122,vinda~avanti,child-of,rajadhidevi,mother,birth,,,,stated,harivamsha-c
 h003-K0123,anuvinda~avanti,child-of,rajadhidevi,mother,birth,,,,stated,harivamsha-ce-apparatus,,HV 24.20*406.3-4,,reviewed
 h003-K0522,shishupala,slain-by,krishna,,,,,,stated,harivamsha-ce-apparatus,shishupala-death,HV 24.20*407.1,,reviewed
 h003-K0088,hiranyakashipu,reborn-as,shishupala,,,,,,stated,harivamsha-ce,,HV 24.21,,reviewed
-h003-K0089,dantavaktra,child-of,prithukirti,mother,birth,,,,stated,harivamsha-ce,,HV 24.21,,reviewed
-h003-K0090,dantavaktra,child-of,vriddhasharman~karusha-lord,father,birth,,,,stated,harivamsha-ce,,HV 24.21,,reviewed
+h003-K0089,dantavakra,child-of,prithukirti,mother,birth,,,,stated,harivamsha-ce,,HV 24.21,,reviewed
+h003-K0090,dantavakra,child-of,vriddhasharman~karusha-lord,father,birth,,,,stated,harivamsha-ce,,HV 24.21,,reviewed
 h003-K0531,prithukirti,spouse-of,vriddhasharman~karusha-lord,,,,,,stated,harivamsha-ce,,HV 24.21,,reviewed
 h003-K0084,kunti,child-of,kuntibhoja,father,adoptive,,,,stated,harivamsha-ce,,HV 24.22,,reviewed
 h003-K0091,kunti,spouse-of,pandu,,,,,,stated,harivamsha-ce,,HV 24.22; HV 43.51@brahma; HV 62.91@krishna,,reviewed
@@ -16174,7 +16166,7 @@ h003-K0483,hiranyakashipu,slain-by,vishnu,,,,,,foretold,harivamsha-ce,narasimha-
 h003-K0539,daityas,descended-from,diti,,,,,,stated,harivamsha-ce,,HV 31.61@devas; HV 106.23@kumbhanda,,reviewed
 h003-K0485,hiranyakashipu,slain-by,narasimha,,,,,,stated,harivamsha-ce,narasimha-manifestation,HV 31.67,,reviewed
 h003-K0487,vamana,incarnation-of,vishnu,,,,,,stated,harivamsha-ce,,HV 31.68; HV 65.36@kamsa,,reviewed
-h003-K0488,datta~atreya,incarnation-of,vishnu,,,,,,stated,harivamsha-ce,,HV 31.93,,reviewed
+h003-K0488,dattatreya,incarnation-of,vishnu,,,,,,stated,harivamsha-ce,,HV 31.93,,reviewed
 h003-K0540,kartavirya,child-of,kritavirya,father,unstated,true,,,stated,harivamsha-ce,,HV 31.97,,reviewed
 h003-K0490,parashurama,incarnation-of,vishnu,,,,,,stated,harivamsha-ce,,HV 31.100,,reviewed
 h003-K0541,parashurama,child-of,jamadagni,father,unstated,true,,,stated,harivamsha-ce,,HV 31.100; HV 42.39@earth,,reviewed
@@ -16251,7 +16243,7 @@ h005-K0010,kshatriyas,slain-by,parashurama,,,,,,stated,harivamsha-ce,kshatriya-e
 h005-K0083,parashurama,child-of,bhrigu,father,unstated,true,,,stated,harivamsha-ce,,HV 42.40@earth,,reviewed
 h005-K0082,earth,spouse-of,kshatriyas,,,,,,stated,harivamsha-ce,,HV 42.43@earth,,reviewed
 h005-K0011,earth,spouse-of,manu,,,,,,stated,harivamsha-ce,,HV 42.45-46@earth,,reviewed
-h005-K0012,ikshvaku-vamsha,descended-from,manu,,,,,,stated,harivamsha-ce,,HV 42.47@earth,,reviewed
+h005-K0012,ikshvakus,descended-from,manu,,,,,,stated,harivamsha-ce,,HV 42.47@earth,,reviewed
 h005-K0013,kashyapa,child-of,brahma,father,unstated,,,,stated,harivamsha-ce,,HV 43.15@brahma,,reviewed
 h005-K0014,samudra,cursed-by,brahma,,,,,,stated,harivamsha-ce,brahma-curses-ocean,HV 43.23@brahma,,reviewed
 h005-K0015,ganga,cursed-by,brahma,,,,,,stated,harivamsha-ce,brahma-curses-ocean,HV 43.23@brahma,,reviewed
@@ -16447,7 +16439,6 @@ h008-K0034,krishna,kin-of,kamsa,,,,,cousin,stated,harivamsha-ce,,HV 65.88@kamsa,
 h008-K0035,balarama,kin-of,kamsa,,,,,cousin,stated,harivamsha-ce,,HV 65.88@kamsa,h003-K0320,reviewed
 h008-K0053,krishna,child-of,devaki,mother,unstated,,,,stated,harivamsha-ce,,HV 65.88@kamsa; HV 75.2; HV 75.40; HV 76.43; HV 91.33@indra; HV 96.9-10,,reviewed
 h008-K0054,balarama,child-of,devaki,mother,unstated,,,,stated,harivamsha-ce,,HV 65.88@kamsa; HV 96.9-10,h008-K0041,reviewed
-h008-K0085,ikshvaku-vamsha,descended-from,ikshvaku,,,,,,stated,harivamsha-ce,,HV 66.5@andhaka~kamsa-council,,reviewed
 h008-K0080,krishna,incarnation-of,vishnu,,,,,,stated,harivamsha-ce-apparatus,,HV 66.35*763.3-4@andhaka~kamsa-council; HV 85.60*977.1-6@mucukunda; HV 87.39*1003.3@rukmini; HV 94.28*1082.1; HV App.I.13.60-62@vamadeva; HV App.I.14.25-26@narada; HV App.I.18.482@parashurama; HV App.I.18.590; HV App.I.18.599@krishna; HV App.I.18.807; HV App.I.20.159-160@jarasandha; HV App.I.20.241-242@dantavakra; HV App.I.20.414@kaishika~vidarbha-king; HV App.I.20.433-434@chitrangada~indra-envoy; HV App.I.20.633-641@bhishmaka; HV App.I.20.985@ugrasena; HV App.I.20.1033-1034@unnamed~mathura-women; HV App.I.21.10; HV App.I.21.102-103@narada; HV App.I.22.36@rukmini; HV App.I.27.90-92@badari-sages; HV App.I.28A.5; HV App.I.29.770-771@narada; HV App.I.29D.7; HV App.I.29F.163@prabhavati~vajranabha-daughter; HV App.I.31.734@ghantakarna~pishacha; HV App.I.31.896-897; HV App.I.31.1304-1305@shiva; HV App.I.31.2490-2491@durvasas,,reviewed
 h008-K0061,gopas,slain-by,keshin~krishna-opponent,,,,,,stated,harivamsha-ce,,HV 67.6; HV 67.49@gopas,,reviewed
 h008-K0083,kalmashapada,child-of,sudas,father,unstated,true,,,stated,harivamsha-ce,,HV 67.10,h001-K0197,reviewed
@@ -18498,7 +18489,7 @@ h015-K4024,surya,child-of,aditi,mother,birth,,,,stated,harivamsha-ce-apparatus,,
 h015-K4025,surya,child-of,kashyapa,father,birth,,,,stated,harivamsha-ce-apparatus,,HV App.I.42B.21-24,,reviewed
 h015-K4033,vishnu,child-of,kashyapa,father,birth,,,,stated,harivamsha-ce-apparatus,,HV App.I.42B.21-24,,reviewed
 h015-K4035,hiranyaksha,kin-of,hiranyakashipu,,,,,sibling,stated,harivamsha-ce-apparatus,,HV App.I.42B.26,,reviewed
-h015-K4038,jambha,child-of,hiranyakashipu,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV App.I.42B.27-28,,reviewed
+h015-K4038,jambha~hiranyakashipu-son,child-of,hiranyakashipu,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV App.I.42B.27-28,,reviewed
 h015-K4041,bali,child-of,virocana,father,unstated,,,,stated,harivamsha-ce-apparatus,,HV App.I.42B.29; HV App.I.42B.253; HV App.I.42B.749; HV App.I.42B.2470@aditi; HV App.I.42B.2980,h015-K4042,reviewed
 h015-K4042,bali,kin-of,hiranyakashipu,,,,,grandparent,stated,harivamsha-ce-apparatus,,HV App.I.42B.51@danavas; HV App.I.42B.2449-2451@shri; HV App.I.42B.2824@prahrada,h015-K4041,reviewed
 h015-K4044,bala~anayus-son,child-of,anayus,mother,unstated,,,,stated,harivamsha-ce-apparatus,,HV App.I.42B.130; HV App.I.42B.735,,reviewed

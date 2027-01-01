@@ -1,9 +1,27 @@
 # Mahabharata desk: design
 
 Status: approved by the owner on 2026-12-15, who delegated every open decision.
-Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, Phase 4 has begun with the houses `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu` and `house.nagas`, then Panchala, the allied houses and the teachers (`house.panchala`, `house.matsya`, `house.gandhara`, `house.madra`, `house.sindhu`, `house.bharadvaja` and `house.sharadvata`), then the Yadavas (`house.yadava`, rooted at Yadu), Phases 5 and 6 have begun with the frame-story events, the Adi and Sabha Parvan events, the events of the Vana, Virata and Udyoga Parvans (books 3 to 5) and those from the end of the Sauptika Parvan to the Svargarohana Parvan (books 10 to 18), the existing Mahabharata events rewired to the profile `mbh-war` and to their participants, the Adi Parvan sub-tales (the Pauloma, Ruru, Uttanka and Astika tales), the eighteen days of the war with their slain and the war's order of battle, tales told inside the epic (Nala, Savitri, Rishyashringa and others), places, journeys and campaigns, weapons and objects, and the Bhagavad Gita's concepts and the teaching books, Phase 7 has begun with the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings), and Phase 8 has begun with three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made) and with Hindi for every record; the rest of each phase is planned here.
-The comparison layer of Phase 7 has begun with seven sweeps of later tellings and the sources of the motifs the contract lists; see [`tellings/sources.md`](tellings/sources.md).
+Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (the trees, the family panel, the hubs and the war view) are implemented.
 Phase 3 is complete for the critical edition and the Harivamsha: the ledger of every named being, statement and recitation is beside this file ([`ledger.md`](ledger.md)).
+What the archive holds of the epic, counted on 2027-01-01 in the records whose `corpus` names it:
+
+- 741 records: 541 persons, 133 events, 29 places, 15 objects, 12 texts and 11 concepts, every one with its Hindi; the persons include gods and seers the Ramayana shares.
+  The sixth release adds 217 persons: gods, asuras and forms of Vishnu, seers and kings of the old lines, the people of the frame story and of the tales, Krishna's queens and the figures of the Harivamsha, and the last warriors with a part in the war.
+- Phase 4, the houses: all twelve are entered, `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu`, `house.nagas`, `house.panchala`, `house.matsya`, `house.gandhara`, `house.madra`, `house.sindhu`, `house.bharadvaja`, `house.sharadvata` and `house.yadava` (rooted at Yadu).
+- Phases 5 and 6: the events of all eighteen books, the eighteen days of the war with their slain, the order of battle, the sub-tales, places, journeys and campaigns, weapons and objects, the Bhagavad Gita's concepts and the teaching books.
+- Phase 7: the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings).
+  The comparison layer has seven sweeps of later tellings and the sources of the motifs the contract lists; see [`tellings/sources.md`](tellings/sources.md).
+- Phase 8: three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made).
+- Summaries for children and for teenagers: 196 persons have both, all 57 principals of the ledger among them, and 3 more have the one for teenagers only.
+  A story of a rape, of a child's sacrifice or of a mother's murder has no text for children, on purpose.
+- Images: 149 of the 741 records have a verified image, 97 of them persons, and of the 57 principals all but 8.
+
+Open are:
+
+- persons: 2,013 named persons and deities and 309 groups of the ledger have a role in the epic and no record of their own, most of them named at three places or fewer;
+- images for the other records;
+- a sweep of the tellings [`tellings/sources.md`](tellings/sources.md) names as not yet read;
+- a reading by a model of another vendor of what Claude models decided or wrote last, and the final audit.
 The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 28, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
 This design extends the Ramayana desk's, in [`docs/ramayana/design.md`](../ramayana/design.md).
@@ -317,6 +335,7 @@ The trees therefore draw a bond with a `speaker`, and never as the narrator's.
 2. Tree view, family panel, hub shells for both epics and the war view, against the fixtures.
 3. Sources and the ledger, `docs/mahabharata/ledger.csv`: the critical edition upaparvan by upaparvan, then the Harivamsha, then apparatus and vulgate passages, then each retelling.
    [`ledger.md`](ledger.md) describes the method, the columns and the state of the sweep; every chunk is reviewed and the files are committed.
+   The files are written again when records or decisions change, so that `entity_id` names the record of every figure that has one.
    The vulgate is not swept.
    The sweeps of later tellings are separate files, described in [`tellings/sources.md`](tellings/sources.md), and not yet mapped to the ledger's keys.
 4. Houses, one pull request each.

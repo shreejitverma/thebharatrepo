@@ -9,24 +9,24 @@
 |---|---|
 | Chunks planned | 201 |
 | Chunks: reviewed | 201 |
-| Rows read from the chunks (beings, kinship, lineage members) | 48,529, 34,665, 27,726 |
-| Beings, places, things and stories after merging | 16,240 |
-| Kinship statements after merging | 18,564 |
-| Kinship rows that repeat a statement made elsewhere | 16,101 |
+| Rows read from the chunks (beings, kinship, lineage members) | 48,531, 34,661, 27,726 |
+| Beings, places, things and stories after merging | 16,230 |
+| Kinship statements after merging | 18,555 |
+| Kinship rows that repeat a statement made elsewhere | 16,106 |
 | Recitations | 2,967 (298 with a line of descent, the rest lists) |
-| References rewritten through aliases.csv or splits.csv | 975 |
+| References rewritten through aliases.csv or splits.csv | 1,115 |
 | Keys used but defined nowhere | 0 |
 | Keys of being rows that no key list registers | 217 |
 | `Differs` notes that name a row no chunk has | 0 |
 | Keys the pilot split that other chunks use bare | 0 |
-| Decisions applied: keys merged, uses of a key split off | 319, 44 |
+| Decisions applied: keys merged, uses of a key split off | 337, 61 |
 | Decisions read: one being after all, beings kept apart | 133, 82 pairs |
-| Open questions of identity | 37 |
+| Open questions of identity | 49 |
 | Undecided: keys that may stand for two beings | 0 |
 | Undecided: pairs of keys that may be one being | 0 (0 strong) |
 | Beings whose first place belongs to a telling that does not name them | 0 |
 | Rows whose notes hold an unquoted comma (read as notes) | 0 |
-| Input digest | fbbfd5ee9d79682f |
+| Input digest | 400c81c630847879 |
 
 ## Open questions of identity
 
@@ -46,7 +46,7 @@ The verses do not settle these; the keys stay as they are until a reader or the 
 | `bhadra~vaishali`, `bhadra~vasudeva-wife` | Is the Bhadra of Vaishali whom Shishupala carries off, his uncle's, the wife who joins Vasudeva on the pyre? | 2.42.11; 2 App.I.26.1; 16.8.18 |
 | `bhargava~mucukunda-teller`, `bhargava~nitishastra-12-203`, `bhargava~seer-at-brahma`, `bhargava~vidura-comparison` | Bhargava is only a patronymic; the verses do not say which Bhargava | 12.141.6; 12.203.18; 14.35.15; 3.5.2 |
 | `jamadagnya~dvaitavana-sage`, `parashurama` | Is the Jamadagnya among the sages at Dvaitavana Rama? The list gives only the patronymic. | 3.27.22 |
-| `jambha`, `jambha~krishna-victim` | Is the Jambha of Krishna's own victims the asura of the gods' war, killed by Krishna as Vishnu? | HV 97.25; 3.100.22 |
+| `jambha`, `jambha~hiranyakashipu-son`, `jambha~krishna-victim` | Is the Jambha of Krishna's own victims, or the son of Hiranyakashipu who marches with Bali, the asura of the gods' war? | HV 97.25; 3.100.22; HV App.I.42B.27-28 |
 | `shala~dhritarashtra-son`, `shala~kuru-warrior` | Is the Kuru warrior Shala, whose father the verses do not name, Dhritarashtra's son or Bhurishravas's brother? | 6.18.11; 7.102.69; 7.79.4 |
 | `shrutayus~achyutayus-companion`, `shrutayus~ambashtha`, `shrutayus~king` | Arjuna kills the one with Achyutayus and the Ambashtha one after the other; which of them is the Shrutayus of 8.4.26 and of the lists of kings? | 7.68.24-25; 7.68.64; 8.4.18; 8.4.26 |
 | `krishnavena`, `krishnavenna` | One list of rivers has both; are they two rivers or one named twice? | 6.10.15; 6.10.27 |
@@ -55,7 +55,7 @@ The verses do not settle these; the keys stay as they are until a reader or the 
 | `kapila~seer`, `kapila~vishnu-form` | The Kapila who burns Sagara's sons is Vishnu, and an Appendix passage makes the teacher of Sankhya a form of Narayana: is the seer Kapila of the other places, where nothing joins him to either, the same? | 3.106.2-3; HV 10.48-49; HV App.I.41.443-446; 12.326.64 |
 | `asita`, `devala` | Where Devala stands alone, is he Asita Devala or the son of the Vasu Pratyusha? | 1.60.25; 2.64.5; 12.306.19; 14.51.15 |
 | `ekalavya`, `ekalavya~krodhavasha-king` | Is the Ekalavya in the list of kings born of the Krodhavasha host the king of the Nishadas? | 1.61.58; 5.4.23; 5.47.71 |
-| `rahu`, `svarbhanu` | The genealogy lists Svarbhanu, son of Danu, beside Rahu, son of Simhika, but both darken the sun and moon | 1.59.24; 1.59.30; 5.108.11; 5.183.22 |
+| `rahu`, `svarbhanu` | The list of births has Svarbhanu, son of Danu, and Rahu, son of Simhika, and gives each another king on earth; but both darken the sun and moon, and Sanjaya uses both names for one planet | 1.59.24; 1.59.30; 1.61.13; 1.61.38; 6.13.39-45; 5.108.11; 5.183.22 |
 | `kshemadhurti`, `kshemadhurti~brihatkshatra-victim`, `kshemadhurti~kuluta-king` | Two kings of the name die on different days; which of them is the one of the lists and of 7.24 and 7.70? | 1.61.59; 5.4.23; 7.24.45; 7.82.5-6; 8.8.43-44 |
 | `rocamana`, `rocamana~karna-victim` | Drona kills two Rocamanas at once: which is the king of the lists, and is either the man Karna kills? | 8.4.71; 5.169.1; 7.22.40; 8.40.46 |
 | `nila~king`, `nila~mahishmati-king`, `nila~pandava-ally` | Which Nila is the one in the lists of kings: he of Mahishmati or he of Anupa? | 1.61.56; 1.177.10; 5.4.21; 5.168.14 |
@@ -63,7 +63,7 @@ The verses do not settle these; the keys stay as they are until a reader or the 
 | `manu`, `manu~svayambhuva`, `manu~vaivasvata` | Manu alone, mostly the lawgiver: the Self-born's son or the Sun's? | 5.40.10; 6.26.1; 12.55.17; 12.121.10 |
 | `kuru-assembly-hall` | Is the hall of the council and of Krishna's embassy the one built for the dice? Later speakers put both scenes in the sabha of the Kurus, but no verse says it is one building. | 2.51.17; 5.46.3-7; 5.92.27 |
 | `vadavamukha~fire`, `vadavamukha~seer` | Narayana is the mare-mouthed fire that drinks the sea, and a seer of that name whose follower drinks it still: two forms or one? | 3.187.4; 3.187.12; 12.329.48 |
-| `kashyapa~badari-seer`, `kashyapa~dvaitavana-sage`, `kashyapa~felled-by-vaishya`, `kashyapa~krishna-vow-visitor`, `kashyapa~kshama-gathas`, `kashyapa~pancajanya-sire`, `kashyapa~pilgrim-seer`, `kashyapa~pushkara-seer`, `kashyapa~siddha-pupil`, `kashyapa~turned-back`, `kashyapa~vainya-sacrifice` | Kashyapa with the long vowel is only a patronymic: which of these seers are one man? The healer, the seer whom a chariot fells and the pupil of the siddha are surely three. | 3.27.23; 3.30.35; 3.83.102; 3.183.18; 3.210.1; 13.126.11; HV App.I.26.48; HV App.I.31.2250 |
+| `kashyapa~badari-seer`, `kashyapa~dvaitavana-sage`, `kashyapa~felled-by-vaishya`, `kashyapa~krishna-vow-visitor`, `kashyapa~kshama-gathas`, `kashyapa~pancajanya-sire`, `kashyapa~pilgrim-seer`, `kashyapa~pushkara-seer`, `kashyapa~siddha-pupil`, `kashyapa~turned-back`, `kashyapa~vainya-sacrifice`, `kashyapa~venom-art`, `kashyapa~shandilya-father` | Kashyapa with the long vowel is only a patronymic: which of these seers are one man? The healer, the seer whom a chariot fells and the pupil of the siddha are surely three. | 3.27.23; 3.30.35; 3.83.102; 3.183.18; 3.210.1; 13.126.11; HV App.I.26.48; HV App.I.31.2250; 1.18.11; 13 App.I.7.52 |
 | `parasharya~north-seer`, `parasharya~seer` | Parasharya is only a patronymic: are these one man, and is he Vyasa, who is named beside him? | 2.4.9-11; 13.151.36; HV App.I.31.294 |
 | `saurabheya`, `saurabheya~gita-vibhuti` | Is the bull of a star passage of the Gita the bull that taught Dirghatamas, or any bull, as Surabhi's offspring? | 1.98.17*1038.2; 6.32.35*101.2 |
 | `aruna~apsaras`, `aruna~prava-daughter` | Prava's daughters and the apsarases she bore are listed one after the other, and each list has an Aruna: one, or two? | 1.59.44; 1.59.47-48 |
@@ -71,21 +71,33 @@ The verses do not settle these; the keys stay as they are until a reader or the 
 | `kshatradeva`, `kshatradeva~dhrishtadyumna-son`, `kshatradeva~shikhandin-son` | Dhrishtadyumna and Shikhandin each have a son of the name; which of them is the Kshatradeva whose father the verse does not give? | 5.56.32; 5.168.10; 6.89.13; 7.20.44; 7.9.49; 7.9.59 |
 | `nabhaga~ambarisha-father`, `nabhaga~manu-son`, `nabhaga~shruta-son` | Manu's son and Shruta's son are each a Nabhaga with a son Ambarisha: which is the father of the Ambarisha of the epic, who is known only by the patronymic? | 3.129.2; 12.29.93; HV 9.21; HV 10.67-68 |
 | `shrutakarman`, `shrutasena~sahadeva-son` | Sahadeva's son by Draupadi is Shrutasena where Shrutakarman is Arjuna's, and Shrutakarman elsewhere: one man under two names? | 1.213.72-73; 1.90.82; 3.13.66 |
+| `akrura`, `babhru~vrishni` | The Harivamsha calls Akrura Babhru, and the last book has a Babhru of its own who dies after the drinking: which of them is the Babhru of the lists, of the battle at Mathura, of the Sauvira princess and of Narada's advice? | HV 29.24; HV 29.38-39; HV 65.10; HV 81.96; HV 82.2; HV 97.19; 12.82.17; 2.42.10; 16.4.15; 16.5.1-5 |
+| `satyavrata~dhritarashtra-son`, `satyavrata~kaurava-ally` | Bhishma counts a prince Satyavrata among the chariot-fighters of Duryodhana and does not name his father: is he the Satyavrata who stands among Dhritarashtra's sons? | 5.164.21-22; 5.57.7; 6.18.10-11 |
+| `anadhrishti~pandava-ally`, `anadhrishti~vrishni`, `vardhakshemi` | Who is the Anadhrishti who rides round Krishna and Arjuna beside Satyaki: the Vrishni, or Vardhakshemi, of whom one verse uses the word? | 5.149.62; 1.213.26; 7.9.51 |
+| `apava`, `vasishtha` | Whose daughter is the wife of Angiras, if the verse means Apava's daughter: that of Vasishtha, who bears the name, or of the creator? | 3.208.1; 1.93.5; HV 1.36; HV 2.1 |
+| `cholas`, `cholas~arjuna-north` | The Cholas whom Arjuna beats in the north stand between the Suhmas and the Bahlikas: the people of the south, or another? | 2.24.20; HV 23.129 |
+| `dhrishtaketu` | Is the king born of Anuhrada the Dhrishtaketu of Chedi? The verse names no country. | 1.61.7; 1.61.5; 5.168.8 |
+| `bala~anayus-son`, `balavira`, `vira~anayus-son` | The sons of Anayus are Vikshara, Bala, Vira and Vritra where the verse has a dual, but one Balavira where they are born as kings: two asuras or one? | 1.59.32; 1.61.39-42 |
+| `nisunda`, `nisunda~samhrada-son` | Is Naraka's guard the Nisunda whom a star passage makes the brother of Sunda? | HV 3.60*70.1; HV 91.19 |
+| `janaka`, `janaka~dharmadhvaja`, `janaka~janadeva` | Two kings Janaka of Mithila are pupils of Panchashikha, one named Janadeva and one Dharmadhvaja: one man under two names? And is either of them the Janaka of the other passages? | 12.211.3; 12.308.4; 12.308.24; 12.307.4 |
+| `aushinara`, `shibi` | The king called only Aushinara in Yama's hall: Shibi, who stands in the same list under his own name, or another son of Ushinara? | 2.8.9; 2.8.14 |
+| `bhuri`, `bhurishravas`, `saumadatti`, `shala~somadatta-son` | Somadatta has three sons: which is the Saumadatti of these verses? | 2.44.11; 1 App.I.103.28; HV App.I.31.3316 |
+| `shrutayudha~kalinga`, `shrutayudha~varuna-son` | Is the king Shrutayudha whom his own mace kills, a son of Varuna, the king of the Kalingas of the lists? The verses of his death name no country. | 2.4.23; 6.16.34; 7.67.43-45 |
 
 ## By kind and tier
 
 | Kind | Rows | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|---|
-| deity | 1204 | 0 | 144 | 1060 |
+| deity | 1203 | 0 | 144 | 1059 |
 | event | 3245 | 0 | 2694 | 551 |
-| group | 1632 | 0 | 430 | 1202 |
+| group | 1627 | 0 | 427 | 1200 |
 | object | 376 | 0 | 156 | 220 |
 | other | 831 | 0 | 243 | 588 |
-| person | 6158 | 57 | 1381 | 4720 |
-| place | 1597 | 0 | 263 | 1334 |
-| polity | 307 | 0 | 22 | 285 |
+| person | 6156 | 57 | 1382 | 4717 |
+| place | 1595 | 0 | 261 | 1334 |
+| polity | 308 | 0 | 23 | 285 |
 | tale | 635 | 0 | 560 | 75 |
-| weapon | 255 | 0 | 63 | 192 |
+| weapon | 254 | 0 | 62 | 192 |
 
 ## By book
 
@@ -93,46 +105,46 @@ A row counts in the book where it is first named; a statement in the book that f
 
 | Book | First named | Statements first made |
 |---|---|---|
-| 1 Adi | 3958 | 5820 |
-| 2 Sabha | 1197 | 509 |
-| 3 Vana | 2024 | 1393 |
-| 4 Virata | 246 | 243 |
-| 5 Udyoga | 774 | 986 |
-| 6 Bhishma | 774 | 427 |
-| 7 Drona | 721 | 950 |
-| 8 Karna | 387 | 521 |
+| 1 Adi | 3969 | 5819 |
+| 2 Sabha | 1194 | 508 |
+| 3 Vana | 2013 | 1392 |
+| 4 Virata | 245 | 243 |
+| 5 Udyoga | 769 | 986 |
+| 6 Bhishma | 773 | 427 |
+| 7 Drona | 719 | 948 |
+| 8 Karna | 388 | 521 |
 | 9 Shalya | 713 | 662 |
 | 10 Sauptika | 43 | 46 |
 | 11 Stri | 46 | 52 |
-| 12 Shanti | 1060 | 1016 |
-| 13 Anushasana | 1047 | 810 |
-| 14 Ashvamedhika | 185 | 148 |
+| 12 Shanti | 1062 | 1014 |
+| 13 Anushasana | 1048 | 810 |
+| 14 Ashvamedhika | 183 | 147 |
 | 15 Ashramavasika | 49 | 56 |
 | 16 Mausala | 44 | 40 |
 | 17 Mahaprasthanika | 24 | 3 |
 | 18 Svargarohana | 18 | 19 |
-| Harivamsha | 2930 | 4863 |
+| Harivamsha | 2930 | 4862 |
 
 ## By bond
 
 | Bond | Statements |
 |---|---|
-| child-of | 8,517 |
-| slain-by | 2,412 |
-| kin-of | 1,321 |
+| child-of | 8,515 |
+| slain-by | 2,411 |
+| kin-of | 1,319 |
 | spouse-of | 1,096 |
-| pupil-of | 926 |
+| pupil-of | 927 |
 | ally-of | 723 |
 | servant-of | 696 |
-| boon-from | 631 |
+| boon-from | 630 |
 | cursed-by | 421 |
 | incarnation-of | 369 |
 | charioteer-of | 332 |
 | friend-of | 276 |
 | devotee-of | 271 |
-| descended-from | 240 |
+| descended-from | 237 |
 | minister-of | 158 |
-| purohita-of | 102 |
+| purohita-of | 101 |
 | reborn-as | 68 |
 | sworn-friend-of | 5 |
 
@@ -144,15 +156,60 @@ None is left: every doubt the checks raised was read.
 
 None is left: every doubt the checks raised was read.
 
-## Records that two keys share
+## Records that several keys share
 
-Each record below tells of more than one key, which was read and is meant: two names kept apart in the text, or two beings in one record.
+Each of these 47 records stands beside more than one key: two names kept apart in the text, several beings told in one record, or a doubt.
+A key under "By name only" has the record because of the name, and nobody has read whether it belongs there.
 
-| Record | Keys |
-|---|---|
-| person.shrutasena-son-of-sahadeva | `shrutakarman`, `shrutasena~sahadeva-son` |
-| person.surya | `savitr`, `surya` |
-| person.yama | `antaka`, `yama` |
+| Record | Keys | By name only |
+|---|---|---|
+| artifact.arjuna-ape-bannered-chariot | `arjunas-chariot`, `monkey-banner-car` |  |
+| artifact.inexhaustible-quivers | `arjuna-quivers`, `arjunas-quivers` |  |
+| artifact.karna-armour-and-earrings | `karnas-armour`, `karnas-earrings` |  |
+| artifact.pandava-conches | `anantavijaya`, `manipushpaka`, `paundra~conch`, `sughosha~conch` |  |
+| event.arjuna-chooses-krishna | `choice-of-help`, `event-arjuna-chooses-krishna` |  |
+| event.arjuna-receives-pashupata | `event-arjuna-receives-pashupata`, `kirata-duel` |  |
+| event.balarama-and-krishna-depart | `event-balarama-departs`, `event-jara-wounds-krishna` |  |
+| event.bhima-slays-hidimba | `event-death-of-hidimba`, `hidimba-death` |  |
+| event.bhima-slays-maniman | `event-bhima-yaksha-battle`, `yaksha-battle` |  |
+| event.chyavana-made-young | `tale-sukanya`, `youth-restored` |  |
+| event.dhritarashtra-retires-to-the-forest | `event-dhritarashtra-leaves-for-forest`, `forest-retirement` |  |
+| event.draupadi-weds-pandavas | `draupadi-wedding`, `event-draupadi-marriage` |  |
+| event.indra-slays-vritra | `event-vritra-slain`, `vritra-death` |  |
+| event.kurukshetra-war-day-14 | `event-kurukshetra-day-14`, `event-kurukshetra-night-14` |  |
+| event.shalya-promises-both-sides | `event-shalya-won-by-duryodhana`, `shalya-promise` |  |
+| event.vyasa-divides-veda | `event-vyasa-divides-veda`, `veda-division` |  |
+| event.yayati-exchanges-his-old-age | `event-puru-takes-old-age`, `yayatis-old-age` |  |
+| person.anadhrishti | `anadhrishti~pandava-ally`, `anadhrishti~vrishni` |  |
+| person.asti-and-prapti | `asti~jarasandha-daughter`, `prapti~jarasandha-daughter` |  |
+| person.avikampaka-and-hari | `akampana`, `hari~akampana-son` |  |
+| person.devala | `asita`, `devala` |  |
+| person.dhatri-and-vidhatri | `dhatr~brahma-son`, `vidhatr` |  |
+| person.ekata-and-dvita | `dvita`, `ekata` |  |
+| person.hamsa-and-dibhaka | `dibhaka`, `hamsa~dimbhaka-pair` |  |
+| person.jambha | `jambha`, `jambha~krishna-victim` |  |
+| person.kshatradeva | `kshatradeva`, `kshatradeva~dhrishtadyumna-son`, `kshatradeva~shikhandin-son` |  |
+| person.kshemadhurti | `kshemadhurti`, `kshemadhurti~brihatkshatra-victim`, `kshemadhurti~kuluta-king`, `kshemadhurti~satyaki-victim` |  |
+| person.madhu-and-kaitabha | `kaitabha`, `madhu~asura` |  |
+| person.mayavati | `mayavati`, `rati` |  |
+| person.sanaka-sanandana-and-sanatana | `sanaka`, `sanandana`, `sanatana~seer` |  |
+| person.satyavrata-kaurava | `satyavrata~dhritarashtra-son`, `satyavrata~kaurava-ally` |  |
+| person.shankha-and-likhita | `likhita`, `shankha` |  |
+| person.sharngaka-brothers | `drona~sharngaka`, `jaritari`, `sarisrikva`, `stambamitra` |  |
+| person.shrutasena-son-of-sahadeva | `shrutakarman`, `shrutasena~sahadeva-son` |  |
+| person.shrutayudha | `shrutayudha~kalinga`, `shrutayudha~varuna-son` |  |
+| person.shrutayus-and-achyutayus | `achyutayus`, `shrutayus~achyutayus-companion` |  |
+| person.sons-of-jamadagni | `rumanvat`, `sushena~jamadagni-son`, `vasu~jamadagni-son`, `vishvavasu~jamadagni-son` |  |
+| person.sudatta-shaibya | `sudatta~shaibya` | `shaibya~krishna-wife` |
+| person.sura-goddess-of-wine | `sura`, `varuni` |  |
+| person.surya | `savitr`, `surya` |  |
+| person.tarakaksha-kamalaksha-and-vidyunmalin | `kamalaksha~asura`, `tarakaksha`, `vidyunmalin` |  |
+| person.vibhavasu-and-supratika | `supratika~seer`, `vibhavasu~seer` |  |
+| person.yaja-and-upayaja | `upayaja`, `yaja` |  |
+| person.yama | `antaka`, `yama` |  |
+| polity.matsya | `matsya`, `matsyas` |  |
+| site.dvaraka | `dvaraka`, `kushasthali` |  |
+| site.indraprastha | `indraprastha`, `khandavaprastha` |  |
 
 ## Statements made most often
 
@@ -227,7 +284,7 @@ Each record below tells of more than one key, which was read and is meant: two n
 | m040 | 3.261-3.268 | 404 | claude | claude56 | reviewed | 201 | 129 | 29 |
 | m041 | 3.269-3.280 | 371 | claude | claude56 | reviewed | 220 | 111 | 79 |
 | m042 | 3.281-3.292 | 396 | claude | claude56 | reviewed | 113 | 103 | 26 |
-| m043 | 3.293-3.299 | 257 | claude | claude56 | reviewed | 129 | 88 | 18 |
+| m043 | 3.293-3.299 | 257 | claude | claude56 | reviewed | 130 | 88 | 18 |
 | m044 | 4.1-4.16 | 381 | claude | claude56 | reviewed | 312 | 268 | 151 |
 | m045 | 4.17-4.30 | 402 | claude | claude56 | reviewed | 189 | 130 | 37 |
 | m046 | 4.31-4.43 | 386 | claude | claude56 | reviewed | 203 | 129 | 39 |
@@ -320,7 +377,7 @@ Each record below tells of more than one key, which was read and is meant: two n
 | m133 | 12.129-12.137 | 447 | claude | claude56 | reviewed | 72 | 28 | 3 |
 | m134 | 12.138-12.148 | 387 | claude | claude56 | reviewed | 95 | 23 | 19 |
 | m135 | 12.149-12.159 | 413 | claude | claude56 | reviewed | 81 | 15 | 24 |
-| m136 | 12.160-12.169 | 403 | claude | claude56 | reviewed | 179 | 93 | 94 |
+| m136 | 12.160-12.169 | 403 | claude | claude56 | reviewed | 179 | 91 | 94 |
 | m137 | 12.170-12.182 | 385 | claude | claude56 | reviewed | 93 | 31 | 25 |
 | m138 | 12.183-12.194 | 403 | claude | claude56 | reviewed | 103 | 11 | 61 |
 | m139 | 12.195-12.208 | 398 | claude | claude56 | reviewed | 245 | 117 | 155 |
@@ -333,11 +390,11 @@ Each record below tells of more than one key, which was read and is meant: two n
 | m146 | 12.276-12.286 | 384 | claude | claude56 | reviewed | 132 | 55 | 64 |
 | m147 | 12.287-12.293 | 408 | claude | claude56 | reviewed | 101 | 9 | 81 |
 | m148 | 12.294-12.306 | 453 | claude | claude56 | reviewed | 112 | 51 | 67 |
-| m149 | 12.307-12.312 | 399 | claude | claude56 | reviewed | 193 | 91 | 178 |
+| m149 | 12.307-12.312 | 399 | claude | claude56 | reviewed | 194 | 91 | 178 |
 | m150 | 12.313-12.321 | 422 | claude | claude56 | reviewed | 158 | 61 | 74 |
 | m151 | 12.322-12.327 | 383 | claude | claude56 | reviewed | 220 | 146 | 117 |
 | m152 | 12.328-12.335 | 383 | claude | claude56 | reviewed | 235 | 138 | 74 |
-| m153 | 12.336-12.353 | 372 | claude | claude56 | reviewed | 147 | 93 | 71 |
+| m153 | 12.336-12.353 | 372 | claude | claude56 | reviewed | 147 | 92 | 71 |
 | m154 | 13.1-13.8 | 388 | claude | claude56 | reviewed | 280 | 190 | 140 |
 | m155 | 13.9-13.15 | 419 | claude | claude56 | reviewed | 242 | 164 | 86 |
 | m156 | 13.16-13.20 | 406 | claude | claude56 | reviewed | 222 | 126 | 105 |
@@ -355,7 +412,7 @@ Each record below tells of more than one key, which was read and is meant: two n
 | m168 | 13.132-13.138 | 388 | claude | claude56 | reviewed | 356 | 143 | 197 |
 | m169 | 13.139-13.151 | 409 | claude | claude56 | reviewed | 426 | 81 | 299 |
 | m170 | 13.152-13.154 | 97 | claude | claude56 | reviewed | 90 | 57 | 40 |
-| m171 | 14.1-14.15 | 388 | claude | claude56 | reviewed | 158 | 91 | 44 |
+| m171 | 14.1-14.15 | 388 | claude | claude56 | reviewed | 158 | 90 | 44 |
 | m172 | 14.16-14.28 | 385 | claude | claude56 | reviewed | 88 | 29 | 46 |
 | m173 | 14.29-14.44 | 380 | claude | claude56 | reviewed | 128 | 20 | 121 |
 | m174 | 14.45-14.55 | 405 | claude | claude56 | reviewed | 137 | 49 | 50 |
