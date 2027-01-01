@@ -24,7 +24,8 @@ claims:
       the whole tale.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.12.4-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.10.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.12.2-5" }
 corpus:
   - mahabharata
 attested:
