@@ -77,6 +77,11 @@ relations:
   - { kind: related-to, target: person.satyaki }
   - { kind: related-to, target: person.bhishma }
   - { kind: related-to, target: person.arjuna }
+image:
+  commons: "File:Drona attack on satyaki at fifth day battle.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 by Ibrahim Kahar showing the chariots of the two armies crashing together on the fifth day of battle
+  credit: Ibrahim Kahar, Free Library of Philadelphia
+  license: CC BY-SA 4.0
 tags:
   - itihasa
   - mahabharata

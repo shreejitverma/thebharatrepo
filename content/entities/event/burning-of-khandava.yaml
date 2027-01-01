@@ -63,6 +63,11 @@ relations:
   - { kind: related-to, target: person.takshaka }
   - { kind: preceded, target: event.maya-builds-the-hall }
   - { kind: related-to, target: person.maya-danava, note: "Spared when Arjuna promises him safety (1.219.35-39)" }
+image:
+  commons: "File:DHANU pandavas burn khandava forest but srnagaraka birds survive.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 by Dhanu showing the Khandava forest on fire and the Sharngaka birds unharmed in a green patch within it
+  credit: Dhanu, Free Library of Philadelphia
+  license: CC BY-SA 4.0
 tags:
   - mahabharata
   - khandava

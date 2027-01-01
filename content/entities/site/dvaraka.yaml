@@ -72,5 +72,10 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.103" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.26" }
+image:
+  commons: "File:4 The Lord Krishna in the Golden City. Page from the Harivamsha (Genealogy of Vishnu) ca 1600 Freer and Sackler Gallery Washington.jpg"
+  alt: Folio of a Mughal Harivamsha painted by Kesu Kalan and Miskin showing Krishna in Dvaraka, imagined as a city of golden palaces
+  credit: Kesu Kalan and Miskin, Freer Gallery of Art
+  license: Public domain
 tags: [mahabharata, harivamsha, city, yadava]
 review: { status: draft, author: claude-opus-5-6 }

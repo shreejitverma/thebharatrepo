@@ -107,6 +107,11 @@ relations:
   - { kind: related-to, target: person.krishna }
   - { kind: related-to, target: person.drona }
   - { kind: related-to, target: artifact.karna-unfailing-spear, note: "Karna throws it at Ghatotkacha (7.154.53-58)" }
+image:
+  commons: "File:Karna, one of the Kauravas, slays the Pandavas' nephew Ghatotkacha with a weapon given to him by Indra, the king of the gods, from a manuscript of the Razmnama.jpg"
+  alt: Folio of a Mughal Razmnama of 1616-17 showing Karna in his chariot sending Indra's weapon at Ghatotkacha, who rides an elephant
+  credit: Unknown artist, Asian Art Museum, San Francisco
+  license: Public domain
 tags:
   - itihasa
   - mahabharata

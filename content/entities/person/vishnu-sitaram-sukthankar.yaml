@@ -44,5 +44,10 @@ claims:
       - { id: src.sukthankar-1933-prolegomena, locator: "pp. vii-ix, cii" }
 relations:
   - { kind: related-to, target: text.mahabharata-critical-edition, note: General editor from 1925 to 1943 and editor of the Adiparvan and Aranyakaparvan }
+image:
+  commons: "File:Vishnu Sitaram Sukthankar.jpg"
+  alt: Photograph of about 1935 showing V. S. Sukthankar at his desk, printed in the memorial edition of his papers in 1944
+  credit: Unknown photographer
+  license: Public domain
 tags: [mahabharata, critical-edition, indology, bori]
 review: { status: draft, author: "claude-opus-5-5" }

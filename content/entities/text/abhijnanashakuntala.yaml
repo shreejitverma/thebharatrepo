@@ -38,5 +38,10 @@ relations:
   - { kind: related-to, target: text.mahabharata, note: Source of the plot }
   - { kind: related-to, target: event.kalidasa-writes-shakuntala-play }
   - { kind: authored-by, target: person.kalidasa }
+image:
+  commons: "File:Palm-leaf manuscript cover illustrated with scenes from Kalidasa’s Shakuntala play, Kathmandu Valley, Nepal, circa 12th century.jpg"
+  alt: Painted wooden manuscript cover of about the 12th century from the Kathmandu Valley with scenes from Kalidasa's Shakuntala
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: Public domain
 tags: [mahabharata, retelling, sanskrit, drama]
 review: { status: draft, author: claude-opus-5-6 }

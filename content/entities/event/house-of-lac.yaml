@@ -68,6 +68,11 @@ relations:
   - { kind: related-to, target: person.sahadeva }
   - { kind: related-to, target: person.kunti }
   - { kind: related-to, target: person.dhritarashtra }
+image:
+  commons: "File:Myths of the Hindus & Buddhists - The House of Lac.jpg"
+  alt: Plate by Nandalal Bose in a book of 1914 showing the Pandavas inside the house of lac, one of them testing its wall
+  credit: Nandalal Bose
+  license: Public domain
 tags:
   - mahabharata
   - kuru

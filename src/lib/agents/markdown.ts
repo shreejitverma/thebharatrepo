@@ -309,7 +309,7 @@ export function entityMarkdown(ctx: MarkdownContext, e: Entity): string {
     `- On the Kaalchakra: ${ctx.site ?? SITE_URL}${kaalchakraHref({ id: e.id })}`,
   ];
   const img = e.image ? verifiedImage(e.image.commons) : null;
-  if (img && e.image) facts.push(`- Image: [${escapeMarkdown(e.image.alt)}](${img.pageUrl}), Wikimedia Commons, ${escapeMarkdown(img.license)}${img.artist ? `, ${escapeMarkdown(img.artist)}` : ''}`);
+  if (img && e.image) facts.push(`- Image: [${escapeMarkdown(e.image.alt)}](${img.pageUrl}), Wikimedia Commons, ${escapeMarkdown(img.license)}${`, ${escapeMarkdown(e.image.credit)}`}`);
 
   const body: string[] = [`# ${escapeMarkdown(e.names.en)}`, '', ...(names.length ? [names.join(' · '), ''] : []), escapeMarkdown(e.summary), '', ...facts, ''];
   if (e.summaries?.teen || e.summaries?.kids) {

@@ -141,6 +141,11 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.1" }
+image:
+  commons: "File:Sri Krishna as Envoy.jpg"
+  alt: Painting by Raja Ravi Varma showing Krishna seated at the Kaurava court as envoy, holding back Satyaki, who has drawn his sword
+  credit: Raja Ravi Varma
+  license: Public domain
 tags:
   - mahabharata
   - yadava

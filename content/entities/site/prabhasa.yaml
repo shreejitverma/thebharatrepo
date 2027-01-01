@@ -60,5 +60,10 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.210.2" }
+image:
+  commons: "File:Somnath temple ruins (1869).jpg"
+  alt: Photograph of about 1869 by D. H. Sykes of the ruined Somanatha temple at Prabhas Patan in Gujarat, seen from the west
+  credit: D. H. Sykes
+  license: Public domain
 tags: [mahabharata, tirtha]
 review: { status: draft, author: claude-opus-5-6 }

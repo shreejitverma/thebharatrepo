@@ -60,6 +60,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.16-36" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.88" }
+image:
+  commons: "File:Bhima and Hedemba.jpeg"
+  alt: Early 20th-century print of the Ravi Varma Press showing Hidimba standing before Bhima, who sits on a rock with his mace
+  credit: Ravi Varma Press
+  license: Public domain
 tags:
   - mahabharata
   - kuru

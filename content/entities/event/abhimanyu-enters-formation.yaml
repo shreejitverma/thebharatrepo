@@ -36,5 +36,10 @@ relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: part-of, target: event.kurukshetra-war }
   - { kind: related-to, target: person.abhimanyu }
+image:
+  commons: "File:The Pandavas' nephew Abhimanyu battles the Kauravas and their allies.jpg"
+  alt: Kangra painting of the 19th century showing Abhimanyu in his chariot fighting the Kauravas and their allies inside their battle formation
+  credit: Unknown artist, Asian Art Museum, San Francisco
+  license: Public domain
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

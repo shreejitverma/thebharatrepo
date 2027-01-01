@@ -51,5 +51,10 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.154.1" }
+image:
+  commons: "File:The ghats at Haridwar - British Library, Add.Or.4783.jpg"
+  alt: Watercolour of 1814-15 by Sita Ram showing the bathing ghats and buildings of Haridwar along the Ganga
+  credit: Sita Ram, British Library
+  license: Public domain
 tags: [mahabharata, tirtha, ganga]
 review: { status: draft, author: claude-opus-5-6 }

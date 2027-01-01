@@ -65,5 +65,10 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.32.3" }
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.145.10" }
+image:
+  commons: "File:Badrinath Temple, Uttarakhand (Photo- Vishwanath Negi).jpg"
+  alt: Photograph of 2016 of the painted front of the temple at Badrinath in Uttarakhand, with a mountainside behind it
+  credit: Vishwanath Negi
+  license: CC BY 4.0
 tags: [mahabharata, ashrama, himalaya]
 review: { status: draft, author: claude-opus-5-6 }

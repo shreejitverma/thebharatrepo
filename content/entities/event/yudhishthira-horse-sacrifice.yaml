@@ -72,6 +72,11 @@ relations:
   - { kind: related-to, target: person.marutta, note: "The gold is what the brahmins left after his sacrifice (14.3.20)." }
   - { kind: related-to, target: polity.kuru-kingdom }
   - { kind: related-to, target: event.yudhishthira-wishes-to-renounce }
+image:
+  commons: "File:Krishna Advising on the Horse Sacrifice.jpg"
+  alt: Deccan painting of the 19th century showing heroes bringing the decorated sacrificial horse before the four-armed Krishna
+  credit: Unknown artist, Philadelphia Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - kuru

@@ -87,6 +87,11 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.10-11" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.14-15" }
+image:
+  commons: 'File:"King Sal Visits Kala Yavana", Folio from a Harivamsa (Legend of Hari (Krishna)).jpg'
+  alt: Folio of a Mughal Harivamsha of about 1590 to 1595 showing King Shalva and Kalayavana meeting outside a town, with a pavilion floating in the clouds above
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - king

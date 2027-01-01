@@ -74,6 +74,11 @@ relations:
   - { kind: related-to, target: person.dhrishtadyumna }
   - { kind: related-to, target: person.drona }
   - { kind: related-to, target: person.krishna }
+image:
+  commons: "File:Raja Yudhishtira Surveys Hell in Search of his Brothers.jpg"
+  alt: Jaipur painting of the 19th century after a Mughal page by Mukund showing Yudhishthira looking over the torments of hell in search of his brothers
+  credit: Mukund
+  license: Public domain
 tags:
   - mahabharata
   - kuru

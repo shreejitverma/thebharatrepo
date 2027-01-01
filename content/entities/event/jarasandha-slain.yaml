@@ -65,6 +65,11 @@ relations:
   - { kind: related-to, target: person.arjuna }
   - { kind: related-to, target: person.yudhishthira }
   - { kind: preceded, target: event.yudhishthira-rajasuya }
+image:
+  commons: "File:MET DT8233.jpg"
+  alt: Painting of about 1540 from the region of Delhi and Agra showing Bhima tearing Jarasandha apart while Krishna and Arjuna stand by
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: CC0
 tags:
   - mahabharata
   - sabha

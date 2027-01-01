@@ -50,5 +50,10 @@ relations:
   - { kind: related-to, target: person.ashvatthaman, note: "Leads the raid (10.8.5-12)" }
   - { kind: related-to, target: person.kripa, note: "Waits at the gate of the camp (10.8.5)" }
   - { kind: related-to, target: person.kritavarman, note: "Waits at the gate of the camp (10.8.5)" }
+image:
+  commons: "File:Arastthaman propitiates Śiva before making a night attack on the Pandava camp.jpg"
+  alt: Textile label of the early 20th century showing Ashvatthaman before Shiva at night, above the tents of the sleeping Pandava camp he is about to attack
+  credit: Unknown artist, British Museum
+  license: Public domain
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

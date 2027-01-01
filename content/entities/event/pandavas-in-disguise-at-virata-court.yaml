@@ -90,6 +90,11 @@ relations:
   - { kind: succeeded, target: event.yaksha-questions-yudhishthira }
   - { kind: related-to, target: person.dhaumya, note: "Advises them on life at a king's court (4.4.6)" }
   - { kind: located-at, target: site.bairat, note: "The epic setting of Virata's capital (4.5.9)" }
+image:
+  commons: "File:Arjuna in Virata Sabha — Nandalal Bose.jpg"
+  alt: Watercolour of about 1905 by Nandalal Bose showing Arjuna, disguised as a eunuch, teaching dance to the ladies of Virata's court
+  credit: Nandalal Bose, Victoria and Albert Museum
+  license: Public domain
 tags:
   - mahabharata
   - virata

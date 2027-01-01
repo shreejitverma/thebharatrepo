@@ -67,5 +67,10 @@ relations:
   - { kind: related-to, target: person.bhishma }
   - { kind: related-to, target: person.krishna }
 wikidata: Q387123
+image:
+  commons: "File:Kurukshetra AngkorWat0708.jpg"
+  alt: Relief of the 12th century at Angkor Wat, Cambodia, showing a Kaurava commander in his chariot above ranks of marching soldiers at Kurukshetra
+  credit: Michael Gunther
+  license: CC BY-SA 4.0
 tags: [kurukshetra-war, mahabharata, kali-yuga, archeoastronomy, painted-grey-ware, contested-chronology]
 review: { status: draft, author: "gemini-4-argon" }

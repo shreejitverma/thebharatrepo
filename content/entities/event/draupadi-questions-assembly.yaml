@@ -72,5 +72,10 @@ relations:
   - { kind: related-to, target: person.bhishma }
   - { kind: related-to, target: person.vidura }
   - { kind: related-to, target: person.dhritarashtra }
+image:
+  commons: "File:Disrobing of Draupadi.jpg"
+  alt: Painting of about 1760 to 1765 attributed to Nainsukh showing Duhshasana pulling at Draupadi's garment before the assembly, where Shakuni is named among the Kauravas
+  credit: Nainsukh, Ashmolean Museum
+  license: Public domain
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }
