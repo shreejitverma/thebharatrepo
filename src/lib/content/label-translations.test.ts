@@ -7,7 +7,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import TreeView from '@/components/epics/TreeView';
+import { treeHtml } from '@/components/epics/__fixtures__/tree-html';
 import WarView from '@/components/epics/WarView';
 import { i18n } from '@/i18n/server';
 import { hubData } from '../epics/hub-data';
@@ -89,7 +89,7 @@ describe('the Hindi pages', () => {
   const hiT = i18n('hi');
   const tree = (g: ContentGraph) => {
     const hi = localizeGraph(g, 'hi');
-    return renderToStaticMarkup(createElement(TreeView, { model: hubData(g, MAHABHARATA).combined, g: hi, i18n: hiT, houseName: (h: string) => houseLabel(hi, h), id: 'tree' }));
+    return treeHtml({ model: hubData(g, MAHABHARATA).combined, g: hi, i18n: hiT, houseName: (h: string) => houseLabel(hi, h) });
   };
 
   it('name the houses and the tellings of a tree in Hindi where they have it, in the accessible names too, and mark the rest', () => {
@@ -111,9 +111,9 @@ describe('the Hindi pages', () => {
     const data = { ...text, id: osha.id, basis: basisOf(entityText(osha)), name: 'परीक्षण ओशा', summary: 'परीक्षण के लिए बनाया गया एक पात्र, जो कहीं और नहीं मिलता।', region: 'कहीं नहीं', datings: osha.datings.map((d) => ({ ...(d.label ? { label: 'परीक्षण तिथि' } : {}), ...(d.note ? { note: 'परीक्षण टिप्पणी' } : {}) })), bonds, review };
     const { g, errors } = withTranslations([{ locale: 'hi', kind: 'entities', file: 'content/i18n/hi/entities/person/osha.yaml', data } as unknown as TranslationRecord]);
     expect(errors).toEqual([]);
-    expect(tree(g)).toContain(`<span class="cite__note">${note}</span>`);
+    expect(tree(g)).toContain(` [1]\n${note}</details>`);
     // Without a translation the note is English and says so.
-    expect(tree(withTranslations([]).g)).toMatch(/<span class="cite__note" lang="en">The god tells him/);
+    expect(tree(withTranslations([]).g)).toMatch(/ \[1\]\n<span lang="en">The god tells him/);
   });
 
   it('name a formation as the day’s translation does, else in English, marked', () => {
@@ -169,7 +169,7 @@ describe('the Hindi of the real registries', () => {
   it.each(HUBS.map((h) => [h.id, h] as const))('leaves no English house, telling, name or note in the trees of %s', (_id, hub) => {
     const d = hubData(g, hub);
     for (const [name, model] of [['combined', d.combined] as const, ...d.trees]) {
-      const html = renderToStaticMarkup(createElement(TreeView, { model, g: hi, i18n: hiT(), houseName: (h: string) => houseLabel(hi, h), id: 'tree' }));
+      const html = treeHtml({ model, g: hi, i18n: hiT(), houseName: (h: string) => houseLabel(hi, h) });
       // Citations stay as catalogued; everything else marked English would be a fallback.
       const shown = html.replace(/<span class="cite__source">[\s\S]*?<\/span>(?=<\/li>|<span class="cite__note")/g, '');
       expect([...shown.matchAll(/lang="en"[^>]*>([^<]+)/g)].map((m) => m[1]), name).toEqual([]);

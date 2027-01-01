@@ -449,8 +449,41 @@
   cursor: grabbing;
 }
 
-/* The drawing fills the frame from the first paint, the whole tree fitted in it; the island only moves the viewBox,
-   so hydrating it shifts no layout. */
+/* The drawing fills the frame, which has its height before the drawing is read in, so nothing on the page moves. */
+.tree__canvas,
+.tree__still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* What the frame says until the drawing is in it. Without script the file itself is there. */
+.tree__reading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 24px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (scripting: none) {
+  .tree__reading,
+  .tree__canvas,
+  .tree__tools,
+  .tree__keys {
+    display: none;
+  }
+}
+
 .tree__svg {
   display: block;
   width: 100%;
@@ -600,6 +633,14 @@
 
 .tree__edge.is-variant.tree__edge--adoptive .tree__edge-under {
   stroke: var(--ink-faint);
+  stroke-dasharray: 9 4;
+  stroke-linecap: butt;
+}
+
+/* The ground down its middle is whole, so the line stays a double one. */
+.tree__edge.is-variant.tree__edge--adoptive .tree__edge-line {
+  stroke: var(--bg-elev);
+  stroke-dasharray: none;
 }
 
 .tree__edge--divine.is-variant .tree__edge-line {
@@ -821,23 +862,72 @@
 .tree-list .tree-list__links {
   display: grid;
   gap: 4px;
-  justify-items: start;
   margin-top: 4px;
 }
 
 .tree-list__links > li {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
+  min-width: 0;
   font-size: 0.88rem;
+  line-height: 26px;
   color: var(--ink-soft);
 }
 
-.tree-list__links > li:has(.cite[open]) {
-  flex-basis: 100%;
+/* A citation of the list (TreeView.tsx) is lines of text in the disclosure itself, which is its own box when open. */
+.tree-list .cite {
+  white-space: pre-line;
 }
 
+.tree-list .cite[open] {
+  display: block;
+  margin-top: 6px;
+  padding: 0 12px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunk);
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.tree-list .cite[open] summary {
+  margin: 10px 0 8px;
+}
+
+.cite__sources {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+
+.cite__sources .source-citation__meta {
+  display: block;
+}
+
+.tree__sources {
+  margin-top: 24px;
+}
+
+.tree__sources ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.6em;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tree__sources li:target {
+  color: var(--ink);
+}
+
+.tree__sources .source-citation__meta {
+  display: block;
+}
 
 /* Reduced motion: the list is the view; the drawing is a choice away. */
 .tree__show-toggle,
@@ -1017,20 +1107,27 @@
 
 .lineage-compare td {
   min-width: 8em;
+  font-variant-numeric: tabular-nums;
 }
 
+/* A gap says so to a screen reader in text of no size, and shows a dash: most cells of a long table are gaps, so each is
+   one element. */
 .lineage-compare .is-gap {
   background: var(--bg-sunk);
   color: var(--ink-faint);
+  font-size: 0;
   text-align: center;
+}
+
+.lineage-compare .is-gap::before {
+  font-size: 0.9rem;
+  content: '\2014';
+  /* Not read out, where a browser can be told so. */
+  content: '\2014' / '';
 }
 
 .lineage-compare .is-displaced {
   background: color-mix(in srgb, var(--lens-tradition) 8%, transparent);
-}
-
-.lineage-compare__n {
-  font-variant-numeric: tabular-nums;
 }
 
 .lineage-compare__variant {
@@ -1237,7 +1334,7 @@
 }
 
 /* The record link of a citation in a dense list still meets the 24 px target size. */
-:is(.hub__editions, .cite__pop) .source-record {
+:is(.hub__editions, .cite__pop, .cite__sources, .tree__sources) .source-record {
   display: inline-block;
   min-height: 24px;
   line-height: 24px;

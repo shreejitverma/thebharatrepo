@@ -2,42 +2,33 @@ import { Fragment } from 'react';
 import { fmt } from '@/i18n/format';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
-import type { Parentage } from '@/lib/content/labels';
 import { langAttr, type LocalizedGraph } from '@/lib/content/translations';
-import { NODE_H, NODE_W } from '@/lib/epics/layout';
-import { badgeWidth, TOGGLE } from '@/lib/epics/marks';
-import { tellersOf } from '@/lib/epics/spoken';
-import { boxBaselines, boxText } from '@/lib/epics/text';
-import { EDGE_STYLES, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
-import { fullName, personRef, saidBy, tellingLabeller } from '@/lib/epics/view';
+import { EDGE_STYLES, openingTelling, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
+import { personRef, saidBy, tellingLabeller, type PersonRef } from '@/lib/epics/view';
+import SourceCitation from '@/components/SourceCitation';
 import StaticMarkup from '@/components/StaticMarkup';
-import Cite from './Cite';
-import SpokenMark, { SpokenMarkShape } from './SpokenMark';
+import { contestOf, parentHolds, tellsText, type Hold } from './edgeText';
+import Qualifier from './Qualifier';
+import SpokenMark from './SpokenMark';
 import TellingFilter from './TellingFilter';
+import { HOUSE_COLOURS } from './TreeDrawing';
 import TreeIsland from './TreeIsland';
-import PersonLink from './PersonLink';
-
-/** Houses beyond the palette's length share its colours, in order. */
-export const HOUSE_COLOURS = 6;
-
-/** Characters a line of a box holds, and its height: of the name at 13 px and of the qualifier at 11 px (epics.css). */
-const NAME_CHARS = 19;
-const NAME_LINE = 16;
-const QUALIFIER_CHARS = 23;
-const QUALIFIER_LINE = 13;
 
 /**
- * A family tree: the drawing (static SVG, laid out at build time, made pannable, zoomable and collapsible by a small
- * client island), its key, and the complete nested list that is its accessible form and its reduced-motion view.
- * The drawing and the list are finished HTML (StaticMarkup): React would otherwise walk their thousands of elements before
- * the drawing can be moved.
+ * A family tree: the frame of its drawing, its key, the complete nested list that is its accessible form and its
+ * reduced-motion view, and the sources the list cites. The list alone holds every person and every bond, so the page is
+ * whole without script and for a search engine.
+ *
+ * The drawing is a file of its own (`drawing`, TreeDrawing.tsx), laid out when the site is built, that a small client
+ * island reads into the frame and makes pannable, zoomable and collapsible; without script the frame shows the file.
+ * The list is finished HTML (StaticMarkup), and its thousands of elements are as few as they can be: a citation is a
+ * line of text, and each source is cited in full once, below the list, from where the island brings it to an open citation.
  * The telling filter is CSS only (TellingFilter): every node, line and list line carries the tellings it is in.
  */
-export default function TreeView({ model, g, i18n, houseName, id }: { model: TreeModel; g: LocalizedGraph; i18n: PageI18n; /** A house's name in the page's language, else in English. */ houseName: (house: string) => string; id: string }) {
+export default function TreeView({ model, g, i18n, houseName, id, drawing }: { model: TreeModel; g: LocalizedGraph; i18n: PageI18n; /** A house's name in the page's language, else in English. */ houseName: (house: string) => string; id: string; /** The address of the drawing's file. */ drawing: string }) {
   const { t } = i18n;
   const x = t.epic.tree;
   const telling = tellingLabeller(g);
-  const person = (pid: string) => personRef(g, pid, i18n.href);
   const citeId = (e: TreeEdge) => `${id}-${e.id}`;
   const primary = model.primary ?? model.tellings[0];
   const options = model.tellings.map((tid) => ({ id: tid, ...telling(tid) }));
@@ -45,15 +36,19 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
   // The key lists a style where a line shows it: a spoken line is drawn as spoken, whatever its parentage.
   const styles = new Set(model.edges.filter((e) => !e.spoken).map((e) => (e.kind === 'marriage' ? 'marriage' : e.style)));
   const hasSpoken = model.edges.some((e) => e.spoken);
-  const markId = `${id}-spoken`;
   const hasVariant = model.edges.some((e) => e.variant);
   // The tellings the badges of variant lines number, in the order of their numbers.
   const badged = [...new Set(model.edges.flatMap((e) => e.badge?.ns ?? []))].sort((a, b) => a - b);
   const joins = model.edges.some((e) => e.joinsHouses && !e.spoken);
+  // The sources of every line, in the order the list first cites them by number.
+  const cited = [...new Set(model.edges.flatMap((e) => e.bonds.flatMap((b) => b.sources.map((c) => c.id))))].sort();
+  const sourceNumber = new Map(cited.map((source, i) => [source, i + 1]));
 
   return (
     <div className="tree telling-scope" id={id}>
-      <TellingFilter name={`${id}-telling`} options={options} primary={model.primary} initial={primary ?? 'all'} i18n={i18n} />
+      {/* Asked for with the page, after everything the page needs, so the frame is filled as soon as the island runs. */}
+      <link rel="preload" as="fetch" href={drawing} crossOrigin="anonymous" fetchPriority="low" media="(prefers-reduced-motion: no-preference)" />
+      <TellingFilter name={`${id}-telling`} options={options} primary={model.primary} initial={openingTelling(model) ?? 'all'} i18n={i18n} />
       <input type="checkbox" id={`${id}-draw`} className="tree__show-toggle visually-hidden" />
       <p className="tree__motion-note">
         {x.reducedMotion}{' '}
@@ -64,78 +59,13 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
       <TreeIsland
         width={model.width}
         height={model.height}
-        labels={{ zoomIn: x.zoomIn, zoomOut: x.zoomOut, fit: x.fit, close: x.close, canvas: x.canvas, keys: x.keys, focusTitle: x.focusTitle, focusLoading: x.focusLoading, focusNone: x.focusNone, focusPage: x.focusPage, focusClose: x.focusClose }}
+        labels={{ zoomIn: x.zoomIn, zoomOut: x.zoomOut, fit: x.fit, close: x.close, canvas: x.canvas, keys: x.keys, focusTitle: x.focusTitle, focusLoading: x.focusLoading, focusNone: x.focusNone, focusPage: x.focusPage, focusClose: x.focusClose, collapse: x.collapse, expand: x.expand, loading: x.drawingLoading, failed: x.drawingFailed, retry: x.drawingRetry }}
+        drawing={drawing}
+        sourceId={`${id}-source-`}
       >
-        <StaticMarkup as="svg" className="tree__svg" viewBox={`0 0 ${model.width} ${model.height}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label={x.canvas}>
-          {hasSpoken ? (
-            <defs>
-              <g id={markId} className="spoken-mark">
-                <SpokenMarkShape />
-              </g>
-            </defs>
-          ) : null}
-          <g className="tree__edges">
-            {model.edges.map((e) => {
-              const cls = ['tree__edge', `tree__edge--${e.spoken ? 'spoken' : e.kind === 'marriage' ? 'marriage' : e.style}`, e.variant ? 'is-variant' : '', e.joinsHouses && !e.spoken ? 'is-joining' : ''].filter(Boolean).join(' ');
-              return (
-                <g key={e.id} className={cls} data-t={e.tellings.join(' ')} data-h={e.hiddenBy.join(' ') || undefined} data-e={citeId(e)}>
-                  {e.style === 'adoptive' && e.kind === 'descent' && !e.spoken ? <path className="tree__edge-under" d={e.d} /> : null}
-                  <path className="tree__edge-line" d={e.d} />
-                  <path className="tree__edge-hit" d={e.d}>
-                    <title>{edgeTitle(e, person, i18n, telling)}</title>
-                  </path>
-                  {e.badge ? <Badge {...e.badge} /> : null}
-                </g>
-              );
-            })}
-          </g>
-          {/* Above every line, so no line runs through a mark. A tap goes through to the line (pointer-events in epics.css). */}
-          {hasSpoken ? (
-            <g className="tree__marks" aria-hidden="true">
-              {model.edges.map((e) => (e.quote ? <use key={e.id} href={`#${markId}`} x={e.quote.x} y={e.quote.y} data-t={e.tellings.join(' ')} data-h={e.hiddenBy.join(' ') || undefined} /> : null))}
-            </g>
-          ) : null}
-          <g className="tree__junctions">
-            {model.junctions.filter((j) => !j.variant).map((j) => (
-              <circle key={j.id} className="tree__junction" cx={j.x} cy={j.y} r={4.5} data-t={j.tellings.join(' ')} data-h={j.hiddenBy.join(' ') || undefined} />
-            ))}
-          </g>
-          <g className="tree__nodes">
-            {model.nodes.map((n) => {
-              const p = person(n.id);
-              const text = boxText(p, NAME_CHARS, QUALIFIER_CHARS);
-              const at = boxBaselines(text, NODE_H, NAME_LINE, QUALIFIER_LINE);
-              const cx = n.x + NODE_W / 2;
-              return (
-                <g key={n.id} className="tree__node" data-id={n.id} data-name={p.name} data-t={n.tellings.join(' ') || undefined} data-h={n.hiddenBy.join(' ') || undefined} data-hc={n.house === undefined ? undefined : n.house % HOUSE_COLOURS}>
-                  <NodeBox href={p.href}>
-                    <title>{fullName(p)}</title>
-                    <rect x={n.x} y={n.y} width={NODE_W} height={NODE_H} rx={7} />
-                    <text textAnchor="middle" lang={p.lang}>
-                      {text.name.map((line, i) => (
-                        <tspan key={i} x={cx} y={n.y + at.name[i]}>
-                          {line}
-                        </tspan>
-                      ))}
-                      {text.qualifier.map((line, i) => (
-                        <tspan key={`q${i}`} className="tree__qualifier" x={cx} y={n.y + at.qualifier[i]}>
-                          {line}
-                        </tspan>
-                      ))}
-                    </text>
-                  </NodeBox>
-                  {n.collapsible ? (
-                    <g className="tree__toggle" role="button" tabIndex={0} aria-expanded="true" data-toggle={n.id} aria-label={fmt(x.collapse, { name: p.name })} data-collapse-label={fmt(x.collapse, { name: p.name })} data-expand-label={fmt(x.expand, { name: p.name })}>
-                      <circle cx={n.x + TOGGLE.dx} cy={n.y + TOGGLE.dy} r={TOGGLE.r} />
-                      <path className="tree__toggle-minus" d={`M${n.x + TOGGLE.dx - 5} ${n.y + TOGGLE.dy}h10`} />
-                      <path className="tree__toggle-plus" d={`M${n.x + TOGGLE.dx} ${n.y + TOGGLE.dy - 5}v10`} />
-                    </g>
-                  ) : null}
-                </g>
-              );
-            })}
-          </g>
-        </StaticMarkup>
+        <noscript>
+          <iframe className="tree__still" src={drawing} title={x.canvas} />
+        </noscript>
       </TreeIsland>
 
       <section className="tree__legend" aria-labelledby={`${id}-legend`}>
@@ -208,127 +138,25 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
       <section className="tree__list" aria-labelledby={`${id}-list`}>
         <h2 id={`${id}-list`}>{x.listTitle}</h2>
         <p className="muted">{x.listIntro}</p>
-        <TreeList model={model} nodeById={nodeById} g={g} i18n={i18n} citeId={citeId} telling={telling} primary={primary} />
+        <TreeList model={model} nodeById={nodeById} g={g} i18n={i18n} citeId={citeId} telling={telling} primary={primary} sourceNumber={sourceNumber} />
       </section>
+
+      {cited.length ? (
+        <section className="tree__sources" aria-labelledby={`${id}-sources`}>
+          <h2 id={`${id}-sources`}>{x.sourcesTitle}</h2>
+          <ol>
+            {cited.map((source, i) => {
+              const record = g.sources.get(source);
+              return (
+                <li key={source} id={`${id}-source-${i + 1}`}>
+                  {record ? <SourceCitation source={record} record i18n={i18n} /> : source}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ) : null}
     </div>
-  );
-}
-
-/**
- * Which tellings contest the bonds a line draws to one person: 'all' when every bond to them on the line is contested,
- * the ids of the contesting tellings when only some tellings of the line contest it, else null.
- */
-function contestOf(bonds: TreeBond[]): 'all' | string[] | null {
-  const contested = bonds.filter((b) => b.contested);
-  if (!contested.length) return null;
-  return contested.length === bonds.length ? 'all' : [...new Set(contested.map((b) => b.telling))];
-}
-
-/** A contest as text: "contested in the telling", or "contested in <telling>" for the tellings that contest it. */
-function contestText(contest: 'all' | string[] | null, i18n: PageI18n, telling: ReturnType<typeof tellingLabeller>): string | null {
-  if (!contest) return null;
-  if (contest === 'all') return i18n.t.labels.bondStatus.contested;
-  return fmt(i18n.t.epic.tree.contestedIn, { telling: contest.map((tid) => telling(tid).label).join(', ') });
-}
-
-/** The bonds a line draws to one parent, by the parentage they give. */
-function bondsByParentage(e: TreeEdge, pid: string): Map<Parentage, TreeBond[]> {
-  const out = new Map<Parentage, TreeBond[]>();
-  for (const b of e.bonds) {
-    if (b.to !== pid) continue;
-    const parentage = b.parentage ?? 'birth';
-    out.set(parentage, [...(out.get(parentage) ?? []), b]);
-  }
-  return out;
-}
-
-/** How a line holds for one parent on it in one parentage. */
-interface Hold {
-  /** "as begetter"; null when it is simply by birth. */
-  term: string | null;
-  contest: 'all' | string[] | null;
-  /** Who gives this parentage, when the line's bonds give the parent more than one: the characters, or for the narrator's bonds the tellings. */
-  speakers: string[];
-  tellings: string[];
-}
-
-/** How a line holds for one parent on it: once, or once for each parentage its bonds give. */
-function parentHolds(e: TreeEdge, pid: string, i18n: PageI18n): Hold[] {
-  const groups = [...bondsByParentage(e, pid)];
-  const several = groups.length > 1;
-  return groups.map(([parentage, bonds]) => ({
-    term: several || parentage !== 'birth' ? i18n.t.labels.parentage[parentage] : null,
-    contest: contestOf(bonds),
-    speakers: several ? tellersOf(bonds) : [],
-    tellings: several && !e.spoken ? [...new Set(bonds.map((b) => b.telling))] : [],
-  }));
-}
-
-/** A parent's name with how the bond holds, when it is not simply by birth and stated: "Fixture Hesh, as begetter". */
-function parentName(e: TreeEdge, pid: string, person: (id: string) => { name: string }, i18n: PageI18n, telling: ReturnType<typeof tellingLabeller>): string {
-  const holds = parentHolds(e, pid, i18n).map(({ term, contest, speakers, tellings }) =>
-    [
-      term,
-      speakers.length ? saidBy(speakers, person, i18n) : null,
-      tellings.length ? fmt(i18n.t.epic.tree.toldIn, { telling: tellings.map((tid) => telling(tid).label).join(', ') }) : null,
-      contestText(contest, i18n, telling),
-    ]
-      .filter(Boolean)
-      .join(', '),
-  );
-  return [person(pid).name, holds.join('; '), tellsText(e, person, i18n, pid)].filter(Boolean).join(', ');
-}
-
-/**
- * Who tells a spoken line, as text ("as Lomasha tells it"): for the whole line when its parents have the same tellers,
- * else for one parent at a time (`pid`). Null for a line the narrator states, and for a parent whose tellers give
- * different parentages: each parentage then names its own (parentHolds).
- */
-function tellsText(e: TreeEdge, person: (id: string) => { name: string }, i18n: PageI18n, pid?: string): string | null {
-  if (!e.spoken) return null;
-  const split = (e.parents ?? []).filter((p) => bondsByParentage(e, p).size > 1);
-  if (pid !== undefined && split.includes(pid)) return null;
-  const perParent = (e.parents ?? []).map((p) => tellersOf(e.bonds.filter((b) => b.to === p)));
-  const same = !split.length && perParent.every((ids) => ids.length === perParent[0].length && ids.every((x) => perParent[0].includes(x)));
-  if (same !== (pid === undefined)) return null;
-  return saidBy(tellersOf(pid === undefined ? e.bonds : e.bonds.filter((b) => b.to === pid)), person, i18n);
-}
-
-/** The accessible name of a line: who it joins, how, who tells it when only a character does and, for a line of another telling, in which telling. */
-function edgeTitle(e: TreeEdge, person: (id: string) => { name: string }, i18n: PageI18n, telling: ReturnType<typeof tellingLabeller>): string {
-  const x = i18n.t.epic.tree;
-  const said = tellsText(e, person, i18n);
-  const told = (said ? `; ${said}` : '') + (e.variant ? `; ${fmt(i18n.t.epic.telling.asToldIn, { telling: e.tellings.map((tid) => telling(tid).label).join(', ') })}` : '');
-  if (e.kind === 'marriage') {
-    const contest = contestText(contestOf(e.bonds), i18n, telling);
-    return `${person(e.spouses![0]).name}, ${fmt(x.married, { name: person(e.spouses![1]).name })}${contest ? `, ${contest}` : ''}${told}`;
-  }
-  const parents = e.parents!.map((p) => parentName(e, p, person, i18n, telling));
-  return `${person(e.child!).name}, ${fmt(x.childOf, { names: parents.join('; ') })}${told}`;
-}
-
-/** A variant line's badge: the numbers of its tellings, "2,3", on a pill that widens with them. */
-function Badge({ x, y, ns }: NonNullable<TreeEdge['badge']>) {
-  const label = ns.join(',');
-  const w = badgeWidth(label);
-  return (
-    <g className="tree__badge" aria-hidden="true">
-      <rect x={x - w / 2} y={y - 8} width={w} height={16} rx={8} />
-      <text x={x} y={y + 3.5} textAnchor="middle">
-        {label}
-      </text>
-    </g>
-  );
-}
-
-/** A node's box: a link to the person's page, or for a name with no page the box alone. */
-function NodeBox({ href, children }: { href: string | undefined; children: React.ReactNode }) {
-  return href ? (
-    <a href={href} tabIndex={-1}>
-      {children}
-    </a>
-  ) : (
-    <>{children}</>
   );
 }
 
@@ -347,6 +175,26 @@ function Swatch({ kind }: { kind: EdgeStyle | 'marriage' | 'joins' | 'variant' |
   );
 }
 
+/** A person of the list, linked to their page, with what tells them from a namesake inside the link (PersonLink, `qualified`), in as few elements as that takes. */
+function ListedName({ person }: { person: PersonRef }) {
+  const name = (
+    <>
+      {person.name}
+      {person.qualifier ? <span className="qualifier-comma">, </span> : null}
+      <Qualifier text={person.qualifier} />
+    </>
+  );
+  return person.href ? (
+    <a href={person.href} lang={person.lang} className="tree-list__name">
+      {name}
+    </a>
+  ) : (
+    <span lang={person.lang} className="tree-list__name">
+      {name}
+    </span>
+  );
+}
+
 /**
  * The tree as nested lists: each person under the parent the forest is built from (a household parent of the primary
  * telling, else any household parent, else any parent drawn), a spouse who married in right after the person they
@@ -361,6 +209,7 @@ function TreeList({
   citeId,
   telling,
   primary,
+  sourceNumber,
 }: {
   model: TreeModel;
   nodeById: ReadonlyMap<string, TreeModel['nodes'][number]>;
@@ -369,6 +218,8 @@ function TreeList({
   citeId: (e: TreeEdge) => string;
   telling: ReturnType<typeof tellingLabeller>;
   primary: string | undefined;
+  /** The number of each source in the list of sources below. */
+  sourceNumber: ReadonlyMap<string, number>;
 }) {
   const x = i18n.t.epic.tree;
   const person = (pid: string) => personRef(g, pid, i18n.href);
@@ -417,10 +268,41 @@ function TreeList({
   const roots = model.nodes.map((n) => n.id).filter((id) => !forestParent.has(id) && !marriedIn.has(id)).sort(order);
 
   /** The note of a bond as the page's language has it: the model is the same for every language, so its own note is English. */
-  const noteOf = ({ note, authored }: TreeBond) => (note && authored ? { note: g.entities.get(authored.on)?.bonds?.[authored.index]?.note ?? note, noteLang: langAttr(g, authored.on) } : { note });
-  const cite = (e: TreeEdge, withId: boolean) => (
-    <Cite id={withId ? `cite-${citeId(e)}` : undefined} statements={e.bonds.map((b) => ({ telling: b.telling, sources: b.sources, ...noteOf(b), said: b.speaker ? saidBy([b.speaker], person, i18n) : undefined }))} tellingLabel={telling} sources={g.sources} i18n={i18n} />
-  );
+  const noteOf = ({ note, authored }: TreeBond): React.ReactNode => {
+    const own = note && (authored ? (g.entities.get(authored.on)?.bonds?.[authored.index]?.note ?? note) : note);
+    const lang = authored ? langAttr(g, authored.on) : undefined;
+    return own ? <>{'\n'}{lang ? <span lang={lang}>{own}</span> : own}</> : null;
+  };
+  /**
+   * Where a line is stated, behind a disclosure that needs no script: a line of text for each place, with the number of
+   * its source, then the bond's note. The island adds the numbered sources in full when it is opened (data-sources).
+   */
+  const cite = (e: TreeEdge, withId: boolean) => {
+    const places = e.bonds.flatMap((b) => b.sources.map((c) => ({ b, c })));
+    if (!places.length) return null;
+    const toldIn = ({ b, c }: (typeof places)[number]) => fmt(i18n.t.labels.asToldIn, { telling: telling(b.telling).label, locator: c.locator });
+    const [{ c: first }] = places;
+    return (
+      <details className="cite" id={withId ? `cite-${citeId(e)}` : undefined} data-sources={[...new Set(places.map(({ c }) => sourceNumber.get(c.id)))].join(' ')}>
+        <summary title={places.map(toldIn).join('\n')} aria-label={`${first.locator}${places.length > 1 ? ` +${places.length - 1}` : ''}, ${i18n.t.epic.telling.stated}`}>
+          {first.locator}
+          {places.length > 1 ? ` +${places.length - 1}` : null}
+        </summary>
+        {places.map(({ b, c }, i) => {
+          const label = telling(b.telling);
+          const said = b.speaker ? `, ${saidBy([b.speaker], person, i18n)}` : '';
+          return (
+            <Fragment key={i}>
+              {i ? '\n' : null}
+              {rich(i18n.t.labels.asToldIn, { telling: label.lang ? <span lang={label.lang}>{label.label}</span> : label.label, locator: c.locator })}
+              {`${said} [${sourceNumber.get(c.id)}]`}
+              {places[i + 1]?.b === b ? null : noteOf(b)}
+            </Fragment>
+          );
+        })}
+      </details>
+    );
+  };
   const variantNote = (e: TreeEdge) =>
     e.variant ? (
       <span className="kin__telling">
@@ -440,7 +322,7 @@ function TreeList({
         {part}
       </Fragment>
     ));
-  const tellingNames = (ids: string[]) => joined(ids.map((tid) => <span key={tid} lang={telling(tid).lang}>{telling(tid).label}</span>), ', ');
+  const tellingNames = (ids: string[]) => joined(ids.map((tid) => (telling(tid).lang ? <span key={tid} lang={telling(tid).lang}>{telling(tid).label}</span> : telling(tid).label)), ', ');
   const contestNote = (contest: Hold['contest']) => (contest === 'all' ? i18n.t.labels.bondStatus.contested : contest ? rich(x.contestedIn, { telling: tellingNames(contest) }) : null);
   const holdNote = (holds: Hold[], said: string | null) => {
     const notes = holds
@@ -466,22 +348,19 @@ function TreeList({
       const kids = (children.get(id) ?? []).sort(order);
       return (
         <li key={id} data-id={id}>
-          <PersonLink person={p} className="tree-list__name" qualified />
+          <ListedName person={p} />
           {asChild.length || asSpouse.length ? (
             <ul className="tree-list__links">
               {asChild.map((e) => (
                 <li key={e.id} data-t={e.tellings.join(' ')}>
                   <span className="kin__term">{x.parents}:</span>{' '}
-                  {/* One item of the line's flex row, so a comma never wraps away from the name before it. */}
-                  <span>
-                    {e.parents!.map((pid, i) => (
-                      <span key={pid}>
-                        {i ? ', ' : null}
-                        {person(pid).name}
-                        {holdNote(parentHolds(e, pid, i18n), tellsText(e, person, i18n, pid))}
-                      </span>
-                    ))}
-                  </span>{' '}
+                  {e.parents!.map((pid, i) => (
+                    <Fragment key={pid}>
+                      {i ? ', ' : null}
+                      {person(pid).name}
+                      {holdNote(parentHolds(e, pid, i18n), tellsText(e, person, i18n, pid))}
+                    </Fragment>
+                  ))}{' '}
                   {spokenNote(e)} {variantNote(e)} {cite(e, true)}
                 </li>
               ))}
@@ -491,10 +370,8 @@ function TreeList({
                 return (
                   <li key={e.id} data-t={e.tellings.join(' ')}>
                     <span className="kin__term">{x.spouses}:</span>{' '}
-                    <span>
-                      {person(other).name}
-                      {contested ? <span className="kin__term"> ({contested})</span> : null}
-                    </span>{' '}
+                    {person(other).name}
+                    {contested ? <span className="kin__term"> ({contested})</span> : null}{' '}
                     {spokenNote(e)} {variantNote(e)}{' '}
                     {cite(e, e.spouses![0] === id)}
                   </li>

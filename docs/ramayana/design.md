@@ -245,10 +245,13 @@ The Mahabharata adds a row and a directory.
 | Houses and families | `src/lib/epics/houses.ts` |
 | Layered layout | `src/lib/epics/layout.ts` |
 | Drawn tree: edges, styles, collapse | `src/lib/epics/tree.ts` |
+| Where the lines run | `src/lib/epics/routing.ts` |
+| Quotation marks and badges: their size and their places | `src/lib/epics/marks.ts` |
 | What only characters tell, as the drawings pick it | `src/lib/epics/spoken.ts` |
 | Per-hub data, derived once per graph | `src/lib/epics/hub-data.ts` |
 | Family panel, three-generation drawing, citations, telling filter | `src/components/epics/FamilyPanel.tsx`, `FamilyMini.tsx`, `Cite.tsx`, `TellingFilter.tsx` |
-| Tree drawing, list and island | `src/components/epics/TreeView.tsx`, `TreeIsland.tsx` |
+| Tree page: frame, key, list, sources, island | `src/components/epics/TreeView.tsx`, `TreeIsland.tsx` |
+| The drawing's file, its route and its own style | `src/components/epics/TreeDrawing.tsx`, `drawingRoute` in `routes.tsx`, `src/lib/epics/drawing-style.ts` |
 | Hub, tree and lineage pages | `src/components/epics/routes.tsx`, `src/app/[lang]/ramayana/` |
 | Styles | `src/styles/epics.css` |
 | Strings | `src/i18n/messages/<locale>/epic.json` |
@@ -277,9 +280,16 @@ Choices made while building:
   A person may have several parents of one role (a birth father and a divine father, or two birth fathers in two tellings); each is its own edge.
 - The zoom and Fit buttons have a row above the frame at every width: a tree fills its frame to the corners, so buttons over the frame would cover somebody.
 - The telling filter is CSS only: radio buttons read with `:has()`, and every item carries the tellings it is in (`data-t`).
-- The island is about 2.4 KB gzipped.
-  It moves the SVG's `viewBox` (drag, wheel, pinch, keys), hides collapsed branches with one generated rule per person (`data-h`), opens a line's citation by cloning it from the list, and follows `#focus=<id>`.
-  Without script the whole drawing is fitted in its frame, and the list below is complete.
+- The drawing is a static file of its own, `/<hub>/drawings/<house>.svg` (`all.svg` for the combined tree), in each language.
+  In the page it was most of the weight and said nothing the list does not: with 452 persons the Mahabharata's tree page was 288 KB compressed and 27,500 elements.
+  The list alone has every person and every bond, linked and cited, so the page is whole for a reader without script and for a search engine.
+  Without script the frame shows the file, which carries its own style, light and dark, taken from the site's style sheets when the site is built.
+- The list is written once into the page (`src/components/StaticMarkup.tsx`, `PrintedMarkup.tsx`): React sends the browser a second copy of what a server component renders, and here that copy is a key.
+  A reader who comes by a link inside the site has no page to take the list from, so it is then read from the page's address.
+- A citation in the list is lines of text in a `<details>`, each with the number of its source, and the page gives each source in full once, below the list.
+  The island adds the numbered sources to a citation when it is opened.
+- The island reads the drawing into the frame, moves its `viewBox` (drag, wheel, pinch, keys), hides collapsed branches with one generated rule per person (`data-h`), opens a line's citation from the list, and follows `#focus=<id>`.
+  It fetches nothing while the frame is hidden, and says so, with a button to try again, when the drawing cannot be read.
 - Under reduced motion the list is the view and the drawing is a choice away.
 - Routes use optional catch-all segments (`/ramayana/tree/[[...house]]`, `/ramayana/lineages/[[...path]]`), so a static export never meets an empty `generateStaticParams` before the houses are entered.
   A tree or lineage index with nothing to show is `noindex` and left out of `publicPages`.

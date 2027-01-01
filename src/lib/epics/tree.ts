@@ -108,6 +108,11 @@ export interface TreeModel {
   edges: TreeEdge[];
 }
 
+/** The telling a tree is opened in: its corpus's own, where the tree has a line of it, else every telling. */
+export function openingTelling(model: Pick<TreeModel, 'primary' | 'tellings'>): string | undefined {
+  return model.primary !== undefined && model.tellings.includes(model.primary) ? model.primary : undefined;
+}
+
 export interface TreeInput {
   /** The persons to draw. */
   persons: readonly string[];

@@ -212,8 +212,11 @@ test.describe('family tree', () => {
     await page.goto('/ramayana/tree');
     await expect(page.locator('.tree__drawing')).toBeHidden();
     await expect(page.locator('.tree-list')).toBeVisible();
+    // The drawing's file is not fetched for a reader who does not see it.
+    await expect(page.locator('.tree__svg')).toHaveCount(0);
     await page.locator('.tree__motion-note label').click();
     await expect(page.locator('.tree__drawing')).toBeVisible();
+    await expect(page.locator('.tree__svg')).toBeVisible();
   });
 });
 

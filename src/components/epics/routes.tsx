@@ -20,9 +20,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import SourceCitation from '@/components/SourceCitation';
+import StaticMarkup, { staticMarkup } from '@/components/StaticMarkup';
 import { fmt, plural } from '@/i18n/format';
 import { rich } from '@/i18n/rich';
-import { alternates, metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
+import { alternates, metadataI18n, pageI18n, withLocales, type PageI18n } from '@/i18n/server';
 import { breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { debateHref, visibleDebates } from '@/lib/content/debates';
 import { kinshipOf } from '@/lib/content/kinship';
@@ -34,9 +35,11 @@ import { clusterItemId, clusterMembership } from '@/lib/content/clusters';
 import { entityHref, kaalchakraHref } from '@/lib/content/hrefs';
 import { learnHref } from '@/lib/content/learning';
 import { inCorpus, tellingsOf } from '@/lib/epics/corpus';
+import { drawingStyle } from '@/lib/epics/drawing-style';
 import { hubData, hubHasContent, lineageSummary, type HubData } from '@/lib/epics/hub-data';
-import { COMPARE_SEGMENT, compareHref, lineageHref, slugOf, treeHref, warHref, type Hub } from '@/lib/epics/hubs';
+import { ALL_HOUSES, COMPARE_SEGMENT, compareHref, drawingHref, lineageHref, slugOf, treeHref, warHref, type Hub } from '@/lib/epics/hubs';
 import { hubJourneys, isJourney } from '@/lib/epics/summary';
+import { openingTelling } from '@/lib/epics/tree';
 import { corpusWars, warDayCount, warHasContent } from '@/lib/epics/war';
 import { houseLabel, memberAnchor, namedRef, personRef, tellingLabeller } from '@/lib/epics/view';
 import { socialMetadata } from '@/lib/seo/metadata';
@@ -45,6 +48,7 @@ import type { Messages } from '@/i18n/messages';
 import PersonLink from './PersonLink';
 import Qualifier from './Qualifier';
 import TellingFilter from './TellingFilter';
+import TreeDrawing from './TreeDrawing';
 import TreeView from './TreeView';
 import WarView from './WarView';
 
@@ -474,6 +478,9 @@ function WheelLink({ g, i18n, cluster }: { g: LocalizedGraph; i18n: PageI18n; cl
 
 type TreeParams = Promise<{ lang: string; house?: string[] }>;
 
+/** The id of the tree on its page, which its drawing's lines carry too. */
+const TREE_ID = 'tree';
+
 export function treeRoute(hub: Hub) {
   const find = (house: string[] | undefined) => {
     const d = data(hub);
@@ -540,12 +547,40 @@ export function treeRoute(hub: Hub) {
             </ul>
           </nav>
         ) : null}
-        {model.nodes.length ? <TreeView model={model} g={g} i18n={i18n} houseName={(h) => houseName(g, i18n, d, h)} id="tree" /> : <p className="muted">{fmt(x.empty, { hub: s.name })}</p>}
+        {model.nodes.length ? <TreeView model={model} g={g} i18n={i18n} houseName={(h) => houseName(g, i18n, d, h)} id={TREE_ID} drawing={href(drawingHref(hub, found.house))} /> : <p className="muted">{fmt(x.empty, { hub: s.name })}</p>}
       </div>
     );
   }
 
   return { generateStaticParams, generateMetadata, Page };
+}
+
+/**
+ * The drawings of the trees of a hub, a file each: /<hub>/drawings/<house>.svg, and all.svg for the combined tree. The
+ * tree page reads its drawing in, so the two come from one model and one id.
+ */
+export function drawingRoute(hub: Hub) {
+  const treeOf = (file: string) => {
+    const d = data(hub);
+    if (file === `${ALL_HOUSES}.svg`) return d.combined;
+    const h = d.named.find((x) => `${slugOf(x.id)}.svg` === file);
+    return h && d.trees.get(h.id);
+  };
+
+  function generateStaticParams() {
+    return withLocales([ALL_HOUSES, ...data(hub).named.map((h) => slugOf(h.id))].map((name) => ({ drawing: `${name}.svg` })));
+  }
+
+  async function GET(_request: Request, { params }: { params: Promise<{ lang: string; drawing: string }> }): Promise<Response> {
+    const { drawing } = await params;
+    const i18n = await pageI18n(params);
+    const model = treeOf(drawing);
+    if (!model) notFound();
+    const svg = staticMarkup(<TreeDrawing model={model} g={getGraph(i18n.locale)} i18n={i18n} id={TREE_ID} style={drawingStyle(openingTelling(model))} />);
+    return new Response(svg, { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' } });
+  }
+
+  return { generateStaticParams, GET };
 }
 
 /* ---------- Lineages ---------- */
@@ -712,7 +747,7 @@ export function lineagesRoute(hub: Hub) {
         <h1>{title}</h1>
         <p className="lede">{x.compareLede}</p>
         <div className="lineage-compare" role="region" aria-labelledby="compare-caption" tabIndex={0}>
-          <table>
+          <StaticMarkup as="table">
             <caption id="compare-caption" className="visually-hidden">
               {title}
             </caption>
@@ -753,15 +788,14 @@ export function lineagesRoute(hub: Hub) {
                     {row.cells.map((c, i) =>
                       c ? (
                         <td key={i} className={c.displaced ? 'is-displaced' : undefined}>
-                          <span className="lineage-compare__n">{fmt(x.position, { n: c.position })}</span>
+                          {fmt(x.position, { n: c.position })}
                           {c.link ? <span className="muted"> {t.labels.lineageLink[c.link]}</span> : null}
                           {c.name && c.name.en !== first.name?.en ? <span className="lineage-compare__variant"><NameOnly g={g} name={c.name} /></span> : null}
                           {c.displaced ? <span className="lineage-compare__flag">{x.displaced}</span> : null}
                         </td>
                       ) : (
                         <td key={i} className="is-gap">
-                          <span aria-hidden="true">&mdash;</span>
-                          <span className="visually-hidden">{x.gap}</span>
+                          {x.gap}
                         </td>
                       ),
                     )}
@@ -769,7 +803,7 @@ export function lineagesRoute(hub: Hub) {
                 );
               })}
             </tbody>
-          </table>
+          </StaticMarkup>
         </div>
       </div>
     );

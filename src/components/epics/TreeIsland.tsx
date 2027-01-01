@@ -15,6 +15,13 @@ interface Labels {
   focusNone: string;
   focusPage: string;
   focusClose: string;
+  /** What the button of a branch does, {name} being the person it hangs from. */
+  collapse: string;
+  expand: string;
+  /** In the frame while the drawing is read, and when it could not be. */
+  loading: string;
+  failed: string;
+  retry: string;
 }
 
 /** The focus view of a person: their line of descent, read from their own page. */
@@ -38,18 +45,26 @@ const MIN_K = 0.2;
 const MAX_K = 2.5;
 
 /**
- * The interactive layer of a family tree. The drawing is server-rendered SVG passed in as children; this island only
+ * The interactive layer of a family tree. The drawing is a static SVG file (`drawing`, TreeDrawing.tsx), read into the
+ * frame as soon as the page runs, unless the frame is hidden (reduced motion) until a reader asks for it. The island
  * moves its viewBox (drag, wheel, pinch, keys), hides collapsed branches with one generated style rule per collapsed
- * person, opens the citation of a tapped line (cloned from the list below, which holds every citation), and follows
- * `#focus=<id>` in the address. Without script the whole drawing is fitted in its frame and the list below is complete.
+ * person, opens the citation of a tapped line (from the list below, which holds every citation), and follows
+ * `#focus=<id>` in the address. Without script the frame shows the file itself (`children`) and the list below is complete.
+ *
+ * The list cites its sources by number; an opened citation, here or in the list, gets each of them in full from the
+ * page's list of sources (`sourceId` and a number is the id of one).
  *
  * The focus view shows the focused person's line of descent below the drawing. It is not rendered into the tree page
  * (a ladder per person would grow with every generation of every house): it is read, when a person is focused, from
  * the ladders of the person's own page (AncestryLadder, the elements .ladder__set), whose links and citations need no
  * script, and the tree's telling filter applies to it as to the drawing.
  */
-export default function TreeIsland({ width, height, labels, children }: { width: number; height: number; labels: Labels; children: ReactNode }) {
+export default function TreeIsland({ width, height, labels, drawing, sourceId, children }: { width: number; height: number; labels: Labels; drawing: string; sourceId: string; children: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null);
+  /** Where the drawing goes: React renders nothing in it. */
+  const canvas = useRef<HTMLDivElement>(null);
+  const [read, setRead] = useState<'loading' | 'done' | 'failed'>('loading');
+  const [tries, setTries] = useState(0);
   const view = useRef<View>({ x: 0, y: 0, k: 1 });
   const [collapsed, setCollapsed] = useState<readonly string[]>([]);
   const [pop, setPop] = useState<{ html: string; x: number; y: number; title: string } | null>(null);
@@ -60,7 +75,7 @@ export default function TreeIsland({ width, height, labels, children }: { width:
   /** The last focus asked for: a slower answer to an earlier one is dropped. */
   const asked = useRef('');
 
-  const svg = () => frame.current?.querySelector('svg') ?? null;
+  const svg = () => canvas.current?.querySelector('svg') ?? null;
   const apply = () => {
     const el = frame.current;
     const s = svg();
@@ -135,15 +150,67 @@ export default function TreeIsland({ width, height, labels, children }: { width:
       });
   };
 
+  const fromHash = () => {
+    const m = /(?:^#|&)focus=([^&]+)/.exec(window.location.hash);
+    return m ? focusOn(decodeURIComponent(m[1])) : false;
+  };
+
+  // The drawing, once the frame is shown or about to be.
+  useEffect(() => {
+    const el = frame.current;
+    const at = canvas.current;
+    if (!el || !at) return;
+    const left = new AbortController();
+    const load = () =>
+      fetch(drawing, { signal: left.signal })
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${drawing}: ${r.status}`))))
+        .then((text) => {
+          const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+          if (svg.localName !== 'svg') throw new Error(`${drawing}: not a drawing`);
+          // Its own style is for the file by itself; here the page's applies.
+          svg.querySelector('style')?.remove();
+          at.replaceChildren(document.adoptNode(svg));
+          setRead('done');
+          if (!fromHash()) fit();
+          el.dataset.live = 'true';
+        })
+        .catch((error: unknown) => {
+          if (left.signal.aborted) return;
+          console.error(error);
+          setRead('failed');
+        });
+    const shown = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        shown.disconnect();
+        void load();
+      },
+      { rootMargin: '2000px' },
+    );
+    shown.observe(el);
+    return () => {
+      shown.disconnect();
+      left.abort();
+    };
+    // The view is read through refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [drawing, tries]);
+
+  // An opened citation of the list.
+  useEffect(() => {
+    const tree = frame.current?.closest('.tree');
+    const opened = (e: Event) => {
+      if (e.target instanceof HTMLDetailsElement && e.target.open) addSources(e.target);
+    };
+    // A toggle event does not bubble.
+    tree?.addEventListener('toggle', opened, true);
+    return () => tree?.removeEventListener('toggle', opened, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     const el = frame.current;
     if (!el) return;
-    el.dataset.live = 'true';
-    const fromHash = () => {
-      const m = /(?:^#|&)focus=([^&]+)/.exec(window.location.hash);
-      return m ? focusOn(decodeURIComponent(m[1])) : false;
-    };
-    if (!fromHash()) fit();
     window.addEventListener('hashchange', fromHash);
     const resize = new ResizeObserver(() => apply());
     resize.observe(el);
@@ -258,17 +325,35 @@ export default function TreeIsland({ width, height, labels, children }: { width:
     frame.current?.querySelectorAll<SVGGElement>('[data-toggle]').forEach((t) => {
       const shut = collapsed.includes(t.dataset.toggle!);
       t.setAttribute('aria-expanded', String(!shut));
-      t.setAttribute('aria-label', (shut ? t.dataset.expandLabel : t.dataset.collapseLabel) ?? '');
+      t.setAttribute('aria-label', fill(shut ? labels.expand : labels.collapse, t.closest<SVGGElement>('.tree__node')?.dataset.name ?? ''));
     });
-  }, [collapsed]);
+  }, [collapsed, read, labels]);
+
+  /** Gives a citation of the list the sources it numbers, in full, the first time it is opened. */
+  const addSources = (cite: HTMLElement) => {
+    const numbers = cite.dataset.sources?.split(' ');
+    if (!numbers || cite.querySelector('.cite__sources')) return;
+    const list = document.createElement('ul');
+    list.className = 'cite__sources';
+    for (const n of numbers) {
+      const source = document.getElementById(`${sourceId}${n}`);
+      if (!source) continue;
+      const item = document.createElement('li');
+      item.append(`[${n}] `, ...[...source.childNodes].map((node) => node.cloneNode(true)));
+      list.append(item);
+    }
+    if (list.childElementCount) cite.append(list);
+  };
 
   const openCitation = (edge: SVGGElement, clientX: number, clientY: number) => {
     const el = frame.current;
     const source = document.getElementById(`cite-${edge.dataset.e}`);
     if (!el || !source) return;
-    const body = source.querySelector('.cite__pop');
+    addSources(source);
+    const body = source.cloneNode(true) as HTMLElement;
+    body.querySelector('summary')?.remove();
     const r = el.getBoundingClientRect();
-    setPop({ html: body?.innerHTML ?? '', x: clientX - r.left, y: clientY - r.top, title: edge.querySelector('title')?.textContent ?? '' });
+    setPop({ html: body.innerHTML, x: clientX - r.left, y: clientY - r.top, title: edge.querySelector('title')?.textContent ?? '' });
   };
   useEffect(() => {
     if (!pop) return;
@@ -300,6 +385,24 @@ export default function TreeIsland({ width, height, labels, children }: { width:
       {rules ? <style>{rules}</style> : null}
       <div className="tree__frame" ref={frame} style={{ '--tree-h': `${Math.round(height + 48)}px` } as React.CSSProperties} tabIndex={0} role="group" aria-label={labels.canvas} aria-describedby={keysId}>
         {children}
+        <div className="tree__canvas" ref={canvas} />
+        {read === 'done' ? null : (
+          <p className="tree__reading" role="status">
+            {read === 'loading' ? labels.loading : labels.failed}
+            {read === 'failed' ? (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setRead('loading');
+                  setTries((n) => n + 1);
+                }}
+              >
+                {labels.retry}
+              </button>
+            ) : null}
+          </p>
+        )}
         {pop ? (
           <div className="tree__pop" ref={popRef} role="dialog" aria-label={pop.title} style={{ left: Math.max(8, Math.min(pop.x, (frame.current?.clientWidth ?? 320) - 300)), top: pop.y + 12 }}>
             <p className="tree__pop-title">{pop.title}</p>

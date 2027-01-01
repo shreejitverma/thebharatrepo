@@ -4,8 +4,6 @@
  * (Fixture Lera) and lines of a second telling (Fixture Kesh's mother in the variant telling).
  */
 
-import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { i18n } from '@/i18n/server';
 import type { Locale } from '@/i18n/locales';
@@ -16,11 +14,11 @@ import { emptyTranslations, localizeGraph, type EntityTranslation } from '@/lib/
 import { hubData } from '@/lib/epics/hub-data';
 import { MAHABHARATA } from '@/lib/epics/hubs';
 import { buildTree, type TreeModel } from '@/lib/epics/tree';
-import TreeView from './TreeView';
+import { drawingHtml, pageHtml, treeHtml } from './__fixtures__/tree-html';
 
 function render(locale: Locale = 'en', graph: ContentGraph = epicGraph(), model: TreeModel = hubData(graph, MAHABHARATA).combined): string {
   const g = localizeGraph(graph, locale);
-  return renderToStaticMarkup(createElement(TreeView, { model, g, i18n: i18n(locale), houseName: (h: string) => h, id: 'tree' }));
+  return treeHtml({ model, g, i18n: i18n(locale), houseName: (h: string) => h });
 }
 
 const unescape = (s: string) => s.replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
@@ -57,10 +55,12 @@ describe('the tree drawing', () => {
   });
 
   it('draws a numbered badge on every line of another telling, hidden from assistive technology', () => {
-    const badges = [...html.matchAll(/<g class="tree__badge" aria-hidden="true">[\s\S]*?<text[^>]*>(\d+)<\/text><\/g>/g)].map((m) => m[1]);
-    const svg = /<svg class="tree__svg"[\s\S]*?<\/svg>/.exec(html)![0];
+    const badges = [...html.matchAll(/<g class="tree__badge"[^>]*>[\s\S]*?<text[^>]*>(\d+)<\/text><\/g>/g)].map((m) => m[1]);
+    const svg = /<svg [^>]*class="tree__svg"[\s\S]*?<\/svg>/.exec(html)![0];
     expect(badges.length).toBe([...svg.matchAll(/<g class="tree__edge [^"]*is-variant/g)].length);
     expect(new Set(badges)).toEqual(new Set(['2']));
+    // Above every line: a badge among the lines would have the next ones drawn across its number.
+    expect(svg.indexOf('class="tree__badge"')).toBeGreaterThan(svg.lastIndexOf('class="tree__edge-line"'));
   });
 
   it('numbers every telling of a line on its badge, and keys each number', () => {
@@ -73,7 +73,7 @@ describe('the tree drawing', () => {
     const tellingOrder = [MAIN, VARIANT, THIRD];
     const model = buildTree({ persons: hubData(graph, MAHABHARATA).combined.nodes.map((n) => n.id), kinship: deriveKinship(entities.values(), tellingOrder), tellingOrder });
     const out = render('en', { ...graph, entities }, model);
-    const badges = [...out.matchAll(/<g class="tree__badge" aria-hidden="true">[\s\S]*?<text[^>]*>([^<]+)<\/text><\/g>/g)].map((m) => m[1]);
+    const badges = [...out.matchAll(/<g class="tree__badge"[^>]*>[\s\S]*?<text[^>]*>([^<]+)<\/text><\/g>/g)].map((m) => m[1]);
     expect(badges.filter((b) => b.includes(','))).toEqual(['2,3']);
     expect(new Set(badges)).toEqual(new Set(['2', '2,3']));
     const key = /<ul class="tree__badges"[\s\S]*?<\/ul>/.exec(out)![0];
@@ -142,8 +142,60 @@ describe('the tree drawing', () => {
     expect(render('hi', { ...graph, entities }, model)).toContain('<span lang="en">Fixture epic, a regional variant (test fixture)</span> के अनुसार)');
   });
 
+  it('opens in the telling of its corpus, or in all of them where it has no line of that one', () => {
+    const graph = epicGraph();
+    const model = hubData(graph, MAHABHARATA).combined;
+    const checked = (m: TreeModel) => /<input[^>]*checked=""[^>]*value="([^"]+)"/.exec(render('en', graph, m))![1];
+    expect(checked(model)).toBe(MAIN);
+    expect(checked({ ...model, primary: 'mbh-ce' })).toBe('all');
+  });
+
   it('is translated', () => {
     expect(render('hi')).toContain('विधिक पिता से भिन्न जनक से उत्पन्न');
+  });
+
+  describe('as a page and a file', () => {
+    const graph = epicGraph();
+    const model = hubData(graph, MAHABHARATA).combined;
+    const props = { model, g: localizeGraph(graph, 'en'), i18n: i18n('en'), houseName: (h: string) => h };
+    const page = pageHtml(props);
+    const list = /<section class="tree__list"[\s\S]*?<\/section>/.exec(page)![0];
+
+    it('lists, links and cites on the page alone every person and bond the drawing has', () => {
+      for (const n of model.nodes) {
+        const [, attributes] = new RegExp(`<li data-id="${n.id}"><(a|span)[^>]*`).exec(list) ?? [];
+        expect(attributes, n.id).toBe('a');
+        expect(list.split(`<li data-id="${n.id}">`)).toHaveLength(2);
+      }
+      for (const e of model.edges) expect(list.split(` id="cite-tree-${e.id}"`), e.id).toHaveLength(2);
+      const drawing = drawingHtml(props);
+      expect([...drawing.matchAll(/data-e="([^"]+)"/g)].map((m) => m[1])).toEqual(model.edges.map((e) => `tree-${e.id}`));
+      for (const [, href] of drawing.matchAll(/<a href="([^"]+)"/g)) expect(list).toContain(`<a href="${href}"`);
+    });
+
+    it('cites every place of a bond in its disclosure, each with the number of a source given in full below', () => {
+      const unnumbered: string[] = [];
+      for (const e of model.edges) {
+        const [cite, numbers] = new RegExp(`<details class="cite" id="cite-tree-${e.id}" data-sources="([^"]*)">[\\s\\S]*?</details>`).exec(list)!;
+        for (const { c, b } of e.bonds.flatMap((b) => b.sources.map((c) => ({ b, c })))) {
+          expect(reads(cite), e.id).toContain(`${c.locator}${b.speaker ? ', as' : ' ['}`);
+          if (b.note) expect(reads(cite)).toContain(b.note);
+        }
+        for (const n of numbers.split(' ')) if (!new RegExp(`<li id="tree-source-${n}">[^\\n]*?/sources/`).test(page)) unnumbered.push(e.id);
+      }
+      expect(unnumbered).toEqual([]);
+    });
+
+    it('keeps the drawing out of the page, and shows its file to a reader without script', () => {
+      expect(page).not.toContain('tree__node');
+      expect(page).toContain('<noscript><iframe class="tree__still" src="/drawing.svg" title="Family tree drawing"></iframe></noscript>');
+    });
+
+    it('takes few elements for each person and bond of the list', () => {
+      const elements = list.match(/<[a-z]/g)!.length;
+      // A name and its qualifier, the lists a person opens, and for a bond its line, label and citation; a marriage is on two lines.
+      expect(elements).toBeLessThan(6 * model.nodes.length + 8 * model.edges.length);
+    });
   });
 
   describe('a person with a qualifier', () => {
@@ -168,7 +220,7 @@ describe('the tree drawing', () => {
       const [, attributes, shown] = link('ivar');
       // The link is named by its own text, so its name holds what it shows; the comma is for that name alone.
       expect(attributes).not.toContain('aria-label');
-      expect(shown.replace(/<[^>]+>/g, '|').replace(/\|+/g, '|')).toBe('|Fixture Ivar|, |son of Fixture Elin and the sky god|');
+      expect(shown.replace(/<[^>]+>/g, '|').replace(/\|+/g, '|')).toBe('Fixture Ivar|, |son of Fixture Elin and the sky god|');
       expect(link('garen')[1]).not.toContain('aria-label');
       expect(text(link('garen')[2])).toBe('Fixture Garen');
     });
@@ -192,7 +244,7 @@ describe('the tree drawing', () => {
       expect(edge[1].split(' ')).toContain('tree__edge--spoken');
       expect(edge[1]).not.toContain('tree__edge--birth');
       expect(edge[2]).toBe('Fixture Osha, child of Fixture Calen, by law; as Fixture Jorun tells it');
-      const marks = /<g class="tree__marks"[\s\S]*?<\/g>/.exec(html)![0];
+      const marks = /<g class="tree__marks" aria-hidden="true">[\s\S]*?<g class="tree__junctions">/.exec(html)![0];
       expect([...marks.matchAll(/<use /g)].length).toBe([...html.matchAll(/<g class="tree__edge tree__edge--spoken/g)].length - 1);
     });
 
@@ -201,14 +253,14 @@ describe('the tree drawing', () => {
       const model = hubData(epicGraph(), MAHABHARATA).combined;
       const without = render('en', epicGraph(), { ...model, edges: model.edges.filter((e) => !e.spoken) });
       expect(without).not.toContain('Told by a character');
-      expect(without).not.toContain('tree__marks');
+      expect(without).not.toContain('<use');
     });
 
     it('names its teller in the list and in the citation the line opens', () => {
       const list = /<section class="tree__list"[\s\S]*$/.exec(html)![0];
       const osha = /<li data-id="person.fixture-osha">([\s\S]*?)<\/ul><\/li>/.exec(list)![1];
       expect(reads(osha.replace(/<details[\s\S]*?<\/details>/g, ''))).toContain('Parents: Fixture Calen (by law) as Fixture Jorun tells it');
-      expect(text(osha)).toContain('As told in Fixture epic, main telling (test fixture) , as Fixture Jorun tells it');
+      expect(text(osha)).toContain('As told in Fixture epic, main telling (test fixture) 1.1.64, as Fixture Jorun tells it [1]');
       // The narrator's lines name no teller.
       const garen = /<li data-id="person.fixture-garen">([\s\S]*?)<\/ul>/.exec(list)![1];
       expect(garen).not.toContain('tells it');

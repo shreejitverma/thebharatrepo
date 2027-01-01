@@ -32,6 +32,8 @@ async function axeClean(page: Page, include: string) {
 }
 
 const node = (page: Page, id: string) => page.locator(`.tree__node[data-id="${id}"]`);
+/** The drawing is read in after the page: what is counted in one go waits for it. */
+const drawn = (page: Page) => expect(page.locator('.tree__frame[data-live] .tree__svg')).toBeVisible();
 
 test.describe('hub', () => {
   test('gathers the corpus, its war, texts, tellings and debates, and leaves out what has nothing to show', async ({ page }) => {
@@ -133,6 +135,7 @@ test.describe('names on the Hindi pages', () => {
     await expect(page.locator('.tree__houses li', { hasText: KURU })).toHaveCount(1);
     const data = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(data.join(' ')).toContain(KURU);
+    await drawn(page);
     const names = await page.locator('.tree__edges .is-variant title, .tree-list summary[title]').evaluateAll((els) => els.map((e) => e.getAttribute('title') ?? e.textContent ?? ''));
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) expect(name).not.toMatch(/critical edition|star passages/);
@@ -156,8 +159,8 @@ test.describe('two fathers in the tree', () => {
     // the lines of the fixture's main telling 1, the one line of its regional variant alone 2.
     const edges = page.locator('.tree__edges .tree__edge');
     await expect(page.locator('.tree__edges .tree__edge:not(.is-variant)')).toHaveCount(0);
-    await expect(page.locator('.tree__edges .is-variant[data-t="fixture-variant"] .tree__badge text')).toHaveText(['2']);
-    const mainBadges = page.locator('.tree__edges .is-variant[data-t="fixture-main"] .tree__badge text');
+    await expect(page.locator('.tree__marks .tree__badge[data-t="fixture-variant"] text')).toHaveText(['2']);
+    const mainBadges = page.locator('.tree__marks .tree__badge[data-t="fixture-main"] text');
     await expect(mainBadges).toHaveCount((await edges.count()) - 1);
     expect(new Set(await mainBadges.allTextContents())).toEqual(new Set(['1']));
     const legend = page.locator('.tree__legend');
@@ -251,6 +254,7 @@ test.describe('two fathers in the tree', () => {
   test('marks every spoken line of the whole tree and names its teller, whatever the archive holds', async ({ page }) => {
     for (const path of ['/mahabharata/tree', '/ramayana/tree']) {
       await page.goto(path);
+      await drawn(page);
       const titles = await page.locator('.tree__edges .tree__edge--spoken title').allTextContents();
       // The fixture gives the Mahabharata's tree one at least.
       if (path.startsWith('/mahabharata')) expect(titles.length).toBeGreaterThan(0);
@@ -265,6 +269,70 @@ test.describe('two fathers in the tree', () => {
     await page.goto('/hi/mahabharata/tree/fixture-lunar');
     await expect(page.locator('.tree__legend')).toContainText('विधिक पिता से भिन्न जनक से उत्पन्न');
     await axeClean(page, '.tree');
+  });
+});
+
+test.describe('the page of a tree and the file of its drawing', () => {
+  const PATH = '/mahabharata/tree/fixture-lunar';
+
+  test('without script: every person and bond listed, linked and cited, and the drawing in the frame', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+    const page = await context.newPage();
+    const response = await page.goto(PATH);
+    const html = await response!.text();
+    // The drawing itself is a file, which says who and what the list must have.
+    const drawing = await (await context.request.get('/mahabharata/drawings/fixture-lunar.svg')).text();
+    const people = [...drawing.matchAll(/class="tree__node" data-id="([^"]+)"/g)].map((m) => m[1]);
+    const lines = [...drawing.matchAll(/ data-e="([^"]+)"/g)].map((m) => m[1]);
+    expect(people.length).toBeGreaterThan(10);
+    expect(lines.length).toBeGreaterThan(10);
+    for (const id of people) expect(html, id).toMatch(new RegExp(`<li data-id="${id}"><a href="/archive/person/`));
+    for (const id of lines) expect(html, id).toContain(` id="cite-${id}"`);
+    await expect(page.locator('.tree-list')).toBeVisible();
+    await expect(page.locator('.tree__reading, .tree__tools').first()).toBeHidden();
+    // A citation opens by itself, and its source is given in full on the page.
+    const cite = page.locator('.tree-list li[data-id="person.fixture-garen"] > .tree-list__links .cite').first();
+    await cite.locator('summary').click();
+    await expect(cite).toContainText('As told in Fixture epic, main telling (test fixture)');
+    await expect(cite).toContainText('[1]');
+    await expect(page.locator('.tree__sources li').first().locator('a[href^="/sources/"]')).toBeVisible();
+    await expect(page.frameLocator('.tree__still').locator('.tree__node').first()).toBeVisible();
+    await context.close();
+  });
+
+  test('an open citation of the list has its sources in full', async ({ page }) => {
+    await page.goto(PATH);
+    await drawn(page);
+    const cite = page.locator('.tree-list li[data-id="person.fixture-garen"] > .tree-list__links .cite').first();
+    await cite.locator('summary').click();
+    await expect(cite.locator('.cite__sources a[href^="/sources/"]')).toHaveCount(1);
+    await cite.locator('summary').click();
+    await cite.locator('summary').click();
+    await expect(cite.locator('.cite__sources')).toHaveCount(1);
+    await axeClean(page, '.tree');
+  });
+
+  test('has its list and its drawing when a link inside the site leads to it, and after going back', async ({ page }) => {
+    await page.goto(PATH);
+    await page.locator('.tree-page__nav a').first().click();
+    await expect(page).toHaveURL(/\/mahabharata\/tree$/);
+    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible();
+    await drawn(page);
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${PATH}$`));
+    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible();
+    await drawn(page);
+  });
+
+  test('says so when the drawing cannot be read, and reads it when asked again', async ({ page }) => {
+    await page.route('**/drawings/*.svg', (route) => route.abort());
+    await page.goto(PATH);
+    await expect(page.locator('.tree__reading')).toContainText('The drawing could not be read');
+    await expect(page.locator('.tree-list')).toBeVisible();
+    await page.unroute('**/drawings/*.svg');
+    await page.locator('.tree__reading button').click();
+    await drawn(page);
+    await expect(page.locator('.tree__reading')).toHaveCount(0);
   });
 });
 
@@ -294,6 +362,7 @@ test.describe('qualifiers', () => {
   test('stay inside their boxes in every tree, in both languages, whatever the archive holds', async ({ page }) => {
     for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree', '/ramayana/tree', '/hi/ramayana/tree']) {
       await page.goto(path);
+      await drawn(page);
       await page.evaluate(() => document.fonts.ready);
       // Every box: one the telling shown first hides has no size to measure.
       await page.locator('.tree .telling-filter input[value="all"]').evaluate((all: HTMLInputElement) => all.click());

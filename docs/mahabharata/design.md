@@ -206,7 +206,7 @@ The Mahabharata's surfaces are the Ramayana desk's generic epic pages with one m
 | What only characters tell | `src/lib/epics/spoken.ts`, `hubHears` in `src/lib/epics/houses.ts`, `src/components/epics/SpokenMark.tsx` |
 | Edge styles of the two fathers | `PARENTAGE_STYLE` in `src/lib/epics/tree.ts`, `src/styles/epics.css` |
 | Routes | `src/app/[lang]/mahabharata/` (hub, `tree`, `lineages`, `war`) |
-| Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/lib/epics/spoken.test.ts`, `src/lib/epics/two-fathers.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
+| Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/lib/epics/spoken.test.ts`, `src/lib/epics/two-fathers.test.ts`, `src/lib/epics/marks.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
 
 Choices made while building:
 
@@ -214,7 +214,13 @@ Choices made while building:
   A begetter (long dash), a deity, a boon or an emanation (dots in the accent colour) and a parent of whose rite the child is born (dash and dot in gold) draw as secondary curves, each ending at its own place on the child's box, so two never meet.
   The lookup table `PARENTAGE_STYLE` names a style for every parentage; an unknown one draws as a secondary curve.
 - Two parents who are no couple, such as Mitra and Varuna, both fathers of one child, have a line each.
-  Lines of one style would meet the child at one point, so they end side by side there, in the order they come in, and each has its own mark or badge, which stands where it covers no box and no other mark (`src/lib/epics/two-fathers.test.ts`, over every tree of the archive).
+  Lines of one style would meet the child at one point, so they end side by side there, in the order they come in, and each has its own mark or badge (`src/lib/epics/two-fathers.test.ts`, over every tree of the archive).
+- No quotation mark or badge lies on a box, on another mark, on a junction or on the button of a branch, whatever the tree holds (`src/lib/epics/marks.ts`).
+  A mark's width follows from what it shows, and room is made for it: a couple stands as far apart as the mark of their marriage needs, a marriage lane is as deep as its mark, and a space between two rows is made deeper until every mark on its lines has a clear place.
+  A marriage only another telling states has its badge in the place of the junction's dot.
+  `src/lib/epics/marks.test.ts` proves it on generated families with up to twelve parents, six spouses and six tellings.
+- Spouses in different rows, such as Mayavati and Pradyumna, are joined by a line that passes the rows between by free columns and ends under the lower one.
+  Where tellings or characters contradict each other about who stands above whom, the narrator's word places the persons (`generations` in `src/lib/epics/houses.ts`).
 - A line of a telling other than the one shown first is dashed and grey, and carries a badge with the number of every telling that tells it ("2,3"); the key lists each number beside its telling.
   The badge is hidden from assistive technology: each line's accessible name says the telling, and names every parent with how the bond holds ("child of Fixture Hesh, as begetter").
   A parent or spouse whose bond is contested reads "contested in the telling" there and in the tree's list when every bond to them on the line is contested, and "contested in <telling>" when only some of the line's tellings contest it; the line's stroke does not change.
