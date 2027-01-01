@@ -88,6 +88,57 @@ test.describe('hub', () => {
   });
 });
 
+test.describe('names on the Hindi pages', () => {
+  /** Text and accessible names in Latin script that no `lang` marks as another language, without the catalogued citations. */
+  const unmarked = (page: Page, scope: string) =>
+    page.locator(scope).first().evaluate((root) => {
+      const latin = /[A-Za-z]{3,}/;
+      const skip = '.cite__source, .source-citation, .source-record, code, script, style';
+      const ours = (el: Element) => !el.closest(skip) && el.closest('[lang]')?.getAttribute('lang') === 'hi';
+      // A locator of the appendices reads "App.I.4" in every language.
+      const words = (text: string) => text.replace(/App\.\s?I+/g, '');
+      const found: string[] = [];
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const text = walker.currentNode.textContent ?? '';
+        if (latin.test(words(text)) && ours(walker.currentNode.parentElement!)) found.push(text.trim());
+      }
+      return found;
+    });
+
+  test('are Hindi for houses, tellings and the figures only a lineage names, and English only where marked', async ({ page }) => {
+    for (const path of ['/hi/mahabharata', '/hi/mahabharata/lineages', '/hi/mahabharata/lineages/nagas-mbh-ce-chief-serpents', '/hi/mahabharata/lineages/compare/lunar', '/hi/mahabharata/war', '/hi/ramayana']) {
+      await page.goto(path);
+      const found = await unmarked(page, 'main');
+      // The site's own name stands above the title of a hub.
+      expect(found.filter((text) => text !== 'The Bharat Repo'), path).toEqual([]);
+    }
+  });
+
+  test('stand in the filter, the headings, the title, the structured data and the accessible names', async ({ page }) => {
+    const KURU = 'हस्तिनापुर का कुरु कुल, कौरव और पांडव';
+    const TELLING = 'महाभारत, समीक्षित संस्करण';
+    await page.goto('/hi/mahabharata');
+    await expect(page.locator('#characters ~ .telling-filter label').first()).toContainText(TELLING);
+    await expect(page.locator('h3#house-kuru a')).toHaveText(KURU);
+    await expect(page.locator('h3#house-kuru a')).not.toHaveAttribute('lang', /./);
+    await expect(page.locator('.hub__telling-name').first()).toHaveText(TELLING);
+    // A house and a telling of the fixture have no Hindi: they stay English and say so.
+    await expect(page.locator('h3#house-fixture-lunar a')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('.telling-filter span[lang="en"]', { hasText: 'Fixture epic, main telling (test fixture)' }).first()).toBeVisible();
+
+    await page.goto('/hi/mahabharata/tree/kuru');
+    await expect(page).toHaveTitle(new RegExp(`^${KURU}`));
+    await expect(page.locator('h1')).toHaveText(KURU);
+    await expect(page.locator('.tree__houses li', { hasText: KURU })).toHaveCount(1);
+    const data = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(data.join(' ')).toContain(KURU);
+    const names = await page.locator('.tree__edges .is-variant title, .tree-list summary[title]').evaluateAll((els) => els.map((e) => e.getAttribute('title') ?? e.textContent ?? ''));
+    expect(names.length).toBeGreaterThan(0);
+    for (const name of names) expect(name).not.toMatch(/critical edition|star passages/);
+  });
+});
+
 test.describe('two fathers in the tree', () => {
   test('draws the begetter and the divine father as secondary lines, keyed and named', async ({ page }) => {
     await page.goto('/mahabharata/tree/fixture-lunar');

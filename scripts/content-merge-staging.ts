@@ -8,7 +8,8 @@
  *    only when it is the same work (same identifiers and title); any other collision is a conflict.
  *    Entity collisions are always conflicts. Articles replace the published article at the same path.
  *    Translations (i18n/<locale>/...) are added like entities: an existing translation is updated in place in
- *    content/i18n, never overwritten by a batch.
+ *    content/i18n, never overwritten by a batch. Rows of a language's registry labels (i18n/<locale>/houses.yaml and the
+ *    like) are appended as the registries' rows are.
  *    Lineages (lineages/<slug>.yaml) and locator shapes (locator-shapes/<slug>.json) are added like entities.
  *    Rows of the registry files (corpora, tellings, houses, dating profiles, clusters, orders of battle) are appended to the
  *    published file, whose comments are kept; step 1 has already rejected a row whose id is published.
@@ -75,7 +76,10 @@ async function main() {
   }
   const walkAll = (dir: string): string[] =>
     !fs.existsSync(dir) ? [] : fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkAll(path.join(dir, e.name)) : e.name.startsWith('.') ? [] : [path.join(dir, e.name)]));
-  for (const file of walkAll(path.join(batch, 'i18n'))) {
+  // A language's registry labels are list files too: their rows are appended like the registries' own.
+  const isLabelFile = (file: string) => /^i18n\/[a-z]+\/[a-z-]+\.yaml$/.test(path.relative(batch, file));
+  const labelFiles = walkAll(path.join(batch, 'i18n')).filter(isLabelFile).map((file) => path.relative(batch, file));
+  for (const file of walkAll(path.join(batch, 'i18n')).filter((f) => !isLabelFile(f))) {
     const target = path.join(CONTENT, 'i18n', path.relative(path.join(batch, 'i18n'), file));
     if (fs.existsSync(target)) conflicts.push(`translation ${path.relative(CONTENT, target)} already exists; update it in place`);
     else writes.push({ from: file, to: target });
@@ -87,7 +91,7 @@ async function main() {
       else writes.push({ from: file, to: target });
     }
   }
-  const registryRows = REGISTRY_FILES.flatMap((name) => {
+  const registryRows = [...REGISTRY_FILES, ...labelFiles].flatMap((name) => {
     const file = path.join(batch, name);
     const rows = fs.existsSync(file) ? ((YAML.parse(fs.readFileSync(file, 'utf8')) ?? []) as unknown[]) : [];
     return rows.length ? [{ name, rows }] : [];

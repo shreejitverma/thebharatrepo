@@ -3,7 +3,7 @@ import { fmt } from '@/i18n/format';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
 import type { Parentage } from '@/lib/content/labels';
-import type { LocalizedGraph } from '@/lib/content/translations';
+import { langAttr, type LocalizedGraph } from '@/lib/content/translations';
 import { NODE_H, NODE_W } from '@/lib/epics/layout';
 import { tellersOf } from '@/lib/epics/spoken';
 import { boxBaselines, boxText } from '@/lib/epics/text';
@@ -32,7 +32,7 @@ const QUALIFIER_LINE = 13;
  * the drawing can be moved.
  * The telling filter is CSS only (TellingFilter): every node, line and list line carries the tellings it is in.
  */
-export default function TreeView({ model, g, i18n, houseName, id }: { model: TreeModel; g: LocalizedGraph; i18n: PageI18n; houseName: (house: string) => string; id: string }) {
+export default function TreeView({ model, g, i18n, houseName, id }: { model: TreeModel; g: LocalizedGraph; i18n: PageI18n; /** A house's name in the page's language, else in English. */ houseName: (house: string) => string; id: string }) {
   const { t } = i18n;
   const x = t.epic.tree;
   const telling = tellingLabeller(g);
@@ -197,7 +197,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
             {model.houses.map((h, i) => (
               <li key={h} data-hc={i % HOUSE_COLOURS}>
                 <span className="tree__house-dot" aria-hidden="true" />
-                {houseName(h)}
+                <span lang={langAttr(g, h)}>{houseName(h)}</span>
               </li>
             ))}
           </ul>
@@ -415,18 +415,16 @@ function TreeList({
   for (const [s, other] of marriedIn) after.set(other, [...(after.get(other) ?? []), s]);
   const roots = model.nodes.map((n) => n.id).filter((id) => !forestParent.has(id) && !marriedIn.has(id)).sort(order);
 
+  /** The note of a bond as the page's language has it: the model is the same for every language, so its own note is English. */
+  const noteOf = ({ note, authored }: TreeBond) => (note && authored ? { note: g.entities.get(authored.on)?.bonds?.[authored.index]?.note ?? note, noteLang: langAttr(g, authored.on) } : { note });
   const cite = (e: TreeEdge, withId: boolean) => (
-    <Cite id={withId ? `cite-${citeId(e)}` : undefined} statements={e.bonds.map((b) => ({ telling: b.telling, sources: b.sources, note: b.note, said: b.speaker ? saidBy([b.speaker], person, i18n) : undefined }))} tellingLabel={telling} sources={g.sources} i18n={i18n} />
+    <Cite id={withId ? `cite-${citeId(e)}` : undefined} statements={e.bonds.map((b) => ({ telling: b.telling, sources: b.sources, ...noteOf(b), said: b.speaker ? saidBy([b.speaker], person, i18n) : undefined }))} tellingLabel={telling} sources={g.sources} i18n={i18n} />
   );
   const variantNote = (e: TreeEdge) =>
     e.variant ? (
       <span className="kin__telling">
         {rich(i18n.t.epic.telling.asToldIn, {
-          telling: (
-            <span lang={telling(e.tellings[0]).lang}>
-              {e.tellings.map((tid) => telling(tid).label).join(', ')}
-            </span>
-          ),
+          telling: tellingNames(e.tellings),
         })}
       </span>
     ) : null;

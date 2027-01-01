@@ -1,5 +1,6 @@
 import type { ContentRecords } from './load';
 import { ENTITY_TYPES, awaitingReview, type EntityType } from './labels';
+import { registryKey } from './corpus-rules';
 import { orderKey } from './translations';
 
 type ReviewGroup = EntityType | 'article' | 'debate' | 'learning-path' | 'translation';
@@ -45,8 +46,8 @@ export function reviewQueue(records: QueueRecords): { type: ReviewGroup; items: 
   for (const t of records.translations ?? []) {
     if (!awaitingReview(t.data.review.status)) continue;
     const target = t.kind === 'articles' ? t.data.ref : t.data.id;
-    const title = t.kind === 'entities' ? t.data.name : t.kind === 'sources' ? t.data.note : t.kind === 'orders-of-battle' ? 'Order of battle' : t.data.title;
-    add('translation', { id: `${t.locale}:${t.kind === 'orders-of-battle' ? orderKey(t.data.id) : target}`, title, file: t.file });
+    const title = t.kind === 'entities' ? t.data.name : t.kind === 'sources' ? t.data.note : t.kind === 'orders-of-battle' ? 'Order of battle' : t.kind === 'lineages' ? t.data.context : t.kind === 'labels' ? t.data.label : t.data.title;
+    add('translation', { id: `${t.locale}:${t.kind === 'orders-of-battle' ? orderKey(t.data.id) : t.kind === 'labels' ? registryKey(t.registry, t.data.id) : target}`, title, file: t.file });
   }
   return [...ENTITY_TYPES, 'article' as const, 'debate' as const, 'learning-path' as const, 'translation' as const].flatMap((type) => {
     const items = groups.get(type);

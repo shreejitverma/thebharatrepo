@@ -158,6 +158,9 @@ export interface ExportEntityTranslation {
   region?: string;
 }
 export interface ExportArticleTranslation { ref: string; title: string; summary: string }
+/** The Hindi of a telling's or a house's label, or of a lineage's context. */
+export interface ExportLabelTranslation { id: string; label: string }
+export interface ExportLineageTranslation { id: string; context: string }
 
 /**
  * The archive.json schema version this module reads: DATA_SCHEMA_VERSION of src/lib/content/open-data.ts, repeated
@@ -184,7 +187,7 @@ export interface TranslationFileExport {
   schemaVersion: number;
   language: string;
   records: TranslatedRecords;
-  translations: (ExportEntityTranslation | ExportArticleTranslation)[];
+  translations: (ExportEntityTranslation | ExportArticleTranslation | ExportLabelTranslation | ExportLineageTranslation)[];
 }
 
 /**
@@ -199,6 +202,10 @@ export function trimTranslationFile(file: TranslationFileExport): TranslationFil
     translations: file.translations.map((t) =>
       'ref' in t
         ? { ref: t.ref, title: t.title, summary: t.summary }
+        : 'label' in t
+        ? { id: t.id, label: t.label }
+        : 'context' in t
+        ? { id: t.id, context: t.context }
         : { id: t.id, name: t.name, summary: t.summary, claims: t.claims, datings: t.datings?.map(({ label }) => ({ label })), bonds: t.bonds, originNote: t.originNote, region: t.region },
     ),
   };
@@ -282,6 +289,14 @@ export interface RecordRef {
   id: string;
 }
 
+/** The records, besides the entities, whose Hindi the server answers with. */
+const HINDI_RECORDS: readonly TranslatedRecords[] = ['article', 'telling', 'house', 'lineage'];
+
+/** The name of a figure only a lineage names, in the asked language. */
+function nameIn(name: { en: string; native?: string }, lang: Lang): string {
+  return (lang === 'hi' && name.native) || name.en;
+}
+
 export class Archive {
   readonly entities = new Map<string, ExportEntity>();
   readonly sources = new Map<string, ExportSource>();
@@ -291,7 +306,7 @@ export class Archive {
   readonly learningPaths = new Map<string, ExportLearningPath>();
   /** Former ids of merged entities and renamed sources, to their current ids. */
   readonly aliases = new Map<string, string>();
-  private hindi: { entities: Map<string, ExportEntityTranslation>; articles: Map<string, ExportArticleTranslation> } | null = null;
+  private hindi: { entities: Map<string, ExportEntityTranslation>; articles: Map<string, ExportArticleTranslation>; /** Labels of tellings and houses and contexts of lineages, by record type and id. */ texts: Map<string, string> } | null = null;
   /** Entity id -> relations pointing at it from other entities. */
   readonly inbound = new Map<string, { kind: RelationKind; source: string }[]>();
   /** Source id -> ids of the entities, "category/slug" of the articles and ids of the debates citing it. */
@@ -358,9 +373,9 @@ export class Archive {
 
   /* ----- Hindi ----- */
 
-  /** The files that hold the Hindi text the server answers with: names, summaries and notes of entities and articles. */
+  /** The files that hold the Hindi text the server answers with: names, summaries and notes of entities and articles, the names of tellings and houses, and the contexts of lineages. */
   hindiFiles(): TranslationFileRef[] {
-    return this.data.translationFiles.filter((f) => f.language === 'hi' && (f.records === 'article' || (ENTITY_TYPES as readonly string[]).includes(f.records)));
+    return this.data.translationFiles.filter((f) => f.language === 'hi' && (HINDI_RECORDS.includes(f.records) || (ENTITY_TYPES as readonly string[]).includes(f.records)));
   }
 
   get hasHindi(): boolean {
@@ -376,9 +391,12 @@ export class Archive {
     }
     const entities = new Map<string, ExportEntityTranslation>();
     const articles = new Map<string, ExportArticleTranslation>();
+    const texts = new Map<string, string>();
     for (const file of files) {
       for (const t of file.translations) {
         if ('ref' in t) articles.set(t.ref, t);
+        else if ('label' in t) texts.set(`${file.records} ${t.id}`, t.label);
+        else if ('context' in t) texts.set(`${file.records} ${t.id}`, t.context);
         else entities.set(t.id, t);
       }
     }
@@ -387,7 +405,7 @@ export class Archive {
       if (name === undefined || summary === undefined || weight === undefined) continue;
       doc.hindi = { name: normalizeText(name), fields: [{ weight, tokens: tokenize(name) }, { weight: 1, tokens: tokenize(summary) }] };
     }
-    this.hindi = { entities, articles };
+    this.hindi = { entities, articles, texts };
   }
 
   private requireHindi() {
@@ -403,6 +421,11 @@ export class Archive {
   /** "category/slug" -> the article's Hindi title and summary. Throws while the Hindi files are not read. */
   get hiArticles(): ReadonlyMap<string, ExportArticleTranslation> {
     return this.requireHindi().articles;
+  }
+
+  /** The text of a telling, a house or a lineage in the asked language: English where it has no Hindi. */
+  private text(records: 'telling' | 'house' | 'lineage', id: string, english: string, lang: Lang): string {
+    return (lang === 'hi' && this.requireHindi().texts.get(`${records} ${id}`)) || english;
   }
 
   /* ----- Addresses ----- */
@@ -596,7 +619,7 @@ export class Archive {
     const node = parseNodeRef(id);
     if (node) {
       const member = this.lineages.get(node.lineage)?.members.find((m) => 'node' in m && m.node === node.node);
-      return { id, name: member && 'node' in member ? member.name.en : node.node, lineage: node.lineage };
+      return { id, name: member && 'node' in member ? nameIn(member.name, lang) : node.node, lineage: node.lineage };
     }
     return { id, name: this.entities.has(id) ? this.name({ kind: 'entity', id }, lang) : id, url: this.url({ kind: 'entity', id }, lang) };
   }
@@ -604,7 +627,12 @@ export class Archive {
   /** A house: a row of the houses registry, or the entity an older lineage names as its house. */
   private houseRef(id: string, lang: Lang) {
     const house = this.houses.get(id);
-    return house ? { id, name: house.label, corpus: house.corpus, ...(house.polity ? { polity: this.person(house.polity, lang), ...(house.polityNote ? { polityNote: house.polityNote } : {}) } : {}) } : this.person(id, lang);
+    return house ? { id, name: this.text('house', id, house.label, lang), corpus: house.corpus, ...(house.polity ? { polity: this.person(house.polity, lang), ...(house.polityNote ? { polityNote: house.polityNote } : {}) } : {}) } : this.person(id, lang);
+  }
+
+  /** The name of a telling in the asked language. */
+  tellingName(id: string, lang: Lang = 'en'): string {
+    return this.text('telling', id, this.tellings.get(id)?.label ?? id, lang);
   }
 
   /** A house id as given, or the house whose registry row or entity it names. */
@@ -613,7 +641,7 @@ export class Archive {
   }
 
   private told(telling: string, sources: readonly { locator: string }[] | undefined, lang: Lang): { telling: string; tellingLabel: string; asTold: string } {
-    const tellingLabel = this.tellings.get(telling)?.label ?? telling;
+    const tellingLabel = this.tellingName(telling, lang);
     const template = (lang === 'hi' ? hiLabels : enLabels).asToldIn;
     return { telling, tellingLabel, asTold: template.replace('{telling}', tellingLabel).replace('{locator}', sources?.map((s) => s.locator).join('; ') ?? '').replace(/\s+/g, ' ').trim() };
   }
@@ -696,7 +724,7 @@ export class Archive {
   }
 
   private ancestor(ref: AncestorRef, lang: Lang) {
-    return 'entity' in ref ? this.person(ref.entity, lang) : { node: ref.node, name: ref.name.en, lineage: ref.lineage };
+    return 'entity' in ref ? this.person(ref.entity, lang) : { node: ref.node, name: nameIn(ref.name, lang), lineage: ref.lineage };
   }
 
   /**
@@ -748,7 +776,7 @@ export class Archive {
       id: l.id,
       kind: l.kind ?? 'recitation',
       ...this.told(l.telling, [l.source], lang),
-      context: l.context,
+      context: this.text('lineage', l.id, l.context, lang),
       source: this.citations([l.source])[0],
       members: l.members.map((m, i) => ({
         position: i + 1,
@@ -772,7 +800,10 @@ export class Archive {
   house(house: string, lang: Lang = 'en') {
     const recitations = this.lineagesOfHouse.get(house) ?? [];
     const alignment = alignLineages(house, recitations);
-    const nodeName = (key: string) => recitations.flatMap((l) => l.members).find((m): m is Extract<LineageMemberLike, { node: string }> => 'node' in m && alignmentKey(m) === key)?.name.en ?? key;
+    const nodeName = (key: string) => {
+      const node = recitations.flatMap((l) => l.members).find((m): m is Extract<LineageMemberLike, { node: string }> => 'node' in m && alignmentKey(m) === key);
+      return node ? nameIn(node.name, lang) : key;
+    };
     return {
       house: this.houseRef(house, lang),
       lineages: recitations.map((l) => this.lineage(l, lang)),

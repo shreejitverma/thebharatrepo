@@ -1,0 +1,182 @@
+# Hindi of the labels of content/tellings.yaml: docs/i18n.md, "Registry labels". The pages read "<label> के अनुसार" and
+# "<label> में ... कहा गया", so a label ends in a form a postposition can follow: the author or scope goes in parentheses.
+- id: valmiki-ce
+  basis: a6c13b11f3bdd88e
+  label: वाल्मीकि रामायण, समीक्षित संस्करण
+  review: { status: draft, author: claude-opus-5-6 }
+- id: valmiki-uttara
+  basis: 59dd361123615172
+  label: वाल्मीकि रामायण, उत्तरकाण्ड
+  review: { status: draft, author: claude-opus-5-6 }
+- id: valmiki-vulgate
+  basis: d05e1a57916a1b71
+  label: वाल्मीकि रामायण, प्रचलित पाठ
+  review: { status: draft, author: claude-opus-5-6 }
+- id: mbh-ramopakhyana
+  basis: 93b60b286d4061af
+  label: रामोपाख्यान (महाभारत)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: adhyatma
+  basis: cf778066038e6cdb
+  label: अध्यात्म रामायण
+  review: { status: draft, author: claude-opus-5-6 }
+- id: ananda
+  basis: 9fda3078a00b1b80
+  label: आनंद रामायण
+  review: { status: draft, author: claude-opus-5-6 }
+- id: adbhuta
+  basis: 707061804ab6eb0a
+  label: अद्भुत रामायण
+  review: { status: draft, author: claude-opus-5-6 }
+- id: raghuvamsha
+  basis: 1cbb2106a136bc95
+  label: रघुवंश (कालिदास)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: bhavabhuti-uttararamacarita
+  basis: 693cd07b28e9f001
+  label: उत्तररामचरित (भवभूति)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: kamban
+  basis: 0686578a6372263a
+  label: कंब रामायणम् (कंबन)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: tulsidas
+  basis: dc1e70fa096c51a2
+  label: रामचरितमानस (तुलसीदास)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: krittivasa
+  basis: 2f03e0aff4de7c71
+  label: कृत्तिवासी रामायण
+  review: { status: draft, author: claude-opus-5-6 }
+- id: paumacariya
+  basis: 6574a59fedcead85
+  label: पउमचरिय (विमलसूरि)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: ravishena-padmapurana
+  basis: 380159ece22b7103
+  label: पद्मपुराण (रविषेण)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: dasaratha-jataka
+  basis: ccc391855f663f0f
+  label: दशरथ जातक
+  review: { status: draft, author: claude-opus-5-6 }
+- id: reamker
+  basis: 40356f7c701a248f
+  label: रीमकेर
+  review: { status: draft, author: claude-opus-5-6 }
+- id: kakawin
+  basis: 44c07efde3f0355a
+  label: प्राचीन जावाई काकविन रामायण
+  review: { status: draft, author: claude-opus-5-6 }
+- id: ramakien
+  basis: 0ae4b1a45ad77901
+  label: रामकियेन
+  review: { status: draft, author: claude-opus-5-6 }
+- id: hikayat-seri-rama
+  basis: d0022bcf955ce054
+  label: हिकायत सेरी राम
+  review: { status: draft, author: claude-opus-5-6 }
+- id: mbh-ce
+  basis: 427e07fe693af54e
+  label: महाभारत, समीक्षित संस्करण
+  review: { status: draft, author: claude-opus-5-6 }
+- id: mbh-ce-apparatus
+  basis: ec28905ad8313bdc
+  label: महाभारत, समीक्षित संस्करण (तारांकित अंश और परिशिष्ट)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: mbh-vulgate-nilakantha
+  basis: a80ecc8bfd8448ce
+  label: महाभारत, नीलकंठ की टीका सहित प्रचलित पाठ
+  review: { status: draft, author: claude-opus-5-6 }
+- id: harivamsha-ce
+  basis: f9dd82f81428c9c3
+  label: हरिवंश, समीक्षित संस्करण
+  review: { status: draft, author: claude-opus-5-6 }
+- id: harivamsha-ce-apparatus
+  basis: 1e6c3171b1213c97
+  label: हरिवंश, समीक्षित संस्करण (तारांकित अंश और परिशिष्ट)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: jinasena-harivamshapurana
+  basis: faab49607e484873
+  label: हरिवंशपुराण (जिनसेन)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: oj-bharatayuddha
+  basis: 5303515834b15786
+  label: प्राचीन जावाई भारतयुद्ध (म्पु सेदाह और म्पु पानुलुह)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: oj-arjunawiwaha
+  basis: 718bc94dceefc10f
+  label: प्राचीन जावाई अर्जुनविवाह (म्पु कण्व)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: bhasa-urubhanga
+  basis: 99fd2af9f7ed81dc
+  label: ऊरुभंग (भास का माना जाने वाला)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: bhasa-karnabhara
+  basis: ae568ede36ab67cf
+  label: कर्णभार (भास का माना जाने वाला)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: bhasa-dutavakya
+  basis: fa1517a23b6c99fb
+  label: दूतवाक्य (भास का माना जाने वाला)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: bhasa-dutaghatotkacha
+  basis: 21a10fc627ee0b6a
+  label: दूतघटोत्कच (भास का माना जाने वाला)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: bhasa-madhyamavyayoga
+  basis: dcbd03d4076c943e
+  label: मध्यमव्यायोग (भास का माना जाने वाला)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: bhasa-pancharatra
+  basis: 2b905d61ffcbcb0d
+  label: पंचरात्र (भास का माना जाने वाला)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: venisamhara
+  basis: 053a95b8e7c07643
+  label: वेणीसंहार (भट्ट नारायण)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: kiratarjuniya
+  basis: 37354439be9d2a6d
+  label: किरातार्जुनीय (भारवि)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: shishupalavadha
+  basis: 36a1ecf51f261b3c
+  label: शिशुपालवध (माघ)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: abhijnanashakuntala
+  basis: 51e50eb1305123bb
+  label: अभिज्ञानशाकुंतल (कालिदास)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: ghata-jataka
+  basis: cf960b01929743ac
+  label: घट जातक
+  review: { status: draft, author: claude-opus-5-6 }
+- id: jaimini-ashvamedhika
+  basis: 67dc99ad8d0cb8fc
+  label: आश्वमेधिक पर्व (जैमिनि)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: bharata-venba
+  basis: a09870a700ebd345
+  label: तमिल भारत वेण्बा (पेरुंदेवनार का माना जाने वाला)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: villiputturar-bharatam
+  basis: d7c4d5c476206c13
+  label: तमिल भारतम् (विल्लिपुत्तूरार)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: sarala-mahabharata
+  basis: 8c6c5ce89247d69e
+  label: ओड़िया महाभारत (सारला दास)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: kashidasi-mahabharata
+  basis: 79597dfb5837cebc
+  label: बांग्ला महाभारत (काशीराम दास)
+  review: { status: draft, author: claude-opus-5-6 }
+- id: skanda-purana-kaumarika
+  basis: 3162311b0a03366a
+  label: स्कंद पुराण, कौमारिका खंड
+  review: { status: draft, author: claude-opus-5-6 }
+- id: bhagavata-purana
+  basis: 21c06edce2950ea5
+  label: भागवत पुराण
+  review: { status: draft, author: claude-opus-5-6 }

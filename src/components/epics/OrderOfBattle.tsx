@@ -1,4 +1,5 @@
 import { fmt, plural } from '@/i18n/format';
+import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
 import type { BattleSide, Leader, OrderOfBattle as Order } from '@/lib/content/schema';
 import { langAttr, orderKey, type LocalizedGraph } from '@/lib/content/translations';
@@ -162,5 +163,6 @@ function citer(g: LocalizedGraph, i18n: PageI18n) {
 /** The telling of a statement, named when it is not the one the page shows first. */
 export function ToldIn({ telling, primary, g, i18n }: { telling: string; primary: string | undefined; g: LocalizedGraph; i18n: PageI18n }) {
   if (telling === primary) return null;
-  return <span className="kin__telling">{fmt(i18n.t.epic.telling.asToldIn, { telling: tellingLabeller(g)(telling).label })}</span>;
+  const { label, lang } = tellingLabeller(g)(telling);
+  return <span className="kin__telling">{rich(i18n.t.epic.telling.asToldIn, { telling: <span lang={lang}>{label}</span> })}</span>;
 }

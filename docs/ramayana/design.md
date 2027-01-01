@@ -44,7 +44,7 @@ These are final.
 11. The GRETIL electronic text of the Baroda critical text (Tokunaga) is a finding aid and the basis of a mechanical locator check.
     Citations always name the Baroda edition's source records.
 12. STYLE.md and CONTRIBUTING.md carry sections for bonds and kinship, lineages and name-only nodes, tellings and attestation, locator schemes, original prose only, deity typing, and the Ramayana corpus rules (Valmiki first, named tellings, hard episodes).
-13. Bond notes are translatable in the i18n sidecars; relation notes stay English.
+13. Bond notes are translatable in the i18n sidecars, and so are the labels of houses, tellings and clusters and the contexts of lineages; relation notes stay English.
 14. One pull request ships per phase or house through `no-mistakes`, and is merged when its checks are green.
 15. Added 2026-12-15 from the ledger sweeps: a `kin-of` bond records kinship the critical text states that the parent links cannot produce.
     Dadhimukha is Sugriva's maternal uncle (mātula, 5.59.9) while Sugriva's mother is unnamed, and Mainaka calls himself Hanuman's paternal uncle (pitṛvya, 5.56.13).

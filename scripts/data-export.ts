@@ -18,7 +18,7 @@ import {
   ORDER_OF_BATTLE_FILE, OrderOfBattleSchema, SLUG, SOURCE_ID, SourceSchema, TellingSchema,
 } from '../src/lib/content/schema';
 import {
-  ArticleTranslationFrontmatterSchema, EntityTranslationSchema, LearningPathTranslationSchema, OrderOfBattleTranslationSchema, SourceTranslationSchema,
+  ArticleTranslationFrontmatterSchema, EntityTranslationSchema, LABEL_FILES, LABEL_REGISTRIES, LabelTranslationSchema, LearningPathTranslationSchema, LineageTranslationSchema, OrderOfBattleTranslationSchema, SourceTranslationSchema,
   type TranslationSet, type TranslationRecord,
 } from '../src/lib/content/translations';
 import { ARTICLE_REF, ENTITY_TYPES } from '../src/lib/content/schema';
@@ -74,6 +74,8 @@ const TranslationFileSchema = z.discriminatedUnion('records', [
   translationFile(z.literal('source'), SourceTranslationSchema),
   translationFile(z.literal('learning-path'), LearningPathTranslationSchema),
   translationFile(z.literal('order-of-battle'), OrderOfBattleTranslationSchema),
+  translationFile(z.literal('lineage'), LineageTranslationSchema),
+  translationFile(z.enum(LABEL_REGISTRIES), LabelTranslationSchema),
 ]);
 type TranslationFile = z.infer<typeof TranslationFileSchema>;
 
@@ -171,6 +173,12 @@ function translationsOf(set: TranslationSet, records: TranslatedRecords): unknow
       return [...set.learningPaths.values()].map((t) => t.data).sort(byId);
     case 'order-of-battle':
       return [...set.ordersOfBattle.values()].map((t) => t.data).sort(byId);
+    case 'lineage':
+      return [...set.lineages.values()].map((t) => t.data).sort(byId);
+    case 'house':
+    case 'telling':
+    case 'cluster':
+      return [...set.labels.values()].filter((t) => t.registry === records).map((t) => t.data).sort(byId);
     default:
       return [...set.entities.values()].map((t) => t.data).filter((t) => t.id.startsWith(`${records}.`)).sort(byId);
   }
@@ -352,6 +360,14 @@ function translationRecords(file: TranslationFile): TranslationRecord[] {
       return file.translations.map((data) => ({ locale, kind: 'learning', file: `${dir}/learning/${data.id.slice('learn.'.length)}.yaml`, data }));
     case 'order-of-battle':
       return file.translations.map((data) => ({ locale, kind: 'orders-of-battle', file: `${dir}/orders-of-battle/${data.id.slice('event.'.length)}.yaml`, data }));
+    case 'lineage':
+      return file.translations.map((data) => ({ locale, kind: 'lineages', file: `${dir}/lineages/${data.id.slice('lineage.'.length)}.yaml`, data }));
+    case 'house':
+    case 'telling':
+    case 'cluster': {
+      const registry = file.records;
+      return file.translations.map((data) => ({ locale, kind: 'labels', registry, file: `${dir}/${LABEL_FILES[registry]}`, data }));
+    }
     default:
       return file.translations.map((data) => ({ locale, kind: 'entities', file: `${dir}/entities/${data.id.replace('.', '/')}.yaml`, data }));
   }

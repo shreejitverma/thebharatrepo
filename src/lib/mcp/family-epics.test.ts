@@ -263,7 +263,7 @@ describe('get_family', () => {
     expect(names(osha.parents)).not.toContain('Fixture Calen');
     const [calen] = (await call('get_family', { focus: f('calen') })).people as unknown as Record<string, Line[]>[];
     expect(names(calen.children)).toEqual(['Fixture Garen', 'Fixture Ivar', 'Fixture Kesh']);
-    expect(calen.asserted.map((l) => [l.name, l.direction])).toEqual([['Fixture Osha', 'inbound']]);
+    expect(calen.asserted.map((l) => [l.name, l.direction])).toEqual([['Fixture Brea', 'inbound'], ['Fixture Osha', 'inbound']]);
   });
 
   it('gives the origin of a figure and the event of a slaying, in English and Hindi', async () => {

@@ -16,7 +16,7 @@
  *   content/dating-profiles.yaml          traditional reckonings of one anchor event, and phases relative to it
  *   content/locator-shapes/<id>.json      verse counts of an edition, for the locator check (see locators.ts)
  *   _content/<category>/<slug>.md         articles (frontmatter + Markdown with [@src.id, locator] citations)
- *   content/i18n/<locale>/...             translations of the above, one file per record (see translations.ts)
+ *   content/i18n/<locale>/...             translations of the above, one file per record or registry (see translations.ts)
  *
  * loadContent() never throws on bad content: it returns every problem in `errors` so a single run
  * reports everything. Callers decide whether errors are fatal (the build and CI treat them as fatal).
@@ -43,7 +43,11 @@ import { deploymentHost } from '../hosting/target';
 import {
   ArticleTranslationFrontmatterSchema,
   EntityTranslationSchema,
+  LABEL_FILES,
+  LABEL_REGISTRIES,
+  LabelTranslationSchema,
   LearningPathTranslationSchema,
+  LineageTranslationSchema,
   OrderOfBattleTranslationSchema,
   SourceTranslationSchema,
   TRANSLATION_KINDS,
@@ -962,7 +966,7 @@ export function assembleContent<T extends ArticleMetadata>(
   const warnings = [...relations.warnings, ...bondProblems.filter((b) => b.warning)].map((w) => ({ file: entityFile.get(w.id) ?? w.id, message: w.message })).concat(clusterCheck.warnings.map((message) => ({ file: clusterFile, message })));
   warnings.push(...filed([...names.warnings, ...orders.warnings]));
   for (const id of unusedShapes) warnings.push({ file: shapeFile.get(id)!, message: `no source names locator shape ${id} (locatorShape: ${id}), so nothing is checked against it` });
-  const translations = assembleTranslations(records.translations ?? [], { entities, sources, articles, learningPaths, ordersOfBattle }, errors, warnings);
+  const translations = assembleTranslations(records.translations ?? [], { entities, sources, articles, learningPaths, ordersOfBattle, lineages, houses, tellings, clusters }, errors, warnings);
 
   return { entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, ordersOfBattle, articlesByEntity, inbound, aliases, sourceAliases, translations, errors, warnings, relationStats: relations.stats };
 }
@@ -1108,11 +1112,16 @@ function loadTranslations(roots: string[], errors: ContentProblem[], strays: str
         continue;
       }
       const locale: Locale = entry.name;
+      const directories: readonly string[] = TRANSLATION_KINDS.filter((kind) => kind !== 'labels');
+      const files: readonly string[] = Object.values(LABEL_FILES);
       for (const kind of fs.readdirSync(localeDir, { withFileTypes: true })) {
         if (kind.name.startsWith('.')) continue;
-        if (!kind.isDirectory() || !(TRANSLATION_KINDS as readonly string[]).includes(kind.name)) {
-          errors.push({ file: rel(path.join(localeDir, kind.name)), message: `unexpected entry; a language directory holds ${TRANSLATION_KINDS.join(', ')}` });
+        if (!(kind.isDirectory() ? directories : files).includes(kind.name)) {
+          errors.push({ file: rel(path.join(localeDir, kind.name)), message: `unexpected entry; a language directory holds ${[...directories, ...files].join(', ')}` });
         }
+      }
+      for (const registry of LABEL_REGISTRIES) {
+        for (const row of loadRegistry([localeDir], LABEL_FILES[registry], (raw) => LabelTranslationSchema.safeParse(raw), errors)) out.push({ locale, kind: 'labels', registry, ...row });
       }
 
       for (const file of walk(path.join(localeDir, 'entities'), '.yaml', strays)) {
@@ -1129,6 +1138,7 @@ function loadTranslations(roots: string[], errors: ContentProblem[], strays: str
         ['sources', 'src', SourceTranslationSchema, 'sources'],
         ['learning', 'learn', LearningPathTranslationSchema, 'learning'],
         ['orders-of-battle', 'event', OrderOfBattleTranslationSchema, 'orders-of-battle'],
+        ['lineages', 'lineage', LineageTranslationSchema, 'lineages'],
       ] as const) {
         for (const file of walk(path.join(localeDir, sub), '.yaml', strays)) {
           const raw = readYaml(file, errors);

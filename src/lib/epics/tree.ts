@@ -23,7 +23,7 @@
  * Pure and deterministic; the model is serialisable (the build writes it as JSON beside the page).
  */
 
-import type { AssertedLink, BondCitation, Family, KinLink } from '../content/kinship';
+import type { AssertedLink, BondCitation, BondOrigin, Family, KinLink } from '../content/kinship';
 import type { BondRole, Parentage } from '../content/labels';
 import { junctionId, layoutTree, NODE_H, NODE_W } from './layout';
 import { routeTree, spotsAlong, type Point } from './routing';
@@ -44,7 +44,10 @@ export interface TreeBond {
   parentage?: Parentage;
   telling: string;
   sources: BondCitation[];
+  /** In English; `authored` finds its translation. */
   note?: string;
+  /** The record the bond is authored on and its place among that record's bonds. */
+  authored?: BondOrigin;
   /** The telling itself contests this bond (status: contested). */
   contested?: true;
   /** The character who says so, on a bond the narrator does not state. */
@@ -218,7 +221,7 @@ export function buildTree(input: TreeInput): TreeModel {
   const statement = (l: KinLink | AssertedLink) => ({
     telling: l.telling,
     sources: l.sources ?? [],
-    ...(l.note ? { note: l.note } : {}),
+    ...(l.note ? { note: l.note, ...(l.authored ? { authored: l.authored } : {}) } : {}),
     ...(l.contested ? { contested: true as const } : {}),
   });
   const bondOf = (child: string, l: KinLink): TreeBond => ({

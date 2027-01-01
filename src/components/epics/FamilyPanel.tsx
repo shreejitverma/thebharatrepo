@@ -112,7 +112,7 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
       <h2 id="family">{x.title}</h2>
       <p className="family__intro">{x.intro}</p>
       <TellingFilter name="family-telling" options={tellings.map((id) => ({ id, ...telling(id) }))} primary={primary} initial={initial} i18n={i18n} />
-      {!hasPrimary ? <p className="family__none">{fmt(x.none, { telling: telling(primary).label })}</p> : null}
+      {!hasPrimary ? <p className="family__none">{rich(x.none, { telling: <span lang={telling(primary).lang}>{telling(primary).label}</span> })}</p> : null}
       <div className="family__body">
         {drawn ? <FamilyMini g={g} focus={e} family={drawn.family} telling={drawn.id} i18n={i18n} /> : null}
         <dl className="family__groups">

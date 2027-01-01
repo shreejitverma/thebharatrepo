@@ -23,7 +23,7 @@ import type { ContentGraph } from '../content/load';
 import type { LocalizedGraph } from '../content/translations';
 import { hubLineages } from '../epics/houses';
 import { HUBS, lineageHref } from '../epics/hubs';
-import { houseLabel, memberAnchor } from '../epics/view';
+import { houseLabel, memberAnchor, namedRef } from '../epics/view';
 import { EXACT_FILTER, exactKey, nameOnlyValues } from './normalise';
 import { HOUSE_FILTER } from './pagefind';
 
@@ -46,6 +46,8 @@ export interface LineageNameRecord {
 export interface LineageFigure {
   /** Its names, the English one first. */
   names: string[];
+  /** Its Devanagari name, where the lineage gives one: what a page in Hindi calls it. */
+  native?: string;
   /** The first lineage that names it, and the path of its line on that lineage's page. */
   lineage: string;
   path: string;
@@ -66,6 +68,7 @@ export function lineageFigures(g: Pick<ContentGraph, 'entities' | 'lineages' | '
         const key = `${l.house} ${exactKey(m.name.en)}`;
         let r = found.get(key);
         if (!r) found.set(key, (r = { lineage: l.id, path: `${lineageHref(hub, l.id)}#${memberAnchor(m.node)}`, house: houseLabel(g, l.house), names: new Set([m.name.en]) }));
+        r.native ??= m.name.native;
         for (const n of [m.name.iast, m.name.native]) if (n) r.names.add(n);
       }
     }
@@ -76,7 +79,7 @@ export function lineageFigures(g: Pick<ContentGraph, 'entities' | 'lineages' | '
 export function lineageNameRecords(g: LocalizedGraph): LineageNameRecord[] {
   return lineageFigures(g).map((r) => {
     const { names } = r;
-    const [title] = names;
+    const title = namedRef(g, { en: names[0], native: r.native }).name;
     return {
       url: localePath(g.locale, r.path),
       content: names.join(' '),

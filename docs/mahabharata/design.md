@@ -154,7 +154,7 @@ A star passage is checked against its book's highest star number and its anchor 
 | Cluster rule | `src/lib/content/clusters.ts` |
 | Order of battle rules | `src/lib/content/order-of-battle.ts` |
 | Reading the registries and shapes, expanding profile lines, cross-reference checks | `src/lib/content/load.ts` |
-| Translatable text (qualifier, marriage, origin and battle notes, notes of the order of battle) | `src/lib/content/translations.ts` |
+| Translatable text (qualifier, marriage, origin and battle notes, formations, notes of the order of battle, contexts of lineages, labels of the registries) | `src/lib/content/translations.ts` |
 | Open data export, schema version 8 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
 | Staging merge of lineages, shapes and registry rows | `scripts/content-merge-staging.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
@@ -275,6 +275,7 @@ Choices made while building:
 - The notes of the order of battle have a translation file of their own (`content/i18n/hi/orders-of-battle/kurukshetra-war.yaml`; `docs/i18n.md`, Order of battle).
   The war view reads its wars from the graph of the page's language, so the notes of the days and of the deaths are translated there too.
   The Markdown page of a war gives the order of battle, each note in English and under it in Hindi.
+- On a Hindi page of either epic everything but the catalogued citations, the debates and the locators is in Hindi: the labels of houses, tellings and wheel clusters, the contexts of the lineages, the names only a lineage gives (`native` in the lineage), the names of the formations and the notes of the bonds in the tree's list (`docs/i18n.md`; `src/lib/content/label-translations.test.ts`).
 - The search of the MCP server (`/mcp`, `search_archive`) holds the figures only a lineage names, as records of the type `lineage-name` whose `lineage` is the id to call `get_lineage` with.
   It ranks a name as the site's own search does (`src/lib/agents/agent-search.ts`), and its results carry the qualifier.
 - Not done: the A2A agent and Search for Agents (`/.well-known/search`) search the open data export with a ranking of their own (`src/lib/mcp/archive.ts`), which does not hold name-only lineage members.

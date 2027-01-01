@@ -149,11 +149,11 @@ function Day({ day, side: sideLabel, g, i18n, primary }: { day: WarDay; side: Si
                             return (
                               <li key={i}>
                                 {concept ? (
-                                  <Link href={href(entityHref(concept.id))} prefetch={false} lang={langAttr(g, concept.id)}>
+                                  <Link href={href(entityHref(concept.id))} prefetch={false} lang={langAttr(g, day.id)}>
                                     {f.name}
                                   </Link>
                                 ) : (
-                                  <span lang={i18n.locale === 'en' ? undefined : 'en'}>{f.name}</span>
+                                  <span lang={langAttr(g, day.id)}>{f.name}</span>
                                 )}{' '}
                                 <Cite statements={[{ telling: told, sources: f.sources }]} tellingLabel={telling} sources={g.sources} i18n={i18n} />
                               </li>

@@ -3,12 +3,13 @@
  *
  *   npm run i18n:status [-- <locale>] [--missing <kind>] [--limit <n>]
  *       Coverage of each language: translated records per kind, stale translations, and what awaits review.
- *       --missing lists the records of one kind (entities, sources, learning, articles, orders-of-battle) that have no translation.
+ *       --missing lists the records of one kind (entities, sources, learning, articles, orders-of-battle, lineages, labels) that have no translation.
  *
  *   npm run i18n:scaffold -- <locale> <id>... [--out <content root>] [--force]
  *       Writes a translation file for each record, filled with the English text to replace and the `basis`
  *       digest of that text. An id is an entity id (person.ashoka), a source id (src.x), a learning path id
- *       (learn.x), an article reference (history/maurya-empire) or order-of-battle:<the war's event id>. --out writes into another content root,
+ *       (learn.x), an article reference (history/maurya-empire), a lineage id (lineage.x), order-of-battle:<the war's event id>,
+ *       or house:<id>, telling:<id> or cluster:<id>, whose rows are added to that registry's file. --out writes into another content root,
  *       relative to the repository root or absolute, for example staging/<batch> (default: content).
  *
  * The file formats and the workflow are in docs/i18n.md.
@@ -20,7 +21,8 @@ import matter from 'gray-matter';
 import YAML from 'yaml';
 import { ROOT, loadContentUncached, type ContentGraph } from '../src/lib/content/load';
 import { awaitingReview } from '../src/lib/content/labels';
-import { TRANSLATION_KINDS, articleText, basisOf, entityText, learningPathText, orderKey, orderText, sourceText, type TextTree, type TranslationKind } from '../src/lib/content/translations';
+import { registryKey } from '../src/lib/content/corpus-rules';
+import { LABEL_FILES, LABEL_REGISTRIES, TRANSLATION_KINDS, articleText, basisOf, entityText, labelKey, labelRows, labelText, learningPathText, lineageText, orderKey, orderText, sourceText, type TextTree, type TranslationKind } from '../src/lib/content/translations';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, isLocale, type Locale } from '../src/i18n/locales';
 
 const TARGETS = LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE);
@@ -43,10 +45,14 @@ function translatable(g: ContentGraph, kind: TranslationKind): Map<string, TextT
       return new Map(g.articles.map((a) => [`${a.category}/${a.slug}`, articleText(a)]));
     case 'orders-of-battle':
       return new Map([...g.ordersOfBattle].map(([war, o]) => [war, orderText(o)]));
+    case 'lineages':
+      return new Map(g.lineages.map((l) => [l.id, lineageText(l)]));
+    case 'labels':
+      return new Map(LABEL_REGISTRIES.flatMap((registry) => [...labelRows(g, registry).values()].map((row) => [labelKey(registry, row.id), labelText(row)])));
   }
 }
 
-const setKey = { entities: 'entities', sources: 'sources', learning: 'learningPaths', articles: 'articles', 'orders-of-battle': 'ordersOfBattle' } as const;
+const setKey = { entities: 'entities', sources: 'sources', learning: 'learningPaths', articles: 'articles', 'orders-of-battle': 'ordersOfBattle', lineages: 'lineages', labels: 'labels' } as const;
 
 function status(args: string[]) {
   const flag = (name: string) => {
@@ -120,6 +126,8 @@ function scaffold(args: string[]) {
     const source = g.sources.get(id);
     const lp = g.learningPaths.find((p) => p.id === id);
     const article = g.articles.find((a) => `${a.category}/${a.slug}` === id);
+    const lineage = g.lineages.find((l) => l.id === id);
+    const registry = LABEL_REGISTRIES.find((name) => id.startsWith(`${name}:`));
     const order = [...g.ordersOfBattle.values()].find((o) => orderKey(o.war) === id);
     if (entity) {
       file = path.join(dir, 'entities', `${id.replace('.', '/')}.yaml`);
@@ -137,7 +145,20 @@ function scaffold(args: string[]) {
     } else if (order) {
       file = path.join(dir, 'orders-of-battle', `${order.war.slice('event.'.length)}.yaml`);
       body = yaml(orderText(order), order.war);
-    } else fail(`${id} is not an entity id, source id, learning path id, article reference (<category>/<slug>) or order of battle (${orderKey('event.<slug>')})`, 1);
+    } else if (lineage) {
+      file = path.join(dir, 'lineages', `${id.slice('lineage.'.length)}.yaml`);
+      body = yaml(lineageText(lineage));
+    } else if (registry) {
+      // A row of a list, so it is added to the file and never replaces it.
+      const row = labelRows(g, registry).get(id.slice(registry.length + 1)) ?? fail(`${id}: no such row in content/${LABEL_FILES[registry]}`, 1);
+      file = path.join(dir, LABEL_FILES[registry]);
+      const rows = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+      if (((YAML.parse(rows) ?? []) as { id: string }[]).some((r) => r.id === row.id)) fail(`${path.relative(ROOT, file)} already has ${row.id}; edit it there`, 1);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(file, rows + YAML.stringify([{ id: row.id, basis: basisOf(labelText(row)), ...labelText(row), review }], { lineWidth: 100 }));
+      written.push(`${path.relative(ROOT, file)} (${row.id})`);
+      continue;
+    } else fail(`${id} is not an entity id, source id, learning path id, lineage id, article reference (<category>/<slug>), order of battle (${orderKey('event.<slug>')}) or registry row (${registryKey('house', 'house.<slug>')})`, 1);
     if (fs.existsSync(file) && !force) fail(`${path.relative(ROOT, file)} exists; edit it, or pass --force to replace it with a fresh scaffold`, 1);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, body);
