@@ -4413,3 +4413,31 @@
   reason: He judges that the time of his passing has come, restrains his senses, speech and mind, and lies down in yoga (16.5.18-20).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.bhima-slays-maniman
+  before: The summary said that Kubera comes in peace, and a claim that Agastya cursed Maniman to die with his own troops.
+  after: The summary says that Kubera sets out in anger and is pleased when he sees the Pandavas, and the claim that the curse falls on Maniman together with the troops of Kubera.
+  reason: Kubera is enraged at the news and sets out with armed yakshas, and his mood changes at the sight of the sons of Pandu (3.158.21-30). Agastya speaks to Kubera, and the troops he names are his (3.158.55-58).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.maniman
+  before: A claim and the note on his bond with Agastya said that Maniman was cursed to die with his own troops.
+  after: They say that he was cursed to die with the troops of Kubera.
+  reason: Agastya speaks to Kubera, and the troops he names are his (3.158.55-58).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.bhishma-will-not-fight-shikhandi
+  before: A claim said that Rama Jamadagnya orders Bhishma to take Amba back because she asks for it.
+  after: It says that she asks Rama to kill Bhishma, and that Rama first orders him to take her back.
+  reason: Amba asks again and again for the death of Bhishma (5.176.39-42, 5.177.5-7). It is Rama who wants to settle the matter with words before he fights (5.177.17-19, 5.178.7).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.burning-of-khandava
+  before: The summary said that Krishna and Arjuna strike down the gods who come to defend the forest.
+  after: It says that they drive them back.
+  reason: The two hold the gods off with their arrows, and the gods take refuge with Indra and turn away (1.218.40-42, 1.219.10-12).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
