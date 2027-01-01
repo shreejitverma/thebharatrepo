@@ -11,8 +11,8 @@
 | Chunks: reviewed | 201 |
 | Rows read from the chunks (beings, kinship, lineage members) | 48,529, 34,665, 27,726 |
 | Beings, places, things and stories after merging | 16,243 |
-| Kinship statements after merging | 18,614 |
-| Kinship rows that repeat a statement made elsewhere | 16,051 |
+| Kinship statements after merging | 18,564 |
+| Kinship rows that repeat a statement made elsewhere | 16,101 |
 | Recitations | 2,967 (298 with a line of descent, the rest lists) |
 | References rewritten through aliases.csv or splits.csv | 927 |
 | Keys used but defined nowhere | 0 |
@@ -20,12 +20,13 @@
 | `Differs` notes that name a row no chunk has | 0 |
 | Keys the pilot split that other chunks use bare | 0 |
 | Decisions applied: keys merged, uses of a key split off | 316, 44 |
-| Decisions read: one being after all, beings kept apart | 133, 81 pairs |
+| Decisions read: one being after all, beings kept apart | 133, 82 pairs |
 | Open questions of identity | 37 |
 | Undecided: keys that may stand for two beings | 0 |
 | Undecided: pairs of keys that may be one being | 0 (0 strong) |
+| Beings of the apparatus whose first place is given only as the verse the passage hangs on | 0 |
 | Rows whose notes hold an unquoted comma (read as notes) | 0 |
-| Input digest | bd3fa5778952f3a8 |
+| Input digest | b2e1ee37328a7092 |
 
 ## Open questions of identity
 
@@ -92,25 +93,25 @@ A row counts in the book where it is first named; a statement in the book that f
 
 | Book | First named | Statements first made |
 |---|---|---|
-| 1 Adi | 3959 | 5826 |
-| 2 Sabha | 1197 | 513 |
-| 3 Vana | 2024 | 1398 |
-| 4 Virata | 246 | 248 |
-| 5 Udyoga | 774 | 992 |
-| 6 Bhishma | 774 | 431 |
-| 7 Drona | 722 | 955 |
+| 1 Adi | 3959 | 5820 |
+| 2 Sabha | 1197 | 509 |
+| 3 Vana | 2024 | 1393 |
+| 4 Virata | 246 | 243 |
+| 5 Udyoga | 774 | 986 |
+| 6 Bhishma | 774 | 427 |
+| 7 Drona | 722 | 950 |
 | 8 Karna | 387 | 521 |
-| 9 Shalya | 713 | 663 |
+| 9 Shalya | 713 | 662 |
 | 10 Sauptika | 43 | 46 |
-| 11 Stri | 46 | 55 |
-| 12 Shanti | 1060 | 1018 |
-| 13 Anushasana | 1047 | 811 |
-| 14 Ashvamedhika | 185 | 150 |
-| 15 Ashramavasika | 49 | 59 |
+| 11 Stri | 46 | 52 |
+| 12 Shanti | 1060 | 1016 |
+| 13 Anushasana | 1047 | 810 |
+| 14 Ashvamedhika | 185 | 148 |
+| 15 Ashramavasika | 49 | 56 |
 | 16 Mausala | 44 | 40 |
-| 17 Mahaprasthanika | 24 | 4 |
+| 17 Mahaprasthanika | 24 | 3 |
 | 18 Svargarohana | 18 | 19 |
-| Harivamsha | 2931 | 4865 |
+| Harivamsha | 2931 | 4863 |
 
 ## By bond
 
@@ -118,7 +119,7 @@ A row counts in the book where it is first named; a statement in the book that f
 |---|---|
 | child-of | 8,517 |
 | slain-by | 2,412 |
-| kin-of | 1,371 |
+| kin-of | 1,321 |
 | spouse-of | 1,096 |
 | pupil-of | 926 |
 | ally-of | 723 |

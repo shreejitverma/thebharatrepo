@@ -14,7 +14,7 @@ Every chunk is drafted and reviewed.
 | File | What it holds | Rows | Size |
 |---|---|---|---|
 | `ledger.csv` | One row per named being, group, place, object, tale or event. | 16,243 | 3.17 MB |
-| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 18,614 | 2.33 MB |
+| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 18,564 | 2.33 MB |
 | `lineages.csv` | One row per recited genealogy or list, with its members in order. | 2,967 | 0.63 MB |
 <!-- /figures:files -->
 
@@ -45,6 +45,8 @@ One script writes all four and the figures on this page; none of them is edited 
 
 One row is one statement, however many verses make it.
 A bond that reads the same both ways (`spouse-of`, `ally-of`, `friend-of`, `sworn-friend-of`, and `kin-of` for siblings, twins, cousins and siblings-in-law) is one row, whichever party a verse names first.
+`kin_relation` says what the target is to the subject, as in STYLE.md section 18.5, and a tie between elder and younger is written from the younger: `abhimanyu kin-of krishna, maternal-uncle`.
+Only where no verse says which kind of uncle or aunt is meant does the row run from the elder, with `nephew-niece`.
 A statement is distinct by all of the columns from `subject` to `telling`, so what the constituted text and the apparatus both say, or what is said once outright and once by a patronymic, has a row for each.
 
 - `stmt`: the id of the statement, which is the id of its first row in the chunks (`m050-K0002`).
@@ -107,7 +109,7 @@ The chunks' notes quote words of the electronic texts, so they stay in the desk'
 
 <!-- figures:summary -->
 The 201 drafted chunks name 16,243 beings, places, things and stories, of which 8,995 are persons, deities or groups.
-They hold 34,665 kinship rows, which make 18,614 distinct statements; a character makes at least one of the rows in 10,209 of them.
+They hold 34,665 kinship rows, which make 18,564 distinct statements; a character makes at least one of the rows in 10,180 of them.
 16,243 rows of `ledger.csv` rest on reviewed chunks only, 0 on some, and 0 on none.
 <!-- /figures:summary -->
 
