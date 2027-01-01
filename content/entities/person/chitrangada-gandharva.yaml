@@ -1,0 +1,40 @@
+id: person.chitrangada-gandharva
+type: person
+kind: person
+names:
+  en: Chitrangada (gandharva king)
+  iast: Citrāṅgada Gandharvarāja
+  native: चित्राङ्गद
+  shared:
+    - Chitrangada
+  qualifier: "gandharva king who kills his namesake, the Kuru king"
+summary: >-
+  Chitrangada is a king of the gandharvas who shares his name with the elder son of Shantanu and Satyavati. He
+  fights the young Kuru king for three years at Kurukshetra and kills him. The text says only that his name was
+  the same and does not write it out.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The Kuru king Chitrangada scorned gods, men and asuras alike. A strong king of the gandharvas with the
+      same name came against him, and for three years they fought on the bank of the Hiranvati at Kurukshetra.
+      The gandharva, who had the greater magic, killed him and went up to heaven.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.95.6-10" }
+  - text: >-
+      The prose genealogy says no more than that a gandharva killed Chitrangada before he reached manhood.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.53" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.53" }
+tags:
+  - mahabharata
+  - gandharva
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

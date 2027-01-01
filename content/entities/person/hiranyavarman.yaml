@@ -1,0 +1,54 @@
+id: person.hiranyavarman
+type: person
+kind: person
+names:
+  en: Hiranyavarman
+  iast: Hiraṇyavarman
+  native: हिरण्यवर्मन्
+  alternates:
+    - Kanchanavarman
+    - Hemavarman
+  qualifier: "king of the Dasharnas, father of Shikhandi's bride"
+summary: >-
+  Hiranyavarman is the king of the Dasharnas, who gives his daughter in marriage to Shikhandi, Drupada's child.
+  When he learns that Shikhandi is a woman he takes it as a fraud and marches on Drupada. The women he sends to
+  find out report that Shikhandi is a man, and he goes home content. Bhishma tells the story to Duryodhana.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Drupada and his queen, who have brought up their daughter as a son, ask for the daughter of the Dasharna
+      king, and he gives her to Shikhandi. In time the bride finds out that Shikhandi is a woman. Ashamed, she
+      tells her nurses and friends, and word is sent to her father.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.190.7-16" }
+  - text: >-
+      His envoy tells Drupada in private that the king has been deceived and will root him out with his people
+      and ministers. Having made sure of the matter, he musters his forces and consults his allies. They agree
+      that, if it is true, they will bind Drupada, set another king over the Panchalas and have Drupada and
+      Shikhandi killed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.190.18-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.191.3-9" }
+  - text: >-
+      He comes to Kampilya and sends Drupada a challenge. By then the yaksha Sthuna has made Shikhandi a man,
+      and Drupada asks him to have the matter looked into. Hiranyavarman sends young women, who report that
+      Shikhandi is a man. He stays gladly with Drupada, gives Shikhandi elephants, horses, cows and slave women,
+      and goes home.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.193.8-29" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.190.10" }
+relations:
+  - { kind: related-to, target: person.drupada, note: "He marches on him over Shikhandi's marriage (5.191.3-9, 5.193.12-29)." }
+tags:
+  - mahabharata
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-6
