@@ -13,7 +13,7 @@ Every chunk is drafted and reviewed.
 <!-- figures:files -->
 | File | What it holds | Rows | Size |
 |---|---|---|---|
-| `ledger.csv` | One row per named being, group, place, object, tale or event. | 16,242 | 3.17 MB |
+| `ledger.csv` | One row per named being, group, place, object, tale or event. | 16,240 | 3.17 MB |
 | `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 18,564 | 2.33 MB |
 | `lineages.csv` | One row per recited genealogy or list, with its members in order. | 2,967 | 0.63 MB |
 <!-- /figures:files -->
@@ -37,7 +37,7 @@ One script writes all four and the figures on this page; none of them is edited 
 - `tier`: 1 for the principals (so far the persons the archive tells at three reading levels), 2 for every other being with a role, 3 for a being that is only listed or mentioned in passing.
 - `entity_id`, `status`: the archive's record of the being, and how sure the match is: `exists` (a verse or a bond in common, or read by a person), `by name` (only the name agrees, or another being has a better claim to the record) or `none`.
   Events, tales and objects are matched by name only, and the ledger often names an event otherwise than the archive does, so `none` on such a row does not mean that the archive lacks it.
-  A person or place that shares its name with others gets a record only when something besides the name fits; look the name up before you take `none` as a gap.
+  A person or place that shares its name with others gets a record only when a cited verse or a bond fits, when the record states the kinship the key adds (`kausalya~rama-mother`), or when a reader matched them; look the name up before you take `none` as a gap.
 - `origin_mode`, `origin_locator`: a birth that is not an ordinary one, and where the text tells it.
 - `mentions`: at how many different places the chunks name the being; not a count of its occurrences in the text.
 - `chunks`, `review`: the chunks that name the being, and whether all (`reviewed`), some (`partly reviewed`) or none (`unreviewed`) of them were reviewed.
@@ -109,9 +109,9 @@ The chunks' notes quote words of the electronic texts, so they stay in the desk'
 <!-- /figures:progress -->
 
 <!-- figures:summary -->
-The 201 drafted chunks name 16,242 beings, places, things and stories, of which 8,994 are persons, deities or groups.
+The 201 drafted chunks name 16,240 beings, places, things and stories, of which 8,994 are persons, deities or groups.
 They hold 34,665 kinship rows, which make 18,564 distinct statements; a character makes at least one of the rows in 10,180 of them.
-16,242 rows of `ledger.csv` rest on reviewed chunks only, 0 on some, and 0 on none.
+16,240 rows of `ledger.csv` rest on reviewed chunks only, 0 on some, and 0 on none.
 <!-- /figures:summary -->
 
 ### Reviewers

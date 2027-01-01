@@ -10,16 +10,16 @@
 | Chunks planned | 201 |
 | Chunks: reviewed | 201 |
 | Rows read from the chunks (beings, kinship, lineage members) | 48,529, 34,665, 27,726 |
-| Beings, places, things and stories after merging | 16,242 |
+| Beings, places, things and stories after merging | 16,240 |
 | Kinship statements after merging | 18,564 |
 | Kinship rows that repeat a statement made elsewhere | 16,101 |
 | Recitations | 2,967 (298 with a line of descent, the rest lists) |
-| References rewritten through aliases.csv or splits.csv | 936 |
+| References rewritten through aliases.csv or splits.csv | 975 |
 | Keys used but defined nowhere | 0 |
 | Keys of being rows that no key list registers | 217 |
 | `Differs` notes that name a row no chunk has | 0 |
 | Keys the pilot split that other chunks use bare | 0 |
-| Decisions applied: keys merged, uses of a key split off | 317, 44 |
+| Decisions applied: keys merged, uses of a key split off | 319, 44 |
 | Decisions read: one being after all, beings kept apart | 133, 82 pairs |
 | Open questions of identity | 37 |
 | Undecided: keys that may stand for two beings | 0 |
@@ -82,7 +82,7 @@ The verses do not settle these; the keys stay as they are until a reader or the 
 | object | 376 | 0 | 156 | 220 |
 | other | 831 | 0 | 243 | 588 |
 | person | 6158 | 57 | 1381 | 4720 |
-| place | 1599 | 0 | 264 | 1335 |
+| place | 1597 | 0 | 263 | 1334 |
 | polity | 307 | 0 | 22 | 285 |
 | tale | 635 | 0 | 560 | 75 |
 | weapon | 255 | 0 | 63 | 192 |
@@ -93,13 +93,13 @@ A row counts in the book where it is first named; a statement in the book that f
 
 | Book | First named | Statements first made |
 |---|---|---|
-| 1 Adi | 3959 | 5820 |
+| 1 Adi | 3958 | 5820 |
 | 2 Sabha | 1197 | 509 |
 | 3 Vana | 2024 | 1393 |
 | 4 Virata | 246 | 243 |
 | 5 Udyoga | 774 | 986 |
 | 6 Bhishma | 774 | 427 |
-| 7 Drona | 722 | 950 |
+| 7 Drona | 721 | 950 |
 | 8 Karna | 387 | 521 |
 | 9 Shalya | 713 | 662 |
 | 10 Sauptika | 43 | 46 |
