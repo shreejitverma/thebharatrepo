@@ -41,7 +41,6 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.11" }
 relations:
-  - { kind: related-to, target: person.ashtavakra, note: "He tests him before giving him his daughter (13.19-22)." }
   - { kind: related-to, target: text.danadharma-parvan, note: "The story is told there (13.19-22)." }
 tags:
   - mahabharata
