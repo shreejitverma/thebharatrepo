@@ -54,7 +54,7 @@ claims:
       all creatures worship the lord of Uma, and Arjuna goes there on leaving Manalura.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.209.24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.209.23-24" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.83.22-25" }
 relations:
   - { kind: related-to, target: person.bhagiratha }

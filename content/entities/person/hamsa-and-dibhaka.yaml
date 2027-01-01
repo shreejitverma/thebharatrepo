@@ -48,8 +48,9 @@ claims:
     grade: D
     telling: harivamsha-ce-apparatus
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2392-2396" }
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.3494-3498" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2368-2400" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2812-2816" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.3492-3498" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.3540-3588" }
 corpus:
   - mahabharata

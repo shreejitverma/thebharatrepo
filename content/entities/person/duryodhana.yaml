@@ -50,8 +50,8 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.126.30-38" }
   - text: >-
-      In his mace duel with Bhima on the last day of the war, Bhima breaks his thighs as he leaps, and he falls amid
-      portents of earthquake, wind and showers of dust and blood.
+      In his mace duel with Bhima on the last day of the war, he is about to leap up when Bhima breaks his thighs, and
+      he falls amid portents of earthquake, wind and showers of dust and blood.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.40-48" }
@@ -152,7 +152,7 @@ bonds:
     telling: mbh-ce
     speaker: person.krishna
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.11-15" }
   - bond: incarnation-of
     target: person.kali-who-enters-nala
     portion: partial

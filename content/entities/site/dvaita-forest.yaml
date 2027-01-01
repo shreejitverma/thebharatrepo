@@ -42,7 +42,7 @@ claims:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Dvaita-vana" }
 relations:
   - { kind: related-to, target: site.kamyaka-forest, note: "The Pandavas move between the two forests." }
-  - { kind: related-to, target: event.yaksha-questions-yudhishthira, note: "Told of the brothers while they live in this forest." }
+  - { kind: related-to, target: event.yaksha-questions-yudhishthira, note: "Told of the brothers while they live in this forest (3.295.3-5; 3.297.11-62)." }
 corpus:
   - mahabharata
 attested:

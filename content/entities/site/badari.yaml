@@ -22,17 +22,19 @@ claims:
       Narayana.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.40.61" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.41.1" }
   - text: >-
-      Carried over the mountains by Ghatotkacha and his rakshasas, the Pandavas see the broad-boughed jujube
-      tree and the bright hermitage of Nara and Narayana, are welcomed by its seers and live there beside the
-      Bhagirathi.
+      Ghatotkacha carries Draupadi over the mountains and other rakshasas carry the Pandavas, who see the
+      broad-boughed jujube tree and the bright hermitage of Nara and Narayana, are welcomed by its seers and live
+      there beside the Bhagirathi, longing to see Arjuna.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.145.10-43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.145.7-43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.146.1" }
   - text: >-
-      Dhaumya names the hermitage of Narayana at wide Badari as known in the three worlds, where the Ganga
-      runs hot and elsewhere cold.
+      Dhaumya names the hermitage of Narayana at wide Badari as known in the three worlds, where the Ganga carries hot
+      water and another stream carries cold.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.88.22-27" }

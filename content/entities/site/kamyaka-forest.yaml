@@ -39,6 +39,8 @@ claims:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kamyaka-vana" }
 relations:
   - { kind: related-to, target: event.pandavas-go-into-exile, note: "The first home of the exile." }
+  - { kind: related-to, target: event.arjuna-in-indras-heaven, note: "Arjuna sets out from the forest to seek weapons from Indra (3.161.15-16)." }
+  - { kind: related-to, target: event.pandavas-pilgrimage-with-lomasha, note: "The other brothers set out from the forest (3.91.17-28)." }
   - { kind: related-to, target: person.draupadi, note: "Local tradition at Kamoda shows her kitchen." }
   - { kind: related-to, target: person.kirmira, note: "The rakshasa who bars the way into it (3.12.6)" }
 corpus:

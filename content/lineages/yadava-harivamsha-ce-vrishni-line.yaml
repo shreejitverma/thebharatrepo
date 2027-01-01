@@ -472,28 +472,28 @@ members:
     link: child
     parent: person.vasudeva-son-of-shura
     mother: { name: { en: "Shantideva" } }
-    locator: "HV 25.7"
+    locator: "HV 25.6-7"
   - node: vijaya-son-of-vasudeva
     name: { en: "Vijaya", iast: "Vijaya" }
     link: child
     parent: person.vasudeva-son-of-shura
     mother: { name: { en: "Shantideva" } }
-    locator: "HV 25.7"
+    locator: "HV 25.6-7"
   - node: vrikadeva
     name: { en: "Vrikadeva", iast: "Vṛkadeva" }
     link: child
     parent: person.vasudeva-son-of-shura
     mother: { name: { en: "Sunama" } }
-    locator: "HV 25.7"
+    locator: "HV 25.6-7"
   - entity: person.gada
     link: child
     parent: person.vasudeva-son-of-shura
     mother: { name: { en: "Sunama" } }
-    locator: "HV 25.7"
+    locator: "HV 25.6-7"
   - node: agavaha
     name: { en: "Agavaha", iast: "Agāvaha" }
     link: child
     parent: person.vasudeva-son-of-shura
     mother: { name: { en: "Vrikadevi" } }
-    locator: "HV 25.7"
+    locator: "HV 25.6-7"
 review: { status: draft, author: claude-opus-5-5 }

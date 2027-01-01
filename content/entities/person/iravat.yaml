@@ -28,7 +28,7 @@ claims:
       rakshasa takes the form of Garuda, devours the nagas who come to Iravat's aid, and cuts off his head.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.44-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.44-49" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.64-71" }
   - text: >-
       Tamil tellings call him Aravan and make him the victim offered before the war. In the Bharata Venba
@@ -68,7 +68,7 @@ bonds:
     telling: mbh-ce
     event: event.kurukshetra-war-day-08
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.69-71" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.64-71" }
 tags:
   - mahabharata
   - kuru

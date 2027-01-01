@@ -14,8 +14,8 @@ datings:
   - { profile: mbh-war, phase: exile }
 claims:
   - text: >-
-      Having taken leave of king Subahu, the brothers go to the mountain of the Yamuna, make their home at
-      Vishakhayupa and live a full year in a forest like the garden of Chitraratha.
+      After a night with king Subahu, the brothers go to the mountain of the Yamuna, make their home at Vishakhayupa
+      and live a full year in a forest like the garden of Chitraratha.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.174.12-17" }
@@ -29,10 +29,10 @@ claims:
       practised austerity.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.88.12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.88.1; 3.88.12" }
 relations:
   - { kind: related-to, target: person.bhima, note: "Seized there by the serpent." }
-  - { kind: related-to, target: person.nahusha, note: "The serpent is Nahusha, cursed (3.178.45)." }
+  - { kind: related-to, target: person.nahusha, note: "The serpent is Nahusha, cursed by Agastya (3.176.13-14; 3.178.45)." }
 corpus:
   - mahabharata
 attested:

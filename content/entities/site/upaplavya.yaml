@@ -36,6 +36,7 @@ relations:
   - { kind: related-to, target: person.virata, note: "The town is in his kingdom." }
   - { kind: related-to, target: site.bairat, note: "Virata's capital, near which Nilakantha places the town." }
   - { kind: related-to, target: event.krishna-peace-mission, note: "Krishna leaves from the town." }
+  - { kind: related-to, target: site.kurukshetra, note: "The Pandava army marches there from the town, where Draupadi stays (5.149.55-64)." }
 corpus:
   - mahabharata
 attested:

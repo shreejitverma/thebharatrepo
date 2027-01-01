@@ -23,7 +23,7 @@ claims:
       beside Indra's garden.
     grade: D
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.24" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.8; HV 52.21-24" }
     telling: harivamsha-ce
   - text: >-
       When Indra's clouds pour down on the herds, Krishna tears the hill up with both arms and holds it on his
@@ -38,7 +38,7 @@ claims:
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Govardhan" }
 relations:
-  - { kind: related-to, target: event.govardhana-lifted, note: "Krishna lifts the hill." }
+  - { kind: related-to, target: event.govardhana-lifted, note: "Krishna has the cowherds keep a festival of the hill in place of the one for Indra (HV 59.57-59; HV 60.9-10), and then lifts it." }
   - { kind: related-to, target: site.vrindavana, note: "The hill stands near the forest." }
 corpus:
   - mahabharata

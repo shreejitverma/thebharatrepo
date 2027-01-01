@@ -19,7 +19,7 @@ claims:
       settlement moved there.
     grade: D
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.20-28" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.8; HV 52.20-28" }
     telling: harivamsha-ce
   - text: >-
       He sends wolves out of his own body; they eat the calves and carry off children by night until
@@ -27,7 +27,7 @@ claims:
     grade: D
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.29-36" }
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 53.1-10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 53.1-12" }
     telling: harivamsha-ce
   - text: >-
       N. L. Dey describes Brindaban in Mathura district, the place now so called, but judges its identity
@@ -37,8 +37,8 @@ claims:
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Brindavana" }
 relations:
-  - { kind: related-to, target: person.krishna, note: "Grows up there." }
-  - { kind: related-to, target: person.nandagopa, note: "Leads the cowherds there." }
+  - { kind: related-to, target: person.krishna, note: "Is seven years old at the first settlement (HV 52.1), and after the move herds calves in Vrindavana with his brother (HV 54.1)." }
+  - { kind: related-to, target: person.nandagopa, note: "Gives the order on which the cowherds move there (HV 53.8-20)." }
   - { kind: related-to, target: site.yamuna, note: "The forest is on its bank." }
 corpus:
   - mahabharata

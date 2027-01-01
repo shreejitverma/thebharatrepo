@@ -24,12 +24,13 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.141.22" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.143.2-7" }
   - text: >-
-      From the hermitage of Vrishaparvan they climb for days over the white mountain and Malyavat and come to
-      Gandhamadana, whose woods are like Indra's garden, and there they wait for Arjuna.
+      From the hermitage of Vrishaparvan they go north, enter the white mountain on the fourth day, reach Malyavat and
+      come to Gandhamadana, whose woods are like Indra's garden, and there they wait until Arjuna comes back in
+      Indra's chariot.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.155.16-36" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.161.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.155.16-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.161.1-20" }
   - text: >-
       N. L. Dey calls Gandhamadana a part of the Himalaya of Garhwal, through which the Alaknanda flows, with
       Badari upon it. The name covers a range, and the archive records no point for it.
@@ -38,7 +39,8 @@ claims:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Gandhamadana" }
 relations:
   - { kind: related-to, target: site.badari, note: "The hermitage stands on the way to the mountain." }
-  - { kind: related-to, target: person.kubera, note: "Yudhishthira walks round his dwelling on leaving (3.173.17)." }
+  - { kind: related-to, target: person.kubera, note: "Sets gandharvas, yakshas and all who live on the mountain to guard Yudhishthira (3.159.11), who walks round his dwelling on leaving (3.173.17)." }
+  - { kind: related-to, target: cosmology.jambudvipa-and-meru, note: "Sanjaya puts Meru between Malyavat and Gandhamadana (6.7.7-8)." }
 corpus:
   - mahabharata
 attested:
