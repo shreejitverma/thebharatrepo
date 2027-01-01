@@ -43,6 +43,10 @@
  * and 79 ms, then 1514, 233 and 37 ms, so the median of three failed the 200 ms budget on runs that were otherwise far
  * inside it. The warm-up absorbs that start-up cost before any asserted page is measured.
  *
+ * Shards: LHCI_SHARD=1/2 measures the first of two halves of the pages, LHCI_SHARD=2/2 the second, each after a warm-up of
+ * its own and with the same settings, runs and budgets. CI runs the two in parallel, since three runs of every page no
+ * longer fit one job's time limit. Unset, as in a local run, every page is measured.
+ *
  * Run locally after `npm run build`: `npm run test:lighthouse` (port 3118 unless LHCI_PORT is set).
  * The same budgets on the Cloudflare build (docs/deploy/cloudflare.md): after `npm run build:cloudflare`,
  * `E2E_TARGET=cloudflare npm run test:lighthouse` serves it through the Worker in workerd instead of `next start`.
@@ -86,6 +90,16 @@ const pages = {
   hindiSearch: `${base}/hi/search`,
 };
 
+/** The pages of the shard LHCI_SHARD names as <index>/<count>, dealt out in turn; every page when it is unset. */
+function pagesToMeasure() {
+  const urls = Object.values(pages);
+  const shard = process.env.LHCI_SHARD;
+  if (shard === undefined) return urls;
+  const [, index, count] = (/^([1-9]\d*)\/([1-9]\d*)$/.exec(shard) ?? []).map(Number);
+  if (!(index <= count)) throw new Error(`LHCI_SHARD must be <index>/<count>, such as 1/2, not "${shard}"`);
+  return urls.filter((_, i) => i % count === index - 1);
+}
+
 /** A page's path may start with a language code; the budgets below apply to the page whatever its language. */
 const LANG = '(?:hi/)?';
 
@@ -101,7 +115,7 @@ const everyPage = {
 module.exports = {
   ci: {
     collect: {
-      url: [warmup, ...Object.values(pages)],
+      url: [warmup, ...pagesToMeasure()],
       numberOfRuns: 3,
       startServerCommand: CLOUDFLARE ? `npx tsx scripts/cloudflare-serve.ts --port ${PORT}` : `npx next start -p ${PORT}`,
       // Both print a line with "Ready" once they answer. The Cloudflare server first reads the routing files of every asset.

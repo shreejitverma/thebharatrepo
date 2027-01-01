@@ -296,7 +296,7 @@ The same two rules now cover Cloudflare (`src/lib/hosting/target.ts`):
 |---|---|---|
 | `cloudflare` | Every pull request and `main` | Builds the export with the fixture content and the `next start` build, runs `compare-hosts.ts` between them, and runs the Chromium Playwright project against the Cloudflare build. |
 | `production-export` | Every pull request and `main` | Builds with `npm run build:cloudflare`, as the deploy does, so the `seo-verify`, click-depth and page weight checks run on the production content (the fixture builds fill empty states and would hide a problem). It needs no secrets and uploads nothing. |
-| `deploy-cloudflare` | `main` only, after `verify`, every `e2e` project, `lighthouse`, `cloudflare` and `production-export` pass | Builds with `npm run build:cloudflare` and runs `npm run deploy:cloudflare -- production`. |
+| `deploy-cloudflare` | `main` only, after `verify`, every `e2e` project, both `lighthouse` shards, `cloudflare` and `production-export` pass | Builds with `npm run build:cloudflare` and runs `npm run deploy:cloudflare -- production`. |
 | `preview-cloudflare` | Pull requests from this repository, when the repository variable `CLOUDFLARE_PREVIEWS` is `true` | Builds and uploads a version with the alias `pr-<number>`, which takes no traffic; its address is in the job summary. |
 
 Both deploy jobs skip with a notice when `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` is missing, so a repository without them does not fail.

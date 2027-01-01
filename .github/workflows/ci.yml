@@ -17,7 +17,7 @@ concurrency:
 env:
   NEXT_TELEMETRY_DISABLED: 1
 
-# Parallel jobs: verify, one e2e job per Playwright project, Lighthouse, the Cloudflare build, and the production export. Lighthouse runs alone on its runner so Playwright never
+# Parallel jobs: verify, one e2e job per Playwright project, Lighthouse in two shards, the Cloudflare build, and the production export. Each Lighthouse shard runs alone on its runner so Playwright never
 # competes with it for CPU, which would skew the simulated-throttling metrics its budgets gate on.
 # After them, on main only, the site is deployed to Cloudflare Workers; a pull request can get a preview version. Both skip, with a notice, until the
 # repository has the Cloudflare secrets. Production is the Cloudflare Worker (docs/deploy/cloudflare.md). The Vercel project still exists and builds through its own
@@ -97,10 +97,18 @@ jobs:
             test-results/
           retention-days: 7
 
+  # Two shards, each measuring half of the pages in lighthouserc.js with the same runs and budgets: three runs of every
+  # page no longer fit one job, which hit its 20-minute limit before it reached a verdict.
   lighthouse:
-    name: Lighthouse CI budgets
+    name: Lighthouse CI budgets (${{ matrix.label }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: 1 of 2, shard: 1/2 }
+          - { label: 2 of 2, shard: 2/2 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -117,10 +125,13 @@ jobs:
         run: npm run build
       - name: Lighthouse CI (mobile, simulated slow 4G, 4x CPU)
         run: npm run test:lighthouse
+        env:
+          LHCI_SHARD: ${{ matrix.shard }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lighthouse-reports
+          # Artifact names must be unique per run, so the shard index is part of the name.
+          name: lighthouse-reports-${{ strategy.job-index }}
           path: .lighthouseci/
           # upload-artifact v4 skips dot-directories unless told otherwise, so without this nothing was uploaded.
           include-hidden-files: true
