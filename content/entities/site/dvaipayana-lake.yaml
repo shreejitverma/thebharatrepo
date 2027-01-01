@@ -40,7 +40,7 @@ claims:
 relations:
   - { kind: related-to, target: site.samantapanchaka, note: "The duellists walk from the lake to Samantapanchaka (9.54.7-12)." }
   - { kind: related-to, target: person.duryodhana, note: "Hides in the lake." }
-  - { kind: related-to, target: person.yudhishthira, note: "Calls him out of it." }
+  - { kind: related-to, target: person.yudhishthira, note: "His taunts bring Duryodhana out of it (9.31.31-36), and Bhima takes up the fight (9.32.28-34)." }
 corpus:
   - mahabharata
 attested:

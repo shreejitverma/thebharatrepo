@@ -32,7 +32,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.23.10" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.25.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.25.18-20" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.27.28" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.18" }
   - text: >-
@@ -47,6 +47,7 @@ claims:
 relations:
   - { kind: related-to, target: event.indraprastha-founded, note: "The founding of the city." }
   - { kind: related-to, target: event.yudhishthira-rajasuya, note: "The sacrifice is held there." }
+  - { kind: related-to, target: event.pandavas-lose-dice-game, note: "Vidura is sent to fetch Yudhishthira from the city to the game (2.45.56; 2.52.1-20)." }
   - { kind: related-to, target: polity.kuru-kingdom, note: "The epic makes the city the seat of half the Kuru realm; the archive's polity record is the historical kingdom." }
 corpus:
   - mahabharata

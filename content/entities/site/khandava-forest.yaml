@@ -37,7 +37,7 @@ claims:
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Khandava-vana" }
 relations:
-  - { kind: related-to, target: event.burning-of-khandava, note: "The burning of the forest." }
+  - { kind: related-to, target: event.burning-of-khandava, note: "Agni burns the forest together with Krishna and Arjuna (1.225.5)." }
   - { kind: related-to, target: site.indraprastha, note: "The Pandavas settle at Khandavaprastha, which shares its name." }
   - { kind: related-to, target: person.takshaka, note: "Lives in the forest." }
 corpus:
