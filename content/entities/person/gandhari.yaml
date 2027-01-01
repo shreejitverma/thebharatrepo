@@ -54,7 +54,7 @@ bonds:
     target: person.shiva
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.9-10" }
     note: A hundred sons, as Bhishma hears from brahmins.
   - bond: boon-from
     target: person.vyasa
@@ -71,6 +71,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.94" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.9" }
+image:
+  commons: "File:Gandhari - Nandalal Bose.jpg"
+  alt: Plate after a painting by Nandalal Bose, printed in Calcutta in 1919, showing Gandhari with her eyes bound, seated beside another woman
+  credit: Nandalal Bose, New York Public Library
+  license: Public domain
 tags:
   - mahabharata
   - kuru

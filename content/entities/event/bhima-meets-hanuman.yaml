@@ -73,6 +73,11 @@ relations:
   - { kind: succeeded, target: event.pandavas-pilgrimage-with-lomasha }
   - { kind: located-at, target: site.gandhamadana-mountain, note: "Bhima goes over its slopes for the flowers (3.146.19)" }
   - { kind: related-to, target: site.badari, note: "The hermitage from which he sets out (3.145.23; 3.146.1)" }
+image:
+  commons: "File:Bhima Tries to Lift Hanuman's Tail.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 showing Bhima bending to lift the tail of Hanuman, who sits on a rock
+  credit: Unknown artist, Free Library of Philadelphia
+  license: Public domain
 tags:
   - mahabharata
   - vana

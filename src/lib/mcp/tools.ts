@@ -423,7 +423,7 @@ export const TOOLS: readonly ToolDefinition[] = [
       const telling = args.telling as string | undefined;
       if (telling !== undefined && !a.tellings.has(telling)) throw new ToolError(`unknown telling "${telling}". Tellings: ${[...a.tellings.keys()].join(', ') || '(none)'}.`);
       const people = a.family(ref.id, { telling, depth: args.depth as number }, lang);
-      const tellings = [...a.tellings.values()].map((t) => ({ id: t.id, label: t.label, family: t.family, ...(t.corpus ? { corpus: t.corpus } : {}), ...(t.default ? { default: true } : {}) }));
+      const tellings = [...a.tellings.values()].map((t) => ({ id: t.id, label: a.tellingName(t.id, lang), family: t.family, ...(t.corpus ? { corpus: t.corpus } : {}), ...(t.default ? { default: true } : {}) }));
       return {
         focus: { id: ref.id, name: a.name(ref, lang), url: a.url(ref, lang) },
         telling: telling ?? 'all',

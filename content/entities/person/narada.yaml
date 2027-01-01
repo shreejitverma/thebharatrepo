@@ -10,9 +10,9 @@ names:
   qualifier: the divine seer
 summary: >-
   Narada, the divine seer, opens the Valmiki Ramayana: Valmiki asks him whether any man of the age has every
-  virtue, and Narada answers with the story of Rama in brief before leaving for the world of the gods. In the
-  Uttara Kanda he meets Ravana in the clouds as Ravana sets out to conquer Yama, and wonders how anyone could
-  defeat death.
+  virtue, and Narada answers with the story of Rama in brief before leaving for the world of the gods. In the Uttara
+  Kanda he meets Ravana in the clouds and tells him that his road leads to Yama's city. Ravana then sets out to
+  conquer Yama, and Narada wonders how anyone could defeat death.
 summaries:
   kids: >-
     Narada is a wandering sage who travels between heaven and earth. In the Ramayana he is the one who first
@@ -45,7 +45,7 @@ claims:
       Valmiki questions Narada about the ideal man, and Narada replies with a summary of Rama's life.
     grade: D
     sources:
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.1.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.1.1-76" }
   - text: >-
       Honoured by Valmiki, Narada takes his leave and departs through the sky.
     grade: D
@@ -71,6 +71,16 @@ bonds:
     note: >-
       To look like a monkey from his wedding on, for hiding his love; the two later withdraw their curses
       (12.30.37).
+  - bond: kin-of
+    target: person.srinjaya-son-of-shvitya
+    relation: parent-in-law
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.9-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.29" }
+    note: >-
+      He marries the king's daughter Sukumari.
 tags:
   - ramayana
   - rishi

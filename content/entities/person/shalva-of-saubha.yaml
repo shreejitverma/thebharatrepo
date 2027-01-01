@@ -13,6 +13,17 @@ summary: >-
   away at Yudhishthira's royal sacrifice and the young Vrishnis hold the city. On his return Krishna hunts
   Shalva down over the sea and cuts both Saubha and the king in two. Krishna says that this war kept him from
   the dice game.
+summaries:
+  kids: >-
+    King Shalva had a city that could fly, called Saubha. He called Shishupala his brother. When Krishna killed
+    Shishupala, Shalva flew to Dvaraka, Krishna's city, and attacked it. Krishna was away, so the young men had to
+    defend it. When he came back, he chased Shalva over the sea. Shalva fought with magic. At last Krishna threw
+    his discus. It cut the flying city in two, and then it cut down Shalva.
+  teen: >-
+    Shalva fights with illusions. He makes Krishna see his own father falling dead from the sky, and Krishna faints
+    before he understands that it is a trick. Earlier Pradyumna had almost killed Shalva, but the gods stopped him:
+    this enemy was meant for Krishna. Krishna himself tells the story, because he wants Yudhishthira to know why he
+    was not there when the Pandavas lost everything at dice. He was fighting Shalva.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -70,6 +81,11 @@ bonds:
     speaker: person.narada
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.6" }
+image:
+  commons: 'File:"King Sal Visits Kala Yavana", Folio from a Harivamsa (Legend of Hari (Krishna)).jpg'
+  alt: Folio of a Mughal Harivamsha of about 1590 to 1595 showing King Shalva and Kalayavana meeting outside a town, with a pavilion floating in the clouds above
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - king

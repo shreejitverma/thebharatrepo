@@ -60,5 +60,10 @@ relations:
   - { kind: related-to, target: person.draupadi }
   - { kind: related-to, target: person.karna }
   - { kind: related-to, target: person.duhshasana }
+image:
+  commons: "File:SANGHA, son of SURDAS .Game of dice & draupadi humiliation.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 by Sangha showing the dice game under a canopy and, below it, Duhshasana pulling at Draupadi's garment
+  credit: Sangha, son of Surdas, Free Library of Philadelphia
+  license: Public domain
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

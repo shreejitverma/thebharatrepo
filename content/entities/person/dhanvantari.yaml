@@ -1,0 +1,124 @@
+id: person.dhanvantari
+type: person
+kind: person
+names:
+  en: Dhanvantari
+  iast: Dhanvantari
+  native: धन्वन्तरि
+  alternates:
+    - Dhanwantari
+  qualifier: "god who rises from the churned ocean with the nectar"
+summary: >-
+  Dhanvantari is the god who rises from the churned ocean with the white pot that holds the nectar. The
+  Mahabharata says no more of the scene than that. The Harivamsha names a learned Dhanvantari in the royal
+  line of Kashi, and its appendix makes him the same god born again, who divides the knowledge of medicine
+  into eight parts.
+summaries:
+  kids: >-
+    Gods and demons once churned the ocean to find the drink of everlasting life. After the moon, a goddess
+    and a white horse had come up, Dhanvantari rose from the water holding a white pot, and the drink was
+    inside. At once the demons began to shout that it was theirs. Later books say that he knew all about
+    medicine.
+  teen: >-
+    Dhanvantari is honoured today as the god of medicine, but the Mahabharata does not say so: he only
+    brings up the nectar. The link with healing appears in a passage found in many manuscripts of the
+    Harivamsha and printed in its appendix. There he is born as a prince of Kashi, learns medicine from
+    Bharadvaja and teaches it in eight branches.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      After the Moon, Shri, the goddess of wine, the white horse and the jewel Kaustubha have come out of
+      the churned ocean, Dhanvantari rises in bodily form, holding the white pot in which the nectar stands.
+      At the sight a great shout goes up among the danavas, each claiming it for his own.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.16.33-38" }
+  - text: >-
+      Bhishma repeats what the Earth told Krishna about a householder's daily offerings: one poured into the
+      fire is for Dhanvantari, and one is laid out for him in the north-east.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.100.5-12" }
+  - text: >-
+      In the Harivamsha the learned Dhanvantari is the son of Dirghatapas in the line of the kings of Kashi.
+      His son is Ketumat, and Divodasa comes later in the same line. The constituted text does not say that
+      he is the god of the churning.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.55-57" }
+  - text: >-
+      The Harivamsha's appendix joins the two. Risen from the ocean, he asks Vishnu for a share of the
+      sacrifice and is refused, because the shares are already given out. Vishnu promises him fame and
+      godhood in a second birth. King Dhanva of Kashi wins him as a son, and he learns medicine from
+      Bharadvaja, divides it into eight and teaches it to pupils.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.24-54" }
+  - text: >-
+      The constituted texts of the Mahabharata and the Harivamsha do not call him a physician. A list of
+      blessings in the appendix of the Harivamsha does, and the Bhagavata Purana calls him the seer of
+      Ayurveda.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.16.37" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.56" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.24.180" }
+      - { id: src.gretil-bhagavata-purana-8, locator: "Bhagavata Purana 8.8.36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.16.37" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.56" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.18" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.16.37" }
+  note: >-
+    He rises from the churned ocean in bodily form, holding the pot of nectar.
+relations:
+  - { kind: related-to, target: event.samudra-manthana, note: "He rises with the nectar at the churning (1.16.37)." }
+bonds:
+  - bond: child-of
+    target: person.vishnu
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    speaker: person.dhanvantari
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.28" }
+    note: >-
+      He calls himself the son of Vishnu, who has just named him Abja, the water-born.
+  - bond: boon-from
+    target: person.vishnu
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.35-42" }
+    note: >-
+      Fame and godhood in a second birth.
+  - bond: pupil-of
+    target: person.bharadvaja
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.53-54" }
+  - bond: child-of
+    target: person.dhanva
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.18" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.51" }
+tags:
+  - mahabharata
+  - deity
+  - medicine
+  - samudra-manthana
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

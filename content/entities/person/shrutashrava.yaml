@@ -1,0 +1,62 @@
+id: person.shrutashrava
+type: person
+kind: person
+names:
+  en: Shrutashrava
+  iast: Śrutaśravā
+  native: श्रुतश्रवा
+  qualifier: "daughter of Shura, mother of Shishupala"
+summary: >-
+  Shrutashrava is a daughter of Shura and sister of Krishna's father Vasudeva, and the mother of Shishupala of
+  Chedi. In Bhishma's story, which does not give her name, she lays her strange child in Krishna's lap, sees his
+  extra arms fall off and understands that Krishna will kill him. She asks him to bear her son's offences, and
+  he grants her a hundred.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Her son is born with three eyes and four arms and brays like an ass, and his parents think of casting him
+      off. An unseen voice tells them to keep him. She asks the speaker who will be his death. He in whose lap
+      the two arms fall and the third eye sinks away, it answers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.40.1-10" }
+  - text: >-
+      Krishna and Balarama come to visit their father's sister. She sets the child in Krishna's lap with her own
+      hands, and the sign appears. In fear she begs for a boon, that he forgive Shishupala's offences. Krishna
+      tells her not to grieve: he will bear a hundred, though each should deserve death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.40.14-22" }
+  - text: >-
+      Her name stands in the epic only in a form of Shishupala's, Shrautashrava. The Harivamsha lists her among
+      the five daughters of Shura and gives her five sons by Damaghosha. It says that Krishna and Balarama rode
+      to Kundina, where Shishupala was to marry Rukmini, to please their father's sister.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.16.2" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19-20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.20-21" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.29" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.16.2" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19" }
+bonds:
+  - bond: child-of
+    target: person.shura
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - chedi
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

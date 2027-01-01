@@ -63,6 +63,18 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.3.3-4" }
+  - text: >-
+      In the Mahabharata Lomasha tells of a Bharadvaja, friend of Raibhya and father of Yavakrita. He
+      warns his son that boons breed pride. When Yavakrita is killed he curses Raibhya to die by his own
+      eldest son, grieves that he has cursed a friend, burns the body and enters the fire. The gods
+      restore him with the others. The story does not say whether this is the sage of Prayaga.
+    grade: D
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135.12-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.136.2-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.138.9-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.139.17-19" }
 corpus:
   - ramayana
 attested:

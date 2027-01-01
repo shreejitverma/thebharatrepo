@@ -1,0 +1,53 @@
+id: person.gandini
+type: person
+kind: person
+names:
+  en: Gandini
+  iast: Gāndinī
+  native: गान्दिनी
+  qualifier: "princess of Kashi who gave away cows, mother of Akrura"
+summary: >-
+  Gandini is a daughter of the king of Kashi in the Harivamsha. She becomes the wife of the Yadava Shvaphalka, whose
+  presence has ended three years of drought in her father's land, and Akrura is their son. Her name is explained from
+  the cows, go, that she gave away every day. An added passage says that she refused to be born until this was
+  promised her.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Two genealogies of the Vrishnis tell the same of her. Shvaphalka wins the Kashi princess as his wife, and
+      she gives cows to brahmins without fail; the second says outright that this made her Gandi. Akrura,
+      generous and learned, is the best known of her many sons, and she has a daughter Sundara.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.5-10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.37-40" }
+  - text: >-
+      In the added passage the child stays in the womb for many years. Her father asks her to be born quickly
+      and why she delays. From the womb she answers that she will come that day if she may give a cow every day.
+      He agrees and keeps his word.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.6*403" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.7" }
+bonds:
+  - bond: spouse-of
+    target: person.shvaphalka
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.7" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.37" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - women
+  - kashi
+review:
+  status: draft
+  author: claude-opus-5-6

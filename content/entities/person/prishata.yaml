@@ -29,6 +29,15 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.8" }
+  - bond: child-of
+    target: person.jantu
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.102" }
+    note: >-
+      The youngest of Jantu's hundred sons.
 tags:
   - mahabharata
   - panchala

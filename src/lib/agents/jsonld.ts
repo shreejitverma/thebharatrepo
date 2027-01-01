@@ -303,7 +303,7 @@ function entityImage(img: VerifiedImage, image: NonNullable<Entity['image']>): s
     contentUrl: own.src,
     width: own.width,
     height: own.height,
-    creditText: `${img.artist ? `${img.artist}, ` : ''}Wikimedia Commons, ${img.license}`,
+    creditText: `${image.credit}, Wikimedia Commons, ${img.license}`,
     // The file's page on Commons states the licence and how to reuse the original.
     license: img.pageUrl,
     acquireLicensePage: img.pageUrl,

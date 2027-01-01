@@ -128,7 +128,7 @@ Turning it on is a change of one line there, in a pull request of its own, so CI
 | `agentsWorker` | MCP, A2A, search for agents and OAuth are a Worker of their own | Nothing: the deploy creates it |
 | `languageWorkers` | Each language named is a Worker of its own, with its own file limit | Nothing to begin with; then its three routes |
 | `monitorWorker` | A Worker checks the live site every five minutes | Its secrets ([`incident-guide.md`](incident-guide.md#the-monitor)) |
-| `entityFiles` | The open data has its entities in a file for each type, schema version 9 | Nothing; before 9,000 records |
+| `entityFiles` | The open data has its entities in a file for each type, schema version 10 | Nothing; before 6,500 records |
 | `pictures` | Pictures come from the site's own host, in fixed sizes | The bucket connected to `media.thebharatrepo.com`, and a first sync ([`docs/media.md`](../media.md)) |
 
 ## Every page a static asset
@@ -240,8 +240,9 @@ It is a question for Cloudflare support.
 
 Measured with an invented archive (`scripts/synthetic-archive.ts`), copies of the real records under invented names, built with the switches `staticPages`, `agentsWorker`, `languageWorkers` and `entityFiles` on.
 The archive is written outside the repository and never published.
+All of it was measured before the Mahabharata release, which brought the site to 3,669 records, and the copies have no bonds, which that release added most of; so the figures for the data files and the agents' memory are a little low.
 
-| | 3,445 records (now) | 10,000 | 15,000 |
+| | 3,445 records (real) | 10,000 | 15,000 |
 |---|---:|---:|---:|
 | Sources | 2,197 | 6,377 | 9,566 |
 | Files of the site (English and everything shared) | 24,000 | 56,500 | 81,600 |
@@ -259,7 +260,7 @@ The budget is 90,000 files a deployment; the site passes 80%, where the build be
 
 What needs attention as the archive grows, in order:
 
-1. **`entityFiles` before 9,000 records.** `data/archive.json` passes 25 MiB at about 9,400, and the build then fails.
+1. **`entityFiles` before 6,500 records.** `data/archive.json` passes 25 MiB at about 7,700, and the build then fails; it warns from about 6,100.
 2. **`languageWorkers` before 9,000 records.** One deployment passes the budget of 90,000 files at about 9,200.
 3. **The record of a text that everything cites**, such as `/archive/text/valmiki-ramayana`, shows each of its connections and passes 6,000 elements. The build for deployment stops there. Its connections need a page of their own, or the first of each kind with a link to the rest.
 4. **The Kaalchakra's core file**, read before its first paint, grows with every record: 146 KB compressed now and 275 KB at 10,000, 0.6 s more on slow 4G. The filter's text in Hindi is 1.3 MB compressed there.
@@ -347,41 +348,42 @@ Not compared by the script, and worth knowing:
 Measured by `build-cloudflare.ts`, which prints the file count on every build (in GitHub Actions also as an annotation on the run) and fails a build that exceeds a limit.
 The file count has a budget below Cloudflare's limit: a build over 90% of it fails, and one over 80% passes with a warning (`fileCountCheck` in `src/lib/hosting/cloudflare.ts`).
 The pull request's `production-export` job runs that build, so content that would take the site over the budget is stopped in review; the deploy job runs it again before anything is uploaded, so a failing build leaves production on its current version.
-The figures below are `npm run build:cloudflare` on 2027-01-01, at 3,445 entities and 2,197 sources in 2 languages; every build prints the current ones.
+The figures below are `npm run build:cloudflare` on 2027-01-01, at 3,669 entities and 2,198 sources in 2 languages; every build prints the current ones.
 Every file is also checked against Cloudflare's 25 MiB limit: one over it fails the build, and one over 80% of it (20 MiB) passes with a warning that names it (`fileSizeCheck`); `npm run data:export` prints the same warning for the files of the open data.
 The data files are written without indentation, which takes a fifth off their size.
 Until data schema version 7 the translations were in `data/archive.json`, which had reached 22.6 MiB; they are now in `data/translations/<language>/<type>.json`, one file per language and record type (`src/lib/content/translation-files.ts` says why by type).
-The largest of those, the Hindi of the events, can grow 4.5 times before the limit; `data/archive.json` can grow 2.4 times, to about 8,200 entities, and warns at just under twice, about 6,500.
+The largest of those, the Hindi of the events, can grow 4.5 times before the limit; `data/archive.json` can grow 2.1 times, to about 7,700 entities if the sources grow with them, and warns at 1.7 times, about 6,100.
 What is left in it is the English records, nine tenths of them entities. The switch `entityFiles` moves those to a file for each type (`src/lib/content/entity-files.ts`), another version of the data schema, which the agents' files are made from in either form.
 
 | | Measured | Limit (Workers Paid) | Used |
 |---|---|---|---|
-| Files per Worker version | 41,854 | 100,000 (budget 90,000) | 41.9%, 48,146 below the budget |
-| Largest file | 10.7 MiB (`data/archive.json`) | 25 MiB | 43% |
-| Total size | 1,978 MiB | none stated | |
+| Files per Worker version | 43,294 | 100,000 (budget 90,000) | 43.3%, 46,706 below the budget |
+| Largest file | 12.0 MiB (`data/archive.json`) | 25 MiB | 48% |
+| Total size | 2,105 MiB | none stated | |
 | `_redirects` static and dynamic rules | 43 | 2,000 and 100 | 2% |
 | `_headers` rules | 31, or 75 with `staticPages` | 100 | 31% or 75% |
 | `run_worker_first` entries | 29 | 100 | 29% |
 
-`data/archive.json` is the nearest limit: it passes 25 MiB at about 9,400 entities, before which `entityFiles` must be on.
+`data/archive.json` is the nearest limit: it passes 25 MiB at about 7,700 entities, before which `entityFiles` must be on.
 
 Workers Free allows 20,000 files, so the site needs Workers Paid.
 The limits were read from <https://developers.cloudflare.com/workers/platform/limits/#static-assets> on 2026-12-15 ("Files per Worker version: 20,000 Free, 100,000 Paid"; Wrangler 4.34.0 or later is needed for the higher limit, and this repository pins 4.171.0).
 Wrangler counts the paths in its asset manifest, so a file is counted once per path even where two paths hold the same bytes.
 
-What the files are, by category, on 2027-01-01 (3,445 entities, 2,197 sources, every switch off):
+What the files are, by category, on 2027-01-01 (3,669 entities, 2,198 sources, every switch off):
 
 | Files | What | Requested by |
 |---|---|---|
-| 11,979 | Pages, `.html`, half in each language | Browsers and crawlers |
-| 11,978 | Page payloads, `<page>.txt` | The router, for a click on a link that was not prefetched |
-| 6,514 | Search fragments, `/pagefind/fragment` and `/hi/pagefind/fragment`, at most 4,000 a language | Search, for the results shown |
-| 5,760 | Markdown renditions, `.md` | Agents (`rel="alternate"` and requests for Markdown) |
+| 12,439 | Pages, `.html`, half in each language | Browsers and crawlers |
+| 12,444 | Page payloads, `<page>.txt` | The router, for a click on a link that was not prefetched |
+| 6,720 | Search fragments, `/pagefind/fragment` and `/hi/pagefind/fragment`, at most 4,000 a language | Search, for the results shown |
+| 5,985 | Markdown renditions, `.md` | Agents (`rel="alternate"` and requests for Markdown) |
 | 1,302 | Per-segment payloads, three per page that links prefetch: `__next._tree.txt`, the layout's `__next.$d$lang.txt` and the page's `__next.….__PAGE__.txt` | The router, to prefetch a link in view (after a `HEAD` of the page) |
 | 1,024 | Kaalchakra entry texts, 512 packs a language, `/data/kaalchakra` and `/hi/data/kaalchakra` | The Kaalchakra, when an entry is opened |
 | 2,048 | Name index, 1,024 packs a language, `/pagefind/names` and `/hi/pagefind/names` | Search, one for a query |
-| 514 | What the agent endpoints read, `/agents` | The Worker |
-| about 740 | The rest of the search index, Open Graph images, open data, scripts, styles, fonts, feeds and sitemaps | Browsers, crawlers, link previews |
+| 527 | What the agent endpoints read, `/agents` | The Worker |
+| 38 | The drawings of the epics' family trees, `/mahabharata/drawings` and `/ramayana/drawings`, in each language | A tree page, one each |
+| about 770 | The rest of the search index, Open Graph images, open data, scripts, styles, fonts, feeds and sitemaps | Browsers, crawlers, link previews |
 
 **A record costs 5 files**: in each of two languages a page and its payload, and one Markdown rendition. It was 9.
 A source costs 5 as well; it was 7.
@@ -404,7 +406,7 @@ Two more were measured and left as they are:
 A `<Link>` in view prefetches its page unless it says `prefetch={false}`.
 Links to a record, a list, the archive, a source, the corrections log, an article category, the methodology and the open data page all say it, and so does every link in the header and the footer, which are on every page; links in a page's own content to an article, a learning path or a debate do not.
 Until 2027-01-01 the header prefetched its category links and the footer the methodology and the open data page: 14 of about 35 requests a page view.
-The links inside a family tree's drawing and list are plain anchors (`src/components/StaticMarkup.tsx`): they prefetch nothing, and a click loads the page in full.
+The links inside a family tree's drawing and list are plain anchors (`src/components/epics/TreeDrawing.tsx`, `src/components/StaticMarkup.tsx`): they prefetch nothing, and a click loads the page in full.
 In an export a prefetch is four requests: a `HEAD` of the page (a billed Worker request on an English content page), its route tree, its page segment, and a 307 before that one, because the asset layer redirects the `$` in the file name to `%24`.
 A record links to about 14 others, and the best connected to over 200.
 Measured in Chromium on 2026-12-23 on the Cloudflare build, scrolling once through `/archive/person/rama`:
@@ -657,7 +659,7 @@ So the build makes the endpoints their own files from the open data (`src/lib/mc
 | File | Holds | Read |
 |---|---|---|
 | `/agents/archive.json` | What any answer may need: each entity's names, summary, datings in short, relations and bonds, and every source, article, debate, learning path and lineage whole | Once an isolate, on the first request that needs it |
-| `/agents/translations/hi/*.json` | The same of the Hindi text | Once an isolate, on the first request with `lang=hi` or with a word that is not plain Latin letters, such as a Devanagari name or a year (`searchLang` in `src/lib/mcp/archive.ts`) |
+| `/agents/translations/hi/*.json` | The same of the Hindi text: of entities and articles, the labels of tellings and houses and the contexts of lineages (`answersWith` in `src/lib/mcp/archive.ts`); not of sources, learning paths, orders of battle or clusters, which the server answers with in English or not at all | Once an isolate, on the first request with `lang=hi` or with a word that is not plain Latin letters, such as a Devanagari name or a year (`searchLang` in `src/lib/mcp/archive.ts`) |
 | `/agents/records/<pack>.json` | The whole record of each entity with its Hindi text, in 512 packs | For the one entity `get_entity` is asked for, and not kept |
 | `/agents/index.json` | The page index of `search_archive`, `browse_archive` and `read_page` | Once an isolate, with the MCP server |
 | `<page>.md` | The Markdown of a page | When a tool returns it |
@@ -667,8 +669,8 @@ Whether the Hindi text is read depends on the request alone, so a query has the 
 A Worker and assets from different builds fail instead of answering from mixed data: each translation file is checked against the SHA-256 that `archive.json` lists, and each whole record against its digest there.
 The request then fails (a tool error on `/mcp`, 500 on `/a2a`, 503 on `/.well-known/search`), the log says which file, and the next request reads everything again.
 
-Measured in Node 26 with both languages and the page index read: 25 MB of heap at 3,445 records, where the earlier design held 67 MB; 59 MB at 10,000 and 86 MB at 15,000.
-Reading and indexing takes about 50 ms in English and 35 ms more for Hindi.
+Measured in Node 26 with both languages and the page index read: 30 MB of heap at 3,669 records (25 MB at 3,445, where the earlier design held 67 MB); 59 MB at 10,000 and 86 MB at 15,000 invented ones, which have no bonds.
+Reading and indexing takes about 75 ms in English and 45 ms more for Hindi.
 
 The answers are the same: 4,200 queries gave the same results in the same order before and after, in both searches and both languages.
 The one fact the open data lacks, which source identifiers passed the verification gate, is generated into `build/cloudflare/mcp.json` by `scripts/build-cloudflare.ts` and bundled into the Worker.

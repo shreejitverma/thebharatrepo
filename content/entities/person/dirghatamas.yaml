@@ -10,6 +10,17 @@ summary: >-
   Dirghatamas, "long darkness", is a seer born blind because he rebuked his uncle Brihaspati from the womb. His
   own sons set him adrift on the Ganga. King Bali takes him from the river and asks him to give the queen a son,
   and Bhishma cites the case when the Kuru line is about to end.
+summaries:
+  kids: >-
+    The name Dirghatamas means "long darkness". He was born blind because his uncle, the sage Brihaspati, had
+    cursed him before his birth. When he was old, his own sons did not want to care for him. They put him in a
+    wooden box and left him to the river Ganga. King Bali saw him floating by, pulled him out and took him in.
+    Krishna says that in the end he got back his sight.
+  teen: >-
+    Dirghatamas is cursed for speaking up. When Brihaspati forces himself on Mamata, his brother's pregnant wife,
+    the child in her womb objects, and Brihaspati curses him to a long darkness. Later his greedy sons abandon him,
+    and a king saves him and asks him to father sons for the royal house. Bhishma tells the story when the Kuru
+    line is about to die out. In Krishna's version the seer calls on the name Keshava and sees again.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -66,6 +77,14 @@ bonds:
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.328.46-48" }
+  - bond: child-of
+    target: person.mamata
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.6-16" }
 tags:
   - mahabharata
   - rishi

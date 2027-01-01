@@ -1,0 +1,96 @@
+id: person.nikumbha-of-shatpura
+type: person
+kind: person
+names:
+  en: Nikumbha (of Shatpura)
+  iast: Nikumbha (Ṣaṭpura)
+  native: निकुम्भ
+  shared:
+    - Nikumbha
+  qualifier: "daitya of three bodies who holds the cave city of Shatpura"
+summary: >-
+  Nikumbha, in the Harivamsha's appendix, is the chief daitya of the cave city of Shatpura and a master of
+  illusion. He has three bodies from Shiva, and only Vishnu can kill them. He wrecks the sacrifice of the
+  brahmin Brahmadatta and wins many kings to his side against the Yadavas, and Krishna beheads him with the
+  discus.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He and the daityas of Shatpura demand a share of the offerings, jewels and Brahmadatta's daughters;
+      refused, they plunder the sacrifice and carry off the girls, but Pradyumna, sent by Krishna, gets them back by
+      magic and leaves false girls in their place. On Narada's advice they give girls and jewels to the kings who have
+      gathered there, and all but the Pandavas promise to fight for them.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.89-119" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.121-175" }
+  - text: >-
+      When Arjuna's arrows break on him, Krishna explains that Shiva granted Nikumbha three bodies, on terms
+      that he would die by Vishnu if he wronged Shiva, Vishnu or brahmins: one body Krishna has already
+      killed, one serves Diti, and this one holds Shatpura. They fight in the cave until a voice tells Krishna
+      to use the discus, which takes off Nikumbha's head.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.382-415" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.427-449" }
+  - text: >-
+      Another passage tells how he carries off Bhanumati, daughter of the Yadava Bhanu, in revenge for his
+      brother Vajranabha, whose daughter Pradyumna had taken. Pradyumna rescues her. In the fight at Shatpura
+      thousands of Nikumbhas fill earth and sky and lift Arjuna into the air, until Krishna sees which is the
+      real one and cuts off his head.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.1-12" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.45-57" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.110-127" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.90" }
+bonds:
+  - bond: kin-of
+    target: person.vajranabha
+    relation: sibling
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.4-8" }
+  - bond: boon-from
+    target: person.shiva
+    telling: harivamsha-ce-apparatus
+    speaker: person.krishna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.392-401" }
+    note: >-
+      Three bodies that neither gods nor asuras can kill.
+  - bond: ally-of
+    target: person.shishupala
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.219-220" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.294" }
+    note: >-
+      Shishupala commands the kings who fight for the asuras.
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.439-449" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.121-127" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    speaker: person.krishna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.402" }
+tags:
+  - mahabharata
+  - asura
+  - daitya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

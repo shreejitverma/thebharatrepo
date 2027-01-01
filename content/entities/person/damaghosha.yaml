@@ -1,0 +1,65 @@
+id: person.damaghosha
+type: person
+kind: person
+names:
+  en: Damaghosha
+  iast: Damaghoṣa
+  native: दमघोष
+  qualifier: "king of Chedi, father of Shishupala"
+summary: >-
+  Damaghosha is a king of Chedi and the father of Shishupala. The Mahabharata gives his name only in calling
+  Shishupala Damaghosha's son. The Harivamsha makes him a descendant of Vasu and tells that Shrutashrava,
+  sister of Krishna's father Vasudeva, bore his five sons.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Bhishma tells how the king of Chedi and his wife, frightened by a son born with three eyes and four
+      arms, thought of abandoning him until a voice told them to rear him. The king then set the child in the
+      lap of every king who came. Bhishma does not name him; the narrator and Krishna call Shishupala the son
+      of Damaghosha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.40.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.15.3" }
+  - text: >-
+      The Harivamsha places him in the line of Vasu, to which Jarasandha also belongs. Of his five sons by
+      Shrutashrava the first named is Shishupala. He gives his son Sunitha to his kinsman Jarasandha, who
+      watches over him as his own.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.19-22" }
+  - text: >-
+      In the appendix Vikadru names him as the husband of a sister of Vasudeva. After the battle at Gomanta a
+      king of Chedi, not named there, deserts Jarasandha, greets Krishna as the husband of his father's
+      sister, and leads the brothers to Karavirapura. Krishna calls him the first friend of the Yadavas among
+      kings.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.238-241" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.926-961" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.30" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.19" }
+bonds:
+  - bond: kin-of
+    target: person.vasudeva-son-of-shura
+    relation: sibling-in-law
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.20" }
+    note: >-
+      Shrutashrava, the mother of his sons, is Vasudeva's sister.
+tags:
+  - mahabharata
+  - chedi
+  - king
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

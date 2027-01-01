@@ -1,0 +1,68 @@
+id: person.venudari
+type: person
+kind: person
+names:
+  en: Venudari
+  iast: Veṇudāri
+  native: वेणुदारि
+  qualifier: "lord of the Ashmakas, enemy of Krishna"
+summary: >-
+  Venudari is a southern king, lord of the Ashmakas, who takes the field against Krishna with Jarasandha and
+  then with Rukmin in the Harivamsha. Krishna wounds him in the fight over Rukmini. Later he is one of the
+  kings who put Rukmin up to a game of dice against Balarama.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He follows Jarasandha to the siege of Mathura and is posted with other kings at its northern gate. When
+      Jarasandha musters the kings for Shishupala's wedding to Rukmini, Venudari is among them, a man to whom
+      Krishna had done some wrong.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.8-17" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.40-43" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.1-6" }
+  - text: >-
+      He rides with Rukmin after Krishna and hits him with seven arrows; Krishna cuts down his banner and
+      pierces his right arm. At Aniruddha's wedding he and the other southern kings propose to Rukmin that
+      they beat Balarama at dice.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.4-13" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.15-21" }
+  - text: >-
+      Narada says that Krishna conquered the whole earth on Venudari's account. In an appendix to the Sabha
+      Parvan Bhishma says that Krishna won back Babhru's wife, whom Venudari held. In the constituted text it
+      is Shishupala whom Krishna accuses of carrying her off.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1571-1574" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.12" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1572" }
+bonds:
+  - bond: ally-of
+    target: person.jarasandha
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.8-16" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.1-6" }
+  - bond: ally-of
+    target: person.rukmin
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.4" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.17-21" }
+tags:
+  - mahabharata
+  - king
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

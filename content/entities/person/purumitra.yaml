@@ -1,0 +1,72 @@
+id: person.purumitra
+type: person
+kind: person
+names:
+  en: Purumitra
+  iast: Purumitra
+  native: पुरुमित्र
+  qualifier: "Kaurava warrior, listed once under Dhritarashtra's sons"
+summary: >-
+  Purumitra is a warrior of Duryodhana's side, often named with Satyavrata and Jaya. Dhritarashtra says that he
+  wants neither the dice game nor the war, yet he is in the fighting from the first day. One list sets him under
+  the heading of Dhritarashtra's sons, but he is not among the hundred names.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Yudhishthira asks which gamblers wait in the hall besides Dhritarashtra's sons, Vidura names
+      Purumitra among them. Dhritarashtra counts him with those who do not want war, and later with those who
+      did not want the dice game.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.52.12-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.57.6-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.61.26-27" }
+  - text: >-
+      On the first morning Sanjaya names him among the guards of Bhishma's rear under the words your sons, but
+      the same list holds Bhurishravas and Shala, who are not Dhritarashtra's sons. The names of the hundred,
+      given at their birth, do not include him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.18.10-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.2-14" }
+  - text: >-
+      On the fourth day he helps to guard Shalya's chariot, and Abhimanyu wounds him and Satyavrata with ten
+      arrows each. On the fifth Abhimanyu hits both of them again, and they hit back. No verse that names him
+      tells of his death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.58.15-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.58.26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.69.23-25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.52.13" }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.18.10-11" }
+    note: >-
+      The list of the first morning stands under the words your sons, but it also holds Bhurishravas and Shala,
+      who are not his sons. The hundred names of 1.108 do not include this one.
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: unstated
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.99*528" }
+    note: >-
+      A line that many manuscripts add names him among eleven great chariot-fighters, in the sentence on the
+      hundred sons.
+tags:
+  - mahabharata
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-6

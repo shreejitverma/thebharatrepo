@@ -1,0 +1,114 @@
+id: person.rohini-wife-of-soma
+type: person
+kind: person
+names:
+  en: Rohini (wife of Soma)
+  iast: Rohiṇī Somapatnī
+  native: रोहिणी
+  shared:
+    - Rohini
+  qualifier: "daughter of Daksha, favourite wife of the Moon; not Balarama's mother"
+summary: >-
+  Rohini is a daughter of Daksha and one of the twenty-seven stars who are the wives of Soma, the Moon.
+  Because he stays with her alone, her sisters complain to their father, and Daksha's curse makes the Moon
+  waste away. The epic explains his waning and waxing by this story.
+summaries:
+  kids: >-
+    Why does the moon shrink and grow? The Moon had twenty-seven star wives but stayed only with the
+    loveliest, Rohini. The others told their father, Daksha. He warned the Moon, and at last made him ill,
+    so that he shrank. Now the Moon wastes for half of every month and grows again in the other half.
+  teen: >-
+    Rohini is both a star and a person. The story turns the Moon's path past twenty-seven stars into a
+    marriage with twenty-seven sisters, and his waning into the illness of an unfair husband. When he fades,
+    plants and animals fade with him, so the gods plead for a cure, and Daksha allows him half of each month
+    to recover.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Vaishampayana tells that Daksha gave Soma twenty-seven daughters, and that Rohini surpassed them all
+      in beauty and had all his love. Her sisters went to their father again and again. Twice Daksha told
+      Soma to treat his wives alike, and the second time he threatened a curse. In the end he sent the
+      wasting disease into him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.40-55" }
+  - text: >-
+      As the Moon wasted, plants and living things wasted too, and the gods begged Daksha for mercy. He said
+      that if Soma treated all his wives alike and bathed at a ford of the Sarasvati he would grow again,
+      but would wane for half of every month. Soma bathed at Prabhasa and regained his light.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.58-70" }
+  - text: >-
+      She is an image of the devoted wife. Shanta waits on Rishyashringa as Rohini does on Soma, and the
+      brahmin Sudeva hopes that Damayanti will be joined to her husband as Rohini is to the Moon. Shiva
+      names her to Uma among the goddesses devoted to their husbands.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.65.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.134.3-5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.191.5" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.5" }
+relations:
+  - { kind: related-to, target: site.prabhasa, note: "Soma is healed there (9.34.69-77)." }
+bonds:
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.40-45" }
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.329.45" }
+  - bond: spouse-of
+    target: person.soma
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.40-44" }
+  - bond: spouse-of
+    target: person.soma
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.329.45" }
+  - bond: spouse-of
+    target: person.soma
+    telling: mbh-ce
+    speaker: person.shiva
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.134.4-5" }
+  - bond: spouse-of
+    target: person.soma
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.5" }
+    note: >-
+      In a simile.
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.353-354" }
+tags:
+  - mahabharata
+  - deity
+  - goddess
+  - nakshatra
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

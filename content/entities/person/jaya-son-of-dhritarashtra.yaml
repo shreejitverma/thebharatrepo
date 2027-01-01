@@ -1,0 +1,71 @@
+id: person.jaya-son-of-dhritarashtra
+type: person
+kind: person
+names:
+  en: Jaya (son of Dhritarashtra)
+  iast: Jaya Dhārtarāṣṭra
+  native: जय
+  shared:
+    - Jaya
+  qualifier: "son of Dhritarashtra, killed by Bhima with four brothers"
+summary: >-
+  Jaya is a son of Dhritarashtra. On the fourteenth day of the war, after Bhima has beaten Karna, he attacks
+  Bhima with four of his brothers, and Bhima kills all five. Later verses still name a Jaya on the Kaurava side,
+  among the living as well as among the dead.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He is among the younger brothers of Duryodhana whom Bhima comes upon on the sixth day. On the twelfth he,
+      Durjaya and Vijaya, called Dhritarashtra's sons, hold back three warriors, one of whom is also named Jaya.
+      The list of the hundred sons does not have his name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.5-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.2-14" }
+  - text: >-
+      Durmarshana, Duhsaha, Durmada, Durdhara and Jaya, brothers of one womb, cannot bear to see Karna beaten
+      and surround Bhima with arrows. He receives them as if laughing and kills them with twenty-five arrows,
+      their horses and drivers with them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.110.28-37" }
+  - text: >-
+      That night Duryodhana still sends a Jaya with Shakuni. Karna, answering Kripa, names one Jaya among those
+      ready to fight and another among the fallen, and in a later list Sanjaya has a Jaya among the living. The
+      text does not say whether these are one man.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.82-85" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.133.54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.133.59-61" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.101" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.18.11" }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.110.28-29" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.110.28-37" }
+    note: >-
+      A Jaya is still named among the living later (7.133.54; 8.4.101).
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-6

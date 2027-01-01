@@ -66,6 +66,11 @@ relations:
   - { kind: related-to, target: event.krishna-teaches-arjuna, note: "Krishna speaks there as the charioteer chosen here." }
   - { kind: succeeded, target: event.council-of-war-at-virata-city }
   - { kind: located-at, target: site.dvaraka, note: "Arjuna and Duryodhana arrive on the same day (5.7.3-5)" }
+image:
+  commons: "File:Arjuna chooses Krishna.jpg"
+  alt: Painting of about 1790 from the Punjab Hills showing Arjuna in a tent at daybreak, confirming his choice of the unarmed Krishna
+  credit: Unknown artist, Philadelphia Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - udyoga

@@ -432,7 +432,9 @@ This standard applies to a translation exactly as to the original.
 
 - A translation carries text only: it never states a grade, a source, a year range or a relation, and the validator rejects one that tries.
 - Of a bond (section 18) only the `note` and the `marriage` text are translated, by position in the entity's `bonds` list; relation notes are not translated.
-- An entity's `names.qualifier`, the note of its `origin` and the note of its `battle` block are translated as `qualifier`, `originNote` and `battleNote`.
+- An entity's `names.qualifier`, the note of its `origin` and the note of its `battle` block are translated as `qualifier`, `originNote` and `battleNote`, and the names of its battle's formations as `formations`.
+- The labels of houses, tellings and wheel clusters and the context of a lineage are translated too (`docs/i18n.md`, Registry labels and Lineage).
+- Of an order of battle (section 28) only the notes are translated, each under its side and its leader.
 - Translate faithfully: keep every hedge ("about", "earliest known", "tradition holds"), every number and every named proponent, and add nothing.
 - Tradition stays tradition and scholarship stays scholarship in every language.
 - An article translation keeps every citation with its locator and every internal link; the validator rejects an added, dropped or changed one.
@@ -831,6 +833,7 @@ review: { status: draft, author: <model or person> }
   This is how a recitation branches, as when several children each follow one parent.
 - A member is an `entity` of the archive, or a name-only `node` for a figure the texts only list.
   A node has a key and a name and no page of its own.
+  Give its name as `{ en, iast, native }`: a Hindi page shows `native`, in its Hindi spelling (`docs/i18n.md`, Rules), and the same holds for a mother or begetter given by name.
 - A node key may not be the slug of an existing entity: name the entity instead, so one figure is never both a page and a node.
 - Use the same node key for the same figure in every recitation of a house.
   Where one recitation names an entity and another only a name, give the name-only member `alignKey: <the entity id>`.
@@ -1071,7 +1074,9 @@ Two entities that hold the same such name cannot both be pinned.
   The entity's page lists it, and a search for exactly that name puts everyone who bears it before partial matches, after the entity the name means alone.
   It may not also be the entity's own English name, IAST name or an alternate.
 - `names.qualifier` is a few words, 3 to 80 characters, that tell an entity from others of the same name, such as "son of X and Y".
-  It shows on the entity's page and in search results.
+  It shows on the entity's page, in search results, on the cards of an epic hub and under the name in its trees.
+  A tree's box holds about 45 characters of it, so put what tells the entity apart first.
+  There it also stands in for the parenthesis of a title such as "<Name> (son of X)".
   It is translatable.
 
 ```yaml
@@ -1086,7 +1091,7 @@ names:
 
 ## 27. Kinship on the machine surfaces
 
-- The open data export `archive.json` is schema version 7.
+- The open data export `archive.json` is schema version 8.
   It carries each entity's `bonds`, `origin`, `corpus`, `attested`, `sequence`, `battle` and `datingProfile` as authored, with a profile line already expanded into datings, and the lists `tellings`, `lineages`, `clusters`, `corpora`, `houses`, `datingProfiles` and `ordersOfBattle`.
   It carries nothing derived, and no locator shape.
   Translations, a bond's notes included, are in `translations/<language>/<type>.json` beside it.
@@ -1138,5 +1143,5 @@ names:
 - `realm` is a name only.
   It never links to a historical polity of the same name.
 - The `side` slugs are the ones the `battle` blocks of the war's days use, and a day that names any other side is rejected.
-- Notes are not translatable yet, and a page in Hindi marks them as English.
+- Notes are translatable, in a file of the war's own (`docs/i18n.md`, Order of battle).
   A `native` name is shown there in place of the English one, so it has the Hindi spelling (`docs/i18n.md`, Rules).

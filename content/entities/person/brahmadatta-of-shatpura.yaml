@@ -1,0 +1,72 @@
+id: person.brahmadatta-of-shatpura
+type: person
+kind: person
+names:
+  en: Brahmadatta (of Shatpura)
+  iast: Brahmadatta Ṣaṭpurālaya
+  native: ब्रह्मदत्त
+  shared:
+    - Brahmadatta
+  qualifier: "brahmin friend of Vasudeva whose sacrifice Nikumbha raids"
+summary: >-
+  Brahmadatta is a brahmin of Shatpura in the appendix of the Harivamsha, a pupil of Yajnavalkya and an old
+  friend of Krishna's father Vasudeva. When the demons of the place demand a share of his sacrifice, his
+  daughters and his jewels, he refuses them to their face. Krishna comes to his help, kills Nikumbha and gives
+  him Shatpura.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He knows the four Vedas and had performed a horse sacrifice for Vasudeva, whose fellow student and teacher
+      he was. He is consecrated for a year-long rite on the bank of the Avarta. Vasudeva and Devaki attend it,
+      and so do Vyasa, Yajnavalkya and other seers.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.72-88" }
+  - text: >-
+      To Nikumbha and the others he answers that no share of the sacrifice was ever laid down for asuras, that
+      his daughters are already promised to men of their own rank, and that jewels he might give if asked kindly
+      but never under force. They wreck the ground and carry off the girls. Pradyumna, sent by Krishna, gets
+      them back by illusion and leaves false girls in their place.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.89-119" }
+  - text: >-
+      Pradyumna, armed for the fight, tells him to go on with the rite without fear and assures him that the demons
+      never touched his daughters. When Nikumbha is dead and the sacrifice finished, Krishna gives him the fine city
+      of Shatpura and bows to him before leaving for Dvaraka.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.310-321" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.459-468" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.74" }
+bonds:
+  - bond: pupil-of
+    target: person.yajnavalkya
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.73" }
+  - bond: friend-of
+    target: person.vasudeva-son-of-shura
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.78" }
+  - bond: friend-of
+    target: person.vasudeva-son-of-shura
+    telling: harivamsha-ce-apparatus
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.136" }
+tags:
+  - mahabharata
+  - harivamsha
+  - brahmin
+review:
+  status: draft
+  author: claude-opus-5-6

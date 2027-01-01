@@ -1,0 +1,54 @@
+id: person.janadeva-janaka
+type: person
+kind: person
+names:
+  en: Janadeva (Janaka of Mithila)
+  iast: Janadeva Janaka
+  native: जनदेव जनक
+  shared:
+    - Janaka
+  qualifier: "king who left a hundred teachers for Panchashikha"
+summary: >-
+  Janadeva is a Janaka, a king of Mithila, who cannot be satisfied by the hundred teachers living in his house
+  about what follows death. The mendicant Panchashikha comes, confounds them all with his arguments, and the
+  king leaves them to follow him. Instructed in the way of release, he lives on free from sorrow. Bhishma tells
+  it to Yudhishthira.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The teachers belong to many schools, and each shows him a different path. True to the scriptures, he is
+      not content with what they hold about the self, about death and about birth after death. To him, bowing
+      and ready, Panchashikha teaches release as Samkhya has it: to tire of birth, then of works, then of
+      everything.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.3-20" }
+  - text: >-
+      He presses the hardest question: if no awareness is left after death, what difference does knowledge make?
+      Panchashikha answers that a being is lost as rivers lose name and form in the sea, and is not destroyed.
+      Bhishma adds the verse of the king of Mithila who watched his city burn and said that not a husk of his
+      was burning.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.212.1-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.212.41-51" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.3" }
+bonds:
+  - bond: pupil-of
+    target: person.panchashikha
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.18-19" }
+tags:
+  - mahabharata
+  - king
+  - mithila
+  - philosophy
+review:
+  status: draft
+  author: claude-opus-5-6

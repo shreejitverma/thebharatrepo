@@ -29,7 +29,8 @@ claims:
       head.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.25-35" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.11.12-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.21-35" }
 relations:
   - { kind: related-to, target: person.ashvatthaman, note: "Born with it." }
   - { kind: related-to, target: person.draupadi, note: "Receives it for her sons." }

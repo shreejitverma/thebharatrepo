@@ -1,0 +1,98 @@
+id: person.gunakeshi
+type: person
+kind: person
+names:
+  en: Gunakeshi
+  iast: Guṇakeśī
+  native: गुणकेशी
+  qualifier: "daughter of Matali, married to the naga Sumukha"
+summary: >-
+  Gunakeshi is the only daughter of Matali, Indra's charioteer. No god or man seems to her father a match for
+  her, so he searches the world below and chooses Sumukha, a young naga whom Garuda means to eat. The seer Kanva
+  tells the tale to Duryodhana. She herself does not speak in it.
+summaries:
+  kids: >-
+    Gunakeshi was the daughter of Matali, who drove the chariot of Indra, king of the gods. Her father talked it
+    over with his wife at night: who was good enough for her? He looked among gods and people and found nobody.
+    Then he kissed her head and went down to the world of the serpents. There he met a handsome young naga named
+    Sumukha.
+  teen: >-
+    This is a story about a bride in which the bride is never asked. Her father weighs beauty, character and
+    family, and laments that a daughter puts three families at risk: her mother's, her father's and the one she
+    enters. His choice saves a life, because Garuda had marked Sumukha as his next meal and Indra now gives him
+    long life.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Kanva says that she was famed in the world for her beauty and surpassed other women. When it is time to
+      give her away, Matali finds no husband to his liking among gods, daityas, gandharvas, men or seers. He
+      talks with his wife Sudharma at night, breathes in the scent of his daughter's head and goes down to the
+      nagas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.95.11-21" }
+  - text: >-
+      Matali sees Sumukha and sets his heart on him. Narada puts the match to Sumukha's grandfather Aryaka,
+      praising her goodness and conduct as well as her looks. Once Indra has given Sumukha long life, he takes a
+      wife and goes home; Kanva does not name her again at that point.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.18-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.5-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.27-28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.95.13" }
+bonds:
+  - bond: child-of
+    target: person.matali
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.kanva-of-the-kuru-assembly
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.95.12-13" }
+  - bond: child-of
+    target: person.matali
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.matali
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.26" }
+  - bond: child-of
+    target: person.matali
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.5" }
+  - bond: spouse-of
+    target: person.sumukha-naga
+    telling: mbh-ce
+    speaker: person.narada
+    status: foretold
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.6-9" }
+    note: >-
+      Narada proposes the match to Aryaka.
+  - bond: spouse-of
+    target: person.sumukha-naga
+    telling: mbh-ce
+    speaker: person.kanva-of-the-kuru-assembly
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.28" }
+    note: >-
+      The verse says that Sumukha took a wife and does not repeat her name.
+tags:
+  - mahabharata
+  - women
+  - sub-tale
+  - udyoga
+review:
+  status: draft
+  author: claude-opus-5-6

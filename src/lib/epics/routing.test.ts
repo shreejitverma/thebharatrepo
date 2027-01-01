@@ -17,14 +17,14 @@ interface Segment {
   y2: number;
 }
 
-/** The straight runs of a path of M, V and H. */
+/** The straight runs of a path of M, V, H and C. */
 function segments(d: string): Segment[] {
   const out: Segment[] = [];
   let x = 0;
   let y = 0;
-  for (const [, command, args] of d.matchAll(/([MVH])([^MVH]*)/g)) {
+  for (const [, command, args] of d.matchAll(/([MVHC])([^MVHC]*)/g)) {
     const n = args.trim().split(/\s+/).map(Number);
-    if (command === 'M') [x, y] = n;
+    if (command === 'M' || command === 'C') [x, y] = n.slice(-2);
     else {
       const next = command === 'V' ? { x, y: n[0] } : { x: n[0], y };
       out.push({ x1: x, y1: y, x2: next.x, y2: next.y });
@@ -57,6 +57,8 @@ function misleading(nodes: Iterable<{ id: string; x: number; y: number }>, lines
       if (n.id === a.child || a.parents.includes(n.id)) continue;
       if (a.runs.some((p) => Math.max(p.x1, p.x2) > n.x && Math.min(p.x1, p.x2) < n.x + NODE_W && Math.max(p.y1, p.y2) > n.y && Math.min(p.y1, p.y2) < n.y + NODE_H)) found.push(`${a.source}>${a.child} runs through ${n.id}`);
     }
+    // A bus along the edge of a row would read as the edge, or as a line to every box it passes.
+    for (const p of a.runs) if (p.y1 === p.y2 && boxes.some((n) => overlap(p.x1, p.x2, n.x, n.x + NODE_W) > 0 && Math.min(Math.abs(p.y1 - n.y), Math.abs(p.y1 - n.y - NODE_H)) < 8)) found.push(`${a.source}>${a.child} runs along the edge of a row`);
     // A line that starts on a marriage lane starts on its own.
     const [start] = a.runs;
     for (const lane of lanes) if (lane.id !== a.source && Math.abs(lane.y - start.y1) < 1 && start.x1 > lane.from && start.x1 < lane.to) found.push(`${a.source}>${a.child} starts on the marriage ${lane.id}`);
@@ -82,7 +84,7 @@ function route(input: LayoutInput) {
   const descents: Descent[] = [...parents].flatMap(([child, ps]) => (ps.length === 2 && married.has(junctionId(ps[0], ps[1])) ? [{ parents: ps, child }] : ps.map((p) => ({ parents: [p], child }))));
   const placed = layoutTree(input);
   const routed = routeTree(placed, descents);
-  const lines = descents.map((d, i) => ({ source: d.parents.length === 2 ? junctionId(d.parents[0], d.parents[1]) : d.parents[0], child: d.child, parents: d.parents, d: routed.paths[i] }));
+  const lines = descents.map((d, i) => ({ source: d.parents.length === 2 ? junctionId(d.parents[0], d.parents[1]) : d.parents[0], child: d.child, parents: d.parents, d: routed.paths[i].d }));
   return { placed, routed, lines, problems: misleading(routed.layout.nodes.values(), lines, lanesOf(routed.layout)) };
 }
 

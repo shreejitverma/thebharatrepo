@@ -8,7 +8,8 @@ import { nasalSpellingWarnings } from '../src/lib/content/hindi-spelling';
 import { contentRoots, loadContentUncached } from '../src/lib/content/load';
 import { loadMedia, readLock } from '../src/lib/content/media';
 import { orderStatements } from '../src/lib/content/order-of-battle';
-import { GRADES, KINDS, citationId, isTraditional } from '../src/lib/content/schema';
+import { GRADES, KINDS, ORDER_OF_BATTLE_FILE, citationId, isTraditional } from '../src/lib/content/schema';
+import { allTranslations } from '../src/lib/content/translations';
 
 const g = loadContentUncached();
 const media = loadMedia(contentRoots());
@@ -17,7 +18,9 @@ g.errors.push(...media.problems);
 const unsynced = [...media.records.keys()].filter((id) => !Object.hasOwn(readLock().pictures, id));
 g.warnings.push(...unsynced.map((id) => ({ file: `content/media/${id.slice('media.'.length)}.yaml`, message: `${id} is not in content/media.lock.json: run scripts/media-sync.ts (docs/media.md)` })));
 const hindi = g.translations.get('hi');
-if (hindi) g.warnings.push(...nasalSpellingWarnings(Object.values(hindi).flatMap((set) => [...set.values()])));
+// The names of figures only a lineage or an order of battle names are shown as Hindi text, so they are spelled as the translations are.
+const shownNames = (file: string, record: unknown) => ({ file, data: [...JSON.stringify(record).matchAll(/"native":"([^"]+)"/g)].map((m) => m[1]) });
+if (hindi) g.warnings.push(...nasalSpellingWarnings([...allTranslations(hindi), ...g.lineages.map((l) => shownNames(l.file, l.members)), ...[...g.ordersOfBattle.values()].map((o) => shownNames(`content/${ORDER_OF_BATTLE_FILE}`, o))]));
 const report = process.argv.includes('--report');
 const scopeIdx = process.argv.indexOf('--scope');
 const scope = scopeIdx > 0 ? process.argv[scopeIdx + 1] : undefined;
@@ -90,9 +93,8 @@ if (noIast || noNative) {
 }
 // Translations (content/i18n/<locale>/): how much of each kind every language has, and how many are stale.
 for (const [locale, set] of g.translations) {
-  const all = [...set.entities.values(), ...set.sources.values(), ...set.learningPaths.values(), ...set.articles.values()];
   console.log(
-    `content:validate translations (${locale}): ${set.entities.size} entities, ${set.articles.size} articles, ${set.learningPaths.size} learning paths, ${set.sources.size} source notes; ${all.filter((t) => t.stale).length} stale (npm run i18n:status for coverage)`,
+    `content:validate translations (${locale}): ${set.entities.size} entities, ${set.articles.size} articles, ${set.learningPaths.size} learning paths, ${set.sources.size} source notes, ${set.ordersOfBattle.size} orders of battle, ${set.lineages.size} lineages, ${set.labels.size} labels; ${allTranslations(set).filter((t) => t.stale).length} stale (npm run i18n:status for coverage)`,
   );
 }
 const bonds = ents.reduce((n, e) => n + (e.bonds?.length ?? 0), 0);

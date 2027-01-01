@@ -1,0 +1,72 @@
+id: person.vishoka
+type: person
+kind: person
+names:
+  en: Vishoka
+  iast: Viśoka
+  native: विशोक
+  qualifier: "Bhima's charioteer"
+summary: >-
+  Vishoka is Bhima's charioteer in the war. Left holding the horses while Bhima goes on foot into the enemy
+  array, he tells Dhrishtadyumna where his friend has gone. On the seventeenth day he counts Bhima's remaining
+  arrows, and is promised villages and chariots for the news that Arjuna is in sight.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Yudhishthira prepares his royal sacrifice he wants Indrasena, Vishoka and Puru, Arjuna's charioteer,
+      set to bringing in the food. In the years in the forest the Pandavas find all their charioteers again at
+      King Subahu's city, Vishoka first among them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.30.26-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.174.12-14" }
+  - text: >-
+      On the sixth day Dhrishtadyumna comes upon Bhima's empty chariot, sees Vishoka and asks in tears where
+      Bhima is. Vishoka answers with joined hands that Bhima told him to hold the horses for a moment, until he
+      had killed the men bent on killing him, and then ran mace in hand and broke into the array.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.17-25" }
+  - text: >-
+      On the seventeenth day Bhima cannot tell his own men from the enemy and asks Vishoka to look for him, and
+      to count the arrows that are left. Vishoka says that the weapons would be too much for a cart with six
+      oxen. When he makes out Arjuna's ape banner, Bhima promises him fourteen villages, a hundred slave women
+      and twenty chariots for the news.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.54.10-29" }
+  - text: >-
+      He is wounded on the chariot by Duryodhana on the fourth day of the war, by Bhagadatta on the eighth and
+      by Shalya on the tenth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.60.12-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.91.70-71" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.109.22-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.30.30" }
+relations:
+  - { kind: related-to, target: event.kurukshetra-war-day-06, note: "He tells Dhrishtadyumna where Bhima has gone (6.73.17-25)." }
+bonds:
+  - bond: charioteer-of
+    target: person.bhima
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.91.70-71" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.109.22-23" }
+  - bond: servant-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    speaker: person.yudhishthira
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.30.30" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

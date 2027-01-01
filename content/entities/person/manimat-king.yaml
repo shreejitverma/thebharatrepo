@@ -1,0 +1,75 @@
+id: person.manimat-king
+type: person
+kind: person
+names:
+  en: Manimat (king)
+  iast: Maṇimat Rājan
+  native: मणिमत्
+  shared:
+    - Manimat
+  qualifier: "king on the Pandava side, cut down by Bhurishravas"
+summary: >-
+  Manimat is a king who fights for the Pandavas. On the twelfth day he strips Bhurishravas of bow, banner,
+  driver and parasol, and Bhurishravas jumps down and cuts him to pieces with a sword, horses, chariot and all.
+  Sanjaya's later list of the dead says that Drona killed him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He is making for Drona when Somadatta's son bars his way. His arrows are quick, but the other is quicker
+      on foot. Bhurishravas then climbs back into his chariot, takes the reins himself and goes on scattering
+      the Pandava army.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.51-54" }
+  - text: >-
+      In the list for Dhritarashtra, Manimat and Dandadhara are two kings mad for battle who died by Drona's
+      hand, fighting bravely for a friend.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.66" }
+  - text: >-
+      The name occurs earlier: for a royal seer who had been the asura Vritra, a suitor of Draupadi, the chief
+      of some kings whom Bhima subdued in the east, and a king whom Drupada wanted as an ally. The epic does not
+      say that they are one man.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.27.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.4.17" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.42" }
+bonds:
+  - bond: slain-by
+    target: person.bhurishravas
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-12
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.51-53" }
+    note: >-
+      Sanjaya's list of the dead names Drona as his killer (8.4.66).
+  - bond: slain-by
+    target: person.drona
+    telling: mbh-ce
+    status: contested
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.66" }
+  - bond: incarnation-of
+    target: person.vritra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.42" }
+    note: >-
+      Said of a royal seer named Manimat; only the name joins him to the warrior.
+tags:
+  - mahabharata
+  - king
+  - pandava-ally
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

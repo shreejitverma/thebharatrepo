@@ -11,180 +11,180 @@ context: >-
 source: { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.4-29" }
 members:
   - node: brahma-recited
-    name: { en: Brahma, iast: Brahmā }
+    name: { en: Brahma, iast: Brahmā, native: "ब्रह्मा" }
     alignKey: person.brahma
   - node: marichi-recited
-    name: { en: Marichi, iast: Marīci }
+    name: { en: Marichi, iast: Marīci, native: "मरीचि" }
     link: child
     alignKey: person.marichi
     locator: "2.102.4"
   - node: kashyapa-recited
-    name: { en: Kashyapa, iast: Kaśyapa }
+    name: { en: Kashyapa, iast: Kaśyapa, native: "कश्यप" }
     link: child
     alignKey: person.kashyapa
     locator: "2.102.4"
   - node: vivasvat-recited
-    name: { en: Vivasvat, iast: Vivasvat }
+    name: { en: Vivasvat, iast: Vivasvat, native: "विवस्वान" }
     link: child
     alignKey: person.surya
     locator: "2.102.5"
   - node: manu-recited
-    name: { en: Manu, iast: Manu }
+    name: { en: Manu, iast: Manu, native: "मनु" }
     link: child
     alignKey: person.vaivasvata-manu
     locator: "2.102.5"
   - node: ikshvaku-recited
-    name: { en: Ikshvaku, iast: Ikṣvāku }
+    name: { en: Ikshvaku, iast: Ikṣvāku, native: "इक्ष्वाकु" }
     link: child
     alignKey: person.ikshvaku
     locator: "2.102.5"
   - node: kukshi
-    name: { en: Kukshi, iast: Kukṣi }
+    name: { en: Kukshi, iast: Kukṣi, native: "कुक्षि" }
     link: child
     locator: "2.102.7"
   - node: vikukshi
-    name: { en: Vikukshi, iast: Vikukṣi }
+    name: { en: Vikukshi, iast: Vikukṣi, native: "विकुक्षि" }
     link: child
     locator: "2.102.7"
   - node: bana-ikshvaku
-    name: { en: Bana, iast: Bāṇa }
+    name: { en: Bana, iast: Bāṇa, native: "बाण" }
     link: child
     locator: "2.102.8"
   - node: anaranya-recited
-    name: { en: Anaranya, iast: Anaraṇya }
+    name: { en: Anaranya, iast: Anaraṇya, native: "अनरण्य" }
     link: child
     alignKey: person.anaranya
     locator: "2.102.8"
   - node: prithu-ikshvaku
-    name: { en: Prithu, iast: Pṛthu }
+    name: { en: Prithu, iast: Pṛthu, native: "पृथु" }
     link: child
     locator: "2.102.10"
   - node: trishanku-recited
-    name: { en: Trishanku, iast: Triśaṅku }
+    name: { en: Trishanku, iast: Triśaṅku, native: "त्रिशङ्कु" }
     link: child
     alignKey: person.trishanku
     locator: "2.102.10"
   - node: dhundhumara
-    name: { en: Dhundhumara, iast: Dhundhumāra }
+    name: { en: Dhundhumara, iast: Dhundhumāra, native: "धुंधुमार" }
     link: child
     locator: "2.102.11"
   - node: yuvanashva
-    name: { en: Yuvanashva, iast: Yuvanāśva }
+    name: { en: Yuvanashva, iast: Yuvanāśva, native: "युवनाश्व" }
     link: child
     locator: "2.102.11"
   - node: mandhata-recited
-    name: { en: Mandhata, iast: Māndhātṛ }
+    name: { en: Mandhata, iast: Māndhātṛ, native: "मांधाता" }
     link: child
     alignKey: person.mandhata
     locator: "2.102.12"
   - node: susandhi
-    name: { en: Susandhi, iast: Susaṃdhi }
+    name: { en: Susandhi, iast: Susaṃdhi, native: "सुसंधि" }
     link: child
     locator: "2.102.12"
   - node: dhruvasandhi
-    name: { en: Dhruvasandhi, iast: Dhruvasaṃdhi }
+    name: { en: Dhruvasandhi, iast: Dhruvasaṃdhi, native: "ध्रुवसंधि" }
     link: child
     locator: "2.102.13"
   - node: prasenajit-ikshvaku
-    name: { en: Prasenajit, iast: Prasenajit }
+    name: { en: Prasenajit, iast: Prasenajit, native: "प्रसेनजित" }
     link: child
     parent: susandhi
     locator: "2.102.13"
   - node: bharata-son-of-dhruvasandhi
-    name: { en: Bharata, iast: Bharata }
+    name: { en: Bharata, iast: Bharata, native: "भरत" }
     link: child
     parent: dhruvasandhi
     locator: "2.102.13"
   - node: asita
-    name: { en: Asita, iast: Asita }
+    name: { en: Asita, iast: Asita, native: "असित" }
     link: child
     locator: "2.102.14"
   - node: sagara-recited
-    name: { en: Sagara, iast: Sagara }
+    name: { en: Sagara, iast: Sagara, native: "सगर" }
     link: child
-    mother: { name: { en: Kalindi, iast: Kālindī } }
+    mother: { name: { en: Kalindi, iast: Kālindī, native: "कालिन्दी" } }
     alignKey: person.sagara
     locator: "2.102.16-18"
   - node: asamanja-recited
-    name: { en: Asamanja, iast: Asamañja }
+    name: { en: Asamanja, iast: Asamañja, native: "असमञ्ज" }
     link: child
     alignKey: person.asamanja
     locator: "2.102.20"
   - node: amshuman-recited
-    name: { en: Amshuman, iast: Aṃśumat }
+    name: { en: Amshuman, iast: Aṃśumat, native: "अंशुमान" }
     link: child
     alignKey: person.amshuman
     locator: "2.102.21"
   - node: dilipa-recited
-    name: { en: Dilipa, iast: Dilīpa }
+    name: { en: Dilipa, iast: Dilīpa, native: "दिलीप" }
     link: child
     alignKey: person.dilipa
     locator: "2.102.21"
   - node: bhagiratha-recited
-    name: { en: Bhagiratha, iast: Bhagīratha }
+    name: { en: Bhagiratha, iast: Bhagīratha, native: "भगीरथ" }
     link: child
     alignKey: person.bhagiratha
     locator: "2.102.21"
   - node: kakutstha-recited
-    name: { en: Kakutstha, iast: Kakutstha }
+    name: { en: Kakutstha, iast: Kakutstha, native: "ककुत्स्थ" }
     link: child
     alignKey: person.kakutstha
     locator: "2.102.22"
   - node: raghu-recited
-    name: { en: Raghu, iast: Raghu }
+    name: { en: Raghu, iast: Raghu, native: "रघु" }
     link: child
     alignKey: person.raghu
     locator: "2.102.22"
   - node: kalmashapada-recited
-    name: { en: Kalmashapada, iast: Kalmāṣapāda }
+    name: { en: Kalmashapada, iast: Kalmāṣapāda, native: "कल्माषपाद" }
     link: child
     alignKey: person.kalmashapada
     locator: "2.102.23"
   - node: shankhana
-    name: { en: Shankhana, iast: Śaṅkhaṇa }
+    name: { en: Shankhana, iast: Śaṅkhaṇa, native: "शंखण" }
     link: child
     locator: "2.102.24"
   - node: sudarshana-ikshvaku
-    name: { en: Sudarshana, iast: Sudarśana }
+    name: { en: Sudarshana, iast: Sudarśana, native: "सुदर्शन" }
     link: child
     locator: "2.102.25"
   - node: agnivarna
-    name: { en: Agnivarna, iast: Agnivarṇa }
+    name: { en: Agnivarna, iast: Agnivarṇa, native: "अग्निवर्ण" }
     link: child
     locator: "2.102.25"
   - node: shighraga
-    name: { en: Shighraga, iast: Śīghraga }
+    name: { en: Shighraga, iast: Śīghraga, native: "शीघ्रग" }
     link: child
     locator: "2.102.25"
   - node: maru-ikshvaku
-    name: { en: Maru, iast: Maru }
+    name: { en: Maru, iast: Maru, native: "मरु" }
     link: child
     locator: "2.102.26"
   - node: prashushruka
-    name: { en: Prashushruka, iast: Praśuśruka }
+    name: { en: Prashushruka, iast: Praśuśruka, native: "प्रशुश्रुक" }
     link: child
     locator: "2.102.26"
   - node: ambarisha-ikshvaku
-    name: { en: Ambarisha, iast: Ambarīṣa }
+    name: { en: Ambarisha, iast: Ambarīṣa, native: "अम्बरीष" }
     link: child
     alignKey: person.ambarisha
     locator: "2.102.26"
   - node: nahusha-ikshvaku
-    name: { en: Nahusha, iast: Nahuṣa }
+    name: { en: Nahusha, iast: Nahuṣa, native: "नहुष" }
     link: child
     alignKey: person.nahusha
     locator: "2.102.27"
   - node: nabhaga
-    name: { en: Nabhaga, iast: Nābhāga }
+    name: { en: Nabhaga, iast: Nābhāga, native: "नाभाग" }
     link: child
     locator: "2.102.27"
   - node: aja-recited
-    name: { en: Aja, iast: Aja }
+    name: { en: Aja, iast: Aja, native: "अज" }
     link: child
     alignKey: person.aja
     locator: "2.102.28"
   - node: suvrata
-    name: { en: Suvrata, iast: Suvrata }
+    name: { en: Suvrata, iast: Suvrata, native: "सुव्रत" }
     link: child
     parent: nabhaga
     locator: "2.102.28"

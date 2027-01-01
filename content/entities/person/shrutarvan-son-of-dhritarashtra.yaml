@@ -1,0 +1,59 @@
+id: person.shrutarvan-son-of-dhritarashtra
+type: person
+kind: person
+names:
+  en: Shrutarvan (son of Dhritarashtra)
+  iast: Śrutarvan Dhārtarāṣṭra
+  native: श्रुतर्वन्
+  shared:
+    - Shrutarvan
+  qualifier: "Kaurava prince who duels Bhima on the last day"
+summary: >-
+  Shrutarvan is a son of Dhritarashtra who fights Bhima on the last day of the war. He has seen ten of his
+  brothers fall one after another to the same man. He cuts Bhima's bow and wounds him in the arms and chest
+  before Bhima kills his horses and driver and strikes off his head as he reaches for his sword.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Duryodhana cannot be found, the brothers who are left attack Bhima together. He kills Durmarshana,
+      Shrutanta, Jayatsena, Jaitra, Bhuribala, Ravi, Durvimochana, Dushpradharsha, Sujata and Durvishaha.
+      Shrutarvan, who has already hit him with a hundred arrows, comes on in a rage.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.3-17" }
+  - text: >-
+      Sanjaya compares the duel to that of Jambha and Indra. Their arrows cover the ground and the sky, and
+      Bhima is stirred as the sea is on a day when the moon changes. Then Shrutarvan loses his chariot team and
+      takes up sword and shield, and Bhima's razor-edged arrow takes his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.18-28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.10" }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.24" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-18
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.25-28" }
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

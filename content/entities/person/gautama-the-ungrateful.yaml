@@ -1,0 +1,77 @@
+id: person.gautama-the-ungrateful
+type: person
+kind: person
+names:
+  en: Gautama (the ungrateful)
+  iast: Gautama (Kṛtaghna)
+  native: गौतम
+  alternates:
+    - Kritaghna Gautama
+  shared:
+    - Gautama
+  qualifier: "brahmin who kills the crane that befriended him"
+summary: >-
+  Gautama is a brahmin without learning who settles among robbers and lives by shooting birds. Lost and
+  poor, he is fed, sheltered and made rich by the crane king Rajadharman, and kills the bird in its sleep
+  for meat. Bhishma tells the story to show that there is atonement for other sins but none for ingratitude.
+summaries:
+  kids: >-
+    Gautama was hungry and lost in the forest. A kind crane gave him food, a place to sleep and a way to
+    become rich. But Gautama betrayed the crane and killed him. The crane came back to life, and he asked
+    the gods to bring Gautama back as well. The story says: never hurt someone who has helped you.
+  teen: >-
+    Gautama is given everything by the crane Rajadharman and kills him in his sleep to have food for the
+    journey. Even the rakshasas refuse to eat such a man. Yet when the crane is brought back to life, he
+    begs Indra to revive his friend too. Bhishma sets the two side by side: a sin that has no atonement,
+    and a friend who forgives it.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      A brahmin of the Middle Country comes begging to a robber village in the north. A generous robber
+      gives him a house, new clothes and a woman without a husband, and he becomes a hunter of birds
+      like the others. A friend from his student days finds him with blood on his body and a load of
+      geese, and reminds him of the family he comes from.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.162.28-46" }
+  - text: >-
+      He leaves for the sea with merchants and loses them when an elephant in rut destroys the caravan.
+      Under a great banyan he is welcomed by the crane Rajadharman, son of Kashyapa and friend of
+      Brahma, who feeds him, fans him with his wings and sends him to his friend, the rakshasa king
+      Virupaksha, for wealth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.163.1-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.164.3-16" }
+  - text: >-
+      He comes back with all the gold he can carry and no food for the road. That night, as the crane
+      sleeps trusting beside him, he strikes it dead with a burning brand, plucks and roasts it, and
+      goes off in haste with the meat and the gold.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.165.24-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.166.1-4" }
+  - text: >-
+      Rakshasas catch him and bring him to Virupaksha, who has him cut to pieces, but neither rakshasas nor robbers
+      will eat the flesh of an ungrateful man. The crane, brought back to life by milky foam from the mouth of the
+      divine cow Surabhi, asks Indra to revive his dear friend Gautama, embraces him and sends him home with his
+      wealth. The gods lay on Gautama the curse of a great hell.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.166.13-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.167.3-17" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.162.29" }
+relations:
+  - { kind: related-to, target: text.apaddharma-parvan, note: "The story closes that division (12.162-167)." }
+tags:
+  - mahabharata
+  - gratitude
+  - friendship
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

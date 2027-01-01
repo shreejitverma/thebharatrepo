@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { containsPoint } from '../src/lib/geo/projection';
 import { onBasemap, regionBounds } from '../src/components/kaalchakra/mapState';
+import { exportedEntities } from './i18n-samples';
 import { expectUrl } from './url';
 
 interface ArchiveEntity {
@@ -21,11 +22,7 @@ let archive: ArchiveEntity[] | undefined;
 
 /** The open data export written by the build: the same entities the pages are generated from. */
 async function entities(request: APIRequestContext): Promise<ArchiveEntity[]> {
-  if (!archive) {
-    const res = await request.get('/data/archive.json');
-    expect(res.ok()).toBe(true);
-    archive = ((await res.json()) as { entities: ArchiveEntity[] }).entities;
-  }
+  archive ??= await exportedEntities<ArchiveEntity>(request);
   return archive;
 }
 

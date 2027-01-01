@@ -68,8 +68,8 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.36" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.131.10" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.38.30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.52.22-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.38.30-49" }
 relations:
   - { kind: related-to, target: event.pandavas-go-into-exile, note: "The Pandavas leave by its Vardhamana gate, facing north (3.1.8-9)." }
 attested:

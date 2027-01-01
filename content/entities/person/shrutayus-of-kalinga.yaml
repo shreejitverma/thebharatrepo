@@ -1,0 +1,73 @@
+id: person.shrutayus-of-kalinga
+type: person
+kind: person
+names:
+  en: Shrutayus (king of Kalinga)
+  iast: Śrutāyus Kāliṅga
+  native: श्रुतायुस्
+  shared:
+    - Shrutayus
+  qualifier: "king of Kalinga, killed by Bhima on the second day"
+summary: >-
+  Shrutayus leads the Kalingas for Duryodhana. On the second day of the war he is sent to protect Drona and turns
+  his whole host on Bhima. Bhima kills his son Shakradeva before his eyes, and then kills him with seven arrows.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Bhima comes to Dhrishtadyumna's help against Drona, Duryodhana orders the king of Kalinga to protect
+      Drona. With thousands of chariots, and beside Ketumat and the Nishadas, Shrutayus surrounds Bhima, whose
+      Chedi allies fall back.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.49.35-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.3-16" }
+  - text: >-
+      He and his son Shakradeva shoot at Bhima together, and Bhima kills the son with a thrown mace. The father
+      hems Bhima in with his chariots, but Bhima cuts his deadly arrow and his fourteen lances in the air with a
+      sword.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.18-29" }
+  - text: >-
+      At the head of his troops he hits Bhima in the chest with nine arrows, and later with nine more. Bhima kills
+      him with seven iron arrows, and then the two guards of his wheels. Satyaki congratulates Bhima on the death of
+      the king of Kalinga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.61-69" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.111-113" }
+  - text: >-
+      Another king of Kalinga, Shrutayudha, leads one of Duryodhana's divisions on the first morning and dies on the
+      fourteenth day. The text does not say how the two are related.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.21-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.67.35-57" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.6" }
+relations:
+  - { kind: related-to, target: person.shrutayudha, note: "Another king of Kalinga on the same side (6.16.34)." }
+  - { kind: related-to, target: person.shrutayus-of-ambashtha, note: "Another ally of Duryodhana with the same name (7.68.56-65)." }
+bonds:
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-02
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.66-68" }
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.49.37-38" }
+tags:
+  - mahabharata
+  - kalinga
+  - king
+  - kaurava-ally
+review:
+  status: draft
+  author: claude-opus-5-6

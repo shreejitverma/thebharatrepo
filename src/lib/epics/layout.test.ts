@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { kinshipOf, deriveKinship, type AuthoredBond, type BondHolder } from '../content/kinship';
 import { familyGraph, FIRST_TELLING, SECOND_TELLING, HOUSE, p } from '../content/__fixtures__/family';
+import { generations } from './houses';
 import { layoutTree, placeRow, NODE_H, NODE_W, SPOUSE_GAP, UNIT_GAP, type Layout } from './layout';
 import { buildTree, edgeStyle, PARENTAGE_STYLE, SECONDARY_STYLES, type TreeModel } from './tree';
 import { hubHouses } from './houses';
@@ -59,6 +60,29 @@ describe('placeRow', () => {
   });
 });
 
+describe('generations', () => {
+  const of = (parents: Record<string, string[]>, spouses: [string, string][] = [], doubtful?: (child: string, parent: string) => boolean) => {
+    const ids = [...new Set([...Object.keys(parents), ...Object.values(parents).flat(), ...spouses.flat()])];
+    return Object.fromEntries(generations(ids, (id) => parents[id] ?? [], (id) => spouses.flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : [])), doubtful));
+  };
+
+  it('puts a child below its deepest parent and a spouse in the row of the other', () => {
+    expect(of({ b: ['a'], c: ['b'], d: ['c', 'x'] }, [['x', 'b']])).toEqual({ a: 0, b: 1, x: 1, c: 2, d: 3 });
+  });
+
+  it('leaves a marriage across one line of descent where the two stand, and no row empty', () => {
+    // m is the wife of a king and of his grandson: levelled with one, she cannot be levelled with the other.
+    const rows = of({ b: ['a'], c: ['b'], d: ['c'] }, [['m', 'a'], ['m', 'c']]);
+    expect(rows).toEqual({ a: 0, m: 0, b: 1, c: 2, d: 3 });
+  });
+
+  it('takes the narrator at his word where a character turns the generations round', () => {
+    const loop = { a: ['b'], b: ['a'] };
+    expect(of(loop, [], (child) => child === 'a')).toEqual({ a: 0, b: 1 });
+    expect(of(loop, [], (child) => child === 'b')).toEqual({ a: 1, b: 0 });
+  });
+});
+
 describe('layoutTree', () => {
   it('puts children below parents, spouses side by side, and nothing on top of anything', () => {
     const layout = layoutTree({
@@ -82,6 +106,12 @@ describe('layoutTree', () => {
     expect(Math.abs(n('d').x - n('e').x)).toBe(NODE_W + SPOUSE_GAP);
     expect(overlaps(layout)).toEqual([]);
     expect([...layout.junctions.keys()]).toEqual(['a+b', 'd+e']);
+  });
+
+  it('sets a couple as far apart as the mark of their line needs, and no other', () => {
+    const couples = layoutTree({ nodes: ['a', 'b', 'c', 'd'].map((id) => ({ id })), parents: [], marriages: [{ a: 'a', b: 'b', gap: 60 }, { a: 'c', b: 'd', gap: 10 }] });
+    const apart = (a: string, b: string) => Math.abs(couples.nodes.get(a)!.x - couples.nodes.get(b)!.x) - NODE_W;
+    expect([apart('a', 'b'), apart('c', 'd')]).toEqual([60, SPOUSE_GAP]);
   });
 
   it('gives the same layout whatever order the input comes in', () => {

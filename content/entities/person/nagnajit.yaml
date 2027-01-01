@@ -1,0 +1,86 @@
+id: person.nagnajit
+type: person
+kind: person
+names:
+  en: Nagnajit
+  iast: Nagnajit
+  native: नग्नजित्
+  qualifier: "king named with the Gandharas, father of Krishna's wife Satya"
+summary: >-
+  Nagnajit is a king whose sons Krishna defeats along with the Gandharas, and who heads a group of kings
+  conquered by Karna. In the Harivamsha he marches with Jarasandha against Mathura, and one of Krishna's
+  wives is Satya, Nagnajit's daughter. The Bhagavata Purana makes this father a king of Kosala who will
+  give her only to the man who masters seven bulls.
+summaries:
+  kids: >-
+    In the Bhagavata Purana King Nagnajit had seven wild bulls with sharp horns. He had promised that only
+    a hero who could tame them all might marry his daughter Satya. Many princes tried and were tossed
+    aside. Then Krishna came. He turned himself into seven Krishnas, one for each bull, and tied them up
+    as easily as a child plays with wooden toys.
+  teen: >-
+    One name, several pictures. In the Mahabharata Nagnajit is mentioned beside the Gandharas of the
+    northwest, and Vedic texts too know a Nagnajit of Gandhara. The Harivamsha names him among
+    Jarasandha's allies and as the father of Krishna's wife Satya, without a kingdom. The Bhagavata
+    Purana, telling of the wedding, puts him in Kosala in the east. None of these texts explains the
+    others.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Arjuna recalls that Krishna crushed the Gandharas, defeated all the sons of Nagnajit and freed a
+      captive whom they held. Bhishma praises Karna for having beaten kings led by Nagnajit at Girivraja,
+      and names the Ambashthas, Videhas and Gandharas with them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.69" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.4.5" }
+  - text: >-
+      The Harivamsha lists him, next to Subala the king of Gandhara, among the rulers who besiege Mathura
+      with Jarasandha. Its two lists of Krishna's wives have Satya Nagnajiti, "Nagnajit's daughter".
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.15-17" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.41" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.3" }
+  - text: >-
+      In the Bhagavata Purana he is the very righteous king of Kosala. Krishna comes with an army to ask
+      for Satya. The king names his condition, Krishna divides himself into seven and ties up the bulls,
+      and Nagnajit gives his daughter with a great dowry.
+    grade: D
+    telling: bhagavata-purana
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.58.32-52" }
+  - text: >-
+      Two Brahmanas know a Nagnajit of Gandhara: the Aitareya names him among the kings who were taught
+      the kshatriya's proper share of the sacrifice, and the Shatapatha quotes an opinion on the fire
+      altar from him or his son and sets it aside as a mere nobleman's.
+    grade: D
+    sources:
+      - { id: src.keith-1920-rigveda-brahmanas, locator: "Aitareya Brahmana 7.34" }
+      - { id: src.eggeling-1897-satapatha-brahmana-part-4, locator: "8.1.4.10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.69" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.15" }
+  - { telling: bhagavata-purana, source: src.gretil-bhagavata-purana-10, locator: "10.58.32" }
+relations:
+  - { kind: related-to, target: person.krishna, note: "Father of Krishna's wife Satya (HV 88.41); Krishna defeats his sons (5.47.69)." }
+  - { kind: related-to, target: person.karna, note: "Karna conquers kings led by him (7.4.5)." }
+bonds:
+  - bond: ally-of
+    target: person.jarasandha
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.15-17" }
+    note: >-
+      He marches with him against Mathura.
+tags:
+  - mahabharata
+  - harivamsha
+  - gandhara
+  - krishna
+review:
+  status: draft
+  author: claude-opus-5-6

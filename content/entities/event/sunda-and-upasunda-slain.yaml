@@ -56,6 +56,11 @@ relations:
   - { kind: related-to, target: person.narada, note: "Tells the story" }
   - { kind: related-to, target: person.yudhishthira, note: "To whom it is told, with his brothers" }
   - { kind: related-to, target: person.draupadi, note: "The rule the story leads to concerns her" }
+image:
+  commons: "File:Fronton Cambodge Musée Guimet 9972.jpg"
+  alt: Khmer sandstone pediment of about 967 from Banteay Srei showing the asuras Sunda and Upasunda with raised clubs, each pulling at Tilottama
+  credit: Vassil, Musée Guimet, Paris
+  license: Public domain
 tags:
   - mahabharata
   - sub-tale

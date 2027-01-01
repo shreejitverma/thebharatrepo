@@ -1,0 +1,65 @@
+id: person.anadhrishti
+type: person
+kind: person
+names:
+  en: Anadhrishti
+  iast: Anādhṛṣṭi
+  native: अनाधृष्टि
+  qualifier: "Vrishni commander of the army at Dvaraka"
+summary: >-
+  Anadhrishti is a Vrishni chariot fighter. In the Harivamsha Krishna makes him commander of the army at Dvaraka, and
+  sets him right when he blames Indra for the loss of Aniruddha. The Mahabharata names him among the Vrishnis who
+  bring Subhadra's wedding gifts and who come to Abhimanyu's wedding.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Made commander when Krishna orders the offices of Dvaraka, he speaks up when Aniruddha has vanished. He
+      recites Krishna's victories and says that Indra, beaten when Krishna took the Parijata tree, must have
+      stolen the boy in revenge. Krishna answers that the gods do not stoop to petty deeds.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 86.73-77" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 109.38-47" }
+  - text: >-
+      Krishna counts him among the great chariot fighters of his people. He comes to Khandavaprastha with
+      Subhadra's wedding gifts and to Abhimanyu's wedding. An Anadhrishti is also among those who ride around
+      Krishna and Arjuna on the march to Kurukshetra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.26-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.57-58" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.19-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.62-63" }
+  - text: >-
+      The genealogies of the Harivamsha give the name to a son of Shura and to a son of Ugrasena. No passage
+      says whether either of them is the commander.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.14-18" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.28" }
+  - text: >-
+      In the appendix he meets the daitya Nikumbha's attack on the Yadava army and covers him with arrows.
+      Nikumbha freezes him by magic and shuts him in the cave of Shatpura, and Pradyumna sets him free with
+      the others.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.230-239" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.419-422" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.26" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.96" }
+relations:
+  - { kind: related-to, target: event.dvaraka-established, note: "He is made commander of its army (HV 86.76)." }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

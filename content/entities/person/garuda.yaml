@@ -17,6 +17,17 @@ summary: >-
   Ravana's road to Maricha the narrator recalls how he broke a great banyan bough and carried off the amrita
   from Indra's palace, and in the war at Lanka he comes to free Rama and Lakshmana from Indrajit's serpent
   arrows, calling himself Rama's friend.
+summaries:
+  kids: >-
+    Garuda, the king of birds, hatched from an egg. His mother Vinata was the slave of Kadru, the mother of the
+    snakes. Garuda asked the snakes how he could be free of them, and they told him to bring the amrita, the drink
+    of immortality. He took it from the gods and did not taste a drop. He set it down on the grass for the snakes,
+    his mother was free, and Indra carried the drink away again.
+  teen: >-
+    Garuda wins his mother's freedom by paying the price the serpents name. Vishnu is pleased that he carries the
+    amrita without tasting it, makes him immortal all the same, and takes him as his mount and his banner. Indra
+    strikes him with the thunderbolt in vain, becomes his friend, and takes the amrita back as soon as it has been
+    set down. In the Ramayana Garuda comes to the battle at Lanka, and his touch heals Rama and Lakshmana.
 datings:
   - method: traditional-puranic
     range:
@@ -128,7 +139,6 @@ bonds:
   - bond: boon-from
     target: person.indra
     telling: mbh-ce
-    speaker: person.indra
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.30.10-13" }
     note: Indra grants that the serpents be his food.

@@ -16,7 +16,7 @@
 import { createHash } from 'node:crypto';
 import { packOf } from '../hash';
 import type { EntityFileRef } from '../content/entity-files';
-import { ARCHIVE_SCHEMA_VERSION, RECORD_PACKS, slimEntity, slimTranslationFile, type ArchiveExport, type ExportEntity, type RecordPack, type TranslationFileExport } from './archive';
+import { ARCHIVE_SCHEMA_VERSION, ENTITY_TYPES, RECORD_PACKS, answersWith, slimEntity, slimTranslationFile, type ArchiveExport, type ExportEntity, type ExportEntityTranslation, type RecordPack, type TranslationFileExport } from './archive';
 
 const json = (value: unknown) => JSON.stringify(value);
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
@@ -31,12 +31,15 @@ export function agentArchiveFiles(read: (file: string) => string): Map<string, s
   if (!entities.length) throw new Error('the open data export has no entities');
   const archive: ArchiveExport = { ...listed, entities };
   const files = new Map<string, string>();
-  // Only the text the server answers with: not that of sources and learning paths, which it has in English alone.
+  // Only the text the server answers with (answersWith): not that of sources and learning paths, which it has in English alone, nor of
+  // orders of battle and clusters, which it does not answer about.
   const translations = archive.translationFiles
-    .filter((ref) => ref.records !== 'source' && ref.records !== 'learning-path')
+    .filter((ref) => answersWith(ref.records))
     .map((ref) => {
       const file = JSON.parse(read(ref.file)) as TranslationFileExport;
-      return { ref, file, byId: new Map(file.translations.flatMap((t) => ('id' in t ? [[t.id, t] as const] : []))) };
+      // The text of an entity, for its whole record: a telling, house or lineage has an id too, and is not an entity.
+      const entityText = (ENTITY_TYPES as readonly string[]).includes(ref.records);
+      return { ref, file, byId: new Map(entityText ? file.translations.flatMap((t) => ('id' in t ? [[t.id, t as ExportEntityTranslation] as const] : [])) : []) };
     });
   const packs = new Map<string, RecordPack>(Array.from({ length: RECORD_PACKS }, (_, i) => [i.toString(16).padStart(3, '0'), {}]));
   const digests = new Map<string, string>();

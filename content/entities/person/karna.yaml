@@ -43,6 +43,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.16-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.294.23-29" }
   - text: >-
       At the princes' tournament, when Kripa asks his lineage before he may fight Arjuna, Duryodhana makes him king
       of Anga on the spot and asks only for his friendship in return; Karna then bows to his father Adhiratha.
@@ -215,6 +216,11 @@ bonds:
     telling: jinasena-harivamshapurana
     sources:
       - { id: src.jinasena-1962-harivamsa-purana, locator: "45.37" }
+image:
+  commons: "File:Arjuna and His Charioteer Krishna Confront Karna.jpg"
+  alt: Painting on cloth of about 1820 from the Punjab Hills showing Arjuna, with Krishna as his charioteer, facing Karna across the battlefield of Kurukshetra
+  credit: Unknown artist, Philadelphia Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - kuru

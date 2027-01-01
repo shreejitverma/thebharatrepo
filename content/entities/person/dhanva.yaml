@@ -1,0 +1,48 @@
+id: person.dhanva
+type: person
+kind: person
+names:
+  en: Dhanva
+  iast: Dhanva
+  native: धन्व
+  qualifier: "king of Kashi to whom the god Dhanvantari was born"
+summary: >-
+  Dhanva is an old king of Kashi in the appendix of the Harivamsha. He wants a son and vows to serve whichever
+  god will give him one. He worships Abja, the god Dhanvantari who rose from the churned ocean, and asks for a famous
+  son. Dhanvantari himself is then born in his house as a man.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He is of Sunahotra's line and does long austerity in the second Dvapara age. The god consents and
+      vanishes, and is born to him as Dhanvantari, king of Kashi and healer of every disease. The constituted
+      Harivamsha leaves Dhanva out and makes Dhanvantari the son of Dirghatapas.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.18-20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.43-52" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.55-56" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.18" }
+bonds:
+  - bond: devotee-of
+    target: person.dhanvantari
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.45-46" }
+  - bond: boon-from
+    target: person.dhanvantari
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.7.47-50" }
+tags:
+  - mahabharata
+  - king
+  - kashi
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,85 @@
+id: person.sura-goddess-of-wine
+type: person
+kind: person
+names:
+  en: Sura (goddess of wine)
+  iast: Surā Devī
+  native: सुरा
+  alternates:
+    - Varuni
+  shared:
+    - Sura
+  qualifier: "goddess of wine, risen from the churned ocean"
+summary: >-
+  Sura is the goddess of wine. She rises from the churned ocean after Shri and goes with her to the gods. Under
+  the name Varuni she has a golden house in Varuna's realm and sits beside him in his hall. In an appendix of
+  the Harivamsha she comes to Balarama from the hollow of a kadamba tree and calls herself his beloved.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The bard who tells of the churning names, in order, the Moon, Shri, the goddess Sura, the white horse and
+      the Kaustubha gem, and says that Shri, Sura, the Moon and the horse went to the side of the gods. In
+      Narada's short account of the same churning it is Varuni who comes up.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.16.33-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.100.11-12" }
+  - text: >-
+      The list of births makes Sura, the delight of the gods, a daughter of Varuna's wife Devi. Narada shows
+      Matali Varuni's house, all of gold, and plays on the name: the gods are called suras since they obtained
+      her. Describing Varuna's hall he says that the god sits there with Varuni, without calling her his wife.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.51" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.96.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.9.6" }
+  - text: >-
+      In the Harivamsha varuni is only the drink that cowherds bring to Balarama. The appendix makes her a
+      person. Rain gathered in a kadamba turns to wine and Balarama drinks. Then Varuni comes in bodily form,
+      says that her father Varuna has sent her and that she searched the earth for him, and vows never to leave
+      him.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 83.19-20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.516-553" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.16.34" }
+  note: >-
+    She comes up out of the ocean when the gods and asuras churn it.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.16.34" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.533" }
+bonds:
+  - bond: child-of
+    target: person.varuna
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.96.14" }
+    note: >-
+      Read from the name Varuni, which need mean no more than "belonging to Varuna".
+  - bond: child-of
+    target: person.varuna
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    speaker: person.sura-goddess-of-wine
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.549" }
+tags:
+  - mahabharata
+  - deity
+  - women
+  - churning-of-the-ocean
+review:
+  status: draft
+  author: claude-opus-5-6

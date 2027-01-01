@@ -22,13 +22,10 @@ export const PAGE_BUDGET: PageWeight = { compressed: 100_000, bytes: 1_500_000, 
 
 /**
  * Pages over the budget when it was set, each held to its own ceiling, by its path without the language. A ceiling may
- * only fall, and its line goes once the page is within the budget, which the check then says. Nothing may be added.
+ * only fall, and its line goes once the page is within the budget, which the check then says. Nothing may be added. The
+ * last three, pages of the epics, came within the budget when the trees' drawings became pictures of their own.
  */
-export const PAGE_CEILINGS: Readonly<Record<string, PageWeight>> = {
-  '/mahabharata/tree': { compressed: 165_000, bytes: 3_200_000, elements: 16_700 },
-  '/mahabharata/lineages/compare/yadava': { ...PAGE_BUDGET, elements: 7_300 },
-  '/ramayana/tree': { compressed: 116_000, bytes: 1_970_000, elements: 10_900 },
-};
+export const PAGE_CEILINGS: Readonly<Record<string, PageWeight>> = {};
 
 /** The elements an HTML document holds: its start tags, without the text of scripts and styles or comments. */
 export function countElements(html: string): number {

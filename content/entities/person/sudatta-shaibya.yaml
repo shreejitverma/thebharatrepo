@@ -1,0 +1,64 @@
+id: person.sudatta-shaibya
+type: person
+kind: person
+names:
+  en: Sudatta Shaibya
+  iast: Sudattā Śaibyā
+  native: सुदत्ता शैब्या
+  alternates:
+    - Sudatta
+  shared:
+    - Shaibya
+  qualifier: "one of Krishna's eight chief queens"
+summary: >-
+  Sudatta, called Shaibya, is one of Krishna's eight chief queens in the Harivamsha, equal to the apsarases in
+  beauty, mistress of the palace Ketumat and mother of four sons. The Mahabharata names a queen Shaibya among
+  those who enter the fire after Krishna's death; it does not say that she is Sudatta.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The Harivamsha closes its list of queens married after Rukmini with her. Her home Ketumat, set like a
+      mountain among the palaces that Vishvakarman built, is praised by all the gods. Her sons are Samgramajit,
+      Satyajit, Senajit and Sapatnajit.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.40-43" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 93.49-50" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.3" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.10" }
+  - text: >-
+      A Shaibya enters the fire with Rukmini, Gandhari, Haimavati and Jambavati after Krishna's death. The verse
+      gives no other name for her, so that she is the Sudatta Shaibya of the Harivamsha is likely but is not
+      stated.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.71" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.42" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1264" }
+bonds:
+  - bond: spouse-of
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.40-42" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 93.50" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2-3" }
+  - bond: spouse-of
+    target: person.krishna
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1264-1265" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

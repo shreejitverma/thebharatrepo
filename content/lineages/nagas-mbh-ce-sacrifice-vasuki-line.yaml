@@ -12,48 +12,48 @@ context: >-
 source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.4-6" }
 members:
   - node: kotika-naga
-    name: { en: "Kotika", iast: "Koṭika" }
+    name: { en: "Kotika", iast: "Koṭika", native: "कोटिक" }
     locator: "1.52.5"
   - node: manasa-naga
-    name: { en: "Manasa", iast: "Mānasa" }
+    name: { en: "Manasa", iast: "Mānasa", native: "मानस" }
     locator: "1.52.5"
   - node: purna-naga
-    name: { en: "Purna", iast: "Pūrṇa" }
+    name: { en: "Purna", iast: "Pūrṇa", native: "पूर्ण" }
     locator: "1.52.5"
   - node: saha-naga
-    name: { en: "Saha", iast: "Saha" }
+    name: { en: "Saha", iast: "Saha", native: "सह" }
     locator: "1.52.5"
   - node: paila-naga
-    name: { en: "Paila", iast: "Paila" }
+    name: { en: "Paila", iast: "Paila", native: "पैल" }
     locator: "1.52.5"
   - node: halisaka-naga
-    name: { en: "Halisaka", iast: "Halīsaka" }
+    name: { en: "Halisaka", iast: "Halīsaka", native: "हलीसक" }
     locator: "1.52.5"
   - node: pichchhila-naga
-    name: { en: "Pichchhila", iast: "Picchila" }
+    name: { en: "Pichchhila", iast: "Picchila", native: "पिच्छिल" }
     locator: "1.52.5"
   - node: konapa-naga
-    name: { en: "Konapa", iast: "Koṇapa" }
+    name: { en: "Konapa", iast: "Koṇapa", native: "कोणप" }
     locator: "1.52.5"
   - node: chakra-naga
-    name: { en: "Chakra", iast: "Cakra" }
+    name: { en: "Chakra", iast: "Cakra", native: "चक्र" }
     locator: "1.52.5"
   - node: konavega-naga
-    name: { en: "Konavega", iast: "Koṇavega" }
+    name: { en: "Konavega", iast: "Koṇavega", native: "कोणवेग" }
     locator: "1.52.5"
   - node: prakalana-naga
-    name: { en: "Prakalana", iast: "Prakālana" }
+    name: { en: "Prakalana", iast: "Prakālana", native: "प्रकालन" }
     locator: "1.52.5"
   - node: hiranyavaha-naga
-    name: { en: "Hiranyavaha", iast: "Hiraṇyavāha" }
+    name: { en: "Hiranyavaha", iast: "Hiraṇyavāha", native: "हिरण्यवाह" }
     locator: "1.52.6"
   - node: sharana-naga
-    name: { en: "Sharana", iast: "Śaraṇa" }
+    name: { en: "Sharana", iast: "Śaraṇa", native: "शरण" }
     locator: "1.52.6"
   - node: kakshaka-naga
-    name: { en: "Kakshaka", iast: "Kakṣaka" }
+    name: { en: "Kakshaka", iast: "Kakṣaka", native: "कक्षक" }
     locator: "1.52.6"
   - node: kaladantaka-naga
-    name: { en: "Kaladantaka", iast: "Kāladantaka" }
+    name: { en: "Kaladantaka", iast: "Kāladantaka", native: "कालदंतक" }
     locator: "1.52.6"
 review: { status: draft, author: claude-opus-5-5 }

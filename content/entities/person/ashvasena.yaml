@@ -1,0 +1,112 @@
+id: person.ashvasena
+type: person
+kind: person
+names:
+  en: Ashvasena
+  iast: Aśvasena
+  native: अश्वसेन
+  qualifier: "naga, son of Takshaka, who escapes from Khandava"
+summary: >-
+  Ashvasena is the son of the serpent Takshaka. When the Khandava forest burns his mother swallows him to carry
+  him out, and Arjuna cuts off her head; with Indra's help he escapes. In the last duel of Karna and Arjuna a
+  great serpent, whose mother Arjuna killed at Khandava, strikes off Arjuna's diadem and is cut down.
+summaries:
+  kids: >-
+    Ashvasena was a young snake, the son of Takshaka. When the Khandava forest burned, he could not get out. His
+    mother swallowed him to carry him to safety and flew up, but Arjuna killed her. Indra sent wind and rain, and
+    Ashvasena escaped. Years later a great serpent came flying at Arjuna with one of Karna's arrows. It knocked off
+    his crown, and Arjuna shot it down. It was the son of that mother.
+  teen: >-
+    Ashvasena loses his mother in the fire that Arjuna helped to light, and the epic lets that debt come back. In
+    the last duel between Karna and Arjuna an arrow with a serpent's head tears off Arjuna's diadem. Krishna says
+    that it is the snake whose mother Arjuna killed at Khandava. The critical text gives his name only later, in
+    the words of the dying Duryodhana. Other manuscripts tell more: he creeps into Karna's quiver to take revenge.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Takshaka is at Kurukshetra when the forest burns, but his strong son Ashvasena is in it and cannot get out
+      for Arjuna's arrows. His mother swallows him, head first, and rises into the air, and Arjuna cuts off her
+      head. Indra, who wants to save him, confuses Arjuna with wind and rain, and Ashvasena gets away.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.218.4-9" }
+  - text: >-
+      Arjuna, Agni and Krishna curse him never to find a resting place. He is one of the six whom the fire does
+      not burn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.218.10-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.219.40" }
+  - text: >-
+      Karna shoots at Arjuna a serpent-headed arrow he has long kept for him. It carries off Arjuna's diadem,
+      and a great serpent, Arjuna's enemy, flies up. Krishna says it is the one whose mother Arjuna killed at
+      Khandava, and Arjuna cuts it down with six arrows. Only later, when the dying Duryodhana reproaches
+      Krishna with having foiled Ashvasena, does the critical text give the name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.66.5-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.60.26-35" }
+  - text: >-
+      Passages that other manuscripts add name him in the duel. Lying in the underworld since Khandava,
+      Ashvasena rises for revenge and enters Karna's quiver in the shape of an arrow. When he has missed
+      Arjuna's head he asks to be shot again. Karna will not aim the same arrow twice, and the serpent goes at
+      Arjuna alone.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8 App.I.40.3-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.66.20*1100" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.66.21*1104" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.66.21*1106" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.145" }
+relations:
+  - { kind: related-to, target: event.burning-of-khandava, note: "One of the six creatures the fire spares (1.219.40)." }
+bonds:
+  - bond: child-of
+    target: person.takshaka
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.218.5" }
+  - bond: cursed-by
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.218.11" }
+    note: >-
+      To be without a resting place.
+  - bond: cursed-by
+    target: person.agni
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.218.11" }
+    note: >-
+      The same curse, spoken with Arjuna.
+  - bond: cursed-by
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.218.11" }
+    note: >-
+      The same curse, spoken with Arjuna.
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce-apparatus
+    event: event.kurukshetra-war-day-17
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.66.24*1115" }
+    note: >-
+      An added line says that Arjuna has killed the serpent. The critical text says that it falls to the ground
+      with its body cut through (8.66.24).
+tags:
+  - mahabharata
+  - naga
+  - khandava
+review:
+  status: draft
+  author: claude-opus-5-6

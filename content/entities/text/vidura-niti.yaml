@@ -41,7 +41,7 @@ claims:
       one after his wakefulness.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.33.1-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.32.30; 5.33.1-15" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.50" }
   - text: >-
       Vidura describes the wise and the foolish, counts virtues and faults in numbered groups, and praises
@@ -85,6 +85,6 @@ relations:
   - { kind: part-of, target: text.mahabharata, note: "Udyoga Parvan, 5.33-41" }
   - { kind: related-to, target: person.vidura, note: "The speaker" }
   - { kind: related-to, target: person.dhritarashtra, note: "The hearer" }
-  - { kind: related-to, target: person.sanjaya, note: "Whose rebuke, on his return, keeps the king awake (5.33.9)" }
+  - { kind: related-to, target: person.sanjaya, note: "Whose message, not yet told, keeps the king awake (5.33.9-12)" }
 tags: [mahabharata, niti, ethics, kingship, udyoga-parvan]
 review: { status: draft, author: claude-opus-5-6 }

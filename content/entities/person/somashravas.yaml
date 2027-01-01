@@ -1,0 +1,74 @@
+id: person.somashravas
+type: person
+kind: person
+names:
+  en: Somashravas
+  iast: Somaśravas
+  native: सोमश्रवस्
+  qualifier: "priest of Janamejaya, a seer's son born of a serpent"
+summary: >-
+  Somashravas is the son of the seer Shrutashravas and a serpent. King Janamejaya, warned of an unseen
+  danger, chooses him as the priest who can undo the effects of wrongdoing. There is one condition:
+  Somashravas has a private vow to give any brahmin whatever he asks for.
+summaries:
+  kids: >-
+    Somashravas had a most unusual mother: she was a snake. He grew up to be wise and good at prayers.
+    King Janamejaya needed a priest to keep bad luck away, and he asked Somashravas's father for him. The
+    father said yes, but warned the king that his son had made a secret promise. If any brahmin asked him
+    for something, he would always give it.
+  teen: >-
+    Janamejaya has a guilty conscience. His brothers beat a dog that had done nothing wrong, and its
+    mother has warned him of a danger he will not see coming. He looks for a priest strong enough to clear
+    him, and finds one whose mother was a serpent. The price is odd: the king must put up with a priest
+    who can refuse no brahmin anything.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      Janamejaya's brothers have beaten a dog that did no harm at their sacrifice, and its mother Sarama
+      tells the king that a danger he does not see will come upon him. He looks hard for a priest who can
+      quiet his guilt. Out hunting, he finds the hermitage of Shrutashravas and asks for the seer's son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.1-14" }
+  - text: >-
+      Shrutashravas says that his son grew in the womb of a serpent who had drunk his seed, and that he is
+      a great ascetic, well read in the Veda. He can undo every wrong except one done to Shiva. He also
+      tells of the vow, and the king may take him only if he can bear it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.15" }
+  - text: >-
+      Janamejaya agrees, takes him home and tells his brothers to do without question whatever the priest
+      says. Then he sets out against Takshashila. The constituted text does not mention Somashravas again,
+      and it does not say that anyone ever put his vow to the test.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.16-18" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.15" }
+  note: >-
+    His father says that he grew in the womb of a serpent who had drunk his father's seed.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.12" }
+bonds:
+  - bond: purohita-of
+    target: person.janamejaya-son-of-parikshit
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.13-17" }
+    note: >-
+      His father gives him on condition that the king bears with his vow.
+tags:
+  - mahabharata
+  - frame-story
+  - purohita
+  - serpent
+review:
+  status: draft
+  author: claude-opus-5-6

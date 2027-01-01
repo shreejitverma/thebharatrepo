@@ -72,6 +72,16 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.21-28" }
     note: >-
       Sons for herself and for her mother.
+  - bond: kin-of
+    target: person.kushika
+    relation: grandparent
+    telling: mbh-ce
+    speaker: person.chyavana
+    status: foretold
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.56.10-11" }
+    note: >-
+      Chyavana speaks to King Kushika of his granddaughter, Gadhi's daughter, and does not name her.
 tags:
   - ramayana
   - mahabharata

@@ -15,13 +15,13 @@ context: >-
 source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.1-32" }
 members:
   - node: pracetases
-    name: { en: "The ten Pracetases", iast: "Pracetasaḥ" }
+    name: { en: "The ten Pracetases", iast: "Pracetasaḥ", native: "दस प्रचेता" }
     locator: "1.70.3"
   - entity: person.daksha
     link: child
     locator: "1.70.4"
   - node: dakshayani
-    name: { en: "Dakshayani", iast: "Dākṣāyaṇī" }
+    name: { en: "Dakshayani", iast: "Dākṣāyaṇī", native: "दाक्षायणी" }
     alignKey: person.aditi
     link: child
     locator: "1.70.9"
@@ -36,28 +36,28 @@ members:
     link: child
     locator: "1.70.10"
   - node: martanda
-    name: { en: "Martanda", iast: "Mārtaṇḍa" }
+    name: { en: "Martanda", iast: "Mārtaṇḍa", native: "मार्तंड" }
     link: child
     locator: "1.70.10"
   - entity: person.vaivasvata-manu
     link: child
     locator: "1.70.11"
   - node: vena-manu-son
-    name: { en: "Vena", iast: "Vena" }
+    name: { en: "Vena", iast: "Vena", native: "वेन" }
     link: child
     locator: "1.70.13"
   - node: dhrishnu
-    name: { en: "Dhrishnu", iast: "Dhṛṣṇu" }
+    name: { en: "Dhrishnu", iast: "Dhṛṣṇu", native: "धृष्णु" }
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.13"
   - node: narishyanta
-    name: { en: "Narishyanta", iast: "Nariṣyanta" }
+    name: { en: "Narishyanta", iast: "Nariṣyanta", native: "नरिष्यंत" }
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.13"
   - node: nabhaga-manu-son
-    name: { en: "Nabhaga", iast: "Nābhāga" }
+    name: { en: "Nabhaga", iast: "Nābhāga", native: "नाभाग" }
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.13"
@@ -66,7 +66,7 @@ members:
     parent: person.vaivasvata-manu
     locator: "1.70.13"
   - node: karusha-manu-son
-    name: { en: "Karusha", iast: "Karūṣa" }
+    name: { en: "Karusha", iast: "Karūṣa", native: "करूष" }
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.13"
@@ -78,13 +78,12 @@ members:
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.13"
-  - node: prishadhra
-    name: { en: "Prishadhra", iast: "Pṛṣadhra" }
+  - entity: person.prishadhra
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.14"
   - node: nabhagarishta
-    name: { en: "Nabhagarishta", iast: "Nābhāgāriṣṭa" }
+    name: { en: "Nabhagarishta", iast: "Nābhāgāriṣṭa", native: "नाभागारिष्ट" }
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.14"
@@ -97,25 +96,25 @@ members:
     mother: { entity: person.urvashi }
     locator: "1.70.22"
   - node: amavasu
-    name: { en: "Amavasu", iast: "Amāvasu" }
+    name: { en: "Amavasu", iast: "Amāvasu", native: "अमावसु" }
     link: child
     parent: person.pururavas
     mother: { entity: person.urvashi }
     locator: "1.70.22"
   - node: dridhayu
-    name: { en: "Dridhayu", iast: "Dṛḍhāyu" }
+    name: { en: "Dridhayu", iast: "Dṛḍhāyu", native: "दृढ़ायु" }
     link: child
     parent: person.pururavas
     mother: { entity: person.urvashi }
     locator: "1.70.22"
   - node: vanayu
-    name: { en: "Vanayu", iast: "Vanāyu" }
+    name: { en: "Vanayu", iast: "Vanāyu", native: "वनायु" }
     link: child
     parent: person.pururavas
     mother: { entity: person.urvashi }
     locator: "1.70.22"
   - node: shrutayu-pururavas-son
-    name: { en: "Shrutayu", iast: "Śrutāyu" }
+    name: { en: "Shrutayu", iast: "Śrutāyu", native: "श्रुतायु" }
     link: child
     parent: person.pururavas
     mother: { entity: person.urvashi }
@@ -123,34 +122,33 @@ members:
   - entity: person.nahusha
     link: child
     parent: person.ayu
-    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
+    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī", native: "स्वर्भानवी" } }
     locator: "1.70.23"
   - node: vriddhasharman
-    name: { en: "Vriddhasharman", iast: "Vṛddhaśarman" }
+    name: { en: "Vriddhasharman", iast: "Vṛddhaśarman", native: "वृद्धशर्मा" }
     link: child
     parent: person.ayu
-    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
+    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī", native: "स्वर्भानवी" } }
     locator: "1.70.23"
-  - node: raji
-    name: { en: "Raji", iast: "Raji" }
+  - entity: person.raji
     link: child
     parent: person.ayu
-    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
+    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī", native: "स्वर्भानवी" } }
     locator: "1.70.23"
   - node: rambha-ayu-son
-    name: { en: "Rambha", iast: "Rambha" }
+    name: { en: "Rambha", iast: "Rambha", native: "रम्भ" }
     link: child
     parent: person.ayu
-    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
+    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī", native: "स्वर्भानवी" } }
     locator: "1.70.23"
   - node: anenas
-    name: { en: "Anenas", iast: "Anenas" }
+    name: { en: "Anenas", iast: "Anenas", native: "अनेना" }
     link: child
     parent: person.ayu
-    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
+    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī", native: "स्वर्भानवी" } }
     locator: "1.70.23"
   - node: yati-nahusha-son
-    name: { en: "Yati", iast: "Yati" }
+    name: { en: "Yati", iast: "Yati", native: "यति" }
     link: child
     parent: person.nahusha
     locator: "1.70.28"
@@ -159,22 +157,22 @@ members:
     parent: person.nahusha
     locator: "1.70.28"
   - node: samyati-nahusha-son
-    name: { en: "Samyati", iast: "Saṃyāti" }
+    name: { en: "Samyati", iast: "Saṃyāti", native: "संयाति" }
     link: child
     parent: person.nahusha
     locator: "1.70.28"
   - node: ayati
-    name: { en: "Ayati", iast: "Āyāti" }
+    name: { en: "Ayati", iast: "Āyāti", native: "आयाति" }
     link: child
     parent: person.nahusha
     locator: "1.70.28"
   - node: panca-nahusha-son
-    name: { en: "Panca", iast: "Pāñca" }
+    name: { en: "Panca", iast: "Pāñca", native: "पांच" }
     link: child
     parent: person.nahusha
     locator: "1.70.28"
   - node: uddhava-nahusha-son
-    name: { en: "Uddhava", iast: "Uddhava" }
+    name: { en: "Uddhava", iast: "Uddhava", native: "उद्धव" }
     link: child
     parent: person.nahusha
     locator: "1.70.28"

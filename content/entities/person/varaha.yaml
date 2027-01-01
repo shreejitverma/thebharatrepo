@@ -1,0 +1,187 @@
+id: person.varaha
+type: person
+kind: person
+names:
+  en: Varaha
+  iast: Varāha
+  native: वराह
+  alternates:
+    - Adivaraha
+    - Mahavaraha
+    - Yajnavaraha
+  qualifier: "boar form of Vishnu, who lifts the earth from the waters"
+summary: >-
+  Varaha is the boar whose form Vishnu takes to lift the sunken earth out of the waters. The Mahabharata
+  recalls the deed many times and never at length. In a story of Bhishma the boar goes down into the earth
+  and destroys the danavas who oppress her.
+summaries:
+  kids: >-
+    Long ago the earth sank under the sea. Vishnu became a great boar and lifted her up again on his tusk.
+    In another story, demons hiding under the ground seize the boar and try to drag him about. They can do
+    nothing to him, and one mighty roar makes them all fall.
+  teen: >-
+    The raising of the earth is among the deeds most often remembered of Vishnu, and the texts use it
+    differently. Bhishma tells of a war under the ground, Nara and Narayana of the first offering to the
+    ancestors, and the Harivamsha sees the whole sacrifice in the body of the boar. The fight with
+    Hiranyaksha is told at length only outside the critical text of the epic.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: "The Mahabharata's setting in a Krita Yuga (Krita of the current mahayuga)"
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.16.70-95" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      A passage in the appendix of the critical edition sets the raising of the earth in a Krita Yuga of
+      old; the constituted text says only that it was long ago. The text does not say which cycle of ages it
+      means; this range is the Krita (Satya) Yuga of the present, 28th mahayuga in the standard 4:3:2:1
+      scheme. It places the figure's part in the story and is not a date for the text.
+claims:
+  - text: >-
+      In a tale of Lomasha the gods remind Vishnu that he once took the form of a boar and lifted the lost
+      earth out of the ocean. The god tells Markandeya the same of himself, and Krishna tells Arjuna that he
+      did it as a boar with a single horn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.18-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.187.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.330.27-28" }
+  - text: >-
+      Bhishma repeats what the seer Kashyapa told at the hermitage of Markandeya. Danavas, Naraka among
+      their chiefs, torment the gods and weigh down the earth. Vishnu enters the ground as a boar. They
+      seize him and pull at him from all sides and can do nothing to him. His roar stuns the worlds, the
+      danavas fall lifeless, and he tears his enemies in the underworld with his hooves.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.202.4-28" }
+  - text: >-
+      Nara and Narayana tell Narada that after raising the earth he shook three lumps of clay from his tusks
+      at midday, set them on a bed of kusha grass and offered them to the Fathers. That is why the Fathers
+      are called pinda, the name of the balls offered to the dead.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.333.11-23" }
+  - text: >-
+      The Harivamsha describes him as the sacrifice itself. The Vedas are his feet, the sacrificial post is
+      his tusk, fire his tongue and the sound of the Saman chant his voice, and with his tusk he lifts the
+      earth that had slipped into the one ocean.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.21-30" }
+  - text: >-
+      The constituted text of the Mahabharata makes the boar the killer of the daitya Hiranyaksha only once,
+      where Narayana tells Narada what he will do. The fight is told at length in the appendix of the
+      Harivamsha and in the Bhagavata Purana.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.71-73" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.544-602" }
+      - { id: src.gretil-bhagavata-purana-3, locator: "Bhagavata Purana 3.18.2-20" }
+      - { id: src.gretil-bhagavata-purana-3, locator: "Bhagavata Purana 3.19.1-28" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.19.11" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.21" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.12" }
+relations:
+  - { kind: related-to, target: concept.avatara, note: "The boar is one of the forms listed there." }
+  - { kind: related-to, target: person.hiranyaksha, note: "The daitya he is to kill (12.326.71-73)." }
+  - { kind: related-to, target: artifact.eran-varaha-and-inscriptions, note: "A colossal early image of the boar." }
+  - { kind: related-to, target: cosmology.shveta-varaha-kalpa, note: "The present kalpa, named after the white boar." }
+  - { kind: related-to, target: text.narayaniya, note: "Tells of him at 12.326.71-73 and 12.333.11-23." }
+bonds:
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.19.11" }
+    note: >-
+      The verse names the god Govinda.
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.18-19" }
+    note: >-
+      The gods say it, in the tale that Lomasha tells.
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.pulastya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.81.15" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.vishnu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.187.11" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.202.13-28" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.330.27-28" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.narayana-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.333.11-12" }
+    note: >-
+      Nara and Narayana say it together.
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.21-30" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce
+    speaker: person.janamejaya-son-of-parikshit
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 30.11" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce
+    speaker: person.bhumi
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.32-34" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 65.40" }
+    note: >-
+      Kamsa names only the eternal god of a thousand faces.
+  - bond: incarnation-of
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.143.7" }
+    note: >-
+      Bhishma says that Krishna is this ancient boar.
+tags:
+  - mahabharata
+  - deity
+  - avatara
+  - vishnu
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

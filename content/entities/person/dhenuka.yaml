@@ -12,6 +12,17 @@ summary: >-
   Dhenuka is a danava in the shape of an ass who, with his herd, keeps men and animals out of a grove of palms.
   The Harivamsha tells how Balarama throws him to the top of a palm tree and kills him. Elsewhere the same text,
   and the Mahabharata, credit Krishna.
+summaries:
+  kids: >-
+    Dhenuka was a danava, a demon, in the shape of a donkey. He and his herd guarded a wood of palm trees and let
+    nobody in. One day Krishna's brother Balarama shook the trees until the ripe fruit fell. Dhenuka came running
+    at the noise, bit him and kicked him. Balarama caught him by the hind legs and threw him into the top of a palm
+    tree, and he fell down dead. Now the cows could graze there safely.
+  teen: >-
+    Who killed Dhenuka? In the full story in the Harivamsha it is Balarama, who hurls the donkey into the crown of
+    a palm. But later in the same book Narada gives the deed to Krishna, and so does King Kamsa when he hears of
+    it. In the Mahabharata Vidura also counts Dhenuka among those killed by Krishna. Old stories about the two
+    brothers could be told either way. The palm grove, closed to people and animals, is open again.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -31,6 +42,14 @@ claims:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.39" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+  - text: >-
+      Narada tells Vishnu that the daitya once called Khara is this Dhenuka. Kamsa, troubled by what he hears
+      from the cowherd settlement, counts Dhenuka's fall from the top of the palm among the deeds of Krishna.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.72" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 65.29-32" }
 corpus:
   - mahabharata
 attested:
@@ -61,6 +80,17 @@ bonds:
     speaker: person.vidura
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 65.29-32" }
+image:
+  commons: "File:Balarama Kills the Ass Demon, Page from a Dispersed Bhagavata Purana Series.jpg"
+  alt: Painting of about 1725 from a Bhagavata Purana series showing Balarama seizing the ass Dhenuka by the hind legs
+  credit: Unknown artist, Brooklyn Museum
+  license: Public domain
 tags:
   - mahabharata
   - asura

@@ -201,7 +201,7 @@ export default async function EntityPage({ params }: { params: Params }) {
             )}
             <figcaption>
               <a href={img.pageUrl} rel="noopener noreferrer" target="_blank">Wikimedia Commons</a>, {img.license}
-              {img.artist ? `, ${img.artist}` : ''}
+              , {e.image.credit}
               {own ? `. ${x.pictureChanged}` : ''}
             </figcaption>
           </figure>

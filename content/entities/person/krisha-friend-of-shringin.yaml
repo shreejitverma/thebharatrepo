@@ -1,0 +1,49 @@
+id: person.krisha-friend-of-shringin
+type: person
+kind: person
+names:
+  en: Krisha
+  iast: Kṛśa
+  native: कृश
+  qualifier: "seer's son whose teasing leads Shringin to curse the king"
+summary: >-
+  Krisha is a seer's son and a friend of Shringin. He teases Shringin, laughing, that he should not be so
+  proud while his father carries a corpse on his shoulder, and then tells him what King Parikshit has done
+  with a dead snake. Shringin's curse on the king follows from this talk between two boys.
+datings:
+  - { profile: mbh-war, phase: parikshit-reign }
+claims:
+  - text: >-
+      Shringin is on his way home from worshipping Brahma when Krisha says, as a joke in play, that one
+      whose father bears a dead body has nothing to boast of and should keep quiet when sons of seers like
+      himself are talking.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.22-26" }
+  - text: >-
+      Shringin asks gently how his father comes to be carrying a dead thing. Krisha tells him: the king
+      was hunting alone, lost the deer he had wounded, asked Shamika about it again and again, and when
+      the silent sage gave no answer, lifted a snake onto his shoulder with the tip of his bow. The
+      ministers who later tell the story to Janamejaya say only that Shringin heard it from a friend.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.46.3-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.23" }
+relations:
+  - { kind: related-to, target: person.shamika, note: "The silent sage whose insult he reports (1.37.3-9)." }
+bonds:
+  - bond: friend-of
+    target: person.shringin
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.23" }
+tags:
+  - mahabharata
+  - frame-story
+review:
+  status: draft
+  author: claude-opus-5-6

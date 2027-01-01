@@ -1,0 +1,51 @@
+id: person.drumila
+type: person
+kind: person
+names:
+  en: Drumila
+  iast: Drumila
+  native: द्रुमिल
+  qualifier: "danava lord of Saubha, named by Kamsa as his begetter"
+summary: >-
+  Drumila is a danava, lord of Saubha, whom Kamsa names as his begetter in the Harivamsha. While he plans the
+  deaths of Krishna and Balarama, Kamsa tells the keeper of his elephants that Drumila came to his mother in
+  the shape of her husband Ugrasena. The Mahabharata does not name Drumila.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Kamsa says, on Narada's word, that he is not Ugrasena's son. His mother was walking with her women on
+      Mount Suyamuna when Drumila violated her in the shape of Ugrasena. She went to him out of love for her
+      husband, then took fright and told him that he was not her husband. He gave his name and said that she
+      would have a son called Kamsa, a destroyer of his foes.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 73.9-29" }
+  - text: >-
+      Drumila argues that many women have borne godlike sons in such unions. Kamsa's mother answers that women
+      true to one husband hold up the three worlds, that she does not value the son he has given her, and that
+      a man born in her husband's line will be the death of him and of that son. So, Kamsa concludes, he is Ugrasena's son
+      only as a child another begot on Ugrasena's wife.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 73.25-36" }
+  - text: >-
+      The genealogy that Vaishampayana recites earlier in the same text makes Kamsa the eldest of Ugrasena's
+      nine sons and says nothing of Drumila.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 73.18" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

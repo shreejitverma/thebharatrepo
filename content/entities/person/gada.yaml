@@ -32,8 +32,9 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.7" }
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 82.2" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.6-7" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.7" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 82.1-3" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.15" }
   - text: >-
       At Prabhasa he drinks beside Krishna with Balarama, Satyaki, Kritavarman and Babhru. Krishna is already

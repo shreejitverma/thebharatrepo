@@ -13,6 +13,17 @@ summary: >-
   In the Harivamsha, the hill near Vrindavana that Krishna persuades the cowherds to honour in place of Indra, and
   that he lifts to shelter them and their cattle from Indra's rain. It is identified with the hill at Govardhan in
   Mathura district.
+summaries:
+  kids: >-
+    Govardhana is the hill that Krishna lifted. The cowherds used to hold a festival for Indra, the god of rain.
+    Krishna told them to honour the hill instead, which was near their home. Indra was angry and sent a terrible
+    storm over them and their cows. Krishna pulled up the hill and held it on his left hand, and they all took
+    shelter under it as if it were a house.
+  teen: >-
+    Krishna turns the cowherds' thanks away from a distant god toward the hill beside which they live. Indra
+    answers with a flood of rain. In the Harivamsha Krishna tears the hill from the ground with both arms and then
+    holds it up on his left hand, and under it there is room for the people and their herds. The hill is identified
+    with the one at Govardhan in Mathura district, some miles from Vrindavan.
 region: "Near Vrindavana, in the geography of the Harivamsha"
 location: { name: "Govardhan Hill, Uttar Pradesh (traditional site)", lat: 27.473, lon: 77.444 }
 datings:
@@ -23,7 +34,7 @@ claims:
       beside Indra's garden.
     grade: D
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.24" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.8; HV 52.21-24" }
     telling: harivamsha-ce
   - text: >-
       When Indra's clouds pour down on the herds, Krishna tears the hill up with both arms and holds it on his
@@ -37,12 +48,27 @@ claims:
     grade: C
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Govardhan" }
+  - text: >-
+      In the Harivamsha the cowherds are preparing Indra's festival when Krishna asks what it is for. He answers
+      that they live by their cattle, so that cows, hills and forests are their gods. When his festival is stopped,
+      Indra in anger orders the storm clouds to torment the herds with rain and wind for seven nights.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 59.1-10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 59.20-23" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 61.1-7" }
 relations:
-  - { kind: related-to, target: event.govardhana-lifted, note: "Krishna lifts the hill." }
+  - { kind: related-to, target: event.govardhana-lifted, note: "Krishna has the cowherds keep a festival of the hill in place of the one for Indra (HV 59.57-59; HV 60.9-10), and then lifts it." }
   - { kind: related-to, target: site.vrindavana, note: "The hill stands near the forest." }
 corpus:
   - mahabharata
 attested:
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 45.35" }
+image:
+  commons: "File:Govardhan hill, Govardhan.jpg"
+  alt: Photograph of 2017 of the rocky slope of the hill at Govardhan in Mathura district, with dry scrub growing over it
+  credit: Ekabhishek
+  license: CC BY-SA 4.0
 tags: [harivamsha, mahabharata, mountain, krishna]
 review: { status: draft, author: claude-opus-5-6 }

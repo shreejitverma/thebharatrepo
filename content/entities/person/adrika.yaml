@@ -1,0 +1,58 @@
+id: person.adrika
+type: person
+kind: person
+names:
+  en: Adrika
+  iast: Adrikā
+  native: अद्रिका
+  qualifier: "apsaras cursed to be a fish, mother of Satyavati"
+summary: >-
+  Adrika is an apsaras who lives as a fish in the Yamuna under a curse. She swallows the seed of King Uparichara
+  Vasu, which a hawk has dropped, and fishermen take from her belly a boy, later King Matsya, and the girl
+  Satyavati. Having borne two human children she is free and goes back to the sky.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      A hawk carrying the king's seed is attacked by another over the Yamuna, and the seed falls into the water.
+      Adrika, a fish there by a curse, darts up and swallows it. In the tenth month fishermen catch her and take
+      a human boy and girl from her belly.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.44-50" }
+  - text: >-
+      She had been told that bearing two human beings would free her. Killed by the fisherman, she leaves the
+      shape of a fish, takes back her divine form and goes up by the path of the siddhas and seers. The text
+      calls the curse brahmashapa, which can mean the curse of Brahma or of a brahmin, and gives no reason for
+      it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.47" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.52-53" }
+  - text: >-
+      In the Harivamsha the fathers tell Acchoda, as she falls from heaven, that she will be King Vasu's
+      daughter, born in Adrika from the womb of a fish, and she is born as Satyavati.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 13.25-40" }
+  - text: >-
+      An apsaras named Adrika is in the long list of those who dance at Arjuna's birth. The list does not say
+      whether she is the same.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.50-53" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.47" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 13.39" }
+relations:
+  - { kind: related-to, target: person.uparichara-vasu, note: "She bears two children from his seed (1.57.44-51)." }
+tags:
+  - mahabharata
+  - apsaras
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-6

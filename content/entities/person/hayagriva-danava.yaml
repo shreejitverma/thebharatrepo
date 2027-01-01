@@ -1,0 +1,105 @@
+id: person.hayagriva-danava
+type: person
+kind: person
+names:
+  en: Hayagriva (the danava)
+  iast: Hayagrīva Dānava
+  native: हयग्रीव
+  shared:
+    - Hayagriva
+  qualifier: "danava guard of Naraka's border, killed by Krishna"
+summary: >-
+  Hayagriva is a danava who guards Naraka's border with Mura, Nisunda and Panchajana in the Harivamsha, until
+  Krishna kills him on the way to Pragjyotisha. In the Mahabharata Vidura says that Krishna killed Hayagriva
+  in another birth. The name also belongs to a danava of older wars with the gods.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He is the first named of Naraka's four frontier guards. After killing Mura and
+      Nisunda, Krishna fights the host of danavas from Garuda's back, and the great asura Hayagriva dies by
+      his hand.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.18-20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.45-50" }
+  - text: >-
+      A danava Hayagriva also drives a chariot drawn by a thousand horses in the war in which Vishnu kills
+      Kalanemi. Narada tells Vishnu that Hayagriva, one of the daityas whom he killed then, has been born
+      again as the horse Keshin. The text does not say whether Naraka's guard is the same being.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 33.15" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 37.6" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.67" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.75" }
+  - text: >-
+      Vidura, warning Duryodhana, says that the god who killed Madhu and Kaitabha came to another birth and
+      killed Hayagriva. The epic has two kings of the name as well, one who destroyed his own kin among the
+      Videhas and a royal seer who fell in battle and went to heaven.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.72.11-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.25.22-24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.49" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.70" }
+bonds:
+  - bond: servant-of
+    target: person.naraka-of-pragjyotisha
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.18-19" }
+    note: >-
+      One of the four guards of Naraka's frontier.
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.50" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 105.14" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.anadhrishti
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 109.40" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.vidura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.49" }
+  - bond: slain-by
+    target: person.vishnu
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.67" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.75" }
+  - bond: reborn-as
+    target: person.keshin-horse-danava
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.67" }
+  - bond: child-of
+    target: person.danu
+    role: mother
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.69*76" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - pragjyotisha
+review:
+  status: draft
+  author: claude-opus-5-6

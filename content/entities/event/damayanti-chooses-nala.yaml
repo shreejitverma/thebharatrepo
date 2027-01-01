@@ -61,6 +61,11 @@ relations:
   - { kind: related-to, target: person.varuna }
   - { kind: related-to, target: person.yama }
   - { kind: related-to, target: event.nala-regains-damayanti, note: "The same story, from the dice game to the reunion" }
+image:
+  commons: "File:Marriage Choice Ceremony, Swayamvar, Albert Hall Museum, Jaipur.jpg"
+  alt: Photograph of a painting in the Albert Hall Museum, Jaipur, showing Damayanti in her litter among the suitors at her svayamvara
+  credit: Neek-Theri, Albert Hall Museum, Jaipur
+  license: CC BY-SA 4.0
 tags:
   - mahabharata
   - sub-tale

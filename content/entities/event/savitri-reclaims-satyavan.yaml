@@ -54,5 +54,10 @@ relations:
   - { kind: related-to, target: person.markandeya, note: "Tells the story" }
   - { kind: related-to, target: person.yudhishthira, note: "To whom it is told in the forest" }
   - { kind: related-to, target: person.draupadi, note: "The comparison that prompts the story" }
+image:
+  commons: "File:Savitri, Satyavan & Yama by M. V. Dhurandhar 1924.jpg"
+  alt: Oil painting of 1924 by M. V. Dhurandhar showing Savitri kneeling before Yama while Satyavan lies dead beside his axe
+  credit: M. V. Dhurandhar
+  license: Public domain
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

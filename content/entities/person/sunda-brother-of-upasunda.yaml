@@ -12,6 +12,18 @@ summary: >-
   Sunda is one of two asura brothers, sons of Nikumbha in the line of Hiranyakashipu, who share one kingdom, one
   house and one bed. Brahma grants that nothing in the three worlds can kill them except each other. Sunda and
   Upasunda conquer everything, and then kill each other over Tilottama.
+summaries:
+  kids: >-
+    Sunda and his brother Upasunda were asuras, rivals of the gods. They shared everything: one kingdom, one house,
+    even one bed. They did such hard penance that the god Brahma offered them a wish. He would not make them
+    immortal, so they asked that nobody could kill them except each other. But when both of them wanted the same
+    woman, Tilottama, they fought with maces, and both died.
+  teen: >-
+    The brothers feel safe because each of them fears no one but the other. They have kept their vow through every
+    temptation, even the sight of their own family under attack. When Brahma refuses them immortality, they choose
+    the one danger that seems impossible. Then Tilottama comes. Drunk, Sunda takes her by the right hand and his
+    brother by the left, and each calls her his wife. The gift protects them from the whole world, but not from
+    this.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -55,6 +67,11 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.201.16-25" }
     note: >-
       Safety from every being except his brother.
+image:
+  commons: "File:Fronton Cambodge Musée Guimet 9971.jpg"
+  alt: Whole Khmer pediment of about 967 from Banteay Srei with the brothers Sunda and Upasunda fighting over Tilottama at its centre
+  credit: Vassil, Musée Guimet, Paris
+  license: Public domain
 tags:
   - mahabharata
   - sub-tale

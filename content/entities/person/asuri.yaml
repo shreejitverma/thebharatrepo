@@ -1,0 +1,65 @@
+id: person.asuri
+type: person
+kind: person
+names:
+  en: Asuri
+  iast: Āsuri
+  native: आसुरि
+  qualifier: "early Samkhya teacher, the teacher of Panchashikha"
+summary: >-
+  Asuri is a seer of the Samkhya line, known in the epic mainly as the teacher of Panchashikha. Bhishma says
+  that in the great circle of Kapila he reached the imperishable brahman, the one syllable that appears in
+  many forms. Who taught Asuri is not said in the constituted text, but a passage added in two manuscripts
+  names Kapila.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells Yudhishthira that Asuri, seated in the assembly of Kapila's school, attained the one
+      syllable, brahman, which does not perish and is seen in many shapes, and that Panchashikha was his
+      first pupil.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.10-14" }
+  - text: >-
+      The gandharva Vishvavasu names him among the many teachers from whom he has heard of the highest
+      truth, with Panchashikha, Kapila, Shuka and Narada.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.306.57-60" }
+  - text: >-
+      Two Southern manuscripts add a long dialogue in which Kapila teaches Asuri, and say that Asuri
+      passed the teaching to Panchashikha.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.29A.3-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.29B.383-385" }
+  - text: >-
+      The closing verses of the Samkhya Karika name him second in its line of teachers: the sage gave
+      the doctrine to him out of compassion, and he gave it to Panchashikha.
+    grade: D
+    sources:
+      - { id: src.larson-1979-classical-samkhya, locator: "Samkhyakarika 70" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.211.10" }
+relations:
+  - { kind: related-to, target: text.samkhya-karika, note: "Its closing verses name him after the sage and before Panchashikha." }
+bonds:
+  - bond: pupil-of
+    target: person.kapila
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.29A.3-4" }
+    note: >-
+      In a dialogue found in two Southern manuscripts, which the edition prints in an appendix.
+tags:
+  - mahabharata
+  - samkhya
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

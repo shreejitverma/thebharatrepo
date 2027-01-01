@@ -12,6 +12,17 @@ summary: >-
   Radha is the wife of the suta Adhiratha who, with her husband, raises the infant Karna as her own son; Karna is
   called Radheya after her. Refusing Krishna's offer before the war, Karna says she nursed him and cared for him,
   and he will not abandon her.
+summaries:
+  kids: >-
+    Radha was the wife of the charioteer Adhiratha. Her husband found a baby who had been left on a river, and she
+    took him as her own son and loved him. That baby was Karna, the son of Princess Kunti. Years later Krishna told
+    Karna who his real mother was and asked him to change sides. Karna would not. Radha had fed him and cared for
+    him, he said, and he would not leave her.
+  teen: >-
+    Karna learns that he was born to a princess, but the mother he speaks of is Radha. He tells Krishna that she
+    loved him so much that milk came to her breasts at once when her husband brought him home, and that she washed
+    and tended him as a baby. How could he refuse her the offerings that a son owes his mother? So the love of a
+    charioteer's wife helps to decide on which side Karna fights. He is often called Radheya, son of Radha.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -25,6 +36,13 @@ claims:
       an infant, so that he could never deny her the offerings due to a mother.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.5-7" }
+  - text: >-
+      Krishna tells Karna that he was born to Kunti before her marriage, that he is therefore by law Pandu's son
+      and the eldest of the brothers, and asks him to come over to them and be king. Karna's answer names Radha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.138.8-12" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.5-7" }
 corpus:
   - mahabharata

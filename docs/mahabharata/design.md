@@ -1,9 +1,27 @@
 # Mahabharata desk: design
 
 Status: approved by the owner on 2026-12-15, who delegated every open decision.
-Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, Phase 4 has begun with the houses `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu` and `house.nagas`, then Panchala, the allied houses and the teachers (`house.panchala`, `house.matsya`, `house.gandhara`, `house.madra`, `house.sindhu`, `house.bharadvaja` and `house.sharadvata`), then the Yadavas (`house.yadava`, rooted at Yadu), Phases 5 and 6 have begun with the frame-story events, the Adi and Sabha Parvan events, the events of the Vana, Virata and Udyoga Parvans (books 3 to 5) and those from the end of the Sauptika Parvan to the Svargarohana Parvan (books 10 to 18), the existing Mahabharata events rewired to the profile `mbh-war` and to their participants, the Adi Parvan sub-tales (the Pauloma, Ruru, Uttanka and Astika tales), the eighteen days of the war with their slain and the war's order of battle, tales told inside the epic (Nala, Savitri, Rishyashringa and others), places, journeys and campaigns, weapons and objects, and the Bhagavad Gita's concepts and the teaching books, Phase 7 has begun with the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings), and Phase 8 has begun with three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made) and with Hindi for every record; the rest of each phase is planned here.
-The comparison layer of Phase 7 has begun with seven sweeps of later tellings and the sources of the motifs the contract lists; see [`tellings/sources.md`](tellings/sources.md).
+Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (the trees, the family panel, the hubs and the war view) are implemented.
 Phase 3 is complete for the critical edition and the Harivamsha: the ledger of every named being, statement and recitation is beside this file ([`ledger.md`](ledger.md)).
+What the archive holds of the epic, counted on 2027-01-01 in the records whose `corpus` names it:
+
+- 741 records: 541 persons, 133 events, 29 places, 15 objects, 12 texts and 11 concepts, every one with its Hindi; the persons include gods and seers the Ramayana shares.
+  The sixth release adds 217 persons: gods, asuras and forms of Vishnu, seers and kings of the old lines, the people of the frame story and of the tales, Krishna's queens and the figures of the Harivamsha, and the last warriors with a part in the war.
+- Phase 4, the houses: all twelve are entered, `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu`, `house.nagas`, `house.panchala`, `house.matsya`, `house.gandhara`, `house.madra`, `house.sindhu`, `house.bharadvaja`, `house.sharadvata` and `house.yadava` (rooted at Yadu).
+- Phases 5 and 6: the events of all eighteen books, the eighteen days of the war with their slain, the order of battle, the sub-tales, places, journeys and campaigns, weapons and objects, the Bhagavad Gita's concepts and the teaching books.
+- Phase 7: the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings).
+  The comparison layer has seven sweeps of later tellings and the sources of the motifs the contract lists; see [`tellings/sources.md`](tellings/sources.md).
+- Phase 8: three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made).
+- Summaries for children and for teenagers: 196 persons have both, all 57 principals of the ledger among them, and 3 more have the one for teenagers only.
+  A story of a rape, of a child's sacrifice or of a mother's murder has no text for children, on purpose.
+- Images: 149 of the 741 records have a verified image, 97 of them persons, and of the 57 principals all but 8.
+
+Open are:
+
+- persons: 2,013 named persons and deities and 309 groups of the ledger have a role in the epic and no record of their own, most of them named at three places or fewer;
+- images for the other records;
+- a sweep of the tellings [`tellings/sources.md`](tellings/sources.md) names as not yet read;
+- a reading by a model of another vendor of what Claude models decided or wrote last, and the final audit.
 The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 28, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
 This design extends the Ramayana desk's, in [`docs/ramayana/design.md`](../ramayana/design.md).
@@ -137,7 +155,7 @@ A star passage is checked against its book's highest star number and its anchor 
 
 ### Machine reach
 
-- `archive.json` is schema version 7, described by the generated `schema.json`.
+- `archive.json` is schema version 8, described by the generated `schema.json`.
 - The Family section of a Markdown page shows an origin, the derived groups, the other bonds, and the asserted and qualified bonds under headings of their own.
 - `get_family` returns the same, with `ancestry` when a telling is asked for; `get_lineage` takes a house id and returns catalogues beside recitations.
 
@@ -154,8 +172,8 @@ A star passage is checked against its book's highest star number and its anchor 
 | Cluster rule | `src/lib/content/clusters.ts` |
 | Order of battle rules | `src/lib/content/order-of-battle.ts` |
 | Reading the registries and shapes, expanding profile lines, cross-reference checks | `src/lib/content/load.ts` |
-| Translatable text (qualifier, marriage, origin and battle notes) | `src/lib/content/translations.ts` |
-| Open data export, schema version 7 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Translatable text (qualifier, marriage, origin and battle notes, formations, notes of the order of battle, contexts of lineages, labels of the registries) | `src/lib/content/translations.ts` |
+| Open data export, schema version 8 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
 | Staging merge of lineages, shapes and registry rows | `scripts/content-merge-staging.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
 | MCP tools and A2A skills | `src/lib/mcp/tools.ts`, `src/lib/mcp/archive.ts`, `src/lib/a2a/server.ts` |
@@ -168,7 +186,7 @@ Every id begins `fixture-`, and every name, source and locator is invented.
 
 - Two houses, `house.fixture-lunar` and `house.fixture-rival`, in the corpus `fixture-epic`, with the tellings `fixture-main` (the corpus default) and `fixture-variant`.
 - One source, `src.fixture-epic-edition`, cited in the form of a named locator scheme and checked against the shape `locator-shapes/fixture-epic.json`, which lists no star passages and no appendices.
-- Persons that between them hold every parentage, every origin mode and every bond kind: a father in law beside a human begetter and beside a divine one, a foster father, an adoption, twins born of a rite, a child of a boon, a mind-born son, a child born as two halves to two mothers, a queen found in a furrow, a wife of three brothers, a rebirth, a bond a character asserts, a contested, a denied, a conditional and a foretold bond, a patronymic and a stated twin.
+- Persons that between them hold every parentage, every origin mode and every bond kind: a father in law beside a human begetter and beside a divine one, a foster father, an adoption, twins born of a rite, a child of a boon, a mind-born son, a child born as two halves to two mothers, a queen found in a furrow, a wife of three brothers, a rebirth, a bond a character asserts, a contested, a denied, a conditional and a foretold bond, a patronymic and a stated twin, and a daughter a character gives two fathers who stand in different rows.
 - Two recitations of one house that disagree, one of which branches, names mothers, a begetter and a member's own locator, and joins the other through an `alignKey`; and one catalogue of sons with shared bonds.
 - The dating profile `fixture-war` with two reckonings and three phases, a war event and one battle day with commanders and formations.
 - A wheel cluster for the corpus.
@@ -206,13 +224,21 @@ The Mahabharata's surfaces are the Ramayana desk's generic epic pages with one m
 | What only characters tell | `src/lib/epics/spoken.ts`, `hubHears` in `src/lib/epics/houses.ts`, `src/components/epics/SpokenMark.tsx` |
 | Edge styles of the two fathers | `PARENTAGE_STYLE` in `src/lib/epics/tree.ts`, `src/styles/epics.css` |
 | Routes | `src/app/[lang]/mahabharata/` (hub, `tree`, `lineages`, `war`) |
-| Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/lib/epics/spoken.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
+| Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/lib/epics/spoken.test.ts`, `src/lib/epics/two-fathers.test.ts`, `src/lib/epics/marks.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
 
 Choices made while building:
 
 - The legal line draws as the main line: a father in law (`legal`) and a birth mother share one line from their marriage, and `unstated` draws there too.
   A begetter (long dash), a deity, a boon or an emanation (dots in the accent colour) and a parent of whose rite the child is born (dash and dot in gold) draw as secondary curves, each ending at its own place on the child's box, so two never meet.
   The lookup table `PARENTAGE_STYLE` names a style for every parentage; an unknown one draws as a secondary curve.
+- Two parents who are no couple, such as Mitra and Varuna, both fathers of one child, have a line each.
+  Lines of one style would meet the child at one point, so they end side by side there, in the order they come in, and each has its own mark or badge (`src/lib/epics/two-fathers.test.ts`, over every tree of the archive).
+- No quotation mark or badge lies on a box, on another mark, on a junction or on the button of a branch, whatever the tree holds (`src/lib/epics/marks.ts`).
+  A mark's width follows from what it shows, and room is made for it: a couple stands as far apart as the mark of their marriage needs, a marriage lane is as deep as its mark, and a space between two rows is made deeper until every mark on its lines has a clear place.
+  A marriage only another telling states has its badge in the place of the junction's dot.
+  `src/lib/epics/marks.test.ts` proves it on generated families with up to twelve parents, six spouses and six tellings.
+- Spouses in different rows, such as Mayavati and Pradyumna, are joined by a line that passes the rows between by free columns and ends under the lower one.
+  Where tellings or characters contradict each other about who stands above whom, the narrator's word places the persons (`generations` in `src/lib/epics/houses.ts`).
 - A line of a telling other than the one shown first is dashed and grey, and carries a badge with the number of every telling that tells it ("2,3"); the key lists each number beside its telling.
   The badge is hidden from assistive technology: each line's accessible name says the telling, and names every parent with how the bond holds ("child of Fixture Hesh, as begetter").
   A parent or spouse whose bond is contested reads "contested in the telling" there and in the tree's list when every bond to them on the line is contested, and "contested in <telling>" when only some of the line's tellings contest it; the line's stroke does not change.
@@ -264,7 +290,19 @@ Choices made while building:
 - The trees give every couple a marriage line and a drop of their own, and no line runs through a box (`src/lib/epics/routing.ts`), so a child's line leads to one couple only.
 - `llms.txt` has a section on the epics, which links each hub with content and the pages under it that the sitemap lists.
 - Every page of a hub, the war view included, already shares the hub's Open Graph image (`hubOg`), one per language.
-- Not done: the cards of a hub and the trees do not show qualifiers, the notes of the order of battle have no Hindi, and the Worker's search (`/mcp`) does not hold name-only lineage members, which `get_lineage` returns.
+- The cards of a hub, the boxes and the list of a tree, and the small drawing on a person's page show `names.qualifier`, in Hindi the sidecar's `qualifier`.
+  A box of a tree holds three lines: the name, then as much of the qualifier as fits, cut after a whole word (`boxText` in `src/lib/epics/text.ts`).
+  There the qualifier stands in for the parenthesis of a title such as "Lakshmana (son of Duryodhana)".
+  The box's `<title>`, and so its accessible name, has the full title and the full qualifier.
+  Every box is 64 units high, whether it has a qualifier or not, so the layout and the routing do not depend on the language.
+  A unit test holds every two namesakes of a tree apart by what their boxes show, and an end-to-end test holds every line of text inside its box, both in both languages.
+- The notes of the order of battle have a translation file of their own (`content/i18n/hi/orders-of-battle/kurukshetra-war.yaml`; `docs/i18n.md`, Order of battle).
+  The war view reads its wars from the graph of the page's language, so the notes of the days and of the deaths are translated there too.
+  The Markdown page of a war gives the order of battle, each note in English and under it in Hindi.
+- On a Hindi page of either epic everything but the catalogued citations, the debates and the locators is in Hindi: the labels of houses, tellings and wheel clusters, the contexts of the lineages, the names only a lineage gives (`native` in the lineage), the names of the formations and the notes of the bonds in the tree's list (`docs/i18n.md`; `src/lib/content/label-translations.test.ts`).
+- The search of the MCP server (`/mcp`, `search_archive`) holds the figures only a lineage names, as records of the type `lineage-name` whose `lineage` is the id to call `get_lineage` with.
+  It ranks a name as the site's own search does (`src/lib/agents/agent-search.ts`), and its results carry the qualifier.
+- Not done: the A2A agent and Search for Agents (`/.well-known/search`) search the open data export with a ranking of their own (`src/lib/mcp/archive.ts`), which does not hold name-only lineage members.
 
 ### What characters tell, in the trees
 
@@ -287,6 +325,7 @@ The trees therefore draw a bond with a `speaker`, and never as the narrator's.
 - The small drawing on a person's page adds the same kin after the narrator's in each row, with the quotation mark, and its caption names the tellers of the lines it shows.
   It shows the first telling that gives the person a parent, a spouse or a child, and the link below it opens the first hub whose tree draws them, their own corpora's before the rest, so Savitri, whose record lists the Ramayana, leads to the Mahabharata's.
 - The routing is the same for every line: a spoken main line is routed as the narrator's are, and a spoken begetter, deity or rite, or a line of another telling, is a curve.
+  A curve bends only between the rows and passes each row by a free column, so it runs through nobody's box; before 2027-01-01 it ran straight from parent to child, and the line from a parent two rows up crossed whoever stood between.
   Spoken lines are drawn beneath the narrator's, so a stretch both share reads as the narrator's.
 - A tree to which no spoken line is added keeps its geometry.
 
@@ -296,6 +335,7 @@ The trees therefore draw a bond with a `speaker`, and never as the narrator's.
 2. Tree view, family panel, hub shells for both epics and the war view, against the fixtures.
 3. Sources and the ledger, `docs/mahabharata/ledger.csv`: the critical edition upaparvan by upaparvan, then the Harivamsha, then apparatus and vulgate passages, then each retelling.
    [`ledger.md`](ledger.md) describes the method, the columns and the state of the sweep; every chunk is reviewed and the files are committed.
+   The files are written again when records or decisions change, so that `entity_id` names the record of every figure that has one.
    The vulgate is not swept.
    The sweeps of later tellings are separate files, described in [`tellings/sources.md`](tellings/sources.md), and not yet mapped to the ledger's keys.
 4. Houses, one pull request each.

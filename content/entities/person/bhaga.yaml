@@ -1,0 +1,115 @@
+id: person.bhaga
+type: person
+kind: person
+names:
+  en: Bhaga
+  iast: Bhaga
+  native: भग
+  qualifier: "one of the twelve Adityas, whose eyes Shiva struck out"
+summary: >-
+  Bhaga is one of the twelve Adityas. He is remembered for a loss: Shiva, angry at a sacrifice, strikes out
+  his eyes, and is called the destroyer of Bhaga's eyes after the deed. In one telling in the Mahabharata he
+  gives them back.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Krishna tells Yudhishthira that the gods once prepared a sacrifice and set aside no share for Rudra,
+      not knowing him truly. He came in anger, and with the tip of his bow he broke the arms of the god
+      Savitr, Bhaga's eyes and Pushan's teeth. When the gods sought refuge with him he gave them all back.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.18.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.18.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.18.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.18.20-22" }
+  - text: >-
+      In the Anushasana Parvan Krishna sets the scene at the sacrifice of Daksha. Shiva pierces the
+      sacrifice with an arrow, runs at the gods and destroys Bhaga's eyes with a blow. When the gods praise
+      him and give him a share he is appeased, and the sacrifice is made whole. Uma addresses him by the
+      deed, as destroyer of Bhaga's eye.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.145.11-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.131.1" }
+  - text: >-
+      The list of births counts him among the twelve sons of Aditi. At the Khandava forest he, Pushan and
+      the god Savitr run at Krishna and Arjuna with bows and swords.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.218.35" }
+  - text: >-
+      In the war under Bali, told in the Harivamsha's appendix, he fights the asura Shambara. Shambara kills
+      his horses, cuts down his banner and bewilders him with magic, and he leaves his chariot and takes
+      refuge with Indra.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.60-65" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.1211-1242" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.1266-1267" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.13" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.51" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.1211" }
+relations:
+  - { kind: related-to, target: event.daksha-sacrifice-disrupted, note: "Krishna sets the loss of his eyes there (13.145.11-17)." }
+  - { kind: related-to, target: person.shiva, note: "Shiva strikes out his eyes (10.18.16; 13.145.17)." }
+bonds:
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-16" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.11-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.9" }
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.48-51" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.48-51" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.201.15-16" }
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: emanation
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 8.35*158" }
+    note: >-
+      In this star passage the twelve Adityas come from the redness that fell from the face of the Sun.
+tags:
+  - mahabharata
+  - deity
+  - aditya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

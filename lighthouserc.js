@@ -25,8 +25,8 @@
  *
  * Page types measured: the index pages (/archive, /sources, /corrections) and a full list, home, Kaalchakra (wheel
  * and Map view), entity, article, search and search results, a source record, the learning index and a learning path,
- * a debate (the longest, the Mahabharata war), the open data page, the epic hubs and the Ramayana's family tree
- * (/ramayana, /ramayana/tree, /mahabharata), and the Mahabharata's war view (/mahabharata/war). A deployment build
+ * a debate (the longest, the Mahabharata war), the open data page, the epic hubs and their combined family trees
+ * (/ramayana, /ramayana/tree, /mahabharata, /mahabharata/tree), and the Mahabharata's war view (/mahabharata/war). A deployment build
  * draws the Ramayana's tree from its bonds but has no battle days yet, so only its war view is the empty state; the
  * filled war view is measured on the end-to-end build (`npm run build:cloudflare:e2e`, then `E2E_TARGET=cloudflare
  * npm run test:lighthouse`), whose fixture epic fills it. The Hindi site (/hi, docs/i18n.md) is held to the same
@@ -81,6 +81,7 @@ const pages = {
   hub: `${base}/ramayana`,
   tree: `${base}/ramayana/tree`,
   mahabharata: `${base}/mahabharata`,
+  mahabharataTree: `${base}/mahabharata/tree`,
   war: `${base}/mahabharata/war`,
   hindiHome: `${base}/hi`,
   hindiArchive: `${base}/hi/archive`,

@@ -1,0 +1,86 @@
+id: person.anga-son-of-bali
+type: person
+kind: person
+names:
+  en: Anga (son of Bali)
+  iast: Aṅga (Rājarṣi)
+  native: अङ्ग
+  shared:
+    - Anga
+  qualifier: "royal seer, son of Queen Sudeshna and the seer Dirghatamas"
+summary: >-
+  Anga is the royal seer born to Sudeshna, queen of King Bali, when the blind Dirghatamas touches her limbs
+  and promises her a truthful son. Bhishma tells of his birth to show Satyavati that brahmins have begotten
+  kings before. In the Harivamsha he is the eldest of five brothers with a country each.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Dirghatamas touches the queen's limbs and says that she will have a son of splendour and true
+      speech, and the royal seer Anga is born of her. Bhishma adds that other kshatriyas, great archers,
+      were born of brahmins in the same way.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.30-33" }
+  - text: >-
+      The Harivamsha calls him the first-born of Bali, followed by Vanga, Suhma, Pundra and Kalinga, and
+      says that the five countries are theirs. His line runs through Dadhivahana and Diviratha to
+      Dasharatha called Lomapada, the father of Shanta.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.28-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.32" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.29" }
+relations:
+  - { kind: related-to, target: polity.anga, note: "The Harivamsha says that the country is his (HV 23.32)." }
+  - { kind: related-to, target: person.lomapada, note: "The Harivamsha puts a Lomapada in his line (HV 23.33-36)." }
+bonds:
+  - bond: child-of
+    target: person.dirghatamas
+    role: father
+    parentage: begetter
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.31-32" }
+    note: >-
+      The seer touches the queen's limbs and promises the son.
+  - bond: child-of
+    target: person.bali-father-of-anga
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.22-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.30-32" }
+    note: >-
+      The king sends his queen to the seer for the sake of offspring.
+  - bond: child-of
+    target: person.bali-father-of-anga
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.28-29" }
+  - bond: child-of
+    target: person.sudeshna-wife-of-bali
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.32" }
+tags:
+  - mahabharata
+  - anga
+  - royal-seer
+  - niyoga
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

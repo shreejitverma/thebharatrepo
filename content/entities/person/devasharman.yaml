@@ -1,0 +1,54 @@
+id: person.devasharman
+type: person
+kind: person
+names:
+  en: Devasharman
+  iast: Devaśarman
+  native: देवशर्मन्
+  qualifier: "seer, husband of Ruci and teacher of Vipula"
+summary: >-
+  Devasharman is a seer whose wife Ruci is so beautiful that Indra desires her. Leaving home for a
+  sacrifice, he sets his pupil Vipula to guard her and warns him of the many shapes that Indra takes. Later
+  he lets Vipula learn that day, night and the seasons had seen what the pupil kept from him.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells how Devasharman describes Indra's disguises to Vipula: crowned or ragged, young or
+      old, a bird, a lion, an insect or the wind itself. Vipula guards Ruci by entering her body through
+      yoga and holding her still. When Indra comes, he is shamed and sent away.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.16-40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.54-58" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.41.1-27" }
+  - text: >-
+      On his return the seer is told of Indra's visit, praises his pupil and lets him choose a boon.
+      Sent afterwards to bring heavenly flowers for Ruci's sister, Vipula hears strangers swear by his
+      own bad end in the next world.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.41.28-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.42.8-29" }
+  - text: >-
+      Devasharman tells him that the couple he saw turning like a wheel were Day and Night and the six
+      dice players the seasons. They knew that he had not told his teacher how he guarded her. The
+      teacher forgives him, since there was no other way and no wrong intent, and goes to heaven with
+      wife and pupil.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.43.2-16" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.16" }
+relations:
+  - { kind: related-to, target: person.indra, note: "Indra comes to his hermitage for Ruci and is turned away (13.41)." }
+  - { kind: related-to, target: text.danadharma-parvan, note: "The story is told there (13.40-43)." }
+tags:
+  - mahabharata
+  - rishi
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

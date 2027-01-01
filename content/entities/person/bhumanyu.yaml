@@ -1,0 +1,66 @@
+id: person.bhumanyu
+type: person
+kind: person
+names:
+  en: Bhumanyu
+  iast: Bhumanyu
+  native: भुमन्यु
+  qualifier: "son and heir of Bharata"
+summary: >-
+  Bhumanyu is the heir of Bharata, the king after whom the Bharatas are named. The verse genealogy says that
+  Bharata disowned the nine sons of his three wives and then, by great sacrifices, obtained Bhumanyu from the
+  seer Bharadvaja. The prose genealogy simply makes him the child of Bharata and his queen Sunanda.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Bharata said that his nine sons did not take after him. When Bhumanyu came to him he knew that he was
+      truly the father of a son, and consecrated him as crown prince. The same verses give Bhumanyu a son
+      Vitatha and four more by Pushkarini, of whom Suhotra was the eldest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.17-22" }
+  - text: >-
+      In the prose genealogy his mother is Sunanda, a princess of Kashi and daughter of Sarvasena. He marries
+      Jaya of the Dasharhas, and she bears Suhotra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.34-35" }
+  - text: >-
+      The Harivamsha tells it otherwise. Bharata's sons die through their mothers' anger, Bharadvaja sacrifices
+      for him, and the son who comes from Bharadvaja is Vitatha, whose son is Suhotra. Bhumanyu is not named
+      there. An added passage in a few manuscripts makes him Vitatha's son, under the form Bhuvamanyu.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.50-53" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.52*366" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.18" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.52*366" }
+bonds:
+  - bond: child-of
+    target: person.bharata-son-of-dushyanta
+    role: father
+    parentage: ritual
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.18" }
+    note: >-
+      Obtained from Bharadvaja by great sacrifices; the verse does not say how.
+  - bond: child-of
+    target: person.bharata-son-of-dushyanta
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.34" }
+tags:
+  - mahabharata
+  - lunar-line
+  - king
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
 import { untranslatedEntity } from './i18n-samples';
 import { entryText } from './kaalchakra-fixture';
-import { CLOUDFLARE, cancelledPrefetch, expectMergedDeepLink, rscPayload } from './target';
+import { CLOUDFLARE, cancelledLoad, expectMergedDeepLink, rscPayload } from './target';
 import { expectUrl } from './url';
 
 /** Stable pages, also measured by Lighthouse CI (lighthouserc.js). */
@@ -321,9 +321,9 @@ test.describe('navigation', () => {
       if (r.status() >= 400) failed.push(`${r.status()} ${r.request().method()} ${url.pathname}`);
       if (url.pathname.endsWith('.txt')) payloads.push(decodeURIComponent(url.pathname));
     });
-    // Prefetches that a navigation made needless are cancelled, which WebKit logs as errors (cancelledPrefetch in
-    // ./target); every response the host gave, and so every missing file, is in `failed`.
-    const hostErrors = () => errors.filter((e) => !cancelledPrefetch(e));
+    // Prefetches that a navigation made needless are cancelled, and images cut short, which the
+    // browsers log as errors (cancelledLoad in ./target); every response the host gave, and so every missing file, is in `failed`.
+    const hostErrors = () => errors.filter((e) => !cancelledLoad(e));
     const settle = async () => {
       // Links prefetch as they scroll into view.
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

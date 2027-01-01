@@ -10,6 +10,17 @@ summary: >-
   Adhiratha is the suta, a charioteer, who with his wife Radha takes in the infant Kunti set adrift and raises him
   as their son Vasushena, later Karna. At the princes' tournament he enters the arena trembling, and the newly
   crowned king of Anga lays down his bow and bows his head to him.
+summaries:
+  kids: >-
+    Adhiratha was a charioteer. He and his wife Radha took in a baby who had been left on the water and brought him
+    up as their own. That boy was Karna. On the day Karna was made king of Anga, the old man came into the arena,
+    shaking and leaning on his stick. Karna put down his bow and bowed his head to him. Adhiratha called him "son"
+    and hugged him, and his tears fell on the new king's head.
+  teen: >-
+    At the princes' tournament people want to know whose son Karna is. He has just been crowned king of Anga when
+    Adhiratha comes in, sweating and trembling, his cloak slipping off. Karna lays down his bow at once and bows
+    his head, still wet from the crowning. The old charioteer embraces him in front of everyone. Seeing this, Bhima
+    laughs at Karna for being a driver's son.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -26,6 +37,14 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.1-4" }
+  - text: >-
+      Before the duel Kripa asks Karna to name his mother, father and family, and Karna hangs his head. Duryodhana
+      then makes him king of Anga. When Bhima sees Adhiratha embrace him, he takes Karna for a charioteer's son and
+      speaks to him with a laugh.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.126.31-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.4-7" }
 corpus:
   - mahabharata
 attested:

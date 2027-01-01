@@ -17,6 +17,17 @@ summary: >-
   out boasting with the disguised Arjuna as his charioteer, panics at the sight of the Kaurava host and tries to
   flee, and then drives Arjuna's chariot while Arjuna routs the Kurus. He is killed by Shalya on the first day of
   the war.
+summaries:
+  kids: >-
+    Prince Uttara boasted that he would win back his father's stolen cows all by himself. His driver was
+    Brihannada, a dance teacher. When Uttara saw the huge Kaurava army, he jumped down and ran. Brihannada caught
+    him by the hair and told him not to be afraid: he should drive, and Brihannada would fight. For the teacher was
+    really Arjuna, and Arjuna beat them all.
+  teen: >-
+    Uttara is brave at home and terrified at the sight of Drona, Bhishma and the others. Arjuna, in disguise,
+    laughs at him, but also steadies him and gives him a task that he can do: to drive the chariot while Arjuna
+    fights. In the great war the same prince charges King Shalya on an elephant, which crushes the four horses of
+    Shalya's chariot. Shalya kills him with a spear on the very first day.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -36,6 +47,16 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.35-44" }
+  - text: >-
+      In the women's quarters he says that he would beat Duryodhana, Bhishma, Karna, Kripa and Drona and bring back
+      the cattle within the hour, if only he had a driver. In the field it is Arjuna who stuns the Kurus with a
+      weapon, and when he has beaten them he brings back Virata's herds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.34.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.36.18-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.61.8-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.62.1" }
 corpus:
   - mahabharata
 attested:

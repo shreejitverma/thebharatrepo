@@ -36,12 +36,14 @@ claims:
       Shanta in marriage.
     grade: D
     sources:
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.28-31" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.1-3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.28-32" }
   - text: >-
       Vasishtha has Sumantra invite Lomapada, lord of the Angas and the king's friend, to Dasharatha's
       sacrifice.
     grade: D
     sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.12.16-17" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.12.22" }
   - text: >-
       In the Mahabharata Lomasha says that no rain fell on Anga because Lomapada had deceived the brahmins and they
@@ -50,7 +52,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.19-31" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.11-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.8-20" }
     telling: mbh-ce
 corpus:
   - ramayana
@@ -63,6 +65,7 @@ bonds:
     telling: valmiki-ce
     speaker: person.vasishtha
     sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.12.16-17" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.12.22" }
   - bond: friend-of
     target: person.dasharatha

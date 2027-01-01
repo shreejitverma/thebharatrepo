@@ -1,0 +1,76 @@
+id: person.kalaratri
+type: person
+kind: person
+names:
+  en: Kalaratri
+  iast: Kālarātri
+  native: कालरात्रि
+  qualifier: "the Night of Time, who leads away the dead"
+summary: >-
+  Kalaratri, the Night of Time, is the night of death in the shape of a woman. When Ashvatthaman attacks the
+  sleeping camp of the Pandavas, the warriors see her standing there with a smile, leading away men, horses
+  and elephants bound with nooses. Elsewhere her name is an image for a deadly weapon.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Sanjaya describes her as black, with red mouth and eyes, in red garlands and red clothes, a noose in
+      her hand. He says that since the war began the chief warriors had seen her on other nights in their
+      dreams, leading them away asleep, and Ashvatthaman striking them down, and that they now remembered
+      it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.64-69" }
+  - text: >-
+      When the gods build Shiva's chariot against the three cities, in the story that Duryodhana tells
+      Shalya, the year with its six seasons is the bow and she is its unaging string. Vadanya tells
+      Ashtavakra that she and the seasons attend Shiva in bodily form in the north.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.83" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.16-22" }
+  - text: >-
+      Draupadi tells Kichaka that he longs for her as a sick man might long for Kalaratri. Sanjaya uses the
+      name for weapons: the spear that Satyaki hurls at Bhishma, Karna's spear raised in his hand, the mace
+      of Bhima.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.13.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.100.33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.158.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.10.43" }
+  - text: >-
+      In the Harivamsha Vishnu, sending the goddess Sleep to be born among men, tells her that she is
+      Kalaratri among other powers such as night, twilight and sleep.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.26" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.54" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.13.21" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.54" }
+relations:
+  - { kind: related-to, target: event.ashvatthama-attacks-camp, note: "The warriors see her in the camp that night (10.8.64-69)." }
+  - { kind: related-to, target: person.durga, note: "A title of the goddess in one version of Yudhishthira's hymn (4 App.I.4G.31)." }
+bonds:
+  - bond: devotee-of
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.vadanya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.21-22" }
+    note: >-
+      She attends the god with the seasons, in bodily form.
+tags:
+  - mahabharata
+  - deity
+  - goddess
+  - death
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

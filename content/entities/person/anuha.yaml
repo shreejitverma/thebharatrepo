@@ -1,0 +1,78 @@
+id: person.anuha
+type: person
+kind: person
+names:
+  en: Anuha
+  iast: Aṇuha
+  native: अणुह
+  qualifier: "king of Kampilya, father of Brahmadatta"
+summary: >-
+  Anuha is a king of Kampilya in the Harivamsha, son of Vibhraja and father of the yogi king Brahmadatta. The
+  sage Shuka gives him his daughter Kritvi as a wife. Markandeya explains his name by his delight in the subtle
+  law, anu-dharma.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Yudhishthira asks Bhishma whose son Anuha was, since Shuka would not have given Kritvi to a man of little
+      worth. Bhishma answers that he was the son of Vibhraja in the line of the Nipas, the famous husband of
+      Kritvi and son-in-law of Shuka.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.4-8" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.18-24" }
+  - text: >-
+      Markandeya tells that his father set him on the throne before leaving for the lake of the yogi birds.
+      Anuha has a son by Kritvi, who is herself given to yoga, consecrates this Brahmadatta as king and reaches
+      the highest goal.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 18.3-8" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 18.15" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 18.21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 13.47" }
+bonds:
+  - bond: child-of
+    target: person.vibhraja
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.23" }
+  - bond: child-of
+    target: person.vibhraja
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 18.3-4" }
+  - bond: kin-of
+    target: person.shuka-son-of-vyasa
+    relation: parent-in-law
+    telling: harivamsha-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.23" }
+  - bond: kin-of
+    target: person.shuka-son-of-vyasa
+    relation: parent-in-law
+    telling: harivamsha-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 18.5" }
+tags:
+  - mahabharata
+  - harivamsha
+  - king
+  - panchala
+  - yoga
+review:
+  status: draft
+  author: claude-opus-5-6

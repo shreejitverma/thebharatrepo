@@ -1,7 +1,7 @@
 {
  "id": "mbh-ce",
  "scheme": "mbh-ce",
- "basis": "Counted by tools/build-index.mjs on 2026-12-15 from John Smith's Unicode Roman files of the BORI e-text of the Pune critical edition (https://indology.info/bombay/mahabharata/, main text and supplementary passages, downloaded 2026-12-15). chapters: highest verse number of each adhyaya (numbering is continuous from 1; 1.1 also has the invocation 1.1.0). stars: highest star-passage number per parvan. appendices: highest line number of each App. I passage, those with a letter such as 4 App. I No. 4A included (added 2026-12-25).",
+ "basis": "Counted by tools/build-index.mjs on 2026-12-15 from John Smith's Unicode Roman files of the BORI e-text of the Pune critical edition (https://indology.info/bombay/mahabharata/, main text and supplementary passages, downloaded 2026-12-15). chapters: highest verse number of each adhyaya (numbering is continuous from 1; 1.1 also has the invocation 1.1.0). stars: highest star-passage number per parvan. appendices: highest line number of each App. I passage, those with a letter such as 4 App. I No. 4A included (added 2026-12-25). 3 App. I No. 21 (added 2027-01-01) is printed without line numbers, so the first count missed it: its 319 lines are numbered as in the GRETIL file mbh_03_u.htm, which counts every line of Smith's file except the colophon at its end; the numbers between double bars in its text are its own sections, 1 to 158. Four numbers of the series have no passage to cite: 3 App. I No. 5 is cancelled, and the edition only describes 1 App. I No. 62, 1 App. I No. 90 and 4 App. I No. 40, as repetitions or misplaced notes.",
  "chapters": {
   "1.1": 210,
   "1.2": 243,
@@ -2202,6 +2202,7 @@
   "3.I.18": 24,
   "3.I.19": 66,
   "3.I.20": 45,
+  "3.I.21": 319,
   "3.I.22": 63,
   "3.I.23": 28,
   "3.I.24": 102,

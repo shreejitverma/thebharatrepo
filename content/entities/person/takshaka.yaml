@@ -10,6 +10,17 @@ summary: >-
   Takshaka is a lord of the nagas. In the portrait of Ravana that opens Shurpanakha's arrival in Lanka, Ravana
   goes to Bhogavati, defeats Vasuki and carries off Takshaka's beloved wife; his courtiers later count Takshaka
   among the nagas Ravana brought under his sway in Rasatala.
+summaries:
+  kids: >-
+    Takshaka is a lord of the nagas, the serpent people. A young hermit's curse said that he would kill King
+    Parikshit. The king was closely guarded, so Takshaka hid as a tiny worm in a fruit. When the king picked it up,
+    the worm turned into the great serpent and killed him. The king's son then held a sacrifice to burn the snakes,
+    but the young sage Astika saved Takshaka.
+  teen: >-
+    Takshaka carries out a curse, but he also clears his own way: he pays the healer Kashyapa, who is on his way to
+    save King Parikshit, to turn back. When Parikshit's son Janamejaya begins his snake sacrifice, Takshaka takes
+    refuge with Indra. The priests' spells pull him toward the fire all the same. Astika's word holds him in the
+    air until the king grants Astika's wish. Ravana, in the Ramayana, once carried off Takshaka's wife.
 datings:
   - method: traditional-puranic
     range:
@@ -101,6 +112,11 @@ bonds:
     speaker: person.agni
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.215.7" }
+image:
+  commons: "File:The sage Uttanka in a river.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598 by Asi showing Uttanka standing in a river while the serpent Takshaka makes off with the earrings he left on the bank
+  credit: Asi, Ashmolean Museum
+  license: Public domain
 tags:
   - ramayana
   - naga

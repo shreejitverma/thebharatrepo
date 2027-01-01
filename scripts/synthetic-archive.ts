@@ -66,6 +66,12 @@ function write(file: string, doc: unknown): void {
   fs.writeFileSync(file, stringify(doc, { lineWidth: 0, aliasDuplicateObjects: false }));
 }
 
+/** The Hindi of a real record, or null when it has none. */
+function hindiOf({ id, type }: { id: string; type: string }): Doc | null {
+  const file = path.join(CONTENT_DIR, 'i18n', 'hi', 'entities', type, `${id.split('.')[1]}.yaml`);
+  return fs.existsSync(file) ? (parse(fs.readFileSync(file, 'utf8')) as Doc) : null;
+}
+
 function main(): void {
   const [folder, size] = process.argv.slice(2);
   const wanted = Number(size);
@@ -111,14 +117,16 @@ function main(): void {
     };
     const { relations = [], ...rest } = original as Doc & { relations?: { kind: string; target: string }[] };
     const doc: Doc = { ...swap(rest), id: idOf(original.id, round), names: { en: named.en, iast: named.iast, native: named.native }, relations: relations.filter((r) => r.kind === 'related-to').map((r) => ({ ...r, target: (position.get(r.target) ?? Infinity) < copies - round * entities.length ? idOf(r.target, round) : r.target })) };
-    if (original.corpus || original.datingProfile) doc.datings = swap(dated[(i * 7) % dated.length].datings);
+    const lender = original.corpus || original.datingProfile ? dated[(i * 7) % dated.length] : null;
+    if (lender) doc.datings = swap(lender.datings);
     for (const field of ['aliases', 'bonds', 'corpus', 'attested', 'origin', 'battle', 'datingProfile', 'sequence', 'image', 'wikidata', 'extents', 'routes', 'cluster']) delete doc[field];
     write(path.join(out, 'entities', original.type, `${idOf(original.id, round).split('.')[1]}.yaml`), doc);
 
-    const translation = path.join(CONTENT_DIR, 'i18n', 'hi', 'entities', original.type, `${original.id.split('.')[1]}.yaml`);
-    if (!fs.existsSync(translation)) continue;
-    const hindi = parse(fs.readFileSync(translation, 'utf8')) as Doc;
-    for (const field of ['bonds', 'originNote', 'imageAlt', 'extents', 'routes', 'sharedNames']) delete hindi[field];
+    const hindi = hindiOf(original);
+    if (!hindi) continue;
+    // The labels of borrowed datings are borrowed too: a list of another length sets the whole translation aside.
+    if (lender) hindi.datings = hindiOf(lender)?.datings;
+    for (const field of ['bonds', 'originNote', 'imageAlt', 'extents', 'routes', 'qualifier', 'battleNote', 'formations']) delete hindi[field];
     write(path.join(out, 'i18n', 'hi', 'entities', original.type, `${idOf(original.id, round).split('.')[1]}.yaml`), { ...hindi, id: doc.id, name: named.native });
   }
   console.log(`synthetic-archive: ${copies} records and ${sourceCopies} sources in ${out}; with content/ that is ${entities.length + copies} records and ${sources.length + sourceCopies} sources`);

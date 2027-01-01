@@ -6,7 +6,7 @@ import type { AncestorRef, AncestryPath, AncestryStep, Family, KinLink } from '@
 import { ancestryPaths, nodeRef } from '@/lib/content/kinship';
 import type { MotherRefLike } from '@/lib/content/lineages';
 import type { LocalizedGraph } from '@/lib/content/translations';
-import { lineagePageHref, personRef, tellingLabeller, type PersonRef } from '@/lib/epics/view';
+import { lineagePageHref, namedRef, personRef, tellingLabeller, type PersonRef } from '@/lib/epics/view';
 import Cite from './Cite';
 import PersonLink from './PersonLink';
 
@@ -85,14 +85,14 @@ function Path({ g, path, i18n }: { g: LocalizedGraph; path: AncestryPath; i18n: 
 }
 
 function refPerson(g: LocalizedGraph, ref: AncestorRef, href: (path: string) => string): PersonRef {
-  return 'entity' in ref ? personRef(g, ref.entity, href) : { ...personRef(g, nodeRef(ref.lineage, ref.node), href), name: ref.name.en };
+  return personRef(g, 'entity' in ref ? ref.entity : nodeRef(ref.lineage, ref.node), href);
 }
 
 /** A mother or begetter a recitation names beside a member: an entity, another member of the same recitation, or a name alone. */
-function namedRef(g: LocalizedGraph, ref: MotherRefLike, lineageId: string, href: (path: string) => string): PersonRef {
+function besideRef(g: LocalizedGraph, ref: MotherRefLike, lineageId: string, href: (path: string) => string): PersonRef {
   if ('entity' in ref) return personRef(g, ref.entity, href);
   if ('node' in ref) return personRef(g, nodeRef(lineageId, ref.node), href);
-  return { id: '', name: 'name' in ref ? ref.name.en : '' };
+  return 'name' in ref ? namedRef(g, ref.name) : { id: '', name: '' };
 }
 
 function Rung({ g, step, first, root, i18n }: { g: LocalizedGraph; step: AncestryStep; first: boolean; root: boolean; i18n: PageI18n }) {
@@ -104,11 +104,11 @@ function Rung({ g, step, first, root, i18n }: { g: LocalizedGraph; step: Ancestr
   const beside: { key: string; label: React.ReactNode }[] = [];
   if (via?.kind === 'lineage') {
     if (via.begetter) {
-      const b = namedRef(g, via.begetter, via.lineage, href);
+      const b = besideRef(g, via.begetter, via.lineage, href);
       beside.push({ key: 'begetter', label: rich(x.begetter, { name: <PersonLink person={b} /> }) });
     }
     if (via.mother) {
-      const m = namedRef(g, via.mother, via.lineage, href);
+      const m = besideRef(g, via.mother, via.lineage, href);
       beside.push({ key: 'mother', label: rich(x.mother, { name: <PersonLink person={m} /> }) });
     }
   }

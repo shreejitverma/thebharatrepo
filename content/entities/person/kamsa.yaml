@@ -99,9 +99,8 @@ bonds:
     telling: harivamsha-ce
     speaker: person.narada
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.25-27" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.15" }
-    note: Narada calls Devaki Kamsa's father's sister, though the genealogy makes her the daughter of Ugrasena's brother Devaka.
+    note: Narada calls Devaki Kamsa's father's sister, though the genealogy makes her the daughter of Ugrasena's brother Devaka (HV 27.25-27).
   - bond: kin-of
     target: person.devaki
     relation: paternal-aunt
@@ -121,6 +120,36 @@ bonds:
     telling: mbh-ce-apparatus
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.61*559" }
+  - bond: child-of
+    target: person.drumila
+    role: father
+    parentage: begetter
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 73.18-36" }
+  - bond: child-of
+    target: person.ugrasena-son-of-ahuka
+    role: father
+    parentage: legal
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 73.36" }
+    note: Kamsa calls himself the son of Ugrasena whom another begot on his wife (kshetraja).
+  - bond: child-of
+    target: person.drumila
+    role: father
+    parentage: begetter
+    telling: harivamsha-ce-apparatus
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.14.31-32" }
+image:
+  commons: "File:India, Pahari Hills, Kangra school, 19th century - Illustration to the Tenth and Eleventh Book of Purana - 1993.166 - Cleveland Museum of Art.tif"
+  alt: Painting of about 1830 from the Punjab Hills showing King Kamsa on a low golden throne giving Akrura his orders, with wrestlers seated behind
+  credit: Unknown artist, Cleveland Museum of Art
+  license: CC0
 tags:
   - mahabharata
   - yadava

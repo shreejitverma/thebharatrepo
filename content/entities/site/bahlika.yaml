@@ -7,9 +7,8 @@ names:
   native: बाह्लीक
   qualifier: "horse country of the north-west in the Ramayana"
 summary: >-
-  In the Valmiki Ramayana, Bahlika is a country of the north-west, known for its horses, through which
-  Dasharatha's messengers pass on the way to Kekaya. The Uttarakanda makes Ila, son of Kardama, lord of
-  Bahli.
+  In the Valmiki Ramayana, Bahlika is a country of the north-west, known for its horses, through which the messengers
+  sent to fetch Bharata pass on the way to Kekaya. The Uttarakanda makes Ila, son of Kardama, lord of Bahli.
 region: "On the messengers' road to Kekaya, in epic geography"
 datings:
   - method: traditional-puranic
@@ -43,7 +42,7 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.6.20" }
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.62.13" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.62.1-13" }
   - text: >-
       In the Uttarakanda Rama tells of Ila, son of the progenitor Kardama, as the righteous lord of Bahli.
     grade: D
@@ -55,8 +54,9 @@ claims:
       among the five rivers and the Sindhu.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.24.1" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.24.21" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.30.9-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.30.1-11" }
 relations:
   - { kind: related-to, target: site.kekaya, note: "The messengers pass through Bahlika on the road to Kekaya." }
   - { kind: related-to, target: person.ila }

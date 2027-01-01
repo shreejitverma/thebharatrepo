@@ -1,0 +1,79 @@
+id: person.jarita
+type: person
+kind: person
+names:
+  en: Jarita
+  iast: Jaritā
+  native: जरिता
+  qualifier: "mother of the four Sharngaka birds of Khandava"
+summary: >-
+  Jarita is the sharngaka hen with whom the seer Mandapala, turned into a bird, has four sons. He leaves her
+  with the eggs in the Khandava forest. When the fire comes she cannot carry her nestlings and will not leave
+  them until they send her away themselves. She comes back crying and finds all four alive.
+summaries:
+  kids: >-
+    Jarita was a mother bird in the Khandava forest. When a great fire came, her four chicks had no feathers yet
+    and could not fly. She wanted to hide them in a mouse hole, but they were afraid of mice. They begged her to
+    fly away and save herself. When the fire had passed she hurried back and found all four alive.
+  teen: >-
+    Left alone with her eggs, Jarita feeds four sons and then has to face a forest fire with nestlings who
+    cannot fly. The epic gives mother and sons a long argument about what is right: should she die with them, or
+    live and have other children? Agni spares them, and when their father comes back at last her answer to him
+    is sharp.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Mandapala takes the shape of a sharngaka bird, goes to the hen Jarita and fathers four sons. While they
+      are still in the egg he leaves them in the forest with their mother and goes to Lapita. Jarita, though in
+      distress, does not abandon them, and feeds them by her own efforts once they are hatched.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.220.16-19" }
+  - text: >-
+      As the fire comes near she asks which son she could take and which leave, and thinks of covering them with
+      her body and dying with them. She tells them to go into a mouse's hole, which she will stop with dust.
+      They fear the mouse. She says that she saw a hawk carry it off; they answer that they do not know this and
+      that there may be others.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.221.3-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.222.1-12" }
+  - text: >-
+      Her sons tell her that if they die she can have others, but that if she dies the family ends, and send her
+      to her husband. She flies to a place the fire does not reach. When it has passed she comes back crying and
+      goes to her living sons one by one.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.221.12-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.222.13-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.224.17-19" }
+  - text: >-
+      Mandapala comes back and asks her which son is the eldest and which the youngest. She asks what that is to
+      him, who went away and left her with nothing, and tells him to go to his young Lapita with the lovely
+      smile. In the end he comforts his sons and takes them and his wife to another country.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.224.20-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.225.1-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.220.16" }
+relations:
+  - { kind: related-to, target: event.burning-of-khandava, note: "Her four sons are among the six creatures spared (1.219.40)." }
+bonds:
+  - bond: spouse-of
+    target: person.mandapala
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.220.16-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.225.4" }
+tags:
+  - mahabharata
+  - bird
+  - khandava
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

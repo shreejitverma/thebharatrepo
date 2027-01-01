@@ -1,0 +1,62 @@
+id: person.paurava-ally-of-duryodhana
+type: person
+kind: person
+names:
+  en: Paurava (ally of Duryodhana)
+  iast: Paurava Rājan
+  native: पौरव
+  shared:
+    - Paurava
+  qualifier: "king who fights for Duryodhana, dragged by the hair by Abhimanyu"
+summary: >-
+  Paurava is a king who fights for Duryodhana; the war books give him no other name. Bhishma rates him a great
+  chariot-fighter. He duels with Dhrishtaketu until both fall, and Abhimanyu jumps onto his chariot, drags him
+  by the hair and lets him go only when Jayadratha comes.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Drupada names a Paurava among the kings the Pandavas should send for, but in the war Paurava stands before
+      Duryodhana's banner. Bhishma, counting Duryodhana's warriors, says that he will burn the Panchalas with
+      his army as fire burns dry grass.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.4.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.17.25-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.19-20" }
+  - text: >-
+      On the tenth day he and Dhrishtaketu of Chedi cut each other's bows, kill each other's horses and fight on
+      with swords until each strikes the other down. Dhritarashtra's son Jayatsena carries Paurava off on his
+      chariot, and Sahadeva carries off Dhrishtaketu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.112.13-26" }
+  - text: >-
+      On the eleventh day he covers Abhimanyu with arrows. Kritavarman cuts Abhimanyu's bow, and Abhimanyu leaps
+      across with sword and shield, seizes Paurava by the hair, kicks his driver and cuts down his banner. He
+      leaves him only when he sees Jayadratha coming.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.13.45-58" }
+  - text: >-
+      The list of incarnations says that the great asura Sharabha became a royal seer named Paurava among men.
+      It does not say that this is the Paurava of the war.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.19" }
+bonds:
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.17.25-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.36.4-7" }
+tags:
+  - mahabharata
+review:
+  status: draft
+  author: claude-opus-5-6

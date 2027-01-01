@@ -1,0 +1,57 @@
+id: person.samba-of-hastinapura
+type: person
+kind: person
+names:
+  en: Samba (brahmin of Hastinapura)
+  iast: Sāmba Bahvṛca
+  native: साम्ब
+  shared:
+    - Samba
+  qualifier: "old brahmin who speaks for the people to Dhritarashtra"
+summary: >-
+  Samba is an old brahmin of the Rigveda, respected in his school and skilled in affairs. When the blind
+  king Dhritarashtra asks his people's leave to retire to the forest, they weep and choose Samba to answer
+  for them. He says that the king and his sons ruled them well and that the slaughter of the war was the
+  work of fate.
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Vaishampayana tells that the people of Kurujangala covered their faces with their hands and shawls
+      and cried like parents. Then they agreed on what to say and laid it on this one man. He tells the
+      king that no ruler of his line was ever disliked by the people, and that they lived under Duryodhana
+      as trustfully as under a father.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.15.6-21" }
+  - text: >-
+      He answers the king's plea about his son: neither Duryodhana nor Dhritarashtra, Karna or Shakuni
+      destroyed the Kurus. Eighteen armies met and were killed in eighteen days by ten great warriors, and
+      that was fate, which no effort can turn aside. In the people's name he gives leave for Duryodhana to
+      enjoy the heaven of heroes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.15.26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.16.1-11" }
+  - text: >-
+      He assures the old king that the Pandavas will protect everyone, even the unrighteous, and asks him
+      to put away his grief on Yudhishthira's account. The crowd calls out its approval, and Dhritarashtra
+      honours the speech and slowly sends the people home.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.16.13-25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.15.11" }
+relations:
+  - { kind: related-to, target: person.dhritarashtra, note: "He answers the king for the people (15.15.10-15.16.23)." }
+  - { kind: related-to, target: event.dhritarashtra-retires-to-the-forest, note: "The people's answer before the king leaves." }
+tags:
+  - mahabharata
+  - hastinapura
+  - kingship
+  - fate
+review:
+  status: draft
+  author: claude-opus-5-6

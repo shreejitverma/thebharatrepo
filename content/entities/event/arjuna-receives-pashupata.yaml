@@ -51,5 +51,10 @@ relations:
   - { kind: related-to, target: event.pandavas-lose-dice-game }
   - { kind: related-to, target: person.arjuna }
   - { kind: related-to, target: person.shiva }
+image:
+  commons: "File:Brooklyn Museum - Arjuna's Penance Scene from a Mahabharata Series.jpg"
+  alt: Painting of about 1825 to 1840 from a Mahabharata series showing Arjuna in penance in the mountains, with Shiva on his bull above
+  credit: Unknown artist, Brooklyn Museum
+  license: Public domain
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

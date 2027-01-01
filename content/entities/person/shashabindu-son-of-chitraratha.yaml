@@ -1,0 +1,88 @@
+id: person.shashabindu-son-of-chitraratha
+type: person
+kind: person
+names:
+  en: Shashabindu (son of Chitraratha)
+  iast: Śaśabindu Caitraratha
+  native: शशबिन्दु
+  alternates:
+    - Shashabindu Chaitraratha
+  shared:
+    - Shashabindu
+  qualifier: "son of Chitraratha, a king with countless sons"
+summary: >-
+  Shashabindu, son of Chitraratha, is a king of old remembered for his countless wives and sons and for the wealth
+  he gave to brahmins at a horse sacrifice. Bhishma also counts him among the lords of creatures, and says that he
+  won the earth after Yama taught him the rites for the ancestors. The Harivamsha puts him in the line of Yadu's
+  son Kroshtu.
+summaries:
+  kids: >-
+    Can you imagine a million brothers? The seer Narada says that King Shashabindu had a million sons, and every one
+    of them wore golden armour. At his great horse sacrifice the king gave away elephants, chariots, horses, cows,
+    goats and sheep, more than anyone could count. Narada told this to a king who was sad because his son had died.
+    Even the greatest kings, he said, had to die one day.
+  teen: >-
+    Two speakers in the Mahabharata count Shashabindu's wives and sons, and their numbers do not agree. Narada gives
+    him a hundred thousand wives and a million sons. Bhishma gives him ten thousand wives with a thousand sons each,
+    which makes ten million, and says that they wanted no other lord of creatures. Narada has a reason for counting so
+    high: he is showing a grieving father that even a man with all this had to die.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Narada, consoling Srinjaya, says that Shashabindu had a hundred thousand wives and a million sons in golden
+      armour. A hundred maidens followed each son, a hundred elephants each maiden, and so on through chariots,
+      horses, cows, and goats and sheep. He gave this endless wealth to brahmins at his horse sacrifice, and he
+      died all the same.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.98-103" }
+  - text: >-
+      Bhishma ends his list of the lords of creatures with him. Here he has ten thousand wives and a thousand sons
+      by each, who want no other lord of creatures; brahmins call the people of old Shashabindu's, and his great
+      line is joined with that of the Vrishnis.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.201.11-14" }
+  - text: >-
+      Yama tells Shashabindu what each rite for the ancestors brings when it is done under each of the lunar
+      mansions. Bhishma, who repeats it to Yudhishthira, says that the king did as he had heard, won the earth
+      without toil and ruled it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.89.1-15" }
+  - text: >-
+      The Harivamsha makes Shashabindu, son of Chitraratha, a sacrificer who lived as the best of royal seers, and
+      the father of Prithushravas, in the line of Yadu's son Kroshtu. In its account of the solar kings, Bindumati,
+      the wife of Mandhata and the eldest sister of ten thousand brothers, is the daughter of Shashabindu.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.134" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 26.1-5" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.84-85" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.168" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 26.4" }
+relations:
+  - { kind: related-to, target: person.srinjaya-son-of-shvitya, note: "Narada names Shashabindu to him among the kings who died (12.29.98-103)." }
+bonds:
+  - bond: pupil-of
+    target: person.yama
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.89.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.89.15" }
+    note: >-
+      Yama teaches him the rites for the ancestors under the lunar mansions.
+tags:
+  - mahabharata
+  - royal-seer
+  - giving
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

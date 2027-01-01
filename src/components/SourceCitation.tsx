@@ -41,7 +41,8 @@ export default function SourceCitation({ source, locator, record = false, identi
       {metaLocator || id || record ? (
         <span className="source-citation__meta">
           {metaLocator ? <span className="source-citation__locator">{metaLocator}</span> : null}
-          {metaLocator && (id || record) ? <span className="muted" aria-hidden="true"> · </span> : null}
+          {/* The dot between the two is drawn by the stylesheet: a page may hold hundreds of citations. */}
+          {metaLocator && (id || record) ? ' ' : null}
           {id ? <span className="muted">{id}</span> : null}
           {id && record ? ' ' : null}
           {record ? (

@@ -10,6 +10,17 @@ summary: >-
   In the Uttarakanda of the Valmiki Ramayana, the Naimisha forest on the Gomati is where Rama holds his
   horse sacrifice. Kings from every country come to him there, and the sacrifice is the setting for Lava and
   Kusha's recitation of the poem.
+summaries:
+  kids: >-
+    The Naimisha forest on the river Gomati is a place for telling stories. In the Ramayana Rama holds a great
+    sacrifice there, and his sons Lava and Kusha recite the poem about his life. The Mahabharata begins there too.
+    Many sages had come together for a sacrifice that lasted twelve years. A storyteller named Ugrashravas arrived,
+    and they asked him to tell them what he knew.
+  teen: >-
+    Both epics are performed in this forest. In the last book of the Ramayana Rama invites kings and seers to his
+    horse sacrifice here, and it becomes the setting for Lava and Kusha's recitation. The Mahabharata opens here:
+    Ugrashravas comes to Shaunaka's twelve-year session and is asked for its stories. Later, inside the story, the
+    exiled Pandavas pass through the same forest and bathe in the Gomati.
 region: "On the Gomati, in epic geography"
 datings:
   - method: traditional-puranic
@@ -54,8 +65,16 @@ claims:
       to the forest and bathe in the Gomati.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1-3; 1.1.15-19" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.93.1-2" }
+  - text: >-
+      Valmiki comes to the sacrifice with his pupils and tells two of them to sing the whole Ramayana before Rama
+      and his guests. They sing it, and from the song Rama learns that Kusha and Lava are the sons of Sita.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.84.1-5" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.85.1-11" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.86.1-2" }
 relations:
   - { kind: related-to, target: event.rama-ashvamedha }
   - { kind: related-to, target: event.lava-kusha-recite }

@@ -33,10 +33,10 @@ describe('the open data split by entity type', () => {
   it('holds the same archive, in files that are each within reach of the limit for longer', () => {
     const one = read(whole, 'archive.json');
     const { entityFiles, schemaVersion, ...rest } = read(split, 'archive.json') as { entityFiles: { type: string; file: string; count: number }[]; schemaVersion: number; translationFiles: unknown[] };
-    expect([one.schemaVersion, schemaVersion]).toEqual([7, 9]);
+    expect([one.schemaVersion, schemaVersion]).toEqual([8, 10]);
     const entities = entityFiles.flatMap(({ file, type, count }) => {
       const own = read(split, file);
-      expect(own).toMatchObject({ schemaVersion: 9, type });
+      expect(own).toMatchObject({ schemaVersion: 10, type });
       expect(own.entities).toHaveLength(count);
       return own.entities as { id: string }[];
     });

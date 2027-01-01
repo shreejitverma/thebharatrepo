@@ -9,6 +9,17 @@ summary: >-
   In the Mahabharata, the town in Virata's kingdom where the Pandavas settle when their year in hiding ends. Their
   allies gather there, the envoys of both sides come and go from it, and the army marches from it to Kurukshetra.
   Its site is not known.
+summaries:
+  kids: >-
+    Upaplavya was the town where the Pandavas could live openly again. For a whole year they had hidden in disguise
+    at King Virata's court. Now their friends came to them, and Krishna brought young Abhimanyu for his wedding
+    with Princess Uttara. Messengers from both sides travelled to and from this town to talk about peace. When that
+    failed, the army marched from here to the great war.
+  teen: >-
+    After thirteen years the Pandavas stop hiding, and this town becomes their headquarters. It sees a wedding
+    first, that of Abhimanyu and Uttara, for which kings arrive with their armies. Then it sees diplomacy:
+    Dhritarashtra's envoy Sanjaya comes here, and from here Krishna leaves on his own mission to the Kauravas. In
+    the end it is the starting point of a war. It lay in Virata's kingdom, but nobody knows exactly where.
 region: "In the Matsya country, in epic geography"
 datings:
   - { profile: mbh-war, phase: exile }
@@ -32,10 +43,19 @@ claims:
     sources:
       - { id: src.law-1954-historical-geography, locator: "p. 333" }
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Upaplavya" }
+  - text: >-
+      Krishna comes there with Balarama, Satyaki and others, bringing Abhimanyu and his mother for the wedding.
+      When peace has failed, the army sets out from the town with Bhima and the twins in front and Yudhishthira in
+      the middle. Draupadi stays behind there with the women.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.20-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.47-56" }
 relations:
   - { kind: related-to, target: person.virata, note: "The town is in his kingdom." }
   - { kind: related-to, target: site.bairat, note: "Virata's capital, near which Nilakantha places the town." }
   - { kind: related-to, target: event.krishna-peace-mission, note: "Krishna leaves from the town." }
+  - { kind: related-to, target: site.kurukshetra, note: "The Pandava army marches there from the town, where Draupadi stays (5.149.55-64)." }
 corpus:
   - mahabharata
 attested:

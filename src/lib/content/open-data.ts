@@ -45,15 +45,20 @@ import { parseTranslationFileName, type TranslatedRecords } from './translation-
  * the file of their type, and `sources`, `learningPaths` and `articles` in source.json, learning-path.json and
  * article.json. manifest.json lists the files in `sha256`, and gained `bytes`, the size of every file. Every other field
  * of version 6 is unchanged.
+ *
+ * Version 8 added the record type `order-of-battle` to `translationFiles`: translations/hi/order-of-battle.json holds the
+ * notes of each war's order of battle in Hindi, keyed by side and leader. It also added the record types `lineage` (the
+ * context of each lineage), `house`, `telling` and `cluster` (the labels of those registries), and in an entity's
+ * translation `formations`, the names of a battle day's formations. Every field of version 7 is unchanged.
  */
-const WHOLE_ARCHIVE = 7;
+const WHOLE_ARCHIVE = 8;
 /**
- * Version 9 (with the switch `entityFiles`; 8 is taken by the schema of deities and weapons, which is not released yet) moves the entities out of
- * archive.json for the same reason: `entities` is gone from it, and `entityFiles` lists one file for each entity type
- * (entity-files.ts), such as entities/person.json, which holds `schemaVersion`, `license`, `type` and `entities`.
- * Every other field is unchanged.
+ * Version 10 (written only with the switch `entityFiles`; 9 is taken by the schema of deities and weapons, which is not released yet)
+ * moves the entities out of archive.json, as version 7 moved the translations: `entities` is gone from it, and `entityFiles` lists one
+ * file for each entity type (entity-files.ts), such as entities/person.json, which holds `schemaVersion`, `license`, `type` and
+ * `entities`. Every other field of version 8 is unchanged.
  */
-const SPLIT_ARCHIVE = 9;
+const SPLIT_ARCHIVE = 10;
 const split = switches().entityFiles;
 export const DATA_SCHEMA_VERSION = split ? SPLIT_ARCHIVE : WHOLE_ARCHIVE;
 export { DATA_LICENSE, DATA_LICENSE_URL };

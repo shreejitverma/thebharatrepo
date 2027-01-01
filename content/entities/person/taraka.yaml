@@ -1,0 +1,74 @@
+id: person.taraka
+type: person
+kind: person
+names:
+  en: Taraka
+  iast: Tāraka
+  native: तारक
+  qualifier: "asura killed by Skanda"
+summary: >-
+  Taraka is an asura whom Brahma's boon protects from gods, asuras and rakshasas. He drives the gods and seers
+  from their homes, and to be rid of him they need a son whom the boon does not cover. That son is Skanda, the
+  child of Agni, who as general of the gods kills Taraka with his spear.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In a tale of Vasishtha's that Bhishma repeats, Taraka has seized the seats of the gods and the hermitages
+      of the seers. The gods tell Brahma that he had asked never to be killed by god, asura or rakshasa, and
+      that Uma's curse has left them childless. Brahma answers that Agni was not there when she cursed them: his
+      son will kill Taraka with an unfailing spear.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.83.54-57" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.84.1-14" }
+  - text: >-
+      Taraka sees the boy growing and tries by many means to kill him, but cannot. The gods make the boy their
+      general and tell him of the wrongs Taraka has done. He kills him with his spear as if in play, and Indra
+      is king of the gods once more.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.86.26-29" }
+  - text: >-
+      In the story of the holy places on the Sarasvati the newly anointed Skanda marches out with the gods, and
+      his spear becomes countless spears. Taraka, a mighty lord of the daityas with ten hosts of ten thousand
+      about him, is the first of the slain it names. Another passage sets the battle where the Moon had held his
+      royal sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.42.40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.45.56-64" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.11.2" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.42.40" }
+bonds:
+  - bond: boon-from
+    target: person.brahma
+    telling: mbh-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.84.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.84.5-6" }
+    note: >-
+      In Vasishtha's tale the gods say this to Brahma.
+  - bond: slain-by
+    target: person.kartikeya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.42.40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.45.64" }
+  - bond: slain-by
+    target: person.kartikeya
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.86.28-29" }
+tags:
+  - mahabharata
+  - asura
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

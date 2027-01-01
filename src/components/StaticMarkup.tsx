@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { Children, createElement, Fragment, isValidElement, type ReactNode } from 'react';
+import { print } from '@/lib/printed-markup';
+import PrintedMarkup from './PrintedMarkup';
 
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ESCAPES[c]);
@@ -44,9 +46,12 @@ export function staticMarkup(node: ReactNode): string {
 
 /**
  * An element whose content is finished HTML. When a page loads, React walks every element it rendered before anything
- * on the page answers; it does not look inside this one. For large content that nothing in the browser re-renders: a
- * family tree of 200 persons is 10,000 elements. A link inside loads its page in full instead of a soft navigation.
+ * on the page answers; it does not look inside this one. For large content that nothing in the browser re-renders: the
+ * list of a family tree of 450 persons is 5,000 elements. A link inside loads its page in full instead of a soft navigation.
+ *
+ * The content is in the page once. React writes what a server component renders a second time, as data for the browser,
+ * which for such content is most of the page; here that data is the key of the content (PrintedMarkup.tsx).
  */
-export default function StaticMarkup({ as, children, ...props }: { as: 'svg' | 'ul'; children: ReactNode } & Record<string, unknown>) {
-  return createElement(as, { ...props, dangerouslySetInnerHTML: { __html: staticMarkup(children) } });
+export default function StaticMarkup({ as, children, ...props }: { as: 'svg' | 'ul' | 'table'; children: ReactNode } & Record<string, unknown>) {
+  return createElement(PrintedMarkup, { as, of: print(staticMarkup(children)), attributes: props });
 }

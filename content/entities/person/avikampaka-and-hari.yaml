@@ -1,0 +1,87 @@
+id: person.avikampaka-and-hari
+type: person
+kind: person
+names:
+  en: Avikampaka and Hari
+  iast: "Avikampaka, Hari"
+  native: अविकम्पक, हरि
+  alternates:
+    - Avikampaka
+  shared:
+    - Akampana
+    - Hari
+  qualifier: "king who loses his son in battle and learns how Death began"
+summary: >-
+  Avikampaka is a king of the Krita age, taken by his enemies in a battle in which his son Hari, as strong
+  as Narayana, is killed with all his men. In his grief he meets Narada, who consoles him with the story
+  of how Death came to be: a goddess who wept because she did not want to kill.
+summaries:
+  teen: >-
+    A king who has lost his army, his freedom and his son tells Narada what has happened, and Narada
+    answers with a story. Death is a young woman whom Brahma makes to empty the crowded earth. She weeps,
+    refuses and does penance for ages, until she is told that her tears will become the diseases of the
+    living and that no guilt will fall on her.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: "The Mahabharata's setting in a Krita Yuga (Krita of the current mahayuga)"
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.248.7" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      Bhishma says that this king lived long ago in the Krita age.
+      The text does not say which cycle of ages it means; this range is the Krita (Satya) Yuga of the present,
+      28th mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story and is not a date
+      for the text.
+claims:
+  - text: >-
+      Yudhishthira, looking at the dead kings on the field, asks Bhishma whose Death is and where it comes
+      from. Bhishma answers with this king, whose chariots and mounts were spent when the enemy took him
+      and whose son Hari fell with his troops and followers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.248.1-10" }
+  - text: >-
+      Narada tells him that Brahma, angry that the worlds had grown too full, began to burn them, and at
+      Shiva's plea drew the fire back. From him came a dark woman in red, Death, whom he ordered to kill
+      all beings. She begged to be spared the sin and the tears of the bereaved. In the end he made her
+      tears into diseases and let desire and anger go before her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.248.11-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.249.1-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.250.1-36" }
+  - text: >-
+      He ends by telling the king not to grieve for his son, who has reached heaven and is happy there.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.250.37-41" }
+  - text: >-
+      The edition's appendix to the Drona Parvan has the same story at greater length, told to
+      Yudhishthira by Vyasa. There the king is called Akampana. He performs his son's funeral rites, finds
+      no peace by day or night until Narada comes, and thanks him at the end as a man freed from sorrow.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.8.1-2; 7 App.I.8.15-16; 7 App.I.8.35-62" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.8.250-253" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.248.7" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.8.45" }
+relations:
+  - { kind: related-to, target: person.narada, note: "He consoles the king with the story of Death (12.248.11-12.250.41)." }
+  - { kind: related-to, target: text.mokshadharma-parvan, note: "Bhishma tells the story there (12.248-250)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - grief
+  - death
+review:
+  status: draft
+  author: claude-opus-5-6

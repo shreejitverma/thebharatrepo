@@ -16,6 +16,17 @@ summary: >-
   is raised by a fisher chief. Ferrying a boat on the Yamuna she bears the seer Vyasa to Parashara, who grants
   her a lasting fragrance. She becomes Shantanu's wife after his son Devavrata renounces the throne and marriage,
   and bears him Chitrangada and Vichitravirya.
+summaries:
+  kids: >-
+    Satyavati was found as a baby inside a fish, and a fisherman brought her up. She rowed people across the river
+    Yamuna. There she had a son with the sage Parashara: Vyasa, who told the Mahabharata. Later King Shantanu
+    wanted to marry her. Her father agreed only when the king's son Devavrata promised never to be king and never
+    to marry. So Satyavati became queen.
+  teen: >-
+    A ferry girl who smells of fish becomes the mother of a royal house. The sage Parashara gives her a fragrance
+    that can be smelt from far away, and she bears him Vyasa on an island in the river. Her foster father will give
+    her to King Shantanu only if her sons inherit the throne. To make this possible Prince Devavrata gives up both
+    crown and marriage. She bears the king two sons, Chitrangada and Vichitravirya.
 datings:
   - { profile: mbh-war, phase: lunar-line }
 claims:
@@ -67,6 +78,13 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.48-57" }
     note: He gives her to a fisherman, who raises her as his own.
+  - bond: child-of
+    target: person.adrika
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.47-54" }
 tags:
   - mahabharata
   - lunar-line

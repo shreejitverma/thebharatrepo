@@ -11,6 +11,17 @@ summary: >-
   On the fifth day of the Kurukshetra war the Kaurava makara array faces the Pandava hawk. In the afternoon
   Bhurishravas, fighting alone, kills ten sons of Satyaki, whose attack on him leaves both without chariots. Bhishma
   withdraws the armies at sunset.
+summaries:
+  kids: >-
+    On the fifth day the Pandava army stood in the shape of a hawk, with Bhima at its beak. In the afternoon the
+    ten sons of the warrior Satyaki challenged Prince Bhurishravas, one by one or all together, as he liked. He
+    chose to fight them all at once, and he killed all ten. Their father rushed at him. Both lost their horses and
+    stood facing each other with swords, until friends carried them away.
+  teen: >-
+    This day deepens the feud between two warriors. Satyaki's sons offer Bhurishravas a choice, and he takes them
+    all at once, cuts their bows and beheads them. Satyaki attacks him, but neither can finish it: each kills the
+    other's horses, and they face each other with swords when Bhima and a son of Dhritarashtra take them away. On
+    the fourteenth day they will meet again, and only one of them will leave the field alive.
 region: "Kurukshetra in epic geography"
 location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
 datings:
@@ -66,6 +77,11 @@ relations:
   - { kind: related-to, target: person.satyaki }
   - { kind: related-to, target: person.bhishma }
   - { kind: related-to, target: person.arjuna }
+image:
+  commons: "File:Drona attack on satyaki at fifth day battle.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 by Ibrahim Kahar showing the chariots of the two armies crashing together on the fifth day of battle
+  credit: Ibrahim Kahar, Free Library of Philadelphia
+  license: CC BY-SA 4.0
 tags:
   - itihasa
   - mahabharata

@@ -27,5 +27,10 @@ claims:
 relations:
   - { kind: related-to, target: text.mahabharata, note: Complete English prose translation }
   - { kind: related-to, target: event.ganguli-mahabharata-translation-finished, note: Completion of the publication in 1896 }
+image:
+  commons: "File:Cover page of The Mahabharata translated by K.M. Ganguli (1883).jpg"
+  alt: Title page of the English prose Mahabharata translated by Kisari Mohan Ganguli, from the printing of 1884
+  credit: Unknown
+  license: Public domain
 tags: [mahabharata, translation, english, textual-transmission]
 review: { status: draft, author: "claude-opus-5-5" }

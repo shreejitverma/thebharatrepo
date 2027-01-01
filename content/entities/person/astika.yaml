@@ -71,7 +71,7 @@ bonds:
     parentage: birth
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.34-37" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.44.17" }
   - bond: kin-of
     target: person.vasuki

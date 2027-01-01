@@ -32,6 +32,8 @@ async function axeClean(page: Page, include: string) {
 }
 
 const node = (page: Page, id: string) => page.locator(`.tree__node[data-id="${id}"]`);
+/** The drawing is read in after the page: what is counted in one go waits for it. */
+const drawn = (page: Page) => expect(page.locator('.tree__frame[data-live] .tree__svg')).toBeVisible();
 
 test.describe('hub', () => {
   test('gathers the corpus, its war, texts, tellings and debates, and leaves out what has nothing to show', async ({ page }) => {
@@ -88,6 +90,58 @@ test.describe('hub', () => {
   });
 });
 
+test.describe('names on the Hindi pages', () => {
+  /** Text and accessible names in Latin script that no `lang` marks as another language, without the catalogued citations. */
+  const unmarked = (page: Page, scope: string) =>
+    page.locator(scope).first().evaluate((root) => {
+      const latin = /[A-Za-z]{3,}/;
+      const skip = '.cite__source, .hub__editions, .source-citation__title, .source-citation__meta, .source-record, code, script, style';
+      const ours = (el: Element) => !el.closest(skip) && el.closest('[lang]')?.getAttribute('lang') === 'hi';
+      // A locator of the appendices reads "App.I.4" in every language.
+      const words = (text: string) => text.replace(/App\.\s?I+/g, '');
+      const found: string[] = [];
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const text = walker.currentNode.textContent ?? '';
+        if (latin.test(words(text)) && ours(walker.currentNode.parentElement!)) found.push(text.trim());
+      }
+      return found;
+    });
+
+  test('are Hindi for houses, tellings and the figures only a lineage names, and English only where marked', async ({ page }) => {
+    for (const path of ['/hi/mahabharata', '/hi/mahabharata/lineages', '/hi/mahabharata/lineages/nagas-mbh-ce-chief-serpents', '/hi/mahabharata/lineages/compare/lunar', '/hi/mahabharata/war', '/hi/ramayana']) {
+      await page.goto(path);
+      const found = await unmarked(page, 'main');
+      // The site's own name stands above the title of a hub, and a sentence may name a person of the fixture, none of whom has a Hindi name.
+      expect(found.filter((text) => text !== 'The Bharat Repo' && !/Fixture|Test fixture/.test(text)), path).toEqual([]);
+    }
+  });
+
+  test('stand in the filter, the headings, the title, the structured data and the accessible names', async ({ page }) => {
+    const KURU = 'हस्तिनापुर का कुरु कुल, कौरव और पांडव';
+    const TELLING = 'महाभारत, समीक्षित संस्करण';
+    await page.goto('/hi/mahabharata');
+    await expect(page.locator('#characters ~ .telling-filter label').first()).toContainText(TELLING);
+    await expect(page.locator('h3#house-kuru a')).toHaveText(KURU);
+    await expect(page.locator('h3#house-kuru a')).not.toHaveAttribute('lang', /./);
+    await expect(page.locator('.hub__telling-name').filter({ hasText: new RegExp(`^${TELLING}$`) })).toHaveCount(1);
+    // A house and a telling of the fixture have no Hindi: they stay English and say so.
+    await expect(page.locator('h3#house-fixture-lunar a')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('.telling-filter span[lang="en"]', { hasText: 'Fixture epic, main telling (test fixture)' }).first()).toBeVisible();
+
+    await page.goto('/hi/mahabharata/tree/kuru');
+    await expect(page).toHaveTitle(new RegExp(`^${KURU}`));
+    await expect(page.locator('h1')).toHaveText(KURU);
+    await expect(page.locator('.tree__houses li', { hasText: KURU })).toHaveCount(1);
+    const data = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(data.join(' ')).toContain(KURU);
+    await drawn(page);
+    const names = await page.locator('.tree__edges .is-variant title, .tree-list summary[title]').evaluateAll((els) => els.map((e) => e.getAttribute('title') ?? e.textContent ?? ''));
+    expect(names.length).toBeGreaterThan(0);
+    for (const name of names) expect(name).not.toMatch(/critical edition|star passages/);
+  });
+});
+
 test.describe('two fathers in the tree', () => {
   test('draws the begetter and the divine father as secondary lines, keyed and named', async ({ page }) => {
     await page.goto('/mahabharata/tree/fixture-lunar');
@@ -105,8 +159,8 @@ test.describe('two fathers in the tree', () => {
     // the lines of the fixture's main telling 1, the one line of its regional variant alone 2.
     const edges = page.locator('.tree__edges .tree__edge');
     await expect(page.locator('.tree__edges .tree__edge:not(.is-variant)')).toHaveCount(0);
-    await expect(page.locator('.tree__edges .is-variant[data-t="fixture-variant"] .tree__badge text')).toHaveText(['2']);
-    const mainBadges = page.locator('.tree__edges .is-variant[data-t="fixture-main"] .tree__badge text');
+    await expect(page.locator('.tree__marks .tree__badge[data-t="fixture-variant"] text')).toHaveText(['2']);
+    const mainBadges = page.locator('.tree__marks .tree__badge[data-t="fixture-main"] text');
     await expect(mainBadges).toHaveCount((await edges.count()) - 1);
     expect(new Set(await mainBadges.allTextContents())).toEqual(new Set(['1']));
     const legend = page.locator('.tree__legend');
@@ -129,21 +183,52 @@ test.describe('two fathers in the tree', () => {
     await expect(pop).toContainText('1.1.23');
   });
 
-  test('keeps its zoom and Fit buttons off the drawing on a phone', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto('/mahabharata/tree/fixture-lunar');
-    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
-    await page.getByRole('button', { name: 'Fit' }).click();
-    const tools = (await page.locator('.tree__tools').boundingBox())!;
-    const frame = (await page.locator('.tree__frame').boundingBox())!;
-    // The tools sit above the frame, so no node, wherever the drawing is panned, can lie under them.
-    expect(tools.y + tools.height).toBeLessThanOrEqual(frame.y);
-    for (const node of await page.locator('.tree__node rect').all()) {
-      const box = await node.boundingBox();
-      if (!box) continue;
-      const overlaps = box.x < tools.x + tools.width && tools.x < box.x + box.width && box.y < tools.y + tools.height && tools.y < box.y + box.height;
-      expect(overlaps).toBe(false);
+  test('keeps its zoom and Fit buttons off the drawing at every width, at first and after Fit', async ({ page }) => {
+    /** The boxes drawn in the frame that lie under a tool: what a box shows is cut at the edge of its frame. */
+    const covered = () =>
+      page.evaluate(() => {
+        const frame = document.querySelector('.tree__frame')!.getBoundingClientRect();
+        const tools = [...document.querySelectorAll('.tree__tool')].map((t) => t.getBoundingClientRect());
+        return [...document.querySelectorAll<SVGGElement>('.tree__node')].flatMap((n) => {
+          const r = n.querySelector('rect')!.getBoundingClientRect();
+          const [left, right, top, bottom] = [Math.max(r.left, frame.left), Math.min(r.right, frame.right), Math.max(r.top, frame.top), Math.min(r.bottom, frame.bottom)];
+          return tools.some((t) => left < t.right && right > t.left && top < t.bottom && bottom > t.top) ? [n.dataset.name] : [];
+        });
+      });
+    for (const width of [360, 768, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree/fixture-lunar']) {
+        await page.goto(path);
+        await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+        expect(await covered(), `${path} at ${width} px`).toEqual([]);
+        await page.locator('.tree__tool').last().click();
+        expect(await covered(), `${path} at ${width} px, fitted`).toEqual([]);
+        // They sit above the frame, so no box can come under them wherever the drawing is panned.
+        const tools = (await page.locator('.tree__tools').boundingBox())!;
+        const frame = (await page.locator('.tree__frame').boundingBox())!;
+        expect(tools.y + tools.height).toBeLessThanOrEqual(frame.y);
+      }
     }
+  });
+
+  test('gives the child of two fathers a clear line to each, in the whole tree and in the tree of the house', async ({ page }) => {
+    // Fixture Brea: Fixture Jorun says that Fixture Belan and, a row lower, his son Fixture Calen are both her fathers.
+    for (const path of ['/mahabharata/tree', '/mahabharata/tree/fixture-lunar']) {
+      await page.goto(path);
+      const lines = page.locator('.tree__edges .tree__edge--spoken', { has: page.locator('title', { hasText: /^Fixture Brea, child of / }) });
+      await expect(lines.locator('title')).toHaveText([/child of Fixture Belan; as Fixture Jorun tells it/, /child of Fixture Calen; as Fixture Jorun tells it/]);
+      const crossed = await lines.evaluateAll((edges) => {
+        const boxes = [...document.querySelectorAll<SVGGElement>('.tree__node')].map((n) => ({ name: n.dataset.name, box: n.querySelector('rect')!.getBBox() }));
+        return edges.flatMap((e) => {
+          const line = e.querySelector<SVGPathElement>('.tree__edge-line')!;
+          const length = line.getTotalLength();
+          const points = Array.from({ length: Math.ceil(length / 3) }, (_, i) => line.getPointAtLength(i * 3));
+          return boxes.filter(({ box }) => points.some((p) => p.x > box.x + 1 && p.x < box.x + box.width - 1 && p.y > box.y + 1 && p.y < box.y + box.height - 1)).map(({ name }) => name);
+        });
+      });
+      expect(crossed, path).toEqual([]);
+    }
+    await expect(page.locator('.tree-list li[data-id="person.fixture-brea"] > .tree-list__links')).toHaveText(/Fixture Belan.*as Fixture Jorun tells it[\s\S]*Fixture Calen.*as Fixture Jorun tells it/);
   });
 
   test('draws what only a character tells on a line of its own, with the teller', async ({ page }) => {
@@ -169,6 +254,7 @@ test.describe('two fathers in the tree', () => {
   test('marks every spoken line of the whole tree and names its teller, whatever the archive holds', async ({ page }) => {
     for (const path of ['/mahabharata/tree', '/ramayana/tree']) {
       await page.goto(path);
+      await drawn(page);
       const titles = await page.locator('.tree__edges .tree__edge--spoken title').allTextContents();
       // The fixture gives the Mahabharata's tree one at least.
       if (path.startsWith('/mahabharata')) expect(titles.length).toBeGreaterThan(0);
@@ -183,6 +269,139 @@ test.describe('two fathers in the tree', () => {
     await page.goto('/hi/mahabharata/tree/fixture-lunar');
     await expect(page.locator('.tree__legend')).toContainText('विधिक पिता से भिन्न जनक से उत्पन्न');
     await axeClean(page, '.tree');
+  });
+});
+
+test.describe('the page of a tree and the file of its drawing', () => {
+  const PATH = '/mahabharata/tree/fixture-lunar';
+
+  test('without script: every person and bond listed, linked and cited, and the drawing in the frame', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+    const page = await context.newPage();
+    const response = await page.goto(PATH);
+    const html = await response!.text();
+    // The drawing itself is a file, which says who and what the list must have.
+    const drawing = await (await context.request.get('/mahabharata/drawings/fixture-lunar.svg')).text();
+    const people = [...drawing.matchAll(/class="tree__node" data-id="([^"]+)"/g)].map((m) => m[1]);
+    const lines = [...drawing.matchAll(/ data-e="([^"]+)"/g)].map((m) => m[1]);
+    expect(people.length).toBeGreaterThan(10);
+    expect(lines.length).toBeGreaterThan(10);
+    for (const id of people) expect(html, id).toMatch(new RegExp(`<li data-id="${id}"><a href="/archive/person/`));
+    for (const id of lines) expect(html, id).toContain(` id="cite-${id}"`);
+    await expect(page.locator('.tree-list')).toBeVisible();
+    await expect(page.locator('.tree__reading, .tree__tools').first()).toBeHidden();
+    // A citation opens by itself, and its source is given in full on the page.
+    const cite = page.locator('.tree-list li[data-id="person.fixture-garen"] > .tree-list__links .cite').first();
+    await cite.locator('summary').click();
+    await expect(cite).toContainText('As told in Fixture epic, main telling (test fixture)');
+    await expect(cite).toContainText('[1]');
+    await expect(page.locator('.tree__sources li').first().locator('a[href^="/sources/"]')).toBeVisible();
+    await expect(page.frameLocator('.tree__still').locator('.tree__node').first()).toBeVisible();
+    await context.close();
+  });
+
+  test('an open citation of the list has its sources in full', async ({ page }) => {
+    await page.goto(PATH);
+    await drawn(page);
+    const cite = page.locator('.tree-list li[data-id="person.fixture-garen"] > .tree-list__links .cite').first();
+    await cite.locator('summary').click();
+    await expect(cite.locator('.cite__sources a[href^="/sources/"]')).toHaveCount(1);
+    await cite.locator('summary').click();
+    await cite.locator('summary').click();
+    await expect(cite.locator('.cite__sources')).toHaveCount(1);
+    await axeClean(page, '.tree');
+  });
+
+  test('has its list and its drawing when a link inside the site leads to it, and after going back', async ({ page }) => {
+    await page.goto(PATH);
+    await page.locator('.tree-page__nav a').first().click();
+    await expect(page).toHaveURL(/\/mahabharata\/tree$/);
+    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible();
+    await drawn(page);
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${PATH}$`));
+    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible();
+    await drawn(page);
+  });
+
+  test('says so when the drawing cannot be read, and reads it when asked again', async ({ page }) => {
+    await page.route('**/drawings/*.svg', (route) => route.abort());
+    await page.goto(PATH);
+    await expect(page.locator('.tree__reading')).toContainText('The drawing could not be read');
+    await expect(page.locator('.tree-list')).toBeVisible();
+    await page.unroute('**/drawings/*.svg');
+    await page.locator('.tree__reading button').click();
+    await drawn(page);
+    await expect(page.locator('.tree__reading')).toHaveCount(0);
+  });
+});
+
+test.describe('qualifiers', () => {
+  // Fixture Ivar is "son of Fixture Elin and the sky god"; Fixture Garen has no qualifier.
+  const QUALIFIER = 'son of Fixture Elin and the sky god';
+
+  test('tell the persons of a hub, a tree and its list apart, the whole of each in the accessible name', async ({ page }) => {
+    await page.goto('/mahabharata');
+    // The fixture's persons are in none of the tellings shown first.
+    await page.locator('section[aria-labelledby="characters"] .telling-filter label', { hasText: 'All tellings' }).click();
+    const card = page.locator('.hub__people a[href="/archive/person/fixture-ivar"]');
+    await expect(card).toHaveAccessibleName(`Fixture Ivar, ${QUALIFIER}`);
+    await expect(card.locator('.qualifier')).toBeVisible();
+    await expect(page.locator('.hub__people a[href="/archive/person/fixture-garen"]')).toHaveText('Fixture Garen');
+
+    await page.goto('/mahabharata/tree/fixture-lunar');
+    await expect(node(page, f('ivar')).locator('title')).toHaveText(`Fixture Ivar, ${QUALIFIER}`);
+    await expect(node(page, f('ivar')).locator('.tree__qualifier')).toHaveText(['son of Fixture Elin and', 'the sky god']);
+    await expect(node(page, f('garen')).locator('.tree__qualifier')).toHaveCount(0);
+    await expect(page.locator('.tree-list li[data-id="person.fixture-ivar"] > a')).toHaveAccessibleName(`Fixture Ivar, ${QUALIFIER}`);
+    // The focus view names the person without it.
+    await page.evaluate((id) => (window.location.hash = `#focus=${id}`), f('ivar'));
+    await expect(page.locator('.tree__focus h2')).toHaveText('Line of descent of Fixture Ivar');
+  });
+
+  test('stay inside their boxes in every tree, in both languages, whatever the archive holds', async ({ page }) => {
+    for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree', '/ramayana/tree', '/hi/ramayana/tree']) {
+      await page.goto(path);
+      await drawn(page);
+      await page.evaluate(() => document.fonts.ready);
+      // Every box: one the telling shown first hides has no size to measure.
+      await page.locator('.tree .telling-filter input[value="all"]').evaluate((all: HTMLInputElement) => all.click());
+      const { qualified, outside } = await page.evaluate(() => {
+        const nodes = [...document.querySelectorAll<SVGGElement>('.tree__node')];
+        return {
+          qualified: nodes.filter((n) => n.querySelector('.tree__qualifier')).length,
+          outside: nodes.flatMap((n) => {
+            const box = n.querySelector('rect')!.getBBox();
+            const text = n.querySelector('text')!.getBBox();
+            return text.x < box.x + 2 || text.x + text.width > box.x + box.width - 2 || text.y < box.y || text.y + text.height > box.y + box.height ? [n.dataset.name] : [];
+          }),
+        };
+      });
+      expect(outside, path).toEqual([]);
+      if (path.endsWith('/mahabharata/tree')) expect(qualified, path).toBeGreaterThan(0);
+    }
+  });
+
+  test('are legible in a fitted tree and in the small drawing of a person on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/mahabharata/tree');
+    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    /** The size of the small text on the screen: its font size by the scale of the drawing. */
+    const size = (selector: string) =>
+      page.locator(selector).first().evaluate((el) => {
+        const svg = (el as SVGTSpanElement).ownerSVGElement!;
+        return parseFloat(getComputedStyle(el).fontSize) * svg.getScreenCTM()!.a;
+      });
+    expect(await size('.tree__qualifier')).toBeGreaterThanOrEqual(10.5);
+    await page.goto('/archive/person/fixture-ivar');
+    const focus = '.family-mini__svg--narrow .family-mini__box--focus';
+    await expect(page.locator(`${focus} .family-mini__qualifier`).first()).toBeVisible();
+    await expect(page.locator(`${focus} title`)).toHaveText(`Fixture Ivar, ${QUALIFIER}`);
+    expect(await size(`${focus} .family-mini__qualifier`)).toBeGreaterThanOrEqual(10.5);
+    // The drawing is decoration to assistive technology; the link of a relative beside it says the same.
+    await page.goto('/archive/person/fixture-garen');
+    await expect(page.locator('section.family .kin a[href="/archive/person/fixture-ivar"]').first()).toHaveAttribute('title', QUALIFIER);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   });
 });
 
@@ -317,6 +536,29 @@ test.describe('war', () => {
     await expect(page.locator('#war-fixture-war-order')).toHaveText('दोनों पक्षों की सेनाएँ');
     await expect(page.locator('article#fixture-war-day-01 h4', { hasText: 'फिक्स्चर चंद्र पक्ष' })).toHaveCount(1);
     await axeClean(page, 'main');
+  });
+
+  test('shows the notes of each order of battle in Hindi where they are translated, else in English and marked so', async ({ page, request }) => {
+    // The fixture's notes are never translated; the real war's are while the export lists them (a note added in English
+    // sets the whole translation aside until it is updated).
+    const exported = await request.get('/data/translations/hi/order-of-battle.json');
+    const translated: { id: string; unit?: string }[] = exported.ok() ? (await exported.json()).translations : [];
+    await page.goto('/hi/mahabharata/war');
+    const orders = page.locator('.war-order');
+    expect(await orders.count()).toBeGreaterThan(0);
+    for (const order of await orders.all()) {
+      const war = (await order.getAttribute('aria-labelledby'))!.replace(/^war-(.*)-order$/, 'event.$1');
+      const t = translated.find((x) => x.id === war);
+      const notes = order.locator('.war-leader__note');
+      await expect(order.locator('.war-leader__note[lang="en"]')).toHaveCount(t ? 0 : await notes.count());
+      if (t?.unit) await expect(order.locator('.war-order__unit')).toContainText(t.unit);
+      // The Markdown page of a war with a record in the archive has the same notes, in English and in Hindi.
+      if (!t) continue;
+      const markdown = await (await request.get(`/archive/${war.replace('.', '/')}.md`)).text();
+      expect(markdown).toContain('## Order of battle');
+      if (t.unit) expect(markdown).toContain(`- हिंदी: ${t.unit}`);
+    }
+    await expect(page.locator('#war-fixture-war-order ~ .war-order__unit > p span[lang="en"]')).toHaveText('One akshauhini of the Fixture epic is a hundred invented chariots.');
   });
 });
 

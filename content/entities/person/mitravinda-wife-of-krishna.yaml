@@ -1,0 +1,60 @@
+id: person.mitravinda-wife-of-krishna
+type: person
+kind: person
+names:
+  en: Mitravinda
+  iast: Mitravindā
+  native: मित्रविन्दा
+  qualifier: "one of Krishna's eight chief queens"
+summary: >-
+  Mitravinda is one of Krishna's eight chief queens in the Harivamsha, which describes her palace at Dvaraka,
+  green as beryl. The constituted texts say nothing of her family or wedding. The Bhagavata Purana makes her a
+  princess of Avanti and a cousin of Krishna, whom he carries off from her bridegroom choice.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The Harivamsha names her among the queens whom Krishna married after Rukmini. Her home at Dvaraka, known
+      as Para, the Highest, has the colour of beryl and is honoured by hosts of divine seers, an ornament among
+      the palaces.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.40-43" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2-4" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 93.47-48" }
+  - text: >-
+      In the Bhagavata Purana she is the daughter of Rajadhidevi, sister of Krishna's father. Her brothers Vinda
+      and Anuvinda of Avanti, who side with Duryodhana, forbid her to choose Krishna though she loves him, and
+      he takes her by force before the eyes of the kings.
+    grade: D
+    telling: bhagavata-purana
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.58.30-31" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.41" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1260" }
+bonds:
+  - bond: spouse-of
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.40-41" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 93.48" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2-4" }
+  - bond: spouse-of
+    target: person.krishna
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1260-1261" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

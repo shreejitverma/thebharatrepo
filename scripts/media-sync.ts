@@ -66,7 +66,7 @@ export function wantedPictures(): Wanted[] {
     const image = e.image && verifiedImage(e.image.commons);
     if (!e.image || !image) continue;
     const key = commonsKey(e.image.commons);
-    wanted.set(key, { key, file: commonsFile(e.image.commons), credit: { creator: image.artist || e.image.credit, license: image.license, source: image.pageUrl, title: e.image.commons.replace(/^File:/, ''), ai: false }, zoom: false });
+    wanted.set(key, { key, file: commonsFile(e.image.commons), credit: { creator: e.image.credit, license: image.license, source: image.pageUrl, title: e.image.commons.replace(/^File:/, ''), ai: false }, zoom: false });
   }
   for (const m of records.values()) {
     wanted.set(m.id, { key: m.id, file: m.original.file, sha256: m.original.sha256, credit: { creator: m.credit.creator, license: `${m.credit.license}, ${m.credit.licenseUrl}`, source: m.credit.source ?? '', title: m.title, ai: m.made ? m.made.method.startsWith('ai-') : false }, zoom: m.zoom });

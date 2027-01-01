@@ -1,0 +1,96 @@
+id: person.aryaman
+type: person
+kind: person
+names:
+  en: Aryaman
+  iast: Aryaman
+  native: अर्यमन्
+  qualifier: "one of the twelve Adityas, chief of the Fathers in the Gita"
+summary: >-
+  Aryaman is one of the twelve Adityas, and he is linked with the Fathers, the ancestral dead. Krishna says
+  in the Gita that among the Fathers he is Aryaman, and Aryaman has a share in the rite for the dead. At the
+  Khandava forest he goes about with a terrible iron club.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In the Gita Krishna says that among the Fathers he is Aryaman. Atri, teaching the sage Nimi the rite
+      for the dead, says that the Self-born himself set aside shares in it for Aryaman, Soma and Varuna, and
+      for the Vishvedevas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.32.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.91.18-24" }
+  - text: >-
+      The list of births counts him among the twelve sons of Aditi. When the gods come against Krishna and
+      Arjuna at the Khandava forest, he goes about with a terrible iron club.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.218.2; 1.218.30-37" }
+  - text: >-
+      On his pilgrimage Balarama goes to the hermitage of Mitra and Varuna on the Yamuna, where Indra, Agni
+      and Aryaman had once found delight.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.53.11-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.15" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.50" }
+bonds:
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-16" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.11-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.9" }
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.48-51" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.48-51" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.201.15-16" }
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: emanation
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 8.35*158" }
+    note: >-
+      In this star passage the twelve Adityas come from the redness that fell from the face of the Sun.
+tags:
+  - mahabharata
+  - deity
+  - aditya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -11,6 +11,17 @@ summary: >-
   On the sixteenth day of the Kurukshetra war Karna, newly consecrated commander, forms the makara against Arjuna's
   half-moon. Ashvatthaman kills the Pandya king, and Karna defeats Nakula but lets him go, remembering Kunti's
   words. The armies part at sunset for fear of another night battle.
+summaries:
+  kids: >-
+    After Drona's death Duryodhana made Karna the leader of his army. On that day Karna beat Nakula, one of the
+    Pandava brothers. He could have killed him. Instead he put his bow round Nakula's neck, mocked him and let him
+    go. He remembered the words of Kunti, his own mother. When the sun went down, both armies left the field
+    quickly. They were afraid of having to fight in the dark again.
+  teen: >-
+    Karna puts his bow round Nakula's neck and mocks him, but does not kill him. He remembers Kunti's words: before
+    the war he had promised her to spare all her sons except Arjuna. Elsewhere on the field Ashvatthaman kills the
+    king of the Pandyas, who fights on from an elephant after losing his chariot. Yudhishthira tells Arjuna that
+    only Karna is left worth fearing. The duel between those two is still to come.
 region: "Kurukshetra in epic geography"
 location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
 datings:
@@ -44,6 +55,12 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.15.32-43" }
+  - text: >-
+      Before the war Karna had promised Kunti that he would not kill Yudhishthira, Bhima or the twins in battle
+      even when he could, but would fight Arjuna, so that she would still have five sons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.144.20-22" }
 corpus:
   - mahabharata
 attested:

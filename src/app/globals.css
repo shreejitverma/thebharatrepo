@@ -3652,6 +3652,11 @@ kbd {
   color: var(--ink-soft);
 }
 
+.source-citation__locator:not(:last-child)::after {
+  content: ' ·' / '';
+  color: var(--ink-faint);
+}
+
 a.source-record {
   font-family: var(--font-ui);
   font-size: 0.9em;

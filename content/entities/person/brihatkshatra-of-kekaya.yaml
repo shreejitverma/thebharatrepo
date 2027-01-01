@@ -1,0 +1,61 @@
+id: person.brihatkshatra-of-kekaya
+type: person
+kind: person
+names:
+  en: Brihatkshatra (of Kekaya)
+  iast: Bṛhatkṣatra Kaikeya
+  native: बृहत्क्षत्र
+  shared:
+    - Brihatkshatra
+  qualifier: "eldest of the five Kekaya brothers on the Pandava side"
+summary: >-
+  Brihatkshatra is the eldest of the five Kekaya brothers who fight for the Pandavas. On the fourteenth day he
+  beheads Kshemadhurti and then holds his own against Drona, arrow for arrow and even Brahma weapon for Brahma
+  weapon, until Drona shoots him through the heart. Sanjaya also puts a Kekaya of this name among the Kaurava
+  dead.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      On the first day he and Kripa kill each other's horses, break each other's bows and go at it on foot with
+      swords. On the twelfth he drives Sindhu horses of the colour of straw smoke, and is described as a tender
+      youth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.43.49-51" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.22.17" }
+  - text: >-
+      Kshemadhurti meets him as he makes for Drona, cuts his bow and hits him in the heart. Laughing, he takes
+      another bow, strips the king of horses, driver and banner, and cuts off his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.81.7-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.82.1-8" }
+  - text: >-
+      In the afternoon he cuts down every arrow that Drona sends, and the Kaurava army wonders at it. Wounded
+      through his armour, he still pierces Drona with seventy arrows before he falls. The Brihatkshatra of
+      Kekaya whom Sanjaya later lists with old King Bhagiratha among Dhritarashtra's losses may be another man
+      or a slip.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.101.1-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.43.49" }
+bonds:
+  - bond: slain-by
+    target: person.drona
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.101.20-22" }
+tags:
+  - mahabharata
+  - kekaya
+  - pandava-ally
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

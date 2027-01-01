@@ -15,6 +15,18 @@ summary: >-
   He asks Shiva for a battle and gets one when Krishna comes to free his grandson Aniruddha, whom Bana has
   bound for his union with Usha, Bana's daughter. Krishna cuts off all but two of Bana's arms and lets him
   live.
+summaries:
+  kids: >-
+    In the Harivamsha Bana is an asura king, a rival of the gods, with a thousand arms. With the gods already
+    beaten, he asked Shiva for a battle. He got one when he tied up Aniruddha because of his love for Bana's
+    daughter Usha. Aniruddha's grandfather was Krishna, who came to free him. Krishna cut off all but two of Bana's
+    arms, but let him live because Shiva asked him to.
+  teen: >-
+    Bana complains that his thousand arms are a useless weight when there is no one left to fight. Shiva answers
+    that a battle will come when Bana's banner falls. It falls, and Bana is delighted, while his minister Kumbhanda
+    is not. Krishna holds off even Shiva and Skanda to reach him. Shiva asks for the asura's life and gives him
+    first place among his own followers. In the Mahabharata, however, Vidura counts Bana among those whom Krishna
+    killed.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -53,6 +65,14 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.47" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.86-87" }
+  - text: >-
+      In the Harivamsha Usha secretly brings Aniruddha, whom she loves, into her rooms in the palace. Bana's guards
+      discover them together, and Bana, who holds that his house has been dishonoured, sends his troops to kill
+      him.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 108.8-18" }
 corpus:
   - mahabharata
 attested:
@@ -97,6 +117,11 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.47" }
     note: >-
       The Harivamsha says that Krishna let him live (HV 112.111).
+image:
+  commons: "File:India, Pahari Hills, Guler School, 18th century - King Bana enjoying music in his court, from the Usha-Aniruddha section of a - 1986.62 - Cleveland Museum of Art.tif"
+  alt: Painting of about 1760 to 1770 from the Punjab Hills showing the many-armed King Bana seated in his court among horned attendants
+  credit: Unknown artist, Cleveland Museum of Art
+  license: CC0
 tags:
   - mahabharata
   - asura

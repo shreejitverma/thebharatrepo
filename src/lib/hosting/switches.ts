@@ -38,7 +38,7 @@ export interface Switches {
   monitorWorker: boolean;
   /**
    * The open data has its entities in a file for each type and no longer in archive.json (src/lib/content/entity-files.ts), which is another
-   * version of its schema. To be switched on before 9,000 records, when archive.json nears the 25 MiB a file may have.
+   * version of its schema. To be switched on before 6,500 records, when archive.json nears the 25 MiB a file may have.
    */
   entityFiles: boolean;
 }

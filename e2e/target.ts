@@ -52,3 +52,16 @@ export function cancelledPrefetch(text: string): boolean {
     (CLOUDFLARE && /(?:(?:^|\s)https?:\/\/|^\/)[^\s?]+ due to access control checks\.?\s*$/.test(text))
   );
 }
+
+/**
+ * Whether an error is the browser describing a download that the next navigation cut short, not an error on the page:
+ * a cancelled prefetch in WebKit (above), and in Firefox an image logged as "corrupt or truncated" (the same image
+ * decodes when its page is left to load) or a font failed with NS_BINDING_ABORTED.
+ */
+export function cancelledLoad(text: string): boolean {
+  return (
+    cancelledPrefetch(text) ||
+    /^\[JavaScript Error: "Image corrupt or truncated\." \{file: "https?:/.test(text) ||
+    /downloadable font: download failed .*status=2152398850\b/.test(text)
+  );
+}

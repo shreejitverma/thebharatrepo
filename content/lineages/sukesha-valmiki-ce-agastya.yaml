@@ -8,16 +8,16 @@ id: lineage.sukesha-valmiki-ce-agastya
 house: house.sukesha
 telling: valmiki-ce
 context: >-
-  Agastya tells Rama that rakshasas held Lanka before Ravana: Heti and his son Vidyutkesha, Vidyutkesha's son
-  Sukesha, and Sukesha's sons Malyavan, Sumali and Mali, who won Brahma's boon, settled in Lanka and were driven to
-  Patala by Vishnu, with the children born to each of them.
+  Agastya tells Rama that rakshasas held Lanka before Ravana, and recites their line: Heti and his son Vidyutkesha,
+  Vidyutkesha's son Sukesha, and Sukesha's sons Malyavan, Sumali and Mali, who won Brahma's boon and settled in Lanka,
+  with the children born to each of them.
 source: { id: src.shah-1975-uttarakanda, locator: "7.4-5" }
 members:
   - entity: person.heti
     locator: "7.4.14"
   - entity: person.vidyutkesha
     link: child
-    mother: { name: { en: Bhaya, iast: Bhayā } }
+    mother: { name: { en: Bhaya, iast: Bhayā, native: "भया" } }
     locator: "7.4.16-17"
   - entity: person.sukesha
     link: child
@@ -40,47 +40,47 @@ members:
   - entity: person.vajramushti
     link: child
     parent: person.malyavan
-    mother: { name: { en: Sundari, iast: Sundarī } }
+    mother: { name: { en: Sundari, iast: Sundarī, native: "सुन्दरी" } }
     locator: "7.5.32"
   - node: virupaksha-son-of-malyavan
-    name: { en: Virupaksha, iast: Virūpākṣa }
+    name: { en: Virupaksha, iast: Virūpākṣa, native: "विरूपाक्ष" }
     link: child
     parent: person.malyavan
-    mother: { name: { en: Sundari, iast: Sundarī } }
+    mother: { name: { en: Sundari, iast: Sundarī, native: "सुन्दरी" } }
     locator: "7.5.32"
   - node: durmukha-son-of-malyavan
-    name: { en: Durmukha, iast: Durmukha }
+    name: { en: Durmukha, iast: Durmukha, native: "दुर्मुख" }
     link: child
     parent: person.malyavan
-    mother: { name: { en: Sundari, iast: Sundarī } }
+    mother: { name: { en: Sundari, iast: Sundarī, native: "सुन्दरी" } }
     locator: "7.5.32"
   - entity: person.suptaghna
     link: child
     parent: person.malyavan
-    mother: { name: { en: Sundari, iast: Sundarī } }
+    mother: { name: { en: Sundari, iast: Sundarī, native: "सुन्दरी" } }
     locator: "7.5.32"
   - entity: person.yajnakopa
     link: child
     parent: person.malyavan
-    mother: { name: { en: Sundari, iast: Sundarī } }
+    mother: { name: { en: Sundari, iast: Sundarī, native: "सुन्दरी" } }
     locator: "7.5.32"
   - node: matta
-    name: { en: Matta, iast: Matta }
+    name: { en: Matta, iast: Matta, native: "मत्त" }
     link: child
     parent: person.malyavan
-    mother: { name: { en: Sundari, iast: Sundarī } }
+    mother: { name: { en: Sundari, iast: Sundarī, native: "सुन्दरी" } }
     locator: "7.5.32"
   - node: unmatta
-    name: { en: Unmatta, iast: Unmatta }
+    name: { en: Unmatta, iast: Unmatta, native: "उन्मत्त" }
     link: child
     parent: person.malyavan
-    mother: { name: { en: Sundari, iast: Sundarī } }
+    mother: { name: { en: Sundari, iast: Sundarī, native: "सुन्दरी" } }
     locator: "7.5.32"
   - node: anala-daughter-of-malyavan
-    name: { en: Anala, iast: Analā }
+    name: { en: Anala, iast: Analā, native: "अनला" }
     link: child
     parent: person.malyavan
-    mother: { name: { en: Sundari, iast: Sundarī } }
+    mother: { name: { en: Sundari, iast: Sundarī, native: "सुन्दरी" } }
     locator: "7.5.32"
   - entity: person.prahasta
     link: child
@@ -93,13 +93,13 @@ members:
     mother: { entity: person.ketumati }
     locator: "7.5.35"
   - node: vikata
-    name: { en: Vikata, iast: Vikaṭa }
+    name: { en: Vikata, iast: Vikaṭa, native: "विकट" }
     link: child
     parent: person.sumali
     mother: { entity: person.ketumati }
     locator: "7.5.35"
   - node: kalakarmuka
-    name: { en: Kalakarmuka, iast: Kālakārmuka }
+    name: { en: Kalakarmuka, iast: Kālakārmuka, native: "कालकार्मुक" }
     link: child
     parent: person.sumali
     mother: { entity: person.ketumati }
@@ -110,25 +110,25 @@ members:
     mother: { entity: person.ketumati }
     locator: "7.5.35"
   - node: danda-son-of-sumali
-    name: { en: Danda, iast: Daṇḍa }
+    name: { en: Danda, iast: Daṇḍa, native: "दण्ड" }
     link: child
     parent: person.sumali
     mother: { entity: person.ketumati }
     locator: "7.5.35"
   - node: suparshva-son-of-sumali
-    name: { en: Suparshva, iast: Supārśva }
+    name: { en: Suparshva, iast: Supārśva, native: "सुपार्श्व" }
     link: child
     parent: person.sumali
     mother: { entity: person.ketumati }
     locator: "7.5.35"
   - node: samhradi
-    name: { en: Samhradi, iast: Saṃhrādi }
+    name: { en: Samhradi, iast: Saṃhrādi, native: "संह्रादि" }
     link: child
     parent: person.sumali
     mother: { entity: person.ketumati }
     locator: "7.5.36"
   - node: praghasa-son-of-sumali
-    name: { en: Praghasa, iast: Praghasa }
+    name: { en: Praghasa, iast: Praghasa, native: "प्रघस" }
     link: child
     parent: person.sumali
     mother: { entity: person.ketumati }
@@ -139,13 +139,13 @@ members:
     mother: { entity: person.ketumati }
     locator: "7.5.36"
   - node: raka
-    name: { en: Raka, iast: Rākā }
+    name: { en: Raka, iast: Rākā, native: "राका" }
     link: child
     parent: person.sumali
     mother: { entity: person.ketumati }
     locator: "7.5.36"
   - node: pushpotkata
-    name: { en: Pushpotkata, iast: Puṣpotkaṭā }
+    name: { en: Pushpotkata, iast: Puṣpotkaṭā, native: "पुष्पोत्कटा" }
     link: child
     parent: person.sumali
     mother: { entity: person.ketumati }
@@ -163,24 +163,24 @@ members:
   - entity: person.anala-minister
     link: child
     parent: person.mali
-    mother: { name: { en: Vasuda, iast: Vasudā } }
+    mother: { name: { en: Vasuda, iast: Vasudā, native: "वसुदा" } }
     locator: "7.5.39"
   - node: anila-son-of-mali
-    name: { en: Anila, iast: Anila }
+    name: { en: Anila, iast: Anila, native: "अनिल" }
     link: child
     parent: person.mali
-    mother: { name: { en: Vasuda, iast: Vasudā } }
+    mother: { name: { en: Vasuda, iast: Vasudā, native: "वसुदा" } }
     locator: "7.5.39"
   - node: hara-son-of-mali
-    name: { en: Hara, iast: Hara }
+    name: { en: Hara, iast: Hara, native: "हर" }
     link: child
     parent: person.mali
-    mother: { name: { en: Vasuda, iast: Vasudā } }
+    mother: { name: { en: Vasuda, iast: Vasudā, native: "वसुदा" } }
     locator: "7.5.39"
   - node: sampati-son-of-mali
-    name: { en: Sampati, iast: Saṃpāti }
+    name: { en: Sampati, iast: Saṃpāti, native: "सम्पाति" }
     link: child
     parent: person.mali
-    mother: { name: { en: Vasuda, iast: Vasudā } }
+    mother: { name: { en: Vasuda, iast: Vasudā, native: "वसुदा" } }
     locator: "7.5.39"
 review: { status: draft, author: claude-opus-5-5 }

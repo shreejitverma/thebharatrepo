@@ -1,0 +1,78 @@
+id: person.viprithu
+type: person
+kind: person
+names:
+  en: Viprithu
+  iast: Vipṛthu
+  native: विपृथु
+  qualifier: "Vrishni warrior, son of Chitraka"
+summary: >-
+  Viprithu is a Vrishni warrior, a son of Chitraka in the Harivamsha. He fights Shishupala when Krishna
+  carries off Rukmini, and he speaks up when Krishna sits brooding over the loss of Aniruddha. The Mahabharata
+  names him among the Vrishnis at Draupadi's svayamvara and at the Raivataka festival.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Left with others to hold back the pursuers when Krishna drives off with Rukmini, he hits Shishupala with
+      seven arrows and takes eight in return. Shishupala then kills his four horses and beheads Brihaddurga,
+      and Viprithu climbs into Brihaddurga's chariot.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.44-45" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.54-59" }
+  - text: >-
+      When Aniruddha has disappeared and everyone in the hall is silent, he asks Krishna why he broods. All
+      the Yadavas live by the strength of his arms, he says, and even Indra sleeps without care because of
+      him; he alone can lift his kinsmen from their sea of grief. Krishna answers that he has thought the
+      matter over and has nothing to say.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 109.19-25" }
+  - text: >-
+      The Mahabharata lists him with the Vrishnis at Draupadi's svayamvara, at the festival on Raivataka and
+      among those who bring Subhadra's wedding gifts to the Pandavas. Dhritarashtra names him among the
+      Vrishni heroes who might yet join the Pandava army.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.17-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.211.10-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.27-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.28-29" }
+  - text: >-
+      In an appendix to the Adi Parvan he guards Dvaraka while Krishna is away. His troops fight Arjuna, who
+      is leaving with Subhadra, until Viprithu orders them to stop, gets down from his chariot and embraces
+      him. He says that Krishna is pleased with the match.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.114.397-449" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.17" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.12" }
+bonds:
+  - bond: ally-of
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    speaker: person.satyaki
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2979-2987" }
+    note: >-
+      Satyaki counts him ninth of the ten helpers who stand before Krishna in battle.
+  - bond: minister-of
+    target: person.krishna
+    telling: mbh-ce-apparatus
+    speaker: person.viprithu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.114.448" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

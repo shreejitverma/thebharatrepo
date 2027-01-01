@@ -36,7 +36,7 @@ bonds:
     target: person.duryodhana
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.2-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.1-12" }
   - bond: slain-by
     target: person.ghatotkacha
     telling: mbh-ce
@@ -55,7 +55,7 @@ bonds:
     target: person.hidimba-rakshasa
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.1-3" }
     note: >-
       Alayudha himself counts Hidimba, Baka and Kirmira among his kin (7.151.6).
 tags:

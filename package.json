@@ -75,6 +75,7 @@
     "wrangler": "4.171.0"
   },
   "overrides": {
-    "lighthouse": "13.7.0"
+    "lighthouse": "13.7.0",
+    "ws": "^8.23.4"
   }
 }

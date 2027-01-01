@@ -6,6 +6,7 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { CATEGORIES, KINDS } from '../src/lib/content/labels';
 import { PAGE_BUDGET, overWeight, weighPage } from '../src/lib/hosting/page-weight';
+import { exportedEntities } from './i18n-samples';
 import { expectUrl } from './url';
 
 const LANGUAGES = [
@@ -65,11 +66,12 @@ test.describe('index pages', () => {
 
   test('lead by plain links to every record, source and correction', async ({ request }) => {
     test.slow();
-    const data = (await (await request.get('/data/archive.json')).json()) as { entities: { id: string }[]; sources: { id: string }[]; corrections: unknown[] };
+    const data = (await (await request.get('/data/archive.json')).json()) as { sources: { id: string }[]; corrections: unknown[] };
+    const entities = await exportedEntities<{ id: string }>(request);
     for (const { prefix } of LANGUAGES) {
       // At least the records of the open data: the build under test may hold fixtures the export never does.
       const records = new Set(await listed(request, `${prefix}/archive`, new RegExp(`^${prefix}/archive/by-kind/`), new RegExp(`^${prefix}/archive/[a-z]+/[a-z0-9-]+$`)));
-      expect(data.entities.filter((e) => !records.has(`${prefix}/archive/${e.id.replace('.', '/')}`)).map((e) => e.id)).toEqual([]);
+      expect(entities.filter((e) => !records.has(`${prefix}/archive/${e.id.replace('.', '/')}`)).map((e) => e.id)).toEqual([]);
       for (const list of ['by-letter', 'by-type']) {
         const sources = new Set(await listed(request, `${prefix}/sources`, new RegExp(`^${prefix}/sources/${list}/`), new RegExp(`^${prefix}/sources/[a-z0-9-]+$`)));
         expect(data.sources.filter((s) => !sources.has(`${prefix}/sources/${s.id.replace('src.', '')}`)).map((s) => s.id), list).toEqual([]);

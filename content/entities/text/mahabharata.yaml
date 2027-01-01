@@ -45,5 +45,10 @@ claims:
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
 wikidata: Q8276
+image:
+  commons: "File:Ganesa writing the Mahabharat.jpeg"
+  alt: Page from a 17th-century illustrated manuscript of the Mahabharata from Mewar showing Ganesha writing down the epic as Vyasa dictates it
+  credit: Unknown artist, Museum of Fine Arts, Boston
+  license: Public domain
 tags: [mahabharata, vyasa, itihasa, sanskrit-epic, dharma, contested-chronology]
 review: { status: draft, author: "gemini-4-argon" }

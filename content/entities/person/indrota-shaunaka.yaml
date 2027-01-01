@@ -1,0 +1,82 @@
+id: person.indrota-shaunaka
+type: person
+kind: person
+names:
+  en: Indrota Shaunaka
+  iast: Indrota Śaunaka
+  native: इन्द्रोत शौनक
+  alternates:
+    - Indrota
+  shared:
+    - Shaunaka
+  qualifier: "priest who frees an earlier King Janamejaya from guilt"
+summary: >-
+  Indrota Shaunaka is the brahmin to whom King Janamejaya, son of Parikshit, comes after killing a brahmin
+  without meaning to. He first drives the king off with harsh words, then, seeing that he truly repents,
+  teaches him how to make good and performs a horse sacrifice that frees him. This Janamejaya is an
+  earlier king than the one who hears the epic.
+summaries:
+  kids: >-
+    King Janamejaya had done something dreadful by mistake: a man had died because of him. Everyone left
+    him. He went to the priest Indrota, who told him sharply to go away. The king did not argue. He said,
+    "You are right," and promised never to hurt such a person again. Then Indrota saw that he was truly
+    sorry, and he helped him to make a new start.
+  teen: >-
+    Can a person who has done something terrible become good again? Everyone has left King Janamejaya, and
+    Indrota too tells him that he smells of blood. The king does not defend himself. He says that the
+    blame is just. Only then does the seer begin to teach: repent, resolve not to do it again, live by it,
+    and as people who sit among scents come to smell sweet, so will you.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      In Bhishma's story the king is deserted by his priests and his people and burns with remorse in the
+      forest. He clasps Indrota's feet. The seer shrinks back, calls him a great sinner, tells him to go
+      away and not touch him, and says that he smells of blood and looks like a corpse.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.146.2-10" }
+  - text: >-
+      The king accepts every word, asks only that his house may not perish, and swears never again to harm
+      a brahmin in word, thought or deed. Indrota says that others will blame him for helping such a man,
+      and helps him. He tells him of holy places, gifts, austerity and the three steps of repentance, and
+      performs the horse sacrifice after which the king returns cleansed to his kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.147.1-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.148.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.148.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.148.34-35" }
+  - text: >-
+      In the Harivamsha Vaishampayana tells his listener Janamejaya that this was a namesake of his, a
+      grandson of Kuru. The king had killed the young son of Garga for his rough speech, and a smell of
+      iron clung to him until the bath that ended Indrota's sacrifice.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 22.7-12" }
+  - text: >-
+      The Shatapatha Brahmana already knows the sacrifice. It says that Indrota Daivapa Shaunaka performed
+      the horse sacrifice for Janamejaya Parikshita, who by it put an end to all guilt and all
+      brahmin-killing.
+    grade: D
+    sources:
+      - { id: src.eggeling-1900-satapatha-brahmana-part-5, locator: "13.5.4.1" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.146.2" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 22.11" }
+relations:
+  - { kind: related-to, target: text.apaddharma-parvan, note: "The story is told there (12.146-148)." }
+  - { kind: related-to, target: text.shatapatha-brahmana, note: "Names him and the horse sacrifice (13.5.4.1)." }
+  - { kind: related-to, target: person.janamejaya-son-of-parikshit, note: "A later king of the same name and the same father's name; the Harivamsha tells the two apart (HV 22.7-8)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - sacrifice
+  - repentance
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

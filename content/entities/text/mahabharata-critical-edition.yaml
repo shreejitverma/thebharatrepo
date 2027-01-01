@@ -70,5 +70,10 @@ relations:
   - { kind: related-to, target: text.mahabharata, note: An edition of the Sanskrit text with its critical apparatus }
   - { kind: related-to, target: event.bori-starts-mahabharata-collation, note: The collation that produced the edition began in April 1919 }
   - { kind: related-to, target: event.bori-releases-completed-mahabharata, note: Release of the completed edition in 1966 }
+image:
+  commons: "File:Page de garde du 1er volume de l'édition critique du Mahabharata (1933).jpg"
+  alt: Title page of the first volume of the critical edition of the Mahabharata, edited by Vishnu S. Sukthankar and published at Poona in 1933
+  credit: Bhandarkar Oriental Research Institute
+  license: Public domain
 tags: [mahabharata, critical-edition, textual-transmission, manuscripts]
 review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,74 @@
+id: person.gritsamada
+type: person
+kind: person
+names:
+  en: Gritsamada
+  iast: Gṛtsamada
+  native: गृत्समद
+  qualifier: "seer whom the daityas take for Indra, son of Vitahavya"
+summary: >-
+  Gritsamada is a seer so like Indra that the daityas once seized him in mistake for the god. Bhishma makes
+  him the son of Vitahavya, a king whom Bhrigu's word turned into a brahmin, and traces to him the line of
+  Ruru and Shaunaka. The second book of the Rigveda is traditionally ascribed to his family.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma says that Gritsamada is honoured by brahmins in an excellent passage of the Rigveda, that
+      he was a celibate student and a brahmin seer, and that his son was Sucetas. From them come
+      Pramati, Ruru, Shunaka and Shaunaka, the line called after Gritsamada.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.54-64" }
+  - text: >-
+      A Gritsamada who is Indra's dear friend tells Yudhishthira how he sang at Indra's thousand-year
+      sacrifice. Vasishtha, son of the Manu Chakshusha, said that the Rathantara chant was wrong and
+      cursed him to be a fearful beast in a waterless waste. He became a deer, took refuge with Shiva
+      and was freed from age, death and sorrow.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.15-21" }
+  - text: >-
+      The traditional index of the Rigveda's seers says that Gritsamada saw the second book. Born an
+      Angiras and a son of Shunahotra, it says, he became a Bhargava and a son of Shunaka. Its commentary
+      adds that asuras once seized him at a sacrifice, and that he had the name Gritsamada from Indra.
+    grade: B
+    sources:
+      - { id: src.macdonell-1886-katyayana-sarvanukramani, locator: "Mandala 2, with the commentary" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.15" }
+relations:
+  - { kind: related-to, target: text.rigveda, note: "Its second mandala is ascribed to his lineage." }
+  - { kind: related-to, target: person.shaunaka, note: "Bhishma traces Shaunaka to him (13.31.57-62)." }
+bonds:
+  - bond: friend-of
+    target: person.indra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.15" }
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.gritsamada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.20-21" }
+    note: >-
+      Freedom from age, death and sorrow.
+  - bond: child-of
+    target: person.vitahavya
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.55" }
+tags:
+  - mahabharata
+  - rishi
+  - rigveda
+  - bhargava
+review:
+  status: draft
+  author: claude-opus-5-6

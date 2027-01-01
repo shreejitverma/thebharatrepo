@@ -2,8 +2,8 @@
  * The entities of the open data export in files of their own, one for each entity type, such as entities/person.json beside archive.json in /data/
  * (`entityFiles` in src/lib/hosting/switches.ts). archive.json then lists them in `entityFiles`, as it lists the translations.
  *
- * Why: archive.json is 10.7 MiB at 3,445 entities, nine tenths of it the entities, and Cloudflare takes no file over 25 MiB. It
- * passes that at about 9,400. By type the largest file (events) holds under half of them, and is within the limit until about 20,000.
+ * Why: archive.json is 12.0 MiB at 3,669 entities, most of it the entities, and Cloudflare takes no file over 25 MiB. It
+ * passes that at about 7,700. By type the largest file (events) holds under half of them, and is within the limit until about 20,000.
  *
  * No node or Next.js imports.
  */

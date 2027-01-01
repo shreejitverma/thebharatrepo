@@ -9,14 +9,26 @@ summary: >-
   In the Mahabharata, the gate of the Ganga, where the river breaks through the mountains to the plain. Arjuna
   camps there on his first exile and is drawn into the water by the naga Ulupi, and Drona's father Bharadvaja
   lives there. It is identified with Haridwar.
+summaries:
+  kids: >-
+    Gangadvara means "the gate of the Ganga". Here the great river breaks out of the mountains and comes down to
+    the plain. Today the place is called Haridwar. In the Mahabharata Arjuna camped here with many brahmins. When
+    he had bathed and wanted to leave the water, the naga princess Ulupi pulled him down to her father's palace
+    under the river. Many holy men came to this place.
+  teen: >-
+    The priest Dhaumya tells Yudhishthira that the Ganga split the mountain here by its own force. The name, gate
+    of the Ganga, describes exactly what a traveller sees: the river leaving the hills for the plain, at the place
+    now called Haridwar. For the epic it is holy ground, and also a door into another world. Arjuna comes to bathe
+    and is drawn down into the house of the nagas.
 region: "Where the Ganga leaves the mountains, in epic geography"
 location: { name: "Haridwar, Uttarakhand (Dey's identification)", lat: 29.9457, lon: 78.1642 }
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
   - text: >-
-      Arjuna camps at Gangadvara with a company of brahmins whose fires line the bank; as he bathes, Ulupi,
-      daughter of the naga Kauravya, pulls him down to her father's house, and he spends a night with her.
+      Arjuna camps at Gangadvara with a company of brahmins whose fires line the bank; when he has bathed and is about
+      to leave the water, Ulupi, daughter of the naga Kauravya, pulls him down to her father's house, and he spends a
+      night with her.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.206.6-34" }
@@ -39,5 +51,10 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.154.1" }
+image:
+  commons: "File:The ghats at Haridwar - British Library, Add.Or.4783.jpg"
+  alt: Watercolour of 1814-15 by Sita Ram showing the bathing ghats and buildings of Haridwar along the Ganga
+  credit: Sita Ram, British Library
+  license: Public domain
 tags: [mahabharata, tirtha, ganga]
 review: { status: draft, author: claude-opus-5-6 }

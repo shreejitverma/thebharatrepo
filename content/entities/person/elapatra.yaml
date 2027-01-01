@@ -10,6 +10,17 @@ summary: >-
   Elapatra is one of the serpent sons of Kadru. When Vasuki calls the serpents to counsel against their mother's
   curse, Elapatra tells them what he overheard from his mother's lap: Brahma said that only the cruel serpents
   would perish and that a son of the seer Jaratkaru by a bride of the same name would stop the sacrifice.
+summaries:
+  kids: >-
+    The snakes had been cursed by their own mother to burn in a king's fire. They were terrified and asked one
+    another what to do. Then the snake Elapatra spoke. On the day of the curse he had climbed into his mother's lap
+    in fear and had heard what Brahma told the gods. Only the cruel snakes would die. A boy named Astika would save
+    the others. His mother would be the sister of their king, Vasuki.
+  teen: >-
+    While the other serpents plan how to stop the sacrifice, Elapatra says that no plan will help against fate. But
+    he has good news, because he listened. He heard Brahma explain that he let the curse stand only for the sake of
+    living beings, and that the good serpents would be saved by a son of the seer Jaratkaru and a wife of the same
+    name. So Elapatra tells Vasuki what to do: give his sister Jaratkaru to the seer.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -32,7 +43,7 @@ bonds:
     telling: mbh-ce
     speaker: person.elapatra
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.34.5-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.34.1-7" }
 tags:
   - mahabharata
   - naga

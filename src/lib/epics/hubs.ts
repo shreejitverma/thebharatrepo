@@ -104,6 +104,14 @@ export function treeHref(hub: Pick<Hub, 'path'>, house?: string, focus?: string)
   return `${hub.path}/tree${house ? `/${slugOf(house)}` : ''}${focus ? `#focus=${focus}` : ''}`;
 }
 
+/** The name of the combined tree's drawing among those of the houses; no house may take it as its slug. */
+export const ALL_HOUSES = 'all';
+
+/** The file of a tree's drawing, which the tree page reads in (TreeDrawing.tsx). */
+export function drawingHref(hub: Pick<Hub, 'path'>, house?: string): string {
+  return `${hub.path}/drawings/${house ? slugOf(house) : ALL_HOUSES}.svg`;
+}
+
 /** The path segment under /<hub>/lineages that holds the comparison views; no lineage may take it as its slug. */
 export const COMPARE_SEGMENT = 'compare';
 

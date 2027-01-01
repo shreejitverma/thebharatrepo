@@ -1,0 +1,79 @@
+id: person.nishatha
+type: person
+kind: person
+names:
+  en: Nishatha
+  iast: Niśaṭha
+  native: निशठ
+  qualifier: "son of Balarama and Revati, brother of Ulmuka"
+summary: >-
+  Nishatha is a son of Balarama and Revati in the Harivamsha and the brother of Ulmuka. In the Mahabharata,
+  which does not name his parents, he comes with the Vrishnis to the Pandavas' weddings and sacrifices, before
+  the war and after it, and when he dies he enters the Vishvedevas.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He is among the Vrishnis who bring Subhadra's wedding gifts to the Pandavas, who come to Yudhishthira's
+      Rajasuya and to Abhimanyu's wedding, and who return to Hastinapura with Krishna after the war for the
+      horse sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.27-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.31.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.20-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.65.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.88.4-5" }
+  - text: >-
+      Satyaki, who wants the Vrishnis to kill Dhritarashtra's sons while the Pandavas are still in the forest,
+      names the young Nishatha as a hero in battle. Among the ends of the warriors Vaishampayana tells that
+      Nishatha, Akrura, Samba and others entered the Vishvedevas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.120.18-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.5.13-15" }
+  - text: >-
+      In the Harivamsha's appendix the daitya Nikumbha takes him, Ulmuka and other Yadavas by magic to the
+      cave of Shatpura. Pradyumna sets them free.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.240-245" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.419-422" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.211.10" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.4" }
+bonds:
+  - bond: child-of
+    target: person.balarama
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.4" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.20" }
+  - bond: child-of
+    target: person.revati
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.4" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.20" }
+  - bond: ally-of
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    speaker: person.satyaki
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2979-2987" }
+    note: >-
+      Satyaki counts him fourth of the ten helpers who stand before Krishna in battle.
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

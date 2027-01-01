@@ -12,6 +12,17 @@ summary: >-
   Brihadratha, a son of Uparichara Vasu, is the king whom his father sets over Magadha. As Krishna tells it, he
   has two queens and no son until a seer gives him a mango. Each queen bears half a child, and the rakshasi Jara
   brings him the boy she has joined, Jarasandha.
+summaries:
+  kids: >-
+    King Brihadratha of Magadha had two queens, twin sisters, and had promised to treat them alike. He had no son.
+    A sage gave him a mango that would bring him one, and because of his promise he shared it between both queens.
+    Each of them bore half a child. The rakshasi Jara, a flesh-eating being, put the halves together and brought
+    the king a living boy. He named him Jarasandha.
+  teen: >-
+    A promise to be fair leads to a strange birth: because Brihadratha will not favour either twin queen, both eat
+    of the sage's mango, and each bears half a child. When Jara brings him the boy she has joined, he names his son
+    after her and orders a festival in her honour. Then he puts Jarasandha on the throne and goes to the forest
+    with his two wives. The Mahabharata also remembers the three drums he set up in his city.
 datings:
   - { profile: mbh-war, phase: lunar-line }
 claims:
@@ -68,6 +79,14 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.18" }
+  - bond: boon-from
+    target: person.chandakaushika
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.24-30" }
+    note: >-
+      A mango that brings him a son.
 tags:
   - mahabharata
   - magadha

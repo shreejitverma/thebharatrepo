@@ -1,0 +1,102 @@
+id: person.harishchandra
+type: person
+kind: person
+names:
+  en: Harishchandra
+  iast: Hariścandra
+  native: हरिश्चन्द्र
+  alternates:
+    - Harischandra
+    - Raja Harishchandra
+  qualifier: "son of Trishanku, emperor by his Rajasuya sacrifice"
+summary: >-
+  Harishchandra is a king who conquers the seven continents from a single chariot and performs the Rajasuya,
+  the sacrifice of a universal king. For this he is the one royal seer named in Indra's hall, and his
+  splendour there leads Pandu to send word that Yudhishthira should perform it too. The famous story of his
+  sufferings for the truth comes from later works.
+summaries:
+  kids: >-
+    King Harishchandra was so mighty and so generous that he was given a seat in the hall of Indra, king
+    of the gods. The Mahabharata tells of his great sacrifice. A later book, the Markandeya Purana, adds
+    another story: to keep his word he gave up his kingdom and worked as a servant, and in the end the
+    gods put everything right.
+  teen: >-
+    In the Mahabharata Harishchandra is the model of an emperor: his Rajasuya is the one Yudhishthira
+    wants to match. The truthful king who sells himself and his family to pay a debt is found in the
+    Markandeya Purana, not in the critical text of the epic. An older Vedic story has him promise his son
+    to Varuna. One name carries three very different tales.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Narada tells Yudhishthira that all kings obeyed Harishchandra, brought him wealth for his Rajasuya
+      and served food to the brahmins there. He gave the priests five times what they asked. That is why
+      he outshines thousands of other kings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.11.52-61" }
+  - text: >-
+      The dead Pandu saw that splendour with wonder, Narada says, and sent a message to his son: you can
+      conquer the earth, your brothers obey you, perform the Rajasuya. Yudhishthira thinks above all of
+      Harishchandra when he longs to do so, and Duryodhana, sick with envy, says that it made him shine
+      like Harishchandra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.11.65-67" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.12.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.49.22-23" }
+  - text: >-
+      Yudhishthira recalls that Shunahshepa, brought as a victim to Harishchandra's sacrifice, pleased
+      the gods, was set free and became Vishvamitra's son. The Aitareya Brahmana tells that story at
+      length: Harishchandra had vowed his own son Rohita to Varuna, and Shunahshepa was bought to take
+      his place.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.3.6-7" }
+      - { id: src.keith-1920-rigveda-brahmanas, locator: "Aitareya Brahmana 7.13-18" }
+  - text: >-
+      The story for which he is best known is not in the critical edition of the Mahabharata. The
+      Markandeya Purana tells how he gives up his kingdom to Vishvamitra, sells his wife, his son and
+      himself to pay what he still owes, and serves at a cremation ground. When his son dies of a
+      snakebite the gods restore the boy and take the king and his people to heaven.
+    grade: D
+    sources:
+      - { id: src.pargiter-1904-markandeya-purana, locator: "Cantos 7-8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.7.11" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 10.21" }
+relations:
+  - { kind: related-to, target: event.yudhishthira-rajasuya, note: "His Rajasuya is the model for it (2.11.65-67, 2.12.3)." }
+  - { kind: related-to, target: event.shunahshepa-adopted-at-rajasuya, note: "The sacrifice is his in the Aitareya Brahmana." }
+bonds:
+  - bond: child-of
+    target: person.trishanku
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 10.21-22" }
+  - bond: child-of
+    target: person.trishanku
+    role: father
+    parentage: birth
+    telling: mbh-ce-apparatus
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.11.52*139" }
+image:
+  commons: "File:MET DP156170.jpg"
+  alt: Painting of about 1800 to 1850 in the Paithan style showing Harishchandra and his minister, on horseback, killing a tiger
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: CC0
+tags:
+  - mahabharata
+  - ikshvaku
+  - rajasuya
+  - truth
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

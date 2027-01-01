@@ -14,6 +14,17 @@ summary: >-
   killer of his father Jamadagni. In the Uttara Kanda, Arjuna holds back the Narmada with his arms while at
   play, defeats Ravana and carries him bound into his city, and frees him at Pulastya's request, making
   friendship with him before a fire.
+summaries:
+  kids: >-
+    King Kartavirya Arjuna had a thousand arms. He is not the Arjuna of the Pandavas. Once, while he was playing,
+    he held back a whole river with his arms. He even captured Ravana and carried him into his city. In the
+    Mahabharata he comes to the sage Jamadagni's hermitage, is made welcome, and carries off a calf by force. The
+    sage's son Parashurama fights him and cuts off his arms.
+  teen: >-
+    Kartavirya looks for someone who can match him in battle. In a story in the Mahabharata he attacks even the
+    ocean and asks who can face him, and the ocean sends him to Jamadagni's son, Parashurama. In another he repays
+    a friendly welcome by stealing the calf of the hermitage's sacred cow. In both Parashurama brings him down. The
+    Ramayana has him defeat Ravana, and free him when Ravana's grandfather asks.
 datings:
   - method: traditional-puranic
     range:
@@ -53,6 +64,7 @@ claims:
       king first attacks the ocean and asks who can match him in battle, and the ocean sends him to Jamadagni's son.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.2-3" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.19-24" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.29.1-12" }
     telling: mbh-ce
@@ -101,6 +113,45 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.137" }
+  - bond: boon-from
+    target: person.dattatreya
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.137.5-10" }
+    note: >-
+      A thousand arms when among his troops, conquest of the earth, just rule over it, and correction by
+      the good if he goes wrong.
+  - bond: boon-from
+    target: person.dattatreya
+    telling: mbh-ce
+    speaker: person.vayu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.138.12" }
+    note: >-
+      The wind god says that his kingdom, strength and learning came by the seer's favour.
+  - bond: boon-from
+    target: person.dattatreya
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.139-142" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.97-99" }
+    note: >-
+      Four boons, the first a thousand arms and the last death in battle at the hands of a stronger man.
+  - bond: cursed-by
+    target: person.vasishtha
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.35-37" }
+    note: >-
+      Krishna calls the seer Apava, son of Varuna. For the burning of his forest, Rama will cut off the
+      king's arms.
+image:
+  commons: "File:Paraśurāma fighting King Kartavirya Arjuna..jpg"
+  alt: Painting of the early 19th century showing Parashurama with raised axe facing the many-armed Kartavirya Arjuna in his chariot
+  credit: Unknown artist, British Museum
+  license: Public domain
 tags:
   - ramayana
   - mahabharata
