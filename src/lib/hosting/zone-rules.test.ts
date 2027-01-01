@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { publicPages } from '../agents/pages';
 import { loadContentUncached } from '../content/load';
 import { markdownPagesPattern } from './cloudflare';
-import { markdownRewriteRules, rewriteMarkdownRequest, type RuleRequest } from './zone-rules';
+import { languageRoutes, markdownRewriteRules, rewriteMarkdownRequest, routeMatches, type RuleRequest } from './zone-rules';
 
 const MARKDOWN = 'text/markdown, text/html;q=0.9';
 const BROWSER = 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8';
@@ -44,5 +44,15 @@ describe('the zone rules that answer a request for Markdown', () => {
     }
     expect(rules[0].path).toEqual({ type: 'static', value: '/home.md' });
     expect(rules[1].path).toEqual({ type: 'dynamic', value: 'concat(http.request.uri.path, ".md")' });
+  });
+});
+
+describe('the routes of a language with a Worker of its own', () => {
+  const caught = (path: string) => languageRoutes('hi').some((route) => routeMatches(route, `www.thebharatrepo.com${path}`));
+
+  it('take its pages and payloads and no other address', () => {
+    expect(languageRoutes('hi')).toEqual(['www.thebharatrepo.com/hi', 'www.thebharatrepo.com/hi/*', 'www.thebharatrepo.com/hi.txt*']);
+    for (const path of ['/hi', '/hi/archive/person/ashoka', '/hi/archive/person/ashoka.txt?_rsc=1', '/hi/search?q=x', '/hi.txt?_rsc=1']) expect(caught(path), path).toBe(true);
+    for (const path of ['/', '/history', '/history/maurya-empire', '/hi?from=x', '/archive/person/hi', '/_next/static/a.js']) expect(caught(path), path).toBe(false);
   });
 });

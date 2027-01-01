@@ -13,10 +13,11 @@
  *   files        100,000 per Worker version on Workers Paid (20,000 on Free), 25 MiB each
  */
 
-import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from '../../i18n/locales';
+import { DEFAULT_LOCALE, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
 import { WORKER_ENDPOINTS } from '../agents/endpoints';
 import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite } from '../agents/negotiation';
 import { contentSignalValue } from '../agents/robots';
+import { CATEGORIES } from '../content/labels';
 import { entityHref, sourceHref } from '../content/hrefs';
 import { SITE_URL } from '../content/site-url';
 import { sourceIdentifiers } from '../content/verification';
@@ -24,6 +25,7 @@ import type { Source } from '../content/schema';
 import type { AgentData } from '../mcp/worker';
 import type { IdentifierKind } from '../mcp/archive';
 import { switches, type Switches } from './switches';
+import { languageBinding } from './language-binding';
 import type { NegotiatedPage, WorkerRoutes } from './worker';
 import { markdownSections } from './zone-rules';
 
@@ -196,7 +198,7 @@ export function discoveryRouting(): { negotiated: Record<string, NegotiatedPage>
   return { negotiated, files };
 }
 
-export function workerRoutes(aliases: Aliases): WorkerRoutes {
+export function workerRoutes(aliases: Aliases, { languageWorkers }: Pick<Switches, 'languageWorkers'> = switches()): WorkerRoutes {
   return {
     markdownPages: markdownPagesPattern(),
     negotiated: discoveryRouting().negotiated,
@@ -208,6 +210,8 @@ export function workerRoutes(aliases: Aliases): WorkerRoutes {
     contentSignal: contentSignalValue(),
     headers: SITE_HEADERS,
     noindexHostSuffix: WORKERS_DEV_SUFFIX,
+    languageWorkers: languageWorkers.map((locale) => ({ prefix: localePath(locale, '/'), binding: languageBinding(locale) })),
+    hashedFiles: `${NEXT_STATIC}/`,
   };
 }
 
@@ -244,14 +248,23 @@ export function agentData(sources: Iterable<Source>): AgentData {
  * rules answer a request for Markdown (./zone-rules.ts), `_headers` carries the Link headers (pageHeaderRules), `_redirects` the old
  * pages, and the Kaalchakra resolves the id of a merged entity in the browser (src/components/kaalchakra/urlState.ts).
  */
-export function workerFirstPatterns({ staticPages }: Pick<Switches, 'staticPages'> = switches()): string[] {
+export function workerFirstPatterns({ staticPages, languageWorkers }: Pick<Switches, 'staticPages' | 'languageWorkers'> = switches()): string[] {
   const pages = staticPages
     ? []
-    : [...Object.keys(discoveryRouting().negotiated), ...LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')), ...markdownSections().map((segment) => `/${segment}/*`)];
+    : [
+        ...Object.keys(discoveryRouting().negotiated),
+        ...LOCALE_CODES.filter((locale) => !languageWorkers.includes(locale)).map((locale) => localePath(locale, '/kaalchakra')),
+        ...markdownSections().map((segment) => `/${segment}/*`),
+      ];
   // "!/*.txt" only takes paths out of the page patterns; with none of those it would have nothing to do.
   const patterns = [...pages, NOT_FOUND_PAGE, ...WORKER_ENDPOINTS, ...(pages.length ? ['!/*.txt'] : [])];
   if (patterns.length > LIMITS.workerFirstEntries) throw new Error(`run_worker_first would have ${patterns.length} entries; Cloudflare allows ${LIMITS.workerFirstEntries}`);
   return patterns;
+}
+
+/** The same for the Worker of one language (`languageWorkers`): only its Kaalchakra page needs a decision, and with static pages nothing does. */
+export function languageWorkerFirstPatterns(locale: Locale, { staticPages }: Pick<Switches, 'staticPages'>): string[] {
+  return staticPages ? [] : [localePath(locale, '/kaalchakra')];
 }
 
 const PERMANENT = 308;
@@ -306,8 +319,8 @@ const markdownLink = (page: string) => `<${page}.md>; rel="alternate"; type="tex
  * home page's Link to the discovery files, `Vary: Accept` on every address that has a Markdown answer, and the headers
  * of the .md files. Cloudflare applies every rule that matches, in the byte order of their patterns, so the rule for
  * "/learn/:slug.md" runs after the one for "/learn/:slug", which matches the file too, and first takes back what that one set ("! Link").
- * A page whose address looks like a content page but has no Markdown must be taken back as well: see NO_MARKDOWN. The
- * build checks the result against the files (assertPageHeaders in scripts/build-cloudflare.ts).
+ * Anything else at an address that looks like a content page's must be taken back as well: see NO_MARKDOWN. The
+ * build checks the result against every file (pageHeaderProblems in scripts/build-cloudflare.ts).
  */
 export function pageHeaderRules(): [string, string[]][] {
   const line = (headers: Readonly<Record<string, string>>) => Object.entries(headers).map(([name, value]) => `${name}: ${value}`);
@@ -325,8 +338,8 @@ export function pageHeaderRules(): [string, string[]][] {
   return rules;
 }
 
-/** Listing pages at addresses shaped like a content page's. */
-const NO_MARKDOWN: readonly string[] = ['/archive/by-kind/:kind'];
+/** What is not a content page at an address shaped like one: the lists of records by kind, and each category's feed. */
+const NO_MARKDOWN: readonly string[] = ['/archive/by-kind/:kind', ...CATEGORIES.map((category) => `/${category}/feed.xml`)];
 
 /**
  * The `_headers` file, for the responses the asset layer serves on its own. The Worker sets the headers of the
@@ -353,38 +366,4 @@ export function headersFile({ staticPages }: Pick<Switches, 'staticPages'> = swi
   const long = lines.find((l) => l.length > LIMITS.headerLineCharacters);
   if (long) throw new Error(`_headers line is longer than ${LIMITS.headerLineCharacters} characters: ${long.slice(0, 120)}...`);
   return `${lines.join('\n')}\n`;
-}
-
-/**
- * The Wrangler configuration a build is served and deployed with: wrangler.jsonc, which is the configuration with every switch off, with
- * what the switches of this build change. Written to build/cloudflare/wrangler.json, so its paths are made relative
- * to that directory.
- */
-export function wranglerConfig(base: WranglerConfig, on: Switches = switches()): WranglerConfig {
-  const fromBuild = (file: string) => `../../${file.replace(/^\.\//, '')}`;
-  return {
-    ...base,
-    $schema: fromBuild(base.$schema),
-    main: fromBuild(base.main),
-    assets: { ...base.assets, directory: fromBuild(base.assets.directory), run_worker_first: workerFirstPatterns(on) },
-  };
-}
-
-/** The fields of a Wrangler configuration this repository reads or changes; the rest are passed on as they are. */
-export interface WranglerConfig {
-  $schema: string;
-  name: string;
-  main: string;
-  assets: { directory: string; binding: string; html_handling: string; not_found_handling?: string; run_worker_first: string[] };
-  [field: string]: unknown;
-}
-
-/** A .jsonc file whose comments are whole lines, as wrangler.jsonc's are; no value in it starts a line with "//". */
-export function parseJsonc(text: string): unknown {
-  return JSON.parse(
-    text
-      .split('\n')
-      .filter((line) => !line.trim().startsWith('//'))
-      .join('\n'),
-  );
 }

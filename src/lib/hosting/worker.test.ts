@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { boundEndpoints } from './agents-binding';
 import { workerRoutes } from './cloudflare';
 import { createHandler, type Assets } from './worker';
 
@@ -51,6 +52,58 @@ function get(path: string, headers: Record<string, string> = {}, method = 'GET')
   const assets = fakeAssets();
   return handle(new Request(`${ORIGIN}${path}`, { method, headers }), assets).then((response) => ({ response, assets }));
 }
+
+describe('a language with a Worker of its own', () => {
+  const split = createHandler({ ...routes, languageWorkers: [{ prefix: '/hi', binding: 'LANGUAGE_HI' }] });
+  const asked: string[] = [];
+  const other = { async fetch(request: Request) { const { pathname, search } = new URL(request.url); asked.push(pathname + search); return pathname.endsWith('/missing.js') ? new Response(null, { status: 404 }) : new Response(`other ${pathname}`, { headers: { 'X-From': 'hi' } }); } };
+  const ask = async (path: string, env: Record<string, unknown> = { LANGUAGE_HI: other }) => {
+    asked.length = 0;
+    const response = await split(new Request(`${ORIGIN}${path}`), fakeAssets(), env);
+    return { status: response.status, from: response.headers.get('x-from'), cache: response.headers.get('cache-control'), asked: [...asked] };
+  };
+
+  it('gets what its routes do not name, with the query, and nothing else', async () => {
+    for (const path of ['/hi', '/hi?from=x', '/hi.txt?_rsc=1', '/hi/archive/person/ashoka']) expect(await ask(path), path).toMatchObject({ status: 200, from: 'hi', asked: [path] });
+    for (const path of ['/', '/history', '/hindi', '/archive/person/ashoka']) expect((await ask(path)).asked, path).toEqual([]);
+  });
+
+  it('is asked for a script this build does not have, and a script nobody has is a 404 that is not kept', async () => {
+    expect(await ask('/_next/static/chunks/old.js')).toMatchObject({ status: 200, from: 'hi' });
+    const none = await ask('/_next/static/chunks/missing.js');
+    expect([none.status, none.cache, none.asked]).toEqual([404, 'public, max-age=0, must-revalidate', ['/_next/static/chunks/missing.js']]);
+  });
+
+  it('fails loudly without its binding', async () => {
+    await expect(ask('/hi', {})).rejects.toThrow(/no binding LANGUAGE_HI/);
+  });
+});
+
+describe('the agent endpoints in a Worker of their own', () => {
+  const errors: string[] = [];
+  const forward = createHandler(routes, boundEndpoints((_error, where) => errors.push(where)));
+  const ask = (path: string, answer: (request: Request, secrets: Record<string, string>) => Promise<Response | null>, env: Record<string, unknown> = {}) => forward(new Request(`${ORIGIN}${path}`, { method: 'POST', body: '{}' }), fakeAssets(), { AGENTS: { answer }, ...env });
+
+  it('are answered by it at their own addresses, with the secrets this Worker holds and no others', async () => {
+    let given: Record<string, string> = {};
+    const response = await ask('/mcp', async (request, secrets) => { given = secrets; return new Response(`${request.method} ${new URL(request.url).pathname} ${await request.text()}`); }, { OAUTH_SIGNING_KEY: 'key', OTHER: 'no', OAUTH_PREVIOUS_KEYS: '' });
+    expect(await response.text()).toBe('POST /mcp {}');
+    expect(response.headers.get('x-robots-tag')).toBe('noindex');
+    expect(given).toEqual({ OAUTH_SIGNING_KEY: 'key' });
+  });
+
+  it('answer 503 when it fails, say where the same knowledge is, and touch no page', async () => {
+    const response = await ask('/a2a', async () => { throw new Error('out of memory'); });
+    expect([response.status, response.headers.get('retry-after')]).toEqual([503, '60']);
+    expect(await response.text()).toContain('/data/manifest.json');
+    expect(errors).toEqual(["agents' Worker, /a2a"]);
+    expect((await forward(new Request(`${ORIGIN}/archive/person/ashoka`), fakeAssets(), {})).status).toBe(200);
+  });
+
+  it('may decline, and the path is then like any other', async () => {
+    expect((await ask('/.well-known/http-message-signatures-directory', async () => null)).status).toBe(404);
+  });
+});
 
 describe('a request the zone rewrote to a page\'s .md address', () => {
   const MARKDOWN = { Accept: 'text/markdown' };

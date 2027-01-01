@@ -17,23 +17,19 @@ import path from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { switches } from '../hosting/switches';
+import { FORMATS, MEDIA_BASE_URL, objectKey, type PictureFormat } from './media-address';
 
-/** Where the pictures are served from: one setting. Connecting the hostname to the bucket is the owner's step. */
-export const MEDIA_BASE_URL = 'https://media.thebharatrepo.com';
+export { FORMATS, MEDIA_BASE_URL, MEDIA_VERSION, objectKey, type PictureFormat } from './media-address';
 
 /** The base address of this build's pictures; a test build may point it at a local copy. */
 export function mediaBaseUrl(env: Readonly<Record<string, string | undefined>> = process.env): string {
   const override = env.MEDIA_BASE_URL;
   if (!override) return MEDIA_BASE_URL;
-  if (env.DEPLOY_TARGET || env.VERCEL) throw new Error('MEDIA_BASE_URL is for local and test builds; a deployment uses the address in src/lib/content/media.ts');
+  if (env.DEPLOY_TARGET || env.VERCEL) throw new Error('MEDIA_BASE_URL is for local and test builds; a deployment uses the address in src/lib/content/media-address.ts');
   return override.replace(/\/$/, '');
 }
 
-export const FORMATS = ['avif', 'webp'] as const;
-export type PictureFormat = (typeof FORMATS)[number];
 export const MEDIA_TYPES: Readonly<Record<PictureFormat, string>> = { avif: 'image/avif', webp: 'image/webp' };
-/** Path prefix of every object. A change to the meaning of a name would be v2, beside it. */
-export const MEDIA_VERSION = 'v1';
 export const LOCK_FILE = 'content/media.lock.json';
 export const MEDIA_DIR = 'media';
 
@@ -151,10 +147,6 @@ export function writeLock(lock: MediaLock, file = path.join(process.cwd(), LOCK_
   const temporary = `${file}.tmp`;
   fs.writeFileSync(temporary, body);
   fs.renameSync(temporary, file);
-}
-
-export function objectKey(name: string, width: number, format: PictureFormat): string {
-  return `${MEDIA_VERSION}/${name}/${width}.${format}`;
 }
 
 /* ---------- What a page needs ---------- */

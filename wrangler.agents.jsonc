@@ -1,0 +1,26 @@
+// The agents' Worker: MCP, A2A, Search for Agents, OAuth and the bot key directory, in isolates of their own, so that the memory they
+// use and the faults they have never touch a page. Built, served and deployed only with the switch `agentsWorker` on
+// (src/lib/hosting/switches.ts); each build writes the configuration in use to build/cloudflare/wrangler.agents.json.
+// docs/deploy/cloudflare.md, "The agents' Worker".
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "thebharatrepo-agents",
+  "main": "cloudflare/agents.ts",
+  "compatibility_date": "2026-12-01",
+  // No address of its own: the site's Worker reaches it over a service binding, and passes it the OAuth and bot key secrets.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 },
+  // The same limits, in the same namespaces, as in wrangler.jsonc, whose counters they continue.
+  "ratelimits": [
+    { "name": "AGENT_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
+    { "name": "AGENT_RATE_LIMIT_REGISTERED", "namespace_id": "1002", "simple": { "limit": 1200, "period": 60 } }
+  ],
+  "assets": {
+    // What the endpoints read: the open data, the agents' index and the Markdown pages (agentAssets in scripts/build-cloudflare.ts).
+    "directory": "./build/cloudflare/agents-assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": true
+  }
+}

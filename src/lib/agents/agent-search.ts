@@ -14,6 +14,7 @@
  */
 
 import { NAMESAKES, foldNasals, foldWord, nasalSpellings } from '../search/normalise';
+import { fieldOfStart, fieldOfWord, fieldWords, type FieldWords } from '../text-match';
 
 /** Where the build publishes the index (scripts/build-agent-files.ts). */
 export const AGENT_INDEX_PATH = '/agents/index.json';
@@ -83,40 +84,31 @@ export function words(text: string): string[] {
 interface Prepared {
   record: AgentRecord;
   order: number;
-  title: string[];
-  names: string[];
-  summary: string[];
-  exact: Set<string>;
+  /** The words of the title, of the other names and label, and of the summary and date, in the order of WEIGHTS. */
+  words: FieldWords;
+  /** The same with the nasals of Devanagari written one way (foldNasals), where that differs: what the start of a word is compared with. */
+  folded?: FieldWords;
 }
 
-const WEIGHT = { title: 8, names: 5, label: 2, summary: 1 } as const;
+/** What a match in the title, the names and the summary counts, for the start of a word; a whole word counts twice. */
+const WEIGHTS = [8, 5, 1] as const;
 
-/** How well one query term matches a field: 2 for a whole word, 1 for a longer word it begins (from three letters), else 0. */
-function termMatch(term: string, fieldWords: readonly string[]): number {
-  const start = foldNasals(term);
-  let best = 0;
-  for (const w of fieldWords) {
-    if (w === term) return 2;
-    // Folding never changes a word's first letter, so most words need none.
-    if (term.length < 3 || w[0] !== start[0]) continue;
-    const folded = foldNasals(w);
-    if (folded !== start && folded.startsWith(start)) best = 1;
-  }
-  return best;
+function prepare(record: AgentRecord, order: number): Prepared {
+  const fields = [words(record.title), [...(record.names ?? []).flatMap(words), ...words(record.label)], words(`${record.summary} ${record.when ?? ''}`)];
+  const own = fieldWords(fields);
+  const folded = fieldWords(fields.map((list) => list.map(foldNasals)));
+  return folded.wide === own.wide ? { record, order, words: own } : { record, order, words: own, folded: { latin: own.latin, wide: folded.wide } };
+}
+
+/** How well one query term matches a record: a whole word, or a longer word it begins (from three letters), in the field where that counts most; else 0. */
+function termMatch(term: string, { words: own, folded }: Prepared): number {
+  const whole = fieldOfWord(own, term);
+  const start = term.length >= 3 ? fieldOfStart(folded ?? own, foldNasals(term)) : -1;
+  return Math.max(whole === -1 ? 0 : 2 * WEIGHTS[whole], start === -1 ? 0 : WEIGHTS[start]);
 }
 
 export function createAgentSearch(index: AgentIndex) {
-  const prepared: Prepared[] = index.records.map((record, order) => {
-    const names = record.names ?? [];
-    return {
-      record,
-      order,
-      title: words(record.title),
-      names: [...names.flatMap(words), ...words(record.label)],
-      summary: words(`${record.summary} ${record.when ?? ''}`),
-      exact: new Set([record.title, ...names].map((n) => words(n).join(' '))),
-    };
-  });
+  const prepared = index.records.map(prepare);
 
   const toResult = (r: AgentRecord): AgentSearchResult => ({
     title: r.title,
@@ -131,7 +123,7 @@ export function createAgentSearch(index: AgentIndex) {
   /** A namesake in the spelling some record has, the typed one first; any other word as it is. */
   function indexedSpelling(term: string): string {
     if (!NAMESAKES.has(foldNasals(term))) return term;
-    const has = (word: string) => prepared.some((p) => p.title.includes(word) || p.names.includes(word) || p.summary.includes(word));
+    const has = (word: string) => prepared.some((p) => fieldOfWord(p.words, word) !== -1);
     return nasalSpellings(term).find(has) ?? term;
   }
 
@@ -147,10 +139,7 @@ export function createAgentSearch(index: AgentIndex) {
       let score = 0;
       let all = true;
       for (const term of indexed) {
-        const t = termMatch(term, p.title) * WEIGHT.title;
-        const n = termMatch(term, p.names) * WEIGHT.names;
-        const s = termMatch(term, p.summary) * WEIGHT.summary;
-        const best = Math.max(t, n, s);
+        const best = termMatch(term, p);
         if (best === 0) {
           all = false;
           break;
@@ -158,7 +147,7 @@ export function createAgentSearch(index: AgentIndex) {
         score += best;
       }
       if (!all) continue;
-      if (p.exact.has(phrase)) score += 1000;
+      if ([p.record.title, ...(p.record.names ?? [])].some((n) => words(n).join(' ') === phrase)) score += 1000;
       scored.push({ p, score });
     }
     scored.sort((a, b) => b.score - a.score || a.p.order - b.p.order);

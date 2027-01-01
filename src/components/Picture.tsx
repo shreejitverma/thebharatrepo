@@ -12,7 +12,6 @@ export default function Picture({ picture, alt, sizes, lang, className }: { pict
       {picture.sources.map((source) => (
         <source key={source.type} type={source.type} srcSet={source.srcSet} sizes={sizes} />
       ))}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={picture.src} alt={alt} lang={lang} className={className} width={picture.width} height={picture.height} loading="lazy" decoding="async" />
     </picture>
   );

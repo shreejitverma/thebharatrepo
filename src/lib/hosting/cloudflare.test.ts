@@ -5,12 +5,15 @@ import { WORKER_ENDPOINTS } from '../agents/endpoints';
 import { publicPages } from '../agents/pages';
 import { loadContentUncached } from '../content/load';
 import { aliasRedirects, sourceAliasRedirects } from '../content/redirects';
-import { FILE_BUDGET_SHARE, LIMITS, SITE_HEADERS, aliasPagePaths, fileCountCheck, fileSizeCheck, discoveryRouting, headersFile, markdownPagesPattern, pageHeaderRules, parseJsonc, redirectsFile, workerFirstPatterns, workerRoutes, wranglerConfig, type WranglerConfig } from './cloudflare';
+import { FILE_BUDGET_SHARE, LIMITS, SITE_HEADERS, aliasPagePaths, fileCountCheck, fileSizeCheck, discoveryRouting, headersFile, markdownPagesPattern, pageHeaderRules, redirectsFile, workerFirstPatterns, workerRoutes } from './cloudflare';
+import { deployments, parseJsonc, type WranglerConfig } from './deployments';
 import { headerRules } from './headers-file';
-import { SWITCHES } from './switches';
+import { SWITCHES, type Switches } from './switches';
 import { cloudflareBuild, deploymentHost } from './target';
 
 const wranglerJsonc = () => parseJsonc(fs.readFileSync('wrangler.jsonc', 'utf8')) as WranglerConfig;
+const agentsJsonc = () => parseJsonc(fs.readFileSync('wrangler.agents.jsonc', 'utf8')) as WranglerConfig;
+const workersOf = (on: Switches) => deployments({ site: wranglerJsonc(), agents: agentsJsonc(), monitor: parseJsonc(fs.readFileSync('wrangler.monitor.jsonc', 'utf8')) as WranglerConfig }, on);
 
 /** Cloudflare's run_worker_first matching: "*" matches any characters at any depth, "!" excludes, and exclusions win. */
 function workerRunsFirst(patterns: readonly string[], path: string): boolean {
@@ -20,7 +23,7 @@ function workerRunsFirst(patterns: readonly string[], path: string): boolean {
 }
 
 /** Every switch off, which is what wrangler.jsonc describes; ON turns on the one a test is about. */
-const OFF = { ...SWITCHES, staticPages: false };
+const OFF: Switches = { ...SWITCHES, staticPages: false, agentsWorker: false, languageWorkers: [], monitorWorker: false };
 const ON = { ...OFF, staticPages: true };
 
 const aliases = {
@@ -254,7 +257,7 @@ describe('the Worker routes', () => {
   it('wrangler.jsonc sends the Worker exactly the paths it handles, and nothing in it moves production traffic', () => {
     const config = wranglerJsonc();
     expect(config.assets.run_worker_first).toEqual(workerFirstPatterns(OFF));
-    expect(config.assets.run_worker_first.length).toBeLessThanOrEqual(LIMITS.workerFirstEntries);
+    expect((config.assets.run_worker_first as string[]).length).toBeLessThanOrEqual(LIMITS.workerFirstEntries);
     expect(config.assets).toMatchObject({ directory: './out', binding: 'ASSETS', html_handling: 'drop-trailing-slash' });
     // The Worker serves the 404 page (src/lib/hosting/worker.ts); the asset layer must hand it every miss.
     expect(config.assets.not_found_handling).toBeUndefined();
@@ -328,13 +331,13 @@ describe('static pages (the staticPages switch)', () => {
   const headersOf = headerRules(headersFile(ON));
 
   it('leaves the Worker only the 404 page\'s address and the endpoints, in the configuration the build writes', () => {
-    const config = wranglerConfig(wranglerJsonc(), ON);
+    const config = workersOf(ON)[0].config as WranglerConfig;
     expect(config.assets.run_worker_first).toEqual(['/404', ...WORKER_ENDPOINTS]);
     expect(config.assets.directory).toBe('../../out');
     expect(config.main).toBe('../../cloudflare/worker.ts');
-    for (const path of ['/', '/kaalchakra', '/hi/kaalchakra', '/archive/person/ashoka', '/history/maurya-empire', '/sources/x', '/learn/x', '/debates/x']) expect(workerRunsFirst(config.assets.run_worker_first, path), path).toBe(false);
+    for (const path of ['/', '/kaalchakra', '/hi/kaalchakra', '/archive/person/ashoka', '/history/maurya-empire', '/sources/x', '/learn/x', '/debates/x']) expect(workerRunsFirst(config.assets.run_worker_first as string[], path), path).toBe(false);
     // With the switch off the build's configuration is wrangler.jsonc itself, but for where its paths start.
-    expect(wranglerConfig(wranglerJsonc(), OFF)).toEqual({ ...wranglerJsonc(), $schema: '../../node_modules/wrangler/config-schema.json', main: '../../cloudflare/worker.ts', assets: { ...wranglerJsonc().assets, directory: '../../out' } });
+    expect(workersOf(OFF).map((w) => w.config)).toEqual([{ ...wranglerJsonc(), $schema: '../../node_modules/wrangler/config-schema.json', main: '../../cloudflare/worker.ts', assets: { ...wranglerJsonc().assets, directory: '../../out' } }]);
     // Anything that is not about pages is passed on.
     expect(config.ratelimits).toEqual(wranglerJsonc().ratelimits);
     expect(config.observability).toEqual({ enabled: true, head_sampling_rate: 0.1 });
@@ -368,5 +371,51 @@ describe('static pages (the staticPages switch)', () => {
       if (set !== -1) expect(Buffer.compare(Buffer.from(pattern), Buffer.from(patterns[set])), pattern).toBe(1);
     }
     expect(Buffer.compare(Buffer.from('/archive/by-kind/:kind'), Buffer.from('/archive/:type/:slug'))).toBe(1);
+  });
+});
+
+describe('Workers of their own', () => {
+  const site = (on: Switches) => workersOf(on).find((w) => w.id === 'site')?.config as WranglerConfig;
+
+  it('for the agents: no public address, the rate limits, and a binding from the site, which then holds none of their code', () => {
+    const workers = workersOf({ ...OFF, agentsWorker: true });
+    expect(workers.map((w) => [w.id, w.config.name])).toEqual([['agents', 'thebharatrepo-agents'], ['site', 'thebharatrepo']]);
+    const [agents, own] = workers.map((w) => w.config as WranglerConfig);
+    expect(agents).toMatchObject({ workers_dev: false, preview_urls: false, main: '../../cloudflare/agents.ts', compatibility_date: wranglerJsonc().compatibility_date, assets: { directory: '../../build/cloudflare/agents-assets', run_worker_first: true } });
+    expect(agents.routes).toBeUndefined();
+    // The same counters go on counting.
+    expect(agents.ratelimits).toEqual(wranglerJsonc().ratelimits);
+    expect(own.ratelimits).toBeUndefined();
+    expect(own).toMatchObject({ main: '../../cloudflare/site.ts', services: [{ binding: 'AGENTS', service: 'thebharatrepo-agents', entrypoint: 'AgentEndpoints' }] });
+    // Every public address of the endpoints still runs the site's Worker first.
+    for (const path of WORKER_ENDPOINTS) expect(own.assets.run_worker_first).toContain(path);
+    expect(fs.readFileSync('cloudflare/agents.ts', 'utf8')).toContain('export class AgentEndpoints extends WorkerEntrypoint');
+  });
+
+  it('for the monitor: last, on a clock, with no address and no files, asking by the front door', () => {
+    const workers = workersOf({ ...OFF, monitorWorker: true });
+    expect(workers.map((w) => w.id)).toEqual(['site', 'monitor']);
+    expect(workers[1].config).toMatchObject({ workers_dev: false, preview_urls: false, main: '../../cloudflare/monitor.ts', triggers: { crons: ['*/5 * * * *'] }, compatibility_flags: ['global_fetch_strictly_public'] });
+    expect(workers[1].config.assets).toBeUndefined();
+  });
+
+  it('for a language: its own files and name, deployed before the site, which hands it what its routes miss', () => {
+    const on: Switches = { ...OFF, agentsWorker: true, languageWorkers: ['hi'] };
+    const workers = workersOf(on);
+    expect(workers.map((w) => [w.id, w.file, w.config.name])).toEqual([
+      ['agents', 'wrangler.agents.json', 'thebharatrepo-agents'],
+      ['hi', 'wrangler.hi.json', 'thebharatrepo-hi'],
+      ['site', 'wrangler.json', 'thebharatrepo'],
+    ]);
+    const hindi = workers[1].config;
+    expect(hindi).toMatchObject({ main: '../../cloudflare/language.ts', assets: { directory: 'languages/hi', html_handling: 'drop-trailing-slash', run_worker_first: ['/hi/kaalchakra'] } });
+    expect(hindi.services).toBeUndefined();
+    expect(hindi.ratelimits).toBeUndefined();
+    expect(site(on).services).toContainEqual({ binding: 'LANGUAGE_HI', service: 'thebharatrepo-hi' });
+    expect(site(on).assets.run_worker_first).not.toContain('/hi/kaalchakra');
+    expect(workerRoutes(aliases, on).languageWorkers).toEqual([{ prefix: '/hi', binding: 'LANGUAGE_HI' }]);
+    expect(workerRoutes(aliases, OFF).languageWorkers).toEqual([]);
+    // With static pages no page of the language runs code.
+    expect((workersOf({ ...on, staticPages: true })[1].config as WranglerConfig).assets.run_worker_first).toBe(false);
   });
 });

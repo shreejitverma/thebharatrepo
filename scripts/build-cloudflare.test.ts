@@ -151,6 +151,11 @@ describe('the Link headers of static pages', () => {
     fs.writeFileSync(path.join(out, 'home.md'), '#');
     fs.writeFileSync(path.join(out, 'history', 'maurya-empire.md'), '#');
     expect(pageHeaderProblems(out, headers)).toEqual([]);
+    fs.writeFileSync(path.join(out, 'history', 'timeline.json'), '{}');
+    expect(pageHeaderProblems(out, headers)).toEqual(['/history/timeline.json is not a page, and its Link header would name /history/timeline.json.md']);
+    fs.rmSync(path.join(out, 'history', 'timeline.json'));
+    fs.writeFileSync(path.join(out, 'history', 'feed.xml'), '');
+    expect(pageHeaderProblems(out, headers)).toEqual([]);
     fs.writeFileSync(path.join(out, 'about.html'), '');
     fs.writeFileSync(path.join(out, 'about.md'), '#');
     expect(pageHeaderProblems(out, headers)).toEqual(['/about: its Link header would name no Markdown, and /about.md exists']);

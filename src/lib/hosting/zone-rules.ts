@@ -12,7 +12,7 @@
  * tested is what is pasted. They use only what the Free plan's rules language has: no regular expressions.
  */
 
-import { DEFAULT_LOCALE, LOCALE_CODES } from '../../i18n/locales';
+import { DEFAULT_LOCALE, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
 import { MARKDOWN_PAGE_PATTERNS, homeMarkdownRewrite } from '../agents/negotiation';
 import { CATEGORIES } from '../content/labels';
 import { SITE_URL } from '../content/site-url';
@@ -86,4 +86,19 @@ export function markdownRewriteRules(site: string = SITE_URL): RewriteRule[] {
 export function rewriteMarkdownRequest(request: RuleRequest, rules: readonly RewriteRule[] = markdownRewriteRules()): string {
   // No two rules match one request, so their order does not matter; a later rule would otherwise win.
   return rules.find((rule) => rule.matches(request))?.rewrite(request.path) ?? request.path;
+}
+
+/**
+ * The Worker routes of a language with a Worker of its own (`languageWorkers` in ./switches.ts). A route is matched against the whole address,
+ * query included, and "*" stands only at its end, so "/hi*" would take /history too: the home page is named exactly, and
+ * its payload, "/hi.txt?_rsc=...", beside it. "/hi" with a query is the one address left over, and the site's Worker passes it on.
+ */
+export function languageRoutes(locale: Locale, site: string = SITE_URL): string[] {
+  const home = `${new URL(site).host}${localePath(locale, '/')}`;
+  return [home, `${home}/*`, `${home}.txt*`];
+}
+
+/** Whether a route matches an address (host, path and query), as Cloudflare matches it. */
+export function routeMatches(route: string, address: string): boolean {
+  return route.endsWith('*') ? address.startsWith(route.slice(0, -1)) : address === route;
 }

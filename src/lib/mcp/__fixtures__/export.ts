@@ -8,16 +8,12 @@ import path from 'node:path';
 import type { Assets } from '../../hosting/worker';
 import { SITE_URL } from '../../content/site-url';
 import type { Archive, Lang, VerifiedIdentifiers } from '../archive';
+import { agentArchiveFiles } from '../agent-files';
 import { archiveLoader } from '../worker';
 
-/** Every JSON file of an export under its site path ("/data/archive.json"), read now: the directory may then go. */
+/** Every file the agent endpoints read, made from an export as the build makes them, under its site path ("/agents/archive.json"); read now: the directory may then go. */
 export function exportFiles(dir: string): Record<string, string> {
-  return Object.fromEntries(
-    fs
-      .readdirSync(dir, { recursive: true, encoding: 'utf8' })
-      .filter((name) => name.endsWith('.json'))
-      .map((name) => [`/data/${name.split(path.sep).join('/')}`, fs.readFileSync(path.join(dir, name), 'utf8')]),
-  );
+  return Object.fromEntries([...agentArchiveFiles((file) => fs.readFileSync(path.join(dir, file), 'utf8'))].map(([file, text]) => [`/${file}`, text]));
 }
 
 /** Static assets over a map of site paths, which may change between requests; `fetched` lists the paths asked for. */

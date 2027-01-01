@@ -75,7 +75,7 @@ Changing a setting in `ENCODERS` gives every picture a new name, so everything i
 4. Check one address: `curl -sI https://media.thebharatrepo.com/v1/<name>/640.avif` must say `content-type: image/avif`, `cache-control: public, max-age=31536000, immutable`, and `cf-cache-status: HIT` the second time.
 5. Set `pictures: true` in `src/lib/hosting/switches.ts`.
 
-To go back, set it to `false`. To serve from another host, change `MEDIA_BASE_URL` in `src/lib/content/media.ts`.
+To go back, set it to `false`. To serve from another host, change `MEDIA_BASE_URL` in `src/lib/content/media-address.ts`.
 
 ## Cost
 

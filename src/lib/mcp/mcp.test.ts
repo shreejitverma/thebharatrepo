@@ -13,14 +13,17 @@ import { createHandler, type WorkerRoutes } from '../hosting/worker';
 import { A2A_PATH, BOT_KEY_DIRECTORY_PATH, MCP_PATH, SEARCH_PATH } from '../agents/endpoints';
 import { DIRECTORY_MEDIA_TYPE, DIRECTORY_PATH, generateEd25519Jwk } from '../webbotauth/signatures';
 import { exportFiles, fakeAssets, isolateArchive } from './__fixtures__/export';
-import { astronomicalYear, historicalYear, normalizeText, searchLang, tokenize, type Archive, type Lang } from './archive';
+import { packOf } from '../hash';
+import { Archive, RECORD_PACKS, astronomicalYear, historicalYear, normalizeText, searchLang, tokenize, type ArchiveExport, type Lang, type TranslationFileExport } from './archive';
 import { searchResponse } from './search';
 import { TOOLS, TOOL_NAMES, ToolError, checkArguments, type ToolContext } from './tools';
 import { ARCHIVE_PATH, createAgentEndpoints } from './worker';
 
 const SITE = 'https://www.thebharatrepo.com';
-/** The export's JSON files by site path. */
+/** The files the endpoints read, by site path. */
 let files: Record<string, string>;
+/** The export itself, by path under /data/. */
+let exported: Record<string, string>;
 /** The archive with its Hindi text read; what is read when is tested on fresh isolates below. */
 let archive: Archive;
 let ctx: ToolContext;
@@ -32,6 +35,7 @@ beforeAll(async () => {
   try {
     writeDataExport(dir, graph as Parameters<typeof writeDataExport>[1], { date: '2026-12-01T00:00:00.000Z', note: null });
     files = exportFiles(dir);
+    exported = Object.fromEntries((fs.readdirSync(dir, { recursive: true }) as string[]).filter((f) => f.endsWith('.json')).map((f) => [f, fs.readFileSync(path.join(dir, f), 'utf8')]));
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -179,9 +183,9 @@ describe('tools', () => {
     expect(doi).toMatchObject({ verified: true, url: `https://doi.org/${withDoi.doi}` });
     for (const i of s.identifiers) expect(Boolean(i.url)).toBe(i.verified);
     expect(s.citation).toContain(withDoi.title.slice(0, 20));
-    const cited = [...archive.citedBy.entries()].find(([, c]) => c.entities.size > 0)!;
-    const c = (await call('get_source', { id: cited[0] })) as { citedBy: { entities: { total: number } } };
-    expect(c.citedBy.entities.total).toBe(cited[1].entities.size);
+    const cited = [...archive.sources.keys()].find((id) => archive.citedBy(id).entities.length > 0)!;
+    const c = (await call('get_source', { id: cited })) as { citedBy: { entities: { total: number } } };
+    expect(c.citedBy.entities.total).toBe(archive.citedBy(cited).entities.length);
   });
 
   it('lists the debates and returns one in full', async () => {
@@ -245,7 +249,7 @@ const ROUTES: WorkerRoutes = {
   siteUrl: SITE,
   contentSignal: 'search=yes',
   headers: { 'Strict-Transport-Security': 'max-age=63072000', 'Access-Control-Allow-Origin': '*' },
-  noindexHostSuffix: '.workers.dev',
+  noindexHostSuffix: '.workers.dev', languageWorkers: [], hashedFiles: '/_next/static/',
 };
 
 describe('agent endpoints in the Worker', () => {
@@ -309,7 +313,7 @@ describe('agent endpoints in the Worker', () => {
 /* ---------- Hindi text, read only when needed ---------- */
 
 describe('the Hindi translation files', () => {
-  const HINDI = /^\/data\/translations\//;
+  const HINDI = /^\/agents\/translations\//;
   const context = (load: ReturnType<typeof isolateArchive>): ToolContext => ({ archive: load, markdown: async () => null, today: () => '2026-12-06' });
   const run = (name: string, args: Record<string, unknown>, load: ReturnType<typeof isolateArchive>) => {
     const tool = TOOLS.find((t) => t.name === name)!;
@@ -334,7 +338,8 @@ describe('the Hindi translation files', () => {
     expect(calls().map(([name]) => name)).toEqual(TOOL_NAMES);
     const english = isolateArchive(files);
     for (const [name, args] of calls()) await run(name, args, english);
-    expect(english.fetched).toEqual([ARCHIVE_PATH]);
+    // The archive, and the pack with the whole record of the one entity asked for.
+    expect(english.fetched).toEqual([ARCHIVE_PATH, `/agents/records/${packOf('person.ashoka', RECORD_PACKS)}.json`]);
 
     for (const [name, args, localized] of calls()) {
       if (!localized) continue;
@@ -352,7 +357,7 @@ describe('the Hindi translation files', () => {
     expect(a).toBe(b);
     expect(a).toBe(c);
     await load('hi');
-    expect(load.fetched).toEqual([ARCHIVE_PATH, ...a.hindiFiles().map((f) => `/data/${f.file}`)]);
+    expect(load.fetched).toEqual([ARCHIVE_PATH, ...a.hindiFiles().map((f) => `/agents/${f.file}`)]);
     expect(new Set(load.fetched).size).toBe(load.fetched.length);
     expect(load.fetched.some((p) => /source|learning-path/.test(p))).toBe(false);
     expect(a.hiEntities.size).toBe(a.data.translationFiles.filter((f) => !['article', 'source', 'learning-path'].includes(f.records)).reduce((n, f) => n + f.count, 0));
@@ -394,8 +399,30 @@ describe('the Hindi translation files', () => {
   });
 });
 
+describe('what an isolate holds', () => {
+  const full = () => new Archive(JSON.parse(exported['archive.json']) as ArchiveExport);
+
+  it('is a fraction of the export, and gives the same answers', async () => {
+    const load = isolateArchive(files);
+    const slim = await load('hi');
+    const whole = full();
+    whole.addHindi(slim.hindiFiles().map((f) => JSON.parse(exported[f.file]) as TranslationFileExport));
+    expect(files[ARCHIVE_PATH].length).toBeLessThan(0.5 * exported['archive.json'].length);
+    for (const q of ['ashoka', 'Aśoka', 'अशोक', 'temple', 'ka', 'maurya empire', '1950', 'kurukshetra war', 'nala', 'गंगा']) expect(slim.search(q), q).toEqual(whole.search(q));
+    for (const id of [...slim.sources.keys()].filter((_, i) => i % 23 === 0)) expect(slim.citedBy(id), id).toEqual(whole.citedBy(id));
+    const ask = (a: Archive, id: string, lang: Lang) => TOOLS.find((t) => t.name === 'get_entity')!.handler({ id, lang, include_markdown: false }, { archive: async () => a, markdown: async () => null, today: () => '2026-12-06' });
+    // Every eleventh record, in both languages: all of it, from the pack as from the export.
+    for (const id of [...slim.entities.keys()].filter((_, i) => i % 11 === 0)) for (const lang of ['en', 'hi'] as const) expect(await ask(slim, id, lang), `${id} ${lang}`).toEqual(await ask(whole, id, lang));
+  }, 60_000);
+
+  it('never includes claims, notes or reviews of entities', () => {
+    const held = JSON.parse(files[ARCHIVE_PATH]) as ArchiveExport;
+    for (const e of held.entities) expect([e.claims, e.review, e.datings.some((d) => 'note' in d), e.datings.some((d) => d.sources.length)], e.id).toEqual([[], undefined, false, false]);
+  });
+});
+
 describe('a Worker and assets from different builds', () => {
-  const PERSON = '/data/translations/hi/person.json';
+  const PERSON = '/agents/translations/hi/person.json';
   const hindiSearch = () => new Request(`${SITE}${SEARCH_PATH}?q=ashoka&lang=hi`);
 
   it('refuses an archive.json of another schema version on every endpoint', async () => {
@@ -441,10 +468,22 @@ describe('a Worker and assets from different builds', () => {
     const { createHash } = await import('node:crypto');
     const person = files[PERSON].replace('अशोक', 'अकोश');
     const next = JSON.parse(files[ARCHIVE_PATH]) as Archive['data'];
-    Object.assign(next.translationFiles.find((f) => `/data/${f.file}` === PERSON)!, { sha256: createHash('sha256').update(person).digest('hex'), bytes: Buffer.byteLength(person) });
+    Object.assign(next.translationFiles.find((f) => `/agents/${f.file}` === PERSON)!, { sha256: createHash('sha256').update(person).digest('hex'), bytes: Buffer.byteLength(person) });
     Object.assign(served, { [PERSON]: person, [ARCHIVE_PATH]: JSON.stringify(next) });
     await expect(load('hi')).rejects.toThrow('different builds');
     expect(stale.hasHindi).toBe(false);
     expect((await load('hi')).data.translationFiles).toEqual(next.translationFiles);
+  });
+
+  it('refuses a record of another build, and reads the archive again for the next request', async () => {
+    const pack = `/agents/records/${packOf('person.ashoka', RECORD_PACKS)}.json`;
+    const served = { ...files, [pack]: files[pack].replace(/("person\.ashoka":\{"digest":")[0-9a-f]{12}/, '$1000000000000') };
+    expect(served[pack]).not.toBe(files[pack]);
+    const load = isolateArchive(served);
+    const get = async () => TOOLS.find((t) => t.name === 'get_entity')!.handler({ id: 'person.ashoka', lang: 'en', include_markdown: false }, { archive: load, markdown: async () => null, today: () => '2026-12-06' });
+    await expect(get()).rejects.toThrow('from different builds');
+    served[pack] = files[pack];
+    expect(await get()).toMatchObject({ id: 'person.ashoka' });
+    expect(load.fetched.filter((p) => p === ARCHIVE_PATH)).toHaveLength(2);
   });
 });

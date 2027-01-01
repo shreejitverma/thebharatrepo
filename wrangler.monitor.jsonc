@@ -1,0 +1,16 @@
+// The monitor: a Worker that Cloudflare starts every five minutes and nobody can call. Built and deployed only with the switch `monitorWorker`
+// on (src/lib/hosting/switches.ts). What it looks at and whom it tells: src/lib/monitor/, docs/deploy/incident-guide.md.
+// Cost: 8,640 runs a month, inside the 10 million of Workers Paid.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "thebharatrepo-monitor",
+  "main": "cloudflare/monitor.ts",
+  "compatibility_date": "2026-12-01",
+  // Its requests to the site go in by the front door, as a visitor's do, and not past the zone's rules and routes.
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // Every run is logged: they are few, and the log is the record of when a fault began.
+  "observability": { "enabled": true, "head_sampling_rate": 1 }
+}

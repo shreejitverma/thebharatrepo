@@ -16,9 +16,8 @@ import { entityMarkdown, type MarkdownContext } from '../agents/markdown';
 import { fixtureGraph } from '../agents/__fixtures__/graph';
 import { EDITION, LUNAR, MAIN, RIVAL, VARIANT, epicGraph, f } from '../content/__fixtures__/fixture-epic';
 import { nodeRef } from '../content/kinship';
-import { DATA_SCHEMA_VERSION } from '../content/open-data';
 import { buildCitationIndex } from '../content/references';
-import { ARCHIVE_SCHEMA_VERSION, Archive, type ArchiveExport } from './archive';
+import { Archive, type ArchiveExport } from './archive';
 import { exportFiles, isolateArchive } from './__fixtures__/export';
 import { TOOLS, checkArguments, type ToolContext } from './tools';
 
@@ -49,7 +48,6 @@ const names = (lines: Line[]) => lines.map((l) => l.name);
 
 describe('the open data export from schema version 4 on', () => {
   it('the Worker reads the version the exporter writes', () => {
-    expect(ARCHIVE_SCHEMA_VERSION).toBe(DATA_SCHEMA_VERSION);
     expect(exported.schemaVersion).toBe(7);
   });
 

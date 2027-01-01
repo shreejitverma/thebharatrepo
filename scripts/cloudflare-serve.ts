@@ -11,16 +11,20 @@
  * API does (`dev.watch: false`), and that is the only difference: the same Wrangler version, configuration, Worker
  * bundle and asset routing. An export does not change while it is served, so nothing is lost.
  *
- * With `staticPages` on, pages depend on two rewrite rules of the Cloudflare zone, which workerd knows nothing of. A small
- * proxy in front applies the same rules (src/lib/hosting/zone-rules.ts), so the tests see what a visitor of production would.
+ * With the switches of src/lib/hosting/switches.ts a build is more than one Worker, and part of the routing is in the Cloudflare zone, which
+ * workerd knows nothing of: the rewrite rules of `staticPages` and the routes of `languageWorkers`. Every Worker of the build is started, and a
+ * small proxy in front applies the same rules and routes (src/lib/hosting/zone-rules.ts), so the tests see what a visitor
+ * of production would.
  */
 
 import fs from 'node:fs';
 import http from 'node:http';
 import { unstable_startWorker } from 'wrangler';
 import { SITE_URL } from '../src/lib/content/site-url';
-import { markdownRewriteRules, rewriteMarkdownRequest } from '../src/lib/hosting/zone-rules';
-import { STAMP_FILE, WRANGLER_FILE, type BuildStamp } from './build-cloudflare';
+import path from 'node:path';
+import { isLocale } from '../src/i18n/locales';
+import { languageRoutes, markdownRewriteRules, rewriteMarkdownRequest, routeMatches } from '../src/lib/hosting/zone-rules';
+import { BUILD_DIR, STAMP_FILE, type BuildStamp } from './build-cloudflare';
 
 function port(): number {
   const flag = process.argv.indexOf('--port');
@@ -30,21 +34,21 @@ function port(): number {
   return n;
 }
 
-/** The zone in front of the Worker: passes every request on, at the address the rewrite rules give it. */
-function zoneProxy(upstream: URL, listen: number): Promise<http.Server> {
-  const rules = markdownRewriteRules();
+/** The zone in front of the Workers: gives every request the address the rewrite rules give it, and sends it to the Worker whose route it matches. */
+function zoneProxy(workers: ReadonlyMap<string, URL>, rewrites: boolean, listen: number): Promise<http.Server> {
+  const rules = rewrites ? markdownRewriteRules() : [];
   const host = new URL(SITE_URL).host;
+  const routes = [...workers.keys()].filter(isLocale).flatMap((locale) => languageRoutes(locale).map((route) => ({ route, id: locale as string })));
   const agent = new http.Agent({ keepAlive: true });
   const server = http.createServer((request, response) => {
-    const [path, ...query] = (request.url ?? '/').split('?');
-    const rewritten = rewriteMarkdownRequest({ host, method: request.method ?? 'GET', path, accept: request.headers.accept ?? '' }, rules);
-    const forward = http.request(
-      { agent, hostname: upstream.hostname, port: upstream.port, method: request.method, path: [rewritten, ...query].join('?'), headers: request.headers },
-      (answer) => {
-        response.writeHead(answer.statusCode ?? 502, answer.rawHeaders);
-        answer.pipe(response);
-      },
-    );
+    const [pathname, ...query] = (request.url ?? '/').split('?');
+    const rewritten = rewriteMarkdownRequest({ host, method: request.method ?? 'GET', path: pathname, accept: request.headers.accept ?? '' }, rules);
+    const target = [rewritten, ...query].join('?');
+    const upstream = workers.get(routes.find(({ route }) => routeMatches(route, `${host}${target}`))?.id ?? 'site') as URL;
+    const forward = http.request({ agent, hostname: upstream.hostname, port: upstream.port, method: request.method, path: target, headers: request.headers }, (answer) => {
+      response.writeHead(answer.statusCode ?? 502, answer.rawHeaders);
+      answer.pipe(response);
+    });
     forward.on('error', () => (response.headersSent ? response.destroy() : response.writeHead(502).end()));
     response.on('close', () => forward.destroy());
     request.pipe(forward);
@@ -53,20 +57,25 @@ function zoneProxy(upstream: URL, listen: number): Promise<http.Server> {
 }
 
 async function main() {
-  if (!fs.existsSync(WRANGLER_FILE)) throw new Error('there is no Cloudflare build to serve: run `npm run build:cloudflare` first');
+  if (!fs.existsSync(STAMP_FILE)) throw new Error('there is no Cloudflare build to serve: run `npm run build:cloudflare` first');
   const stamp = JSON.parse(fs.readFileSync(STAMP_FILE, 'utf8')) as BuildStamp;
-  const proxied = stamp.switches.includes('staticPages');
-  const worker = await unstable_startWorker({
-    config: WRANGLER_FILE,
-    dev: { watch: false, server: { hostname: 'localhost', port: proxied ? 0 : port() }, inspector: false, logLevel: 'warn' },
-  });
-  await worker.ready;
-  const url = await worker.url;
-  if (proxied) await zoneProxy(url, port());
+  const rewrites = stamp.switches.includes('staticPages');
+  const proxied = rewrites || stamp.workers.some(({ id }) => isLocale(id));
+  const started: Awaited<ReturnType<typeof unstable_startWorker>>[] = [];
+  const urls = new Map<string, URL>();
+  // In the order they are deployed: a Worker that another one calls is there first. They find each other through `registry`, a directory of this build's own.
+  for (const { id, config } of stamp.workers) {
+    const own = !proxied && id === 'site' ? port() : 0;
+    const worker = await unstable_startWorker({ config: path.join(BUILD_DIR, config), dev: { watch: false, server: { hostname: 'localhost', port: own }, inspector: false, logLevel: 'warn', registry: path.join(BUILD_DIR, 'dev-registry') } });
+    await worker.ready;
+    started.push(worker);
+    urls.set(id, await worker.url);
+  }
+  if (proxied) await zoneProxy(urls, rewrites, port());
   // Playwright and Lighthouse CI wait for this line.
-  console.log(`Ready on ${proxied ? `http://localhost:${port()}` : url.origin}${stamp.switches.length ? ` (switched on: ${stamp.switches.join(', ')})` : ''}`);
+  console.log(`Ready on http://localhost:${port()}${stamp.switches.length ? ` (switched on: ${stamp.switches.join(', ')})` : ''}`);
   const stop = () => {
-    worker.dispose().then(
+    Promise.all(started.map((worker) => worker.dispose())).then(
       () => process.exit(0),
       () => process.exit(1),
     );

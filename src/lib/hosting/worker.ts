@@ -29,6 +29,7 @@
  *    loaded only when /mcp is asked for, so the rest of the site never pays for it), the A2A agent, Search for Agents,
  *    the OAuth provider and the signed bot key directory, passed in as `endpoints` (src/lib/mcp/worker.ts) and given
  *    the site's headers and noindex.
+ * 8. What belongs to a language served by a Worker of its own (`languageWorkers` in ./switches.ts), for the few requests its routes do not catch.
  *
  * No node or Next.js imports: this file is bundled into the Worker. Everything it knows about the content comes in
  * as WorkerRoutes, generated at build time (scripts/build-cloudflare.ts).
@@ -68,6 +69,10 @@ export interface WorkerRoutes {
    * a copy of the site, so every response from them says noindex, as `_headers` does for the static files.
    */
   noindexHostSuffix: string;
+  /** Languages whose pages another Worker serves: the path of the home page, "/hi", and that Worker's binding. Empty while `languageWorkers` is off. */
+  languageWorkers: readonly { prefix: string; binding: string }[];
+  /** Directory of the scripts and styles, whose names change with their content: "/_next/static/". */
+  hashedFiles: string;
 }
 
 /** The static assets of the Worker: `env.ASSETS` in production, a fake in tests. */
@@ -105,6 +110,13 @@ function withPath(request: Request, pathname: string): Request {
   const url = new URL(request.url);
   url.pathname = pathname;
   return new Request(url, request);
+}
+
+/** Another Worker, over its service binding. */
+function fetcher(env: WorkerEnv, binding: string): Assets {
+  const service = env[binding] as Assets | undefined;
+  if (!service) throw new Error(`the Worker has no binding ${binding}`);
+  return service;
 }
 
 export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<string, Endpoint>> = {}) {
@@ -148,6 +160,11 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
     const url = new URL(request.url);
     const { pathname } = url;
     const site = siteHeaders(url);
+
+    // A language with a Worker of its own. Its routes in the zone send it nearly everything; what still comes here is what a route cannot name
+    // ("/hi?from=x": a route without a wildcard matches no query, and "/hi*" would match /history), and the workers.dev address.
+    const language = routes.languageWorkers.find(({ prefix }) => pathname === prefix || pathname.startsWith(`${prefix}/`) || pathname.startsWith(`${prefix}.`));
+    if (language) return fetcher(env, language.binding).fetch(request);
 
     // The agent endpoints: APIs, not pages, so never indexed; their own CORS and caching headers stand beside the site's.
     if (Object.prototype.hasOwnProperty.call(endpoints, pathname)) {
@@ -199,6 +216,13 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
     }
 
     const response = await assets.fetch(request);
+    // A script of another build than this Worker's: a language's pages are of an earlier or later deploy, and their own Worker has it.
+    if (response.status === 404 && pathname.startsWith(routes.hashedFiles)) {
+      for (const { binding } of routes.languageWorkers) {
+        const other = await fetcher(env, binding).fetch(request);
+        if (other.status === 200 || other.status === 304) return other;
+      }
+    }
     if (response.status === 404 && withoutExtension !== null) {
       const page = await rewritten(request, url, withoutExtension, assets, site);
       if (page) return page;
