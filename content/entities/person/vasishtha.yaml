@@ -143,6 +143,22 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.35-36" }
     note: >-
       Krishna names him only as Varuna's son and as Apava.
+  - bond: child-of
+    target: person.mitra
+    role: father
+    parentage: unstated
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13 App.I.7.25-26" }
+  - bond: child-of
+    target: person.varuna
+    role: father
+    parentage: unstated
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13 App.I.7.25-26" }
 tags:
   - ramayana
   - rishi
