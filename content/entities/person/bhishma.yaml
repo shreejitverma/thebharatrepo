@@ -153,6 +153,12 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.14.5-9" }
     note: >-
       Said in his first report to Dhritarashtra, on the day Bhishma falls to the bed of arrows.
+  - bond: incarnation-of
+    target: person.dyaus-vasu
+    telling: mbh-ce
+    speaker: person.ganga
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.37-42" }
 tags:
   - mahabharata
   - kuru
