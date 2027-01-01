@@ -13,8 +13,8 @@ Every chunk is drafted and reviewed.
 <!-- figures:files -->
 | File | What it holds | Rows | Size |
 |---|---|---|---|
-| `ledger.csv` | One row per named being, group, place, object, tale or event. | 16,246 | 3.13 MB |
-| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 18,369 | 2.28 MB |
+| `ledger.csv` | One row per named being, group, place, object, tale or event. | 16,246 | 3.14 MB |
+| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 18,369 | 2.29 MB |
 | `lineages.csv` | One row per recited genealogy or list, with its members in order. | 2,967 | 0.63 MB |
 <!-- /figures:files -->
 
@@ -24,16 +24,18 @@ One script writes all four and the figures on this page; none of them is edited 
 ### `ledger.csv` columns
 
 - `key`: the stable name of the being in every file, a slug of the English name, with `~` and a qualifier when several beings share the name (`janamejaya~parikshit-son`).
-  A party the text leaves unnamed has a key such as `unnamed~vidura-mother`, and `unnamed` is `true`.
+  A party the text leaves unnamed has a key such as `unnamed~vidura-mother`, and `unnamed` is `true`; so it is for a thing or a group that only a description names, such as Vishnu's conch.
 - `name_en`, `name_iast`, `other_names_iast`: the archive's English spelling, the IAST form as the text prints it, and the other names and epithets the chunks met.
 - `kind`: `person`, `deity`, `group`, `place`, `polity`, `object`, `weapon`, `tale`, `event` or `other`.
 - `qualifier`: what tells the being from its namesakes, where the key list says it.
-- `first_locator`: the first place that names the being, in the critical text where it has one, otherwise in the apparatus or the Harivamsha.
+- `first_locator`: the first place recorded for the being, in the critical text where any row has one, otherwise in the apparatus or the Harivamsha.
+  It may be a range, several places separated by `; `, or a whole chapter or passage (`6.42-43`, `1 App.I.28`).
 - `role`: what the being does, from the first chunk that gives it more than a mention, cut to about 160 characters.
 - `kinship`: how many statements of `kinship.csv` have the being as subject.
-- `tellings`: `mbh-ce` (the constituted text), `mbh-ce-apparatus` (star passages and Appendix I) and `harivamsha-ce`.
-- `tier`: 1 for the principals, 2 for every other being with a role, 3 for a being that is only listed or mentioned in passing.
+- `tellings`: every telling that names the being or makes a statement about it: `mbh-ce` (the constituted text), `mbh-ce-apparatus` (star passages and Appendix I) and `harivamsha-ce`.
+- `tier`: 1 for the principals (so far the persons the archive tells at three reading levels), 2 for every other being with a role, 3 for a being that is only listed or mentioned in passing.
 - `entity_id`, `status`: the archive's record of the being, and how sure the match is: `exists` (a verse or a bond in common, or read by a person), `by name` (only the name agrees, or another being has a better claim to the record) or `none`.
+  Events, tales and objects are matched by name only, and the ledger often names an event otherwise than the archive does, so `none` on such a row does not mean that the archive lacks it.
 - `origin_mode`, `origin_locator`: a birth that is not an ordinary one, and where the text tells it.
 - `mentions`: at how many different places the chunks name the being; not a count of its occurrences in the text.
 - `chunks`, `review`: the chunks that name the being, and whether all (`reviewed`), some (`partly reviewed`) or none (`unreviewed`) of them were reviewed.
@@ -41,14 +43,17 @@ One script writes all four and the figures on this page; none of them is edited 
 ### `kinship.csv` columns
 
 One row is one statement, however many verses make it.
+A statement is distinct by all of the columns from `subject` to `telling`, so what the constituted text and the apparatus both say, or what is said once outright and once by a patronymic, has a row for each.
 
 - `stmt`: the id of the statement, which is the id of its first row in the chunks (`m050-K0002`).
 - `subject`, `bond`, `target`, `role`, `parentage`, `patronymic`, `portion`, `kin_relation`, `status`, `telling`: who is what to whom, in the vocabulary of STYLE.md section 18.
   `patronymic` is `true` when only a patronymic says so, and `status` separates what is stated from what is denied, contested, conditional or foretold.
-- `event`: for `slain-by`, the event in which it happens.
+- `event`: for `slain-by`, the event in which it happens; several are separated by `;`.
 - `stated_at`: every place that makes the statement, separated by `; `.
   `@` and a key name the character who says it (`1.177.14@dhrishtadyumna`); a place without `@` is the narrator's.
-- `differs`: the statements it disagrees with.
+  Places joined by a comma were recorded together for one reading of the statement, and a speaker after the last of them goes for all (`1.140.4-6,1.142.7@hidimba~rakshasi`).
+  A star or Appendix number without a line (`1.48.6*435`) means the whole passage, and a letter belongs to the number (`4 App.I.4D`).
+- `differs`: the statements it disagrees with; each of them names it in turn.
   Both are kept, each with its own places.
 - `review`: as in `ledger.csv`.
 
@@ -61,7 +66,7 @@ Two recitations of one line are never merged, even where they agree.
 - `locators`: its first and last place.
 - `members`: `position=key` in the order recited.
   A key alone is the first member or a child, `~` before it marks a descendant and `+` the next in a list or a succession.
-  `<` and a number give the position of the parent where the chunk records it, and `mother:` and `begetter:` name them where the recitation does.
+  `<` and a number give the position of the parent where the chunk records it, and `mother:` and `begetter:` name them where the recitation does, several joined by `+` when it gives them together.
 - `review`: as in `ledger.csv`.
 
 ## Text basis
@@ -127,7 +132,7 @@ In 165 of the 201 reviewed chunks the reviewer was another model of the drafter'
   `ledger-stats.md` lists the questions the verses leave open and the doubts nobody has read; the checks see shared parents, spouses and killers, spellings, kinds and sexes, and miss a namesake who differs in none of these.
 - `role`, `name_en` and `first_locator` come from single chunks, and the first chunk to give a role is not always the one that matters most.
 - `mentions` depends on how many statements the chunks wrote, so it ranks beings only roughly.
-- `sorensen_headword` and the upaparvan, which the design asks for, are not filled: the cross-check against Sorensen's Index has not been done.
+- The ledger has no column for Sorensen's headwords or for the upaparvan: the cross-check against his Index has not been done.
 - Readings of the electronic text have not been checked against the printed edition, as those of the [Ramayana ledger](../ramayana/ledger.md) were.
 
 ## Rebuilding the files

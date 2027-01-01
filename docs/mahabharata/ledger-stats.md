@@ -14,7 +14,7 @@
 | Kinship statements after merging | 18,369 |
 | Kinship rows that repeat a statement made elsewhere | 16,253 |
 | Recitations | 2,967 (298 with a line of descent, the rest lists) |
-| References rewritten through aliases.csv or splits.csv | 804 |
+| References rewritten through aliases.csv or splits.csv | 808 |
 | Keys used but defined nowhere | 0 |
 | Keys of being rows that no key list registers | 217 |
 | `Differs` notes that name a row no chunk has | 0 |
@@ -25,7 +25,7 @@
 | Undecided: keys that may stand for two beings | 0 |
 | Undecided: pairs of keys that may be one being | 0 (0 strong) |
 | Rows whose notes hold an unquoted comma (read as notes) | 0 |
-| Input digest | 117c90820fdf244f |
+| Input digest | bd3fa5778952f3a8 |
 
 ## Open questions of identity
 
@@ -80,7 +80,7 @@ The verses do not settle these; the keys stay as they are until a reader or the 
 | group | 1632 | 0 | 430 | 1202 |
 | object | 376 | 0 | 156 | 220 |
 | other | 831 | 0 | 243 | 588 |
-| person | 6161 | 0 | 1438 | 4723 |
+| person | 6161 | 57 | 1381 | 4723 |
 | place | 1599 | 0 | 264 | 1335 |
 | polity | 307 | 0 | 22 | 285 |
 | tale | 635 | 0 | 560 | 75 |
@@ -92,20 +92,20 @@ A row counts in the book where it is first named; a statement in the book that f
 
 | Book | First named | Statements first made |
 |---|---|---|
-| 1 Adi | 3983 | 5883 |
-| 2 Sabha | 1201 | 524 |
-| 3 Vana | 2008 | 1422 |
-| 4 Virata | 245 | 257 |
-| 5 Udyoga | 771 | 1011 |
-| 6 Bhishma | 773 | 435 |
-| 7 Drona | 721 | 967 |
+| 1 Adi | 3960 | 5883 |
+| 2 Sabha | 1199 | 524 |
+| 3 Vana | 2024 | 1422 |
+| 4 Virata | 246 | 257 |
+| 5 Udyoga | 774 | 1011 |
+| 6 Bhishma | 774 | 435 |
+| 7 Drona | 722 | 967 |
 | 8 Karna | 387 | 524 |
 | 9 Shalya | 713 | 664 |
 | 10 Sauptika | 43 | 46 |
 | 11 Stri | 46 | 56 |
-| 12 Shanti | 1059 | 1026 |
-| 13 Anushasana | 1046 | 818 |
-| 14 Ashvamedhika | 184 | 150 |
+| 12 Shanti | 1060 | 1026 |
+| 13 Anushasana | 1047 | 818 |
+| 14 Ashvamedhika | 185 | 150 |
 | 15 Ashramavasika | 49 | 60 |
 | 16 Mausala | 44 | 40 |
 | 17 Mahaprasthanika | 24 | 4 |
@@ -145,28 +145,28 @@ None is left: every doubt the checks raised was read.
 
 ## Statements made most often
 
-| Statement | Rows | First row |
-|---|---|---|
-| `duryodhana` child-of `dhritarashtra` | 173 | m000-K0591 |
-| `yudhishthira` child-of `pandu` | 138 | m000-K0413 |
-| `arjuna~pandava` child-of `pandu` | 124 | m000-K0423 |
-| `hundred-sons-of-dhritarashtra` child-of `dhritarashtra` | 120 | m009-K0358 |
-| `ashvatthaman` child-of `drona` | 115 | m000-K0540 |
-| `bhima~pandava` child-of `pandu` | 108 | m000-K0418 |
-| `yudhishthira` child-of `kunti` | 106 | m000-K0805 |
-| `nakula` child-of `pandu` | 99 | m000-K0428 |
-| `sahadeva~pandava` child-of `pandu` | 98 | m000-K0433 |
-| `krishna` child-of `vasudeva~krishna-father` (patronymic) | 96 | m000-K0073 |
-| `nakula` kin-of `sahadeva~pandava` | 96 | m000-K0095 |
-| `sahadeva~pandava` child-of `madri` | 85 | m004-K1012 |
-| `yudhishthira` child-of `dharma` | 84 | m009-K0016 |
-| `arjuna~pandava` child-of `kunti` | 83 | m004-K0923 |
-| `nakula` child-of `madri` | 82 | m004-K1011 |
-| `yudhishthira` child-of `kunti` (patronymic) | 68 | m011-K0006 |
-| `duryodhana` child-of `dhritarashtra` | 67 | m000-K0577 |
-| `bhima~pandava` kin-of `yudhishthira` | 66 | pilot-K2520 |
-| `arjuna~pandava` kin-of `yudhishthira` | 64 | m000-K0496 |
-| `vritra` slain-by `indra` | 63 | m001-K0080 |
+| Statement | Telling | Rows | First row |
+|---|---|---|---|
+| `duryodhana` child-of `dhritarashtra` | mbh-ce | 173 | m000-K0591 |
+| `yudhishthira` child-of `pandu` | mbh-ce | 138 | m000-K0413 |
+| `arjuna~pandava` child-of `pandu` | mbh-ce | 124 | m000-K0423 |
+| `hundred-sons-of-dhritarashtra` child-of `dhritarashtra` | mbh-ce | 120 | m009-K0358 |
+| `ashvatthaman` child-of `drona` | mbh-ce | 115 | m000-K0540 |
+| `bhima~pandava` child-of `pandu` | mbh-ce | 108 | m000-K0418 |
+| `yudhishthira` child-of `kunti` | mbh-ce | 106 | m000-K0805 |
+| `nakula` child-of `pandu` | mbh-ce | 99 | m000-K0428 |
+| `sahadeva~pandava` child-of `pandu` | mbh-ce | 98 | m000-K0433 |
+| `krishna` child-of `vasudeva~krishna-father` (patronymic) | mbh-ce | 96 | m000-K0073 |
+| `nakula` kin-of `sahadeva~pandava` | mbh-ce | 96 | m000-K0095 |
+| `sahadeva~pandava` child-of `madri` | mbh-ce | 85 | m004-K1012 |
+| `yudhishthira` child-of `dharma` | mbh-ce | 84 | m009-K0016 |
+| `arjuna~pandava` child-of `kunti` | mbh-ce | 83 | m004-K0923 |
+| `nakula` child-of `madri` | mbh-ce | 82 | m004-K1011 |
+| `yudhishthira` child-of `kunti` (patronymic) | mbh-ce | 68 | m011-K0006 |
+| `duryodhana` child-of `dhritarashtra` | mbh-ce-apparatus | 67 | m000-K0577 |
+| `bhima~pandava` kin-of `yudhishthira` | mbh-ce | 66 | pilot-K2520 |
+| `arjuna~pandava` kin-of `yudhishthira` | mbh-ce | 64 | m000-K0496 |
+| `vritra` slain-by `indra` | mbh-ce | 63 | m001-K0080 |
 
 ## Chunks
 
