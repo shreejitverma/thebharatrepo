@@ -4392,3 +4392,24 @@
   reason: The verse counts six sons and has six names only if the word dhīmān, "wise", is one of them (1.70.22). The same verse stands in the Harivamsha (HV 21.10).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.ashtavakra-defeats-bandin
+  before: The text for teenagers said that the life of Ashtavakra's father is at stake in the contest.
+  after: It says that the brahmins who lose to Bandin are sunk in the water, as his father was.
+  reason: Kahoda was sunk years before (3.132.13), and what Ashtavakra asks for is that Bandin meet the fate of those he beat (3.134.23). That Kahoda is alive comes out only after the contest (3.134.24-25, 3.134.31).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.ashvatthaman-and-arjuna-release-great-weapons
+  before: The text for children said that the two sages asked both men to take their weapons back.
+  after: It says that they stood between the fires to calm them, and that Arjuna called his weapon back.
+  reason: The sages say only that no warrior before had used this weapon on men (10.14.16), and Arjuna withdraws his at the sight of them (10.15.1). Vyasa tells Ashvatthaman to withdraw his later, after he has said that he cannot (10.15.15, 10.15.25).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: event.balarama-and-krishna-depart
+  before: The text for children said that Krishna lay down to rest.
+  after: It says that he lay down and went into deep meditation.
+  reason: He judges that the time of his passing has come, restrains his senses, speech and mind, and lies down in yoga (16.5.18-20).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
