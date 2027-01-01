@@ -120,6 +120,7 @@ Turning it on is a change of one line there, in a pull request of its own, so CI
 | Switch | What it does | What must exist first |
 |---|---|---|
 | `staticPages` | No page runs the Worker | The two zone rules below |
+| `pictures` | Pictures come from the site's own host, in fixed sizes | The bucket connected to `media.thebharatrepo.com`, and a first sync ([`docs/media.md`](../media.md)) |
 
 ## Every page a static asset
 

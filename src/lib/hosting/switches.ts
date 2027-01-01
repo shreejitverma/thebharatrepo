@@ -17,10 +17,16 @@ export interface Switches {
    * Markdown instead of the Worker.
    */
   staticPages: boolean;
+  /**
+   * Pictures come from the site's own host in fixed sizes (src/lib/content/media.ts), where the last media-sync verified them; the others stay
+   * as they are. Needs the bucket thebharatrepo-media connected to media.thebharatrepo.com.
+   */
+  pictures: boolean;
 }
 
 export const SWITCHES: Readonly<Switches> = {
   staticPages: false,
+  pictures: false,
 };
 
 type Env = Readonly<Record<string, string | undefined>>;

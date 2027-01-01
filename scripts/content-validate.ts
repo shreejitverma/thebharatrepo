@@ -5,11 +5,17 @@
  */
 
 import { nasalSpellingWarnings } from '../src/lib/content/hindi-spelling';
-import { loadContentUncached } from '../src/lib/content/load';
+import { contentRoots, loadContentUncached } from '../src/lib/content/load';
+import { loadMedia, readLock } from '../src/lib/content/media';
 import { orderStatements } from '../src/lib/content/order-of-battle';
 import { GRADES, KINDS, citationId, isTraditional } from '../src/lib/content/schema';
 
 const g = loadContentUncached();
+const media = loadMedia(contentRoots());
+g.errors.push(...media.problems);
+// A record the last media-sync did not verify has nothing to show yet: the page says so in words, and so does this.
+const unsynced = [...media.records.keys()].filter((id) => !Object.hasOwn(readLock().pictures, id));
+g.warnings.push(...unsynced.map((id) => ({ file: `content/media/${id.slice('media.'.length)}.yaml`, message: `${id} is not in content/media.lock.json: run scripts/media-sync.ts (docs/media.md)` })));
 const hindi = g.translations.get('hi');
 if (hindi) g.warnings.push(...nasalSpellingWarnings(Object.values(hindi).flatMap((set) => [...set.values()])));
 const report = process.argv.includes('--report');
