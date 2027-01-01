@@ -16,9 +16,9 @@ summary: >-
   contents calls the king tested by the hawk and the dove Shibi, while the story itself calls him Ushinara.
 summaries:
   kids: >-
-    King Shibi was famous for giving. When he and three other kings drove to heaven in their chariots, his went
-    ahead of the others, because he had given away everything he had. He said that he had never told a lie, not
-    even in a game. Many people also know him as the king who gave his own flesh to save a dove from a hawk. In the
+    King Shibi was famous for giving. When he and four other kings drove to heaven in their chariots, his went ahead
+    of the others, because he had given away everything he had. He said that he had never told a lie, not even in a
+    game. Many people also know him as the king who gave his own flesh to save a dove from a hawk. In the
     Mahabharata's long telling of that story the king is called Ushinara.
   teen: >-
     Who was the king who saved the dove? The Mahabharata gives two answers. Its summary of contents and Bhishma
@@ -79,6 +79,7 @@ bonds:
     telling: mbh-ce
     speaker: person.narada
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.116.1" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.116.17-20" }
 tags:
   - mahabharata

@@ -52,7 +52,7 @@ bonds:
     parentage: birth
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.5" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.4-5" }
   - bond: slain-by
     target: person.krishna
     telling: harivamsha-ce
