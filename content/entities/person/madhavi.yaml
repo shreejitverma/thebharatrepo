@@ -14,9 +14,9 @@ summary: >-
   kings and to Vishvamitra. Offered a svayamvara at the end, she chooses the forest and lives there among the deer.
 summaries:
   kids: >-
-    The seer Galava had to give his teacher eight hundred rare horses. King Yayati could not provide them, so he
-    gave Galava his daughter Madhavi instead. For the horses they owned, three kings each had a son with her, and
-    so did the seer Vishvamitra. At last she was free to choose a husband. She passed by every suitor who had come
+    The seer Galava owed his teacher Vishvamitra eight hundred rare horses. King Yayati could not provide them, so he
+    gave Galava his daughter Madhavi instead. Three kings gave horses and each had a son with her. The teacher took
+    her in place of the rest, and had a son too. At last she was free to choose a husband. She passed by every suitor
     and chose the forest, where she lived among the deer.
   teen: >-
     When the first king can pay only a quarter of the horses, Madhavi herself finds the way out. By a boon she
@@ -49,9 +49,10 @@ claims:
       kings and himself.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.113.18" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.15-17" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.116.17-20" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.117.14-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.117.11-23" }
 corpus:
   - mahabharata
 attested:
@@ -95,7 +96,7 @@ bonds:
     marriage: given for two hundred horses, until the birth of one son
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.113.20-21" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.15-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.5-21" }
     note: >-
       Galava offers her to be the king's wife; Narada's story returns her to Galava after the birth.
 tags:
