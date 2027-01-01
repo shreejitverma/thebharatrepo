@@ -154,7 +154,7 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.6" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
           note: >-
             He comes with Virata.
-        - name: { en: "Madirashva", iast: "Madirāśva", native: "मदिराश्व" }
+        - person: person.madirashva
           realm: { en: "Matsya", iast: "Matsya", native: "मत्स्य" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.6" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
@@ -220,7 +220,7 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
           note: >-
             A Nila of Mahishmati comes to Duryodhana (5.19.23); the verse does not say whether this is another king.
-        - name: { en: "Vardhakshemi", iast: "Vārdhakṣemi", native: "वार्धक्षेमि" }
+        - person: person.vardhakshemi
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.16" }]
         - name: { en: "Chitrayudha", iast: "Citrāyudha", native: "चित्रायुध" }
@@ -235,7 +235,7 @@
         - name: { en: "Chandrasena", iast: "Candrasena", native: "चंद्रसेन" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.18" }]
-        - name: { en: "Senabindu", iast: "Senābindu", native: "सेनाबिंदु" }
+        - person: person.senabindu
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.19" }]
         - name: { en: "Rochamana", iast: "Rocamāna", native: "रोचमान" }

@@ -1,0 +1,52 @@
+id: person.ilina
+type: person
+kind: person
+names:
+  en: Ilina
+  iast: Ilina
+  native: इलिन
+  alternates:
+    - Ilila
+  qualifier: "father of Dushyanta"
+summary: >-
+  Ilina, son of Tamsu, is a king of the Puru line and the father of Dushyanta and four other sons by Rathantari.
+  The verse genealogy says that he, like his father, conquered the whole earth. Southern manuscripts and the
+  appendices call him Ilila. The Harivamsha gives Dushyanta another father.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      His five sons are likened to the five elements: Dushyanta, who becomes king, and then Shura, Bhima,
+      Pravasu and Vasu. The prose genealogy names Kalindi as Ilina's mother and says briefly that Rathantari
+      bore him five sons, Dushyanta first.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.13-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.28-29" }
+  - text: >-
+      In lines added to the tale of Shakuntala, Dushyanta tells her that he is the son of the royal seer Ilila.
+      In the Harivamsha his father is Suraugha, and his mother Upadanavi.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.65.7*589" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.46-47" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.13" }
+bonds:
+  - bond: child-of
+    target: person.tamsu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.28" }
+tags:
+  - mahabharata
+  - lunar-line
+  - king
+review:
+  status: draft
+  author: claude-opus-5-6

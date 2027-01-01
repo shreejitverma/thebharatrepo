@@ -1,0 +1,74 @@
+id: person.supratika-elephant
+type: person
+kind: person
+names:
+  en: Supratika (elephant of Bhagadatta)
+  iast: Supratīka Gaja
+  native: सुप्रतीक
+  shared:
+    - Supratika
+  qualifier: "war elephant of King Bhagadatta"
+summary: >-
+  Supratika is the war elephant of old King Bhagadatta of Pragjyotisha. It breaks the Pandava lines by itself,
+  hurls Satyaki's chariot and comes close to killing Bhima. Sanjaya says that Indra had conquered the demons on
+  this very elephant. On the twelfth day Arjuna kills it with one arrow between the temples, and then its rider.
+summaries:
+  kids: >-
+    Supratika was the biggest and bravest elephant in the great war. Old King Bhagadatta rode on him. He could
+    stop another charging elephant the way a beach stops the sea. When he ran, soldiers scattered like cows
+    before a herdsman. People said that Indra, king of the gods, had once ridden him. In the end only Arjuna
+    could bring him down.
+  teen: >-
+    The poet gives the elephant a hero's death. Covered with arrows, it shines like a cloud shot through with
+    sunbeams, and the frightened army sees a hundred elephants where there is one. When Arjuna's arrow goes in
+    up to the feathers, it stiffens, falls on its tusks and dies with a cry of pain. Only then does Arjuna shoot
+    the king.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The Bhishma Parvan names it on the eighth day. Bhima kills over a hundred of the men who guard its feet;
+      arrows make it stream with blood like a hill veined with ore. It holds the charging elephant of the
+      Dasharna king, so that even the Pandavas cheer, and tramples chariots, horses and men until their army
+      shrivels like leather in fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.91.23-54" }
+  - text: >-
+      On the twelfth day it rushes at Bhima with ears spread and trunk curled, and the army cries that he is
+      dead. It rips open the Dasharna king's elephant, seizes Satyaki's chariot and throws it, sprays Bhima's
+      horses with water from its trunk so that they bolt, and kills the driver of Yuyutsu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.25.19-59" }
+  - text: >-
+      Arjuna first strips off its armour with a net of arrows. After Krishna has taken Bhagadatta's last weapon
+      on his own chest, Arjuna kills the elephant and then the king. In these chapters the constituted text
+      leaves the elephant without a name; the summary of the Drona Parvan calls it Supratika.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.36-43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.161" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.161" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.91.23" }
+bonds:
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-12
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.37-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.161" }
+tags:
+  - mahabharata
+  - animal
+  - elephant
+  - pragjyotisha
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

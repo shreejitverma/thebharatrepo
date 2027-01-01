@@ -131,41 +131,35 @@ members:
     link: child
     mother: { name: { en: "Sudeva", iast: "Sudevā" } }
     locator: "1.90.23"
-  - node: matinara
-    name: { en: "Matinara", iast: "Matināra" }
+  - entity: person.matinara
     link: child
     mother: { name: { en: "Jvala", iast: "Jvālā" } }
     locator: "1.90.24"
-  - node: tamsu
-    name: { en: "Tamsu", iast: "Taṃsu" }
+  - entity: person.tamsu
     link: child
     mother: { name: { en: "Sarasvati", iast: "Sarasvatī" } }
     locator: "1.90.26; 1.90.28"
-  - node: ilina
-    name: { en: "Ilina", iast: "Ilina" }
+  - entity: person.ilina
     link: child
     mother: { name: { en: "Kalindi", iast: "Kālindī" } }
     locator: "1.90.28"
   - entity: person.dushyanta
     link: child
-    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī" } }
+    mother: { entity: person.rathantari }
     locator: "1.90.29"
   - entity: person.bharata-son-of-dushyanta
     link: child
     mother: { entity: person.shakuntala }
     locator: "1.90.30"
-  - node: bhumanyu
-    name: { en: "Bhumanyu", iast: "Bhumanyu" }
+  - entity: person.bhumanyu
     link: child
     mother: { name: { en: "Sunanda", iast: "Sunandā" } }
     locator: "1.90.34"
-  - node: suhotra-bhumanyu-son
-    name: { en: "Suhotra", iast: "Suhotra" }
+  - entity: person.suhotra-son-of-bhumanyu
     link: child
     mother: { name: { en: "Jaya", iast: "Jayā" } }
     locator: "1.90.35"
-  - node: hastin
-    name: { en: "Hastin", iast: "Hastin" }
+  - entity: person.hastin
     link: child
     mother: { name: { en: "Suvarna", iast: "Suvarṇā" } }
     locator: "1.90.36"

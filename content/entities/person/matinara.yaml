@@ -1,0 +1,42 @@
+id: person.matinara
+type: person
+kind: person
+names:
+  en: Matinara
+  iast: Matināra
+  native: मतिनार
+  qualifier: "king chosen as husband by the river Sarasvati"
+summary: >-
+  Matinara is a learned king of the Puru line. The prose genealogy tells that he held a sacrifice of twelve
+  years on the Sarasvati, and that when it was over the river came to him and chose him for her husband. Their
+  son is Tamsu, who carries on the line to Dushyanta and Bharata.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He is the son of Riksha and of Jvala, a daughter of Takshaka. After the long sacrifice Sarasvati
+      approaches him, and she bears him Tamsu. Vaishampayana quotes an old verse of the family that names river,
+      father and son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.24-28" }
+  - text: >-
+      In the verse genealogy he comes after Richepu and is Puru's great-grandson, many generations nearer to
+      Puru than in the prose. He has four sons of boundless valour there: Tamsu, Mahat, Atiratha and Druhyu. The
+      Harivamsha gives him three. Neither names their mother.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.11" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.43-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.11" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.43" }
+tags:
+  - mahabharata
+  - lunar-line
+  - king
+review:
+  status: draft
+  author: claude-opus-5-6

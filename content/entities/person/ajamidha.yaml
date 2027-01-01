@@ -51,6 +51,16 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.50.5" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.31" }
+bonds:
+  - bond: child-of
+    target: person.suhotra-son-of-bhumanyu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.26" }
+    note: >-
+      The prose genealogy makes him the son of Vikunthana and great-grandson of Suhotra (1.90.36-38).
 tags:
   - mahabharata
   - puru

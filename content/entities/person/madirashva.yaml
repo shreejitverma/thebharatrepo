@@ -1,0 +1,54 @@
+id: person.madirashva
+type: person
+kind: person
+names:
+  en: Madirashva
+  iast: Madirāśva
+  native: मदिराश्व
+  qualifier: "younger brother of Shatanika of Matsya"
+summary: >-
+  Madirashva is a warrior of the Matsya royal house, younger brother of Shatanika and so, by what the text says
+  of Shatanika, a brother of King Virata. He arms for the fight over the stolen cattle, follows Shatanika into
+  the Trigarta ranks and later fights in the great war, where Drona kills him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When the Trigartas raid Virata's herds he puts on a strong coat of mail, all of iron and finely plated.
+      Shatanika and Vishalaksha cut their way into the enemy's chariots, and he and Suryadatta come behind them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.10-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.31.15-16" }
+  - text: >-
+      He is among the leaders whom Virata brings to the Pandavas. Bhishma counts him as an excellent chariot
+      fighter. Sanjaya's list of the dead gives him, like Satyadhriti and Suryadatta, to Drona's arrows.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.6-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.83" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.11" }
+bonds:
+  - bond: kin-of
+    target: person.shatanika-brother-of-virata
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.11" }
+  - bond: slain-by
+    target: person.drona
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.83" }
+tags:
+  - mahabharata
+  - matsya
+  - pandava-ally
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6
