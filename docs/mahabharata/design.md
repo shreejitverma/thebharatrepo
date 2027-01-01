@@ -168,7 +168,7 @@ Every id begins `fixture-`, and every name, source and locator is invented.
 
 - Two houses, `house.fixture-lunar` and `house.fixture-rival`, in the corpus `fixture-epic`, with the tellings `fixture-main` (the corpus default) and `fixture-variant`.
 - One source, `src.fixture-epic-edition`, cited in the form of a named locator scheme and checked against the shape `locator-shapes/fixture-epic.json`, which lists no star passages and no appendices.
-- Persons that between them hold every parentage, every origin mode and every bond kind: a father in law beside a human begetter and beside a divine one, a foster father, an adoption, twins born of a rite, a child of a boon, a mind-born son, a child born as two halves to two mothers, a queen found in a furrow, a wife of three brothers, a rebirth, a bond a character asserts, a contested, a denied, a conditional and a foretold bond, a patronymic and a stated twin.
+- Persons that between them hold every parentage, every origin mode and every bond kind: a father in law beside a human begetter and beside a divine one, a foster father, an adoption, twins born of a rite, a child of a boon, a mind-born son, a child born as two halves to two mothers, a queen found in a furrow, a wife of three brothers, a rebirth, a bond a character asserts, a contested, a denied, a conditional and a foretold bond, a patronymic and a stated twin, and a daughter a character gives two fathers who stand in different rows.
 - Two recitations of one house that disagree, one of which branches, names mothers, a begetter and a member's own locator, and joins the other through an `alignKey`; and one catalogue of sons with shared bonds.
 - The dating profile `fixture-war` with two reckonings and three phases, a war event and one battle day with commanders and formations.
 - A wheel cluster for the corpus.
@@ -206,13 +206,15 @@ The Mahabharata's surfaces are the Ramayana desk's generic epic pages with one m
 | What only characters tell | `src/lib/epics/spoken.ts`, `hubHears` in `src/lib/epics/houses.ts`, `src/components/epics/SpokenMark.tsx` |
 | Edge styles of the two fathers | `PARENTAGE_STYLE` in `src/lib/epics/tree.ts`, `src/styles/epics.css` |
 | Routes | `src/app/[lang]/mahabharata/` (hub, `tree`, `lineages`, `war`) |
-| Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/lib/epics/spoken.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
+| Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/lib/epics/spoken.test.ts`, `src/lib/epics/two-fathers.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
 
 Choices made while building:
 
 - The legal line draws as the main line: a father in law (`legal`) and a birth mother share one line from their marriage, and `unstated` draws there too.
   A begetter (long dash), a deity, a boon or an emanation (dots in the accent colour) and a parent of whose rite the child is born (dash and dot in gold) draw as secondary curves, each ending at its own place on the child's box, so two never meet.
   The lookup table `PARENTAGE_STYLE` names a style for every parentage; an unknown one draws as a secondary curve.
+- Two parents who are no couple, such as Mitra and Varuna, both fathers of one child, have a line each.
+  Lines of one style would meet the child at one point, so they end side by side there, in the order they come in, and each has its own mark or badge, which stands where it covers no box and no other mark (`src/lib/epics/two-fathers.test.ts`, over every tree of the archive).
 - A line of a telling other than the one shown first is dashed and grey, and carries a badge with the number of every telling that tells it ("2,3"); the key lists each number beside its telling.
   The badge is hidden from assistive technology: each line's accessible name says the telling, and names every parent with how the bond holds ("child of Fixture Hesh, as begetter").
   A parent or spouse whose bond is contested reads "contested in the telling" there and in the tree's list when every bond to them on the line is contested, and "contested in <telling>" when only some of the line's tellings contest it; the line's stroke does not change.
@@ -298,6 +300,7 @@ The trees therefore draw a bond with a `speaker`, and never as the narrator's.
 - The small drawing on a person's page adds the same kin after the narrator's in each row, with the quotation mark, and its caption names the tellers of the lines it shows.
   It shows the first telling that gives the person a parent, a spouse or a child, and the link below it opens the first hub whose tree draws them, their own corpora's before the rest, so Savitri, whose record lists the Ramayana, leads to the Mahabharata's.
 - The routing is the same for every line: a spoken main line is routed as the narrator's are, and a spoken begetter, deity or rite, or a line of another telling, is a curve.
+  A curve bends only between the rows and passes each row by a free column, so it runs through nobody's box; before 2027-01-01 it ran straight from parent to child, and the line from a parent two rows up crossed whoever stood between.
   Spoken lines are drawn beneath the narrator's, so a stretch both share reads as the narrator's.
 - A tree to which no spoken line is added keeps its geometry.
 

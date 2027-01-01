@@ -27,7 +27,7 @@ const route = (kind: Route['kind'], label: string): Route => ({ label, kind, pat
 describe('linkedHubs', () => {
   it("links a hub whose corpus has entities, counting what its page lists", () => {
     expect(linkedHubs(familyGraph()).map((s) => ({ hub: s.hub.id, records: s.records, characters: s.characters, episodes: s.episodes }))).toEqual([{ hub: 'ramayana', records: 11, characters: 11, episodes: 0 }]);
-    expect(linkedHubs(epicGraph()).map((s) => ({ hub: s.hub.id, records: s.records, characters: s.characters, episodes: s.episodes }))).toEqual([{ hub: 'mahabharata', records: 28, characters: 26, episodes: 0 }]);
+    expect(linkedHubs(epicGraph()).map((s) => ({ hub: s.hub.id, records: s.records, characters: s.characters, episodes: s.episodes }))).toEqual([{ hub: 'mahabharata', records: 29, characters: 27, episodes: 0 }]);
   });
 
   it('counts the episodes of the story, and an entity of the corpus outside it only as a record', () => {

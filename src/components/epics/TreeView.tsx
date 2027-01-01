@@ -7,7 +7,7 @@ import type { LocalizedGraph } from '@/lib/content/translations';
 import { NODE_H, NODE_W } from '@/lib/epics/layout';
 import { tellersOf } from '@/lib/epics/spoken';
 import { boxBaselines, boxText } from '@/lib/epics/text';
-import { EDGE_STYLES, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
+import { badgeWidth, EDGE_STYLES, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
 import { fullName, personRef, saidBy, tellingLabeller } from '@/lib/epics/view';
 import StaticMarkup from '@/components/StaticMarkup';
 import Cite from './Cite';
@@ -309,7 +309,7 @@ function edgeTitle(e: TreeEdge, person: (id: string) => { name: string }, i18n: 
 /** A variant line's badge: the numbers of its tellings, "2,3", on a pill that widens with them. */
 function Badge({ x, y, ns }: NonNullable<TreeEdge['badge']>) {
   const label = ns.join(',');
-  const w = Math.max(16, label.length * 6 + 6);
+  const w = badgeWidth(label);
   return (
     <g className="tree__badge" aria-hidden="true">
       <rect x={x - w / 2} y={y - 8} width={w} height={16} rx={8} />

@@ -129,21 +129,52 @@ test.describe('two fathers in the tree', () => {
     await expect(pop).toContainText('1.1.23');
   });
 
-  test('keeps its zoom and Fit buttons off the drawing on a phone', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto('/mahabharata/tree/fixture-lunar');
-    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
-    await page.getByRole('button', { name: 'Fit' }).click();
-    const tools = (await page.locator('.tree__tools').boundingBox())!;
-    const frame = (await page.locator('.tree__frame').boundingBox())!;
-    // The tools sit above the frame, so no node, wherever the drawing is panned, can lie under them.
-    expect(tools.y + tools.height).toBeLessThanOrEqual(frame.y);
-    for (const node of await page.locator('.tree__node rect').all()) {
-      const box = await node.boundingBox();
-      if (!box) continue;
-      const overlaps = box.x < tools.x + tools.width && tools.x < box.x + box.width && box.y < tools.y + tools.height && tools.y < box.y + box.height;
-      expect(overlaps).toBe(false);
+  test('keeps its zoom and Fit buttons off the drawing at every width, at first and after Fit', async ({ page }) => {
+    /** The boxes drawn in the frame that lie under a tool: what a box shows is cut at the edge of its frame. */
+    const covered = () =>
+      page.evaluate(() => {
+        const frame = document.querySelector('.tree__frame')!.getBoundingClientRect();
+        const tools = [...document.querySelectorAll('.tree__tool')].map((t) => t.getBoundingClientRect());
+        return [...document.querySelectorAll<SVGGElement>('.tree__node')].flatMap((n) => {
+          const r = n.querySelector('rect')!.getBoundingClientRect();
+          const [left, right, top, bottom] = [Math.max(r.left, frame.left), Math.min(r.right, frame.right), Math.max(r.top, frame.top), Math.min(r.bottom, frame.bottom)];
+          return tools.some((t) => left < t.right && right > t.left && top < t.bottom && bottom > t.top) ? [n.dataset.name] : [];
+        });
+      });
+    for (const width of [360, 768, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree/fixture-lunar']) {
+        await page.goto(path);
+        await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+        expect(await covered(), `${path} at ${width} px`).toEqual([]);
+        await page.locator('.tree__tool').last().click();
+        expect(await covered(), `${path} at ${width} px, fitted`).toEqual([]);
+        // They sit above the frame, so no box can come under them wherever the drawing is panned.
+        const tools = (await page.locator('.tree__tools').boundingBox())!;
+        const frame = (await page.locator('.tree__frame').boundingBox())!;
+        expect(tools.y + tools.height).toBeLessThanOrEqual(frame.y);
+      }
     }
+  });
+
+  test('gives the child of two fathers a clear line to each, in the whole tree and in the tree of the house', async ({ page }) => {
+    // Fixture Brea: Fixture Jorun says that Fixture Belan and, a row lower, his son Fixture Calen are both her fathers.
+    for (const path of ['/mahabharata/tree', '/mahabharata/tree/fixture-lunar']) {
+      await page.goto(path);
+      const lines = page.locator('.tree__edges .tree__edge--spoken', { has: page.locator('title', { hasText: /^Fixture Brea, child of / }) });
+      await expect(lines.locator('title')).toHaveText([/child of Fixture Belan; as Fixture Jorun tells it/, /child of Fixture Calen; as Fixture Jorun tells it/]);
+      const crossed = await lines.evaluateAll((edges) => {
+        const boxes = [...document.querySelectorAll<SVGGElement>('.tree__node')].map((n) => ({ name: n.dataset.name, box: n.querySelector('rect')!.getBBox() }));
+        return edges.flatMap((e) => {
+          const line = e.querySelector<SVGPathElement>('.tree__edge-line')!;
+          const length = line.getTotalLength();
+          const points = Array.from({ length: Math.ceil(length / 3) }, (_, i) => line.getPointAtLength(i * 3));
+          return boxes.filter(({ box }) => points.some((p) => p.x > box.x + 1 && p.x < box.x + box.width - 1 && p.y > box.y + 1 && p.y < box.y + box.height - 1)).map(({ name }) => name);
+        });
+      });
+      expect(crossed, path).toEqual([]);
+    }
+    await expect(page.locator('.tree-list li[data-id="person.fixture-brea"] > .tree-list__links')).toHaveText(/Fixture Belan.*as Fixture Jorun tells it[\s\S]*Fixture Calen.*as Fixture Jorun tells it/);
   });
 
   test('draws what only a character tells on a line of its own, with the teller', async ({ page }) => {

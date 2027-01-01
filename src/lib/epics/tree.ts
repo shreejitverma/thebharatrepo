@@ -11,7 +11,8 @@
  * a boon or an emanation dotted; a birth of a parent's rite dash and dot. An edge no bond of the primary telling states
  * is a variant, drawn dashed and grey with a numbered badge naming its telling. Main-line and adoptive edges of the
  * primary telling are drawn square; secondary and variant edges as curves, so they read as secondary and never share
- * a bus line with the main descent.
+ * a bus line with the main descent. Both are routed clear of every box (routing.ts), and the quotation mark and the badge
+ * a line carries stand on it where they cover no box and no other mark.
  *
  * Spoken lines: a bond only a character states (spoken.ts) is drawn on a line of its own class, `spoken`, whatever its
  * parentage, with the speaker on each of its bonds. It never shares a line with a bond the narrator states: a tie the
@@ -25,7 +26,7 @@
 import type { AssertedLink, BondCitation, Family, KinLink } from '../content/kinship';
 import type { BondRole, Parentage } from '../content/labels';
 import { junctionId, layoutTree, NODE_H, NODE_W } from './layout';
-import { routeTree } from './routing';
+import { routeTree, spotsAlong, type Point } from './routing';
 import { spokenKin } from './spoken';
 
 export type EdgeStyle = 'birth' | 'adoptive' | 'begetter' | 'divine' | 'ritual';
@@ -146,15 +147,16 @@ export function edgeStyle(parentage: Parentage | undefined): EdgeStyle {
   return parentage === undefined ? 'birth' : ((PARENTAGE_STYLE as Record<string, EdgeStyle | undefined>)[parentage] ?? 'divine');
 }
 
-/** The point halfway along a cubic Bezier curve. */
-function bezierMid(p0: number, p1: number, p2: number, p3: number): number {
-  return (p0 + 3 * p1 + 3 * p2 + p3) / 8;
-}
-
 const r = (v: number) => Math.round(v * 2) / 2;
 
 /** Where a curve meets its child's top, from the child's centre: secondary styles to the left, a variant main line to the right. */
 const CURVE_END: Readonly<Record<EdgeStyle | 'variant', number>> = { birth: 18, adoptive: 18, variant: 18, divine: -18, begetter: -34, ritual: -50 };
+
+/** Half the width and height a quotation mark takes (SpokenMark.tsx), and half the height of a badge. */
+const QUOTE_R = 6.5;
+const BADGE_R = 8;
+/** The width of a badge that shows `label`, "2,3". */
+export const badgeWidth = (label: string) => Math.max(16, label.length * 6 + 6);
 
 /** Where a spoken curve meets its child's top, from the centre: outside every other line, on the side it comes from, so it crosses none of them. */
 const SPOKEN_END = 62;
@@ -335,80 +337,85 @@ export function buildTree(input: TreeInput): TreeModel {
 
   // Geometry: the routing moves rows apart where their lines need room, so it comes before any position is read.
   const squares = list.filter(square);
-  const { layout, paths, dropX } = routeTree(placed, squares.map((e) => ({ parents: e.parents!, child: e.child! })));
+  // A secondary curve ends a little to the side of the child's top, so it never hides a square line arriving there: each
+  // secondary style on a side and at a distance of its own, so a begetter and a deity never meet.
+  const curved = list.filter((e) => e.kind === 'descent' && !square(e));
+  const { layout, paths, curves } = routeTree(
+    placed,
+    squares.map((e) => ({ parents: e.parents!, child: e.child!, marked: e.spoken })),
+    curved.map((e) => ({ parents: e.parents!, child: e.child!, ...(e.spoken ? { end: SPOKEN_END, sided: true } : { end: CURVE_END[e.variant && !SECONDARY_STYLES.has(e.style) ? 'variant' : e.style] }) })),
+  );
   squares.forEach((e, i) => (e.d = paths[i]));
+  curved.forEach((e, i) => (e.d = curves[i].d));
   const node = (id: string) => layout.nodes.get(id)!;
-  const centreX = (id: string) => node(id).x + NODE_W / 2;
   const tellings = [...new Set(list.flatMap((e) => e.tellings))].sort(byTelling);
   /** The couples a narrator marries. */
   const narrated = new Set(list.filter((e) => e.kind === 'marriage' && !e.spoken).map((e) => junctionId(e.spouses![0], e.spouses![1])));
   /** The numbers a badge shows: each of the edge's tellings in the model's list, counted from 1, in order. */
   const tellingNumbers = (e: TreeEdge) => e.tellings.map((t) => tellings.indexOf(t) + 1).sort((a, b) => a - b);
+  /** The places the marks of a line may sit, the best first: several on a curve, one on a straight line. */
+  const spots = new Map<TreeEdge, Point[]>(curved.map((e, i) => [e, curves[i].spots]));
   list.forEach((e, i) => {
     e.id = `e${i}`;
-    if (e.kind === 'marriage') {
-      const [a, b] = e.spouses!;
-      const j = layout.junctions.get(junctionId(a, b))!;
-      const [l, rt] = node(a).x <= node(b).x ? [node(a), node(b)] : [node(b), node(a)];
-      let mid: { x: number; y: number };
-      if (j.adjacent) {
-        e.d = `M${r(l.x + NODE_W)} ${r(l.y + NODE_H / 2)}H${r(rt.x)}`;
-        mid = { x: (l.x + NODE_W + rt.x) / 2, y: l.y + NODE_H / 2 };
-      } else if (l.gen === rt.gen) {
-        e.d = `M${r(l.x + NODE_W / 2)} ${r(l.y + NODE_H)}V${j.y}H${r(rt.x + NODE_W / 2)}V${r(rt.y + NODE_H)}`;
-        mid = { x: (l.x + rt.x + NODE_W) / 2, y: j.y };
-      } else {
-        const [x0, y0, x3, y3] = [l.x + NODE_W / 2, l.y + NODE_H, rt.x + NODE_W / 2, rt.y];
-        e.d = `M${r(x0)} ${r(y0)}C${r(x0)} ${j.y + 20} ${r(x3)} ${j.y - 20} ${r(x3)} ${r(y3)}`;
-        mid = { x: bezierMid(x0, x0, x3, x3), y: bezierMid(y0, j.y + 20, j.y - 20, y3) };
-      }
-      if (e.spoken && narrated.has(junctionId(a, b))) {
-        // Another telling's narrator marries the two as well: the spoken line runs beside that one, not under it.
-        if (j.adjacent) {
-          const y = l.y + NODE_H / 2 - SPOKEN_OFFSET;
-          e.d = `M${r(l.x + NODE_W)} ${r(y)}H${r(rt.x)}`;
-          mid = { ...mid, y };
-        } else {
-          const [x0, y0, x3, y3] = [l.x + NODE_W / 2 + SPOKEN_OFFSET, l.y + NODE_H, rt.x + NODE_W / 2 - SPOKEN_OFFSET, rt.y + (l.gen === rt.gen ? NODE_H : 0)];
-          const [y1, y2] = l.gen === rt.gen ? [j.y + 20, j.y + 20] : [j.y + 20, j.y - 20];
-          e.d = `M${r(x0)} ${r(y0)}C${r(x0)} ${y1} ${r(x3)} ${y2} ${r(x3)} ${r(y3)}`;
-          mid = { x: bezierMid(x0, x0, x3, x3), y: bezierMid(y0, y1, y2, y3) };
-        }
-      }
-      // On the junction, which the routing may have moved along the line, unless a narrator's marriage has it.
-      if (e.spoken) e.quote = { x: narrated.has(junctionId(a, b)) || l.gen !== rt.gen ? r(mid.x) : j.x, y: r(mid.y) };
-      if (e.variant) e.badge = { x: r(mid.x + (e.spoken ? SPOKEN_OFFSET : 0)), y: r(mid.y), ns: tellingNumbers(e) };
-      e.hiddenBy = [...new Set([...hiddenBy.get(a)!, ...hiddenBy.get(b)!])].sort(compare);
+    if (e.kind === 'descent') {
+      // Over the child, where a square line is this child's alone, whatever it shares on the way.
+      if (e.spoken && square(e)) spots.set(e, [{ x: Number(/(?:H|^M)([\d.]+)[^H]*$/.exec(e.d)![1]), y: node(e.child!).y - QUOTE_RISE }]);
+      e.hiddenBy = [...new Set([...hiddenBy.get(e.child!)!, ...e.parents!.flatMap((p) => [...hiddenBy.get(p)!])])].sort(compare);
       return;
     }
-    const child = node(e.child!);
-    const cx = r(child.x + NODE_W / 2);
-    const cy = child.y;
-    let sx: number;
-    let sy: number;
-    if (e.parents!.length === 2) {
-      const j = layout.junctions.get(junctionId(e.parents![0], e.parents![1]))!;
-      sx = j.x;
-      sy = j.y;
+    const [a, b] = e.spouses!;
+    const j = layout.junctions.get(junctionId(a, b))!;
+    const [l, rt] = node(a).x <= node(b).x ? [node(a), node(b)] : [node(b), node(a)];
+    const sameRow = l.gen === rt.gen;
+    // Another telling's narrator marries the two as well: a spoken line runs beside that one, not under it.
+    const beside = e.spoken && narrated.has(junctionId(a, b)) ? SPOKEN_OFFSET : 0;
+    if (j.adjacent) {
+      const y = r(l.y + NODE_H / 2 - beside);
+      e.d = `M${r(l.x + NODE_W)} ${y}H${r(rt.x)}`;
+      // A spoken mark is on the junction, which the routing may have moved along the line, unless a narrator's marriage has it.
+      spots.set(e, [{ x: e.spoken && !beside ? j.x : r((l.x + NODE_W + rt.x) / 2), y }]);
+    } else if (sameRow && !beside) {
+      e.d = `M${r(l.x + NODE_W / 2)} ${r(l.y + NODE_H)}V${j.y}H${r(rt.x + NODE_W / 2)}V${r(rt.y + NODE_H)}`;
+      spots.set(e, [{ x: e.spoken ? j.x : r((l.x + rt.x + NODE_W) / 2), y: r(j.y) }]);
     } else {
-      sx = r(dropX.get(e.parents![0]) ?? centreX(e.parents![0]));
-      sy = node(e.parents![0]).y + NODE_H;
+      const from: Point = { x: r(l.x + NODE_W / 2 + beside), y: r(l.y + NODE_H) };
+      const to: Point = { x: r(rt.x + NODE_W / 2 - beside), y: r(rt.y + (sameRow ? NODE_H : 0)) };
+      const [p1, p2]: Point[] = [{ x: from.x, y: j.y + 20 }, { x: to.x, y: sameRow ? j.y + 20 : j.y - 20 }];
+      e.d = `M${from.x} ${from.y}C${p1.x} ${p1.y} ${p2.x} ${p2.y} ${to.x} ${to.y}`;
+      spots.set(e, spotsAlong(from, p1, p2, to));
     }
-    if (!square(e)) {
-      // A secondary curve ends a little to the side of the child's top, so it never hides a square line arriving
-      // there: each secondary style on a side and at a distance of its own, so a begetter and a deity never meet.
-      const ex = r(cx + (e.spoken ? Math.sign(sx - cx || 1) * SPOKEN_END : CURVE_END[e.variant && !SECONDARY_STYLES.has(e.style) ? 'variant' : e.style]));
-      const dy = Math.max(30, (cy - sy) / 2);
-      e.d = `M${sx} ${sy}C${sx} ${r(sy + dy)} ${ex} ${r(cy - dy)} ${ex} ${cy}`;
-      const mid = { x: r(bezierMid(sx, sx, ex, ex)), y: r(bezierMid(sy, sy + dy, cy - dy, cy)) };
-      if (e.spoken) e.quote = mid;
-      if (e.variant) e.badge = { ...mid, x: mid.x + (e.spoken ? SPOKEN_OFFSET : 0), ns: tellingNumbers(e) };
-    } else if (e.spoken) {
-      // Over the child, where the line is this child's alone, whatever it shares on the way.
-      e.quote = { x: Number(/(?:H|^M)([\d.]+)[^H]*$/.exec(e.d)![1]), y: cy - QUOTE_RISE };
-    }
-    e.hiddenBy = [...new Set([...hiddenBy.get(e.child!)!, ...e.parents!.flatMap((p) => [...hiddenBy.get(p)!])])].sort(compare);
+    e.hiddenBy = [...new Set([...hiddenBy.get(a)!, ...hiddenBy.get(b)!])].sort(compare);
   });
+
+  // The marks: those with one place first, then each of the others at the first of its places that covers no box, no
+  // other mark and no marriage's junction.
+  interface Area {
+    left: number;
+    right: number;
+    y: number;
+  }
+  const taken: Area[] = list.flatMap((e) => {
+    if (e.kind !== 'marriage' || e.spoken) return [];
+    const j = layout.junctions.get(junctionId(e.spouses![0], e.spouses![1]))!;
+    return [{ left: j.x - 5, right: j.x + 5, y: j.y }];
+  });
+  const badgeX = (e: TreeEdge, at: Point) => at.x + (e.spoken ? SPOKEN_OFFSET : 0);
+  const areaOf = (e: TreeEdge, at: Point): Area => {
+    const half = badgeWidth(tellingNumbers(e).join(',')) / 2;
+    return { left: e.spoken ? at.x - QUOTE_R : at.x - half, right: e.variant ? badgeX(e, at) + half : at.x + QUOTE_R, y: at.y };
+  };
+  const onBox = (m: Area) => [...layout.nodes.values()].some((n) => m.right > n.x && m.left < n.x + NODE_W && m.y + BADGE_R > n.y && m.y - BADGE_R < n.y + NODE_H);
+  const onMark = (m: Area) => taken.some((o) => m.right > o.left && m.left < o.right && Math.abs(m.y - o.y) < 2 * BADGE_R);
+  const markedEdges = list.filter((e) => e.spoken || e.variant);
+  const choice = (e: TreeEdge) => (spots.get(e)!.length > 1 ? 1 : 0);
+  for (const e of [...markedEdges].sort((x, y) => choice(x) - choice(y))) {
+    const places = spots.get(e)!;
+    const free = places.filter((at) => !onBox(areaOf(e, at)));
+    const at = free.find((q) => !onMark(areaOf(e, q))) ?? free[0] ?? places[0];
+    taken.push(areaOf(e, at));
+    if (e.spoken) e.quote = at;
+    if (e.variant) e.badge = { x: badgeX(e, at), y: at.y, ns: tellingNumbers(e) };
+  }
 
   const nodeTellings = new Map<string, Set<string>>();
   for (const e of list) for (const id of e.kind === 'marriage' ? e.spouses! : [e.child!, ...e.parents!]) for (const t of e.tellings) nodeTellings.set(id, (nodeTellings.get(id) ?? new Set()).add(t));
