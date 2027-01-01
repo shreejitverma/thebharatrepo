@@ -4301,3 +4301,17 @@
   reason: The verse has the plural (7.119.14).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.somadatta
+  before: A claim and a note said that Somadatta is kicked, and asks that a descendant of Shini be kicked, before a thousand kings.
+  after: They say before thousands of kings.
+  reason: The verses have the plural (7.119.14, 7.119.17).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.sulabha
+  before: A claim said that the king asks Sulabha whether she has a husband.
+  after: It says that he charges her with confusing dharma too, if she has a husband living.
+  reason: He does not ask it. He names it as a fourth confusion, under that condition (12.308.62).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
