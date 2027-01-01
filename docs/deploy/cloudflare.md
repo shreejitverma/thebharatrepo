@@ -220,7 +220,7 @@ Wrangler's own line, "Read N files from the assets directory", counts directorie
 ### Which links prefetch
 
 A `<Link>` in view prefetches its page unless it says `prefetch={false}`.
-Links to a record, a list, the archive, a source, the corrections log, the methodology and the open data page all say it, and so does every link in the header and the footer, which are on every page; links in a page's own content to an article category, an article, a learning path or a debate do not.
+Links to a record, a list, the archive, a source, the corrections log, an article category, the methodology and the open data page all say it, and so does every link in the header and the footer, which are on every page; links in a page's own content to an article, a learning path or a debate do not.
 Until 2027-01-01 the header prefetched its category links and the footer the methodology and the open data page: 14 of about 35 requests a page view.
 The links inside a family tree's drawing and list are plain anchors (`src/components/StaticMarkup.tsx`): they prefetch nothing, and a click loads the page in full.
 In an export a prefetch is four requests: a `HEAD` of the page (a billed Worker request on an English content page), its route tree, its page segment, and a 307 before that one, because the asset layer redirects the `$` in the file name to `%24`.

@@ -61,7 +61,7 @@ function NoScriptFallback({ i18n }: { i18n: PageI18n }) {
             list: CATEGORIES.map((c, i) => (
               <span key={c}>
                 {i ? ', ' : ''}
-                <Link href={href(`/${c}`)}>{t.labels.category[c]}</Link>
+                <Link href={href(`/${c}`)} prefetch={false}>{t.labels.category[c]}</Link>
               </span>
             )),
           })}

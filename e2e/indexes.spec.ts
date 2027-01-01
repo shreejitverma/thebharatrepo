@@ -4,7 +4,7 @@
  * they were indexes must still be reachable by plain links, and their old fragment links must still lead somewhere.
  */
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
-import { KINDS } from '../src/lib/content/labels';
+import { CATEGORIES, KINDS } from '../src/lib/content/labels';
 import { PAGE_BUDGET, overWeight, weighPage } from '../src/lib/hosting/page-weight';
 import { expectUrl } from './url';
 
@@ -130,20 +130,28 @@ test.describe('fragment links from before the indexes had lists', () => {
 });
 
 test.describe('what every page fetches', () => {
-  test('no page prefetches the pages its header and footer link', async ({ page }) => {
-    const fetched: string[] = [];
-    page.on('request', (r) => {
-      const { pathname } = new URL(r.url());
-      if (r.method() === 'HEAD' || pathname.includes('/__next.') || r.headers()['next-router-prefetch']) fetched.push(`${r.method()} ${pathname}`);
-    });
-    // The bibliography links nothing but lists, records and the site's own pages, so nothing on it is worth a prefetch.
-    for (const path of ['/sources', '/hi/sources']) {
+  // An article's related reading is prefetched; nothing else on these pages is.
+  const article = new RegExp(`^(?:/hi)?/(?:${CATEGORIES.join('|')})/(?!__next\\.)[^/]+`);
+
+  for (const path of LANGUAGES.flatMap(({ prefix }) => [`${prefix}/sources`, prefix || '/', `${prefix}/search`, `${prefix}/history/maurya-empire`])) {
+    test(`${path} prefetches no category page and no page its header and footer link`, async ({ page }) => {
+      const fetched: string[] = [];
+      page.on('request', (r) => {
+        const { pathname } = new URL(r.url());
+        if ((r.method() === 'HEAD' || pathname.includes('/__next.') || r.headers()['next-router-prefetch']) && !article.test(pathname)) fetched.push(`${r.method()} ${pathname}`);
+      });
       await page.goto(path);
       await page.waitForLoadState('networkidle');
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      // Step by step: a link prefetches once it comes into view, and a jump to the end passes over those between.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight / 2) {
+          window.scrollTo({ top: y, behavior: 'instant' });
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+      });
       await page.waitForTimeout(500);
       await page.waitForLoadState('networkidle');
-    }
-    expect(fetched).toEqual([]);
-  });
+      expect(fetched).toEqual([]);
+    });
+  }
 });

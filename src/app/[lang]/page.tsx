@@ -117,7 +117,7 @@ export default async function Home({ params }: { params: Params }) {
         <h2 id="read">{h.read}</h2>
         <div className="category-grid">
           {CATEGORIES.map((c) => (
-            <Link key={c} href={href(`/${c}`)} className="card">
+            <Link key={c} href={href(`/${c}`)} prefetch={false} className="card">
               <h3>{t.labels.category[c]}</h3>
               <p>{t.common.categoryDescription[c]}</p>
               <p className="card__meta">{plural(locale, g.articles.filter((a) => a.category === c).length, h.articles)}</p>
