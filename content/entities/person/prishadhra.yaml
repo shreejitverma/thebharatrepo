@@ -1,0 +1,65 @@
+id: person.prishadhra
+type: person
+kind: person
+names:
+  en: Prishadhra
+  iast: Pṛṣadhra
+  native: पृषध्र
+  qualifier: "son of Manu who loses his rank for harming his teacher's cow"
+summary: >-
+  Prishadhra is one of the sons of Manu Vaivasvata and a brother of Ikshvaku. The Mahabharata lists him
+  among the warlike sons of Manu. The Harivamsha adds that he harmed his teacher's cow and by a curse
+  became a Shudra. The epic remembers him once for the killing of a cow.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The verse genealogy counts him ninth among the children of Manu, all devoted to the duty of
+      warriors.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.13-14" }
+  - text: >-
+      The Harivamsha names him last of Manu's nine sons and says that he came down to the state of a
+      Shudra by a curse after hurting his teacher's cow. The Vishnu Purana says that he killed it. Neither
+      tells how it happened.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.1-2" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.37" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.1.18" }
+  - text: >-
+      Tuladhara, arguing with the brahmin Jajali that cows must not be killed, says that Prishadhra did a
+      great wrong in slaughtering one. Narada tells Dhritarashtra of a king of this name who was like
+      Indra and reached heaven by austerity; he does not say whose son he was.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.254.45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.26.11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.14" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.2" }
+bonds:
+  - bond: child-of
+    target: person.vaivasvata-manu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.13-14" }
+  - bond: child-of
+    target: person.vaivasvata-manu
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.1-2" }
+tags:
+  - mahabharata
+  - harivamsha
+  - manu
+review:
+  status: draft
+  author: claude-opus-5-6

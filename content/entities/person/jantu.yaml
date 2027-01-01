@@ -1,0 +1,69 @@
+id: person.jantu
+type: person
+kind: person
+names:
+  en: Jantu
+  iast: Jantu
+  native: जन्तु
+  qualifier: "only son of King Somaka, sacrificed to gain him a hundred"
+summary: >-
+  Jantu is the one child born to the hundred wives of King Somaka. When an ant bites him and all the women
+  cry out, the king decides that an only son is mere worry, and has his priest sacrifice the boy so that
+  every wife may bear a son. Jantu is born again to his own mother, the eldest of the hundred, with a
+  golden mark on his side.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Lomasha tells Yudhishthira that all the hundred mothers sat round the child all the time and turned
+      their backs on every pleasure. An ant bit him on the hip, he cried with the pain, and the noise of
+      the women reached the king in his council, who got up in haste to comfort his son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.127.4-10" }
+  - text: >-
+      The mothers pull him back by his right hand while the priest drags him by the left. He is killed by
+      the rite and his fat is offered. Ten months later he is born again, and the others love him more
+      than their own sons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.128.2-8" }
+  - text: >-
+      In the Harivamsha Jantu, son of Somaka, is himself the father of a hundred sons, the youngest of
+      them Prishata, the father of Drupada. That passage says nothing of a sacrifice.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.101-102" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.127.4" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.102" }
+relations:
+  - { kind: related-to, target: event.pandavas-pilgrimage-with-lomasha, note: "Lomasha tells the story on the pilgrimage (3.127-128)." }
+bonds:
+  - bond: child-of
+    target: person.somaka
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.127.4" }
+  - bond: child-of
+    target: person.somaka
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.102" }
+tags:
+  - mahabharata
+  - panchala
+  - sub-tale
+  - sacrifice
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

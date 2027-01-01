@@ -78,8 +78,7 @@ members:
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.13"
-  - node: prishadhra
-    name: { en: "Prishadhra", iast: "Pṛṣadhra" }
+  - entity: person.prishadhra
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.14"
@@ -131,8 +130,7 @@ members:
     parent: person.ayu
     mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
     locator: "1.70.23"
-  - node: raji
-    name: { en: "Raji", iast: "Raji" }
+  - entity: person.raji
     link: child
     parent: person.ayu
     mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }

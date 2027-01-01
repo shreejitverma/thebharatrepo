@@ -1,0 +1,93 @@
+id: person.raji
+type: person
+kind: person
+names:
+  en: Raji
+  iast: Raji
+  native: रजि
+  qualifier: "king whom gods and asuras both want on their side in war"
+summary: >-
+  Raji is a son of Ayu and a brother of Nahusha in the Lunar line. In the Harivamsha Brahma says that the
+  side Raji fights for will win the war of gods and demons. Raji asks to be made Indra as his price, and
+  the gods agree. When he has won, Indra calls himself Raji's son and so keeps his throne, until Raji's
+  five hundred sons come to claim it.
+summaries:
+  kids: >-
+    The gods and the demons were at war, and both sides learned that whoever had King Raji would win.
+    "Will you make me king of heaven?" he asked. The demons were honest and said no, they already had a
+    king. The gods said yes. After Raji won, the clever god Indra said, "You are king, and I am your son!"
+    Raji was so pleased that he let Indra keep the throne.
+  teen: >-
+    The asuras lose this war by telling the truth. Our Indra is Prahlada, they say, and we fight for him.
+    The gods promise Raji the throne, and Indra slips out of the promise with a compliment: he will be
+    famous as Raji's son. But a son shares with his brothers. When Raji is dead his five hundred sons want
+    their inheritance, and heaven is theirs until Indra's priest clouds their minds.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The verse genealogy of the Mahabharata names him third of the five sons of Ayu and Svarbhanavi,
+      "Svarbhanu's daughter", and tells nothing more about him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23" }
+  - text: >-
+      In the Harivamsha both sides ask Brahma who will win, and he answers: those for whom Raji takes up
+      arms. The danavas will not give up their own lord Prahlada for him. The gods accept his terms, and
+      he kills the enemies whom Indra was to kill and wins back the gods' lost glory.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.13-23" }
+  - text: >-
+      Indra tells him that he is lord of all beings, and that he himself will be known by his deeds as
+      Raji's son. The king, deceived by the trick, is pleased and says so be it. After his death his sons
+      take heaven and Indra's share. Brihaspati strengthens Indra and bewilders them, they turn to lust
+      and anger and hatred of sacred things, and Indra kills them.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.24-36" }
+  - text: >-
+      The Vishnu Purana tells it almost the same way. There Indra presses his head to Raji's feet, Raji
+      laughs at the flattery and accepts it, and it is Narada who sends the sons to ask for their father's
+      place.
+    grade: D
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.9.1-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.11" }
+bonds:
+  - bond: child-of
+    target: person.ayu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23" }
+  - bond: child-of
+    target: person.ayu
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.11" }
+  - bond: kin-of
+    target: person.svarbhanu
+    relation: grandparent
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.18" }
+    note: >-
+      His mother Prabha is Svarbhanu's daughter.
+tags:
+  - mahabharata
+  - harivamsha
+  - lunar-line
+  - indra
+review:
+  status: draft
+  author: claude-opus-5-6

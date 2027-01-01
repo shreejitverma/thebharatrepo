@@ -70,6 +70,16 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.13-14" }
+  - bond: child-of
+    target: person.kshupa-grandson-of-manu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.3" }
+    note: >-
+      In the line Vyasa gives for Marutta, where Kshupa is Manu's grandson.
 tags:
   - ramayana
   - ikshvaku
