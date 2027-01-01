@@ -11,6 +11,7 @@ names:
     - Chaturmukha
   shared:
     - Prajapati
+    - Hiranyagarbha
   qualifier: the creator god, grandfather of the worlds
 summary: >-
   Brahma, the four-faced creator and grandfather of the worlds, sets the Valmiki Ramayana in motion twice: he
@@ -69,6 +70,17 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.11-13" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.25-26" }
+  - text: >-
+      The Mahabharata often calls him Prajapati, lord of creatures, a title that it also gives to Daksha and
+      others. In Vyasa's account of the creation he is Hiranyagarbha, the golden embryo, four-faced and
+      seated on the lotus, the grandfather of all the worlds.
+    grade: D
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.10-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.23.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.66" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.335.18-19" }
 corpus:
   - ramayana
 attested:

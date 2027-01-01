@@ -1,0 +1,79 @@
+id: person.sanaka-sanandana-and-sanatana
+type: person
+kind: person
+names:
+  en: "Sanaka, Sanandana and Sanatana"
+  iast: Sanaka-Sanandana-Sanātana
+  native: सनकसनन्दनसनातन
+  alternates:
+    - Sanaka
+    - Sanandana
+  shared:
+    - Sanatana
+  qualifier: "three of the mind-born sons of Brahma"
+summary: >-
+  Sanaka, Sanandana and Sanatana are mind-born sons of Brahma who follow the path of withdrawal from the
+  world. In the Narayaniya they are named with Sanatkumara and three others as seers whose knowledge came of
+  itself. Passages outside the constituted text make them the elder brothers of Sanatkumara.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In the Narayaniya Narayana names seven seers, Sana, Sanatsujata, Sanaka, Sanandana, Sanatkumara,
+      Kapila and Sanatana, as mind-born sons of Brahma. Their knowledge came of itself, they keep to the
+      dharma of withdrawal, and they are the first among knowers of yoga and teachers of release.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.64-66" }
+  - text: >-
+      In lines that some manuscripts add, Bhishma says that the three were born before Sanatkumara and were
+      awake from the moment of birth. They reached the highest state and were freed from the body, while
+      Sanatkumara went on through the three worlds.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.29C.5-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.29C.22-25" }
+  - text: >-
+      The constituted text does not set these three and Sanatkumara apart as a group of four. The Bhagavata
+      Purana does, and tells how they refused when Brahma asked them to beget creatures.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.64-65" }
+      - { id: src.gretil-bhagavata-purana-3, locator: "Bhagavata Purana 3.12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.64" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.29C.7" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42.321" }
+relations:
+  - { kind: related-to, target: text.narayaniya, note: "Names them among the seven mind-born seers (12.327.64-66)." }
+bonds:
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: emanation
+    telling: mbh-ce
+    speaker: person.vishnu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.64-65" }
+    note: >-
+      Mind-born, with four others.
+  - bond: kin-of
+    target: person.sanatkumara
+    relation: sibling
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.29C.5-10" }
+    note: >-
+      They are his elder brothers.
+tags:
+  - mahabharata
+  - rishi
+  - creation
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6
