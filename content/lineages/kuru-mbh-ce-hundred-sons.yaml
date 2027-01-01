@@ -43,8 +43,7 @@ members:
   - node: durdharsha
     name: { en: "Durdharsha", iast: "Durdharṣa" }
     locator: "1.108.3"
-  - node: subahu-kaurava
-    name: { en: "Subahu", iast: "Subāhu" }
+  - entity: person.subahu-son-of-dhritarashtra
     locator: "1.108.3"
   - node: dushpradharshana
     name: { en: "Dushpradharshana", iast: "Duṣpradharṣaṇa" }

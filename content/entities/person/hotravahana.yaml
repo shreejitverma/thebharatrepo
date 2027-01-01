@@ -1,0 +1,59 @@
+id: person.hotravahana
+type: person
+kind: person
+names:
+  en: Hotravahana
+  iast: Hotravāhana
+  native: होत्रवाहन
+  qualifier: "royal seer, father of Amba's mother"
+summary: >-
+  Hotravahana is an old royal seer, also called Srinjaya, whose daughter is Amba's mother. He comes to the
+  hermitage where Amba has taken refuge, takes his granddaughter on his lap and sends her to his friend Rama,
+  son of Jamadagni, who he says will take away her grief. Bhishma tells the story to Duryodhana.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      In Bhishma's account he listens to the hermits talking about Amba, rises trembling, takes her on his lap
+      and asks how her trouble began. He tells her that he is her mother's father and that she should not go to
+      her father's house but to Rama, who will kill Bhishma in battle if Bhishma will not do as he says.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.174.14-23" }
+  - text: >-
+      He tells her that Rama is his dear friend and will do all she asks once he hears Hotravahana's name.
+      Rama's companion Akritavrana, who arrives then, says that Rama speaks of him constantly. Hotravahana tells
+      him how Bhishma carried off Amba and her two sisters for his brother, and how Shalva then refused her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.175.1-27" }
+  - text: >-
+      When Rama comes, the two friends talk of times gone by. Hotravahana then presents Amba as his daughter's
+      daughter and asks him to hear what she needs, and Rama tells her that she is to him what she is to
+      Hotravahana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.176.16-26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.174.14" }
+bonds:
+  - bond: friend-of
+    target: person.parashurama
+    telling: mbh-ce
+    speaker: person.hotravahana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.175.4-5" }
+  - bond: friend-of
+    target: person.parashurama
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.175.12" }
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

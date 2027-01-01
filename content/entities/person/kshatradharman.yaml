@@ -1,0 +1,83 @@
+id: person.kshatradharman
+type: person
+kind: person
+names:
+  en: Kshatradharman
+  iast: Kṣatradharman
+  native: क्षत्रधर्मन्
+  qualifier: "son of Dhrishtadyumna, killed by Drona"
+summary: >-
+  Kshatradharman is a young son of Dhrishtadyumna. Bhishma rates him as only half a chariot-fighter, since in
+  his youth he has not had much practice. On the fourteenth day of the war he cuts Drona's bow in two, and Drona
+  kills him with an arrow through the heart.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhishma tells Duryodhana that Dhrishtadyumna's son is half a chariot-fighter, too young to have trained
+      much. Dhritarashtra, on the other hand, recalls three sons of Dhrishtadyumna, Kshatradharman one of them,
+      who gave up their games as boys and lived with Bhishma for twelve years to learn weapons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.9.48-49" }
+  - text: >-
+      On the twelfth day Jayadratha stops him on his way to Drona. He cuts the Sindhu king's banner and bow and
+      hits him with many arrows, and the king takes another bow and wounds him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.10-12" }
+  - text: >-
+      On the fourteenth day, when Drona is destroying the Chedis and the Panchalas cry out in fear,
+      Kshatradharman stands his ground and cuts Drona's bow with a crescent-headed arrow. Drona takes a stronger
+      bow and shoots him through the heart. The army trembles when Dhrishtadyumna's son falls.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.101.52-63" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.7" }
+bonds:
+  - bond: child-of
+    target: person.dhrishtadyumna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.101.62-63" }
+  - bond: child-of
+    target: person.dhrishtadyumna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.7" }
+  - bond: child-of
+    target: person.dhrishtadyumna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.9.49" }
+  - bond: pupil-of
+    target: person.bhishma
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.9.48-49" }
+  - bond: slain-by
+    target: person.drona
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.101.59-63" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.76" }
+tags:
+  - mahabharata
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,74 @@
+id: person.aryaka
+type: person
+kind: person
+names:
+  en: Aryaka
+  iast: Āryaka
+  native: आर्यक
+  qualifier: "chief naga, grandfather of Sumukha"
+summary: >-
+  Aryaka is one of the chief nagas and the father of Sumukha's father. When Narada asks for his grandson on
+  behalf of Matali's daughter he is glad and wretched at once, since Garuda has eaten his son and has said that
+  he will eat the grandson too. A passage outside the critical text makes him a forefather of Kunti.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The bard names him among the chief serpents, and Narada names him among the nagas of the city of
+      Bhogavati.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.11" }
+  - text: >-
+      He tells Narada that no one would refuse a tie with Indra's friend, but that Garuda has eaten his son,
+      Sumukha's father, and said on leaving that in another month he would eat Sumukha. Matali holds to his
+      choice and takes the young naga to Indra. When Indra has given Sumukha long life, Aryaka and Narada go
+      home glad.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.12-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.27-29" }
+  - text: >-
+      In a passage that many manuscripts add, Vasuki comes with the nagas to see the boy Bhima, who has been
+      thrown into the water bound. Aryaka is there, called Pritha's grandsire, and Bhima is embraced as the son
+      of his daughter's son's daughter. The words play on his name, since aryaka is also a word for a
+      grandfather.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.72.3-11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.7" }
+bonds:
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.17" }
+    note: >-
+      Narada says so of all the nagas he has just named in Bhogavati.
+  - bond: child-of
+    target: person.surasa
+    role: mother
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.4-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.11" }
+    note: >-
+      Narada calls the nagas of Bhogavati the sons of Surasa before he names the chief of them.
+tags:
+  - mahabharata
+  - naga
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

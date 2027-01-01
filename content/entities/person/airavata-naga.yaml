@@ -1,0 +1,97 @@
+id: person.airavata-naga
+type: person
+kind: person
+names:
+  en: Airavata (naga)
+  iast: Airāvata Nāga
+  native: ऐरावत
+  shared:
+    - Airavata
+  qualifier: "king of serpents, not Indra's elephant"
+summary: >-
+  Airavata is a king of serpents, named near the head of the bard's list of the chief nagas. Ulupi's father
+  Kauravya and the young Sumukha are born in his line, and he gives a widowed naga woman to Arjuna. He shares
+  his name with Indra's elephant.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The bard names him after Shesha and Vasuki in his list of the chief serpents. When Vasuki takes counsel
+      with his brothers about their mother's curse, Airavata is the only one of them the bard names.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.33.1-2" }
+  - text: >-
+      In the world of the nagas Uttanka praises the serpents whose king is Airavata. When Vaishampayana tells
+      the tale of the stolen earrings, the serpent who takes them is born in Airavata's line, the horse who is
+      Agni calls the thief Airavata's son, and the smoke throws Airavata's dwelling into an uproar.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.138-143" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.57.21-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.57.38-47" }
+  - text: >-
+      Ulupi tells Arjuna that her father Kauravya was born in Airavata's line. In Sanjaya's account of the war
+      Airavata gives Arjuna a childless naga woman whose husband Garuda has killed, and she bears him Iravat.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.206.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.6-8" }
+  - text: >-
+      When all beings take sides over the duel of Arjuna and Karna, the serpents of his line stand with Arjuna,
+      yet Karna's serpent-headed arrow is also said to come of Airavata's line. The bard names ten serpents of
+      the line who fell into the fire of Janamejaya's sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.63.35-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.66.5-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.10-11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.139" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.87" }
+bonds:
+  - bond: kin-of
+    target: person.vasuki
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.33.1-2" }
+  - bond: child-of
+    target: person.kadru
+    role: mother
+    parentage: unstated
+    patronymic: true
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.86-87" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.17" }
+    note: >-
+      Narada says so of all the nagas he has just named in Bhogavati.
+  - bond: child-of
+    target: person.surasa
+    role: mother
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.4-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.11" }
+    note: >-
+      Narada calls the nagas of Bhogavati the sons of Surasa before he names the chief of them.
+tags:
+  - mahabharata
+  - naga
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,81 @@
+id: person.indrasena-servant-of-the-pandavas
+type: person
+kind: person
+names:
+  en: Indrasena (servant of the Pandavas)
+  iast: Indrasena Pāṇḍavabhṛtya
+  native: इन्द्रसेन
+  shared:
+    - Indrasena
+  qualifier: "charioteer and first of the Pandavas' servants"
+summary: >-
+  Indrasena is a charioteer and the first of the Pandavas' servants. He follows them into exile with the women,
+  is left with the Kuninda king while they climb the Himalaya, and runs to Draupadi's weeping maid when Draupadi
+  has been carried off. He is to take the empty chariots to Dvaraka for the year in hiding.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      When the Pandavas leave Hastinapura for the forest, some fourteen servants with Indrasena at their head
+      follow in swift chariots with the women. When they set out again after Krishna's visit, he comes last with
+      Draupadi's clothes, ornaments, nurses and maids.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.1.8-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.24.1-4" }
+  - text: >-
+      Before they go up into the Himalaya on foot the Pandavas hand over Indrasena, the other servants and the
+      cooks to the Kuninda king, and they find them again in his city on the way back. Before the year in hiding
+      Yudhishthira wants Indrasena and the rest to take the empty chariots to Dvaraka. He comes with the
+      chariots to Abhimanyu's wedding when the year is over.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.141.26-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.174.12-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.4.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.20-22" }
+  - text: >-
+      When Jayadratha has carried off Draupadi, Indrasena jumps down from the chariot, runs to her weeping maid
+      and asks what has happened. He tells her not to grieve, for the brothers will kill their enemies and come
+      back with her mistress. In the fight that follows he is beside Yudhishthira when the king, his horses
+      killed, climbs onto Sahadeva's chariot.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.253.9-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.255.15" }
+  - text: >-
+      After the war Yudhishthira charges him, with Dhaumya, Sanjaya, Vidura and others, with the funerals of the
+      dead, so that no body should perish as if it had no one. They burn the kings in order of rank on pyres of
+      costly wood.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.26.24-30" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.12.30" }
+relations:
+  - { kind: related-to, target: event.jayadratha-abducts-draupadi, note: "He questions Draupadi's maid (3.253.10-15)." }
+bonds:
+  - bond: servant-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.1.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.244.14" }
+    note: >-
+      The text names him first among the servants of all five brothers.
+  - bond: charioteer-of
+    target: person.yudhishthira
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.128.25*1103" }
+    note: >-
+      Lines found in some manuscripts call him the king's dear charioteer, whom Duryodhana strikes on the
+      forehead with three arrows.
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

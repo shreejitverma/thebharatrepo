@@ -1,0 +1,71 @@
+id: person.vibhavasu-and-supratika
+type: person
+kind: person
+names:
+  en: Vibhavasu and Supratika
+  iast: Vibhāvasu-Supratīka
+  native: विभावसुसुप्रतीक
+  shared:
+    - Vibhavasu
+    - Supratika
+  qualifier: "brother seers who curse each other into a tortoise and an elephant"
+summary: >-
+  Vibhavasu and Supratika are brothers and great seers who quarrel over dividing their wealth and curse each
+  other to become a tortoise and an elephant. As beasts they go on fighting at a lake until Garuda picks them up
+  and eats them, before he goes for the amrita. Kashyapa tells their story to Garuda.
+summaries:
+  kids: >-
+    Two brothers, Vibhavasu and Supratika, quarrelled about dividing their wealth. They grew so angry that each
+    cursed the other. One became a huge tortoise and the other a huge elephant, and even then they went on
+    fighting. In the end the giant bird Garuda carried both of them away in his claws.
+  teen: >-
+    Supratika keeps asking for the family wealth to be divided. Vibhavasu warns him that brothers who divide are
+    soon set against each other by false friends, and then loses his own temper and curses him. The curse is
+    returned. Each loses his human shape, and the enmity outlives it.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Kashyapa tells Garuda that Vibhavasu was a seer of very hot temper, and that his younger brother Supratika
+      did not want their wealth kept together and always spoke of dividing it. Vibhavasu said that brothers who
+      divide no longer respect each other, that enemies in the guise of friends drive them apart, and that ruin
+      soon follows.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.25.10-15" }
+  - text: >-
+      Saying that Supratika could not be held back, Vibhavasu cursed him to become an elephant, and Supratika
+      cursed Vibhavasu to become a tortoise living in water. Kashyapa says that wealth had clouded their minds,
+      and that they kept their hatred as animals.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.25.16-19" }
+  - text: >-
+      Kashyapa points to them at a lake, the elephant six yojanas tall and the tortoise ten round, and tells
+      Garuda to make use of them and do his work. Garuda takes one in each claw. With a broken branch in his
+      beak as well he flies to a lonely mountain, and on its peak he eats them both.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.25.20-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.26.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.26.15-26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.25.10" }
+relations:
+  - { kind: related-to, target: event.garuda-carries-off-the-amrita, note: "Garuda eats them to gain strength for it (1.25.9, 1.26.26)." }
+bonds:
+  - bond: slain-by
+    target: person.garuda
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.26.26" }
+tags:
+  - mahabharata
+  - rishi
+  - garuda
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6
