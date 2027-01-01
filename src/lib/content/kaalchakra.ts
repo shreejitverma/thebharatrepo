@@ -213,11 +213,12 @@ export function clusterPlace(members: readonly Pick<KcCoreItem, 'place'>[]): KcP
  * carries `cluster`, the cluster's item carries `members`; a view takes the part it shows with drawnItems (the
  * marks) or entryItems (the entities). Without clusters the index is the entities alone.
  *
- * A cluster's item has no translation, so it reads the same in every language: given a translated graph, its place
- * comes from the members as authored (`sourceEntities`), never from their translated place names.
+ * A cluster stands at the same place in every language: given a translated graph, the place is chosen from the members as
+ * authored (`sourceEntities`), never by their translated place names, which may run together or apart. Only where the
+ * cluster itself is translated (`state`) is the place named in the language too, so one item is never half in one language.
  */
 export function buildKaalchakraIndex(
-  g: Pick<ContentGraph, 'entities'> & { clusters?: readonly ClusterLike[]; sourceEntities?: ContentGraph['entities'] },
+  g: Pick<ContentGraph, 'entities'> & { clusters?: readonly ClusterLike[]; sourceEntities?: ContentGraph['entities']; state?: (key: string) => string },
   href: (path: string) => string = (path) => path,
 ): KcItem[] {
   const byAnchor = (a: KcItem, b: KcItem) => (primaryAnchor(a, 'both') ?? 0) - (primaryAnchor(b, 'both') ?? 0);
@@ -231,11 +232,14 @@ export function buildKaalchakraIndex(
   const groups = (g.clusters ?? []).flatMap((cluster) => {
     const members = items.filter((i) => i.cluster === clusterItemId(cluster));
     if (!members.length) return [];
-    const authored = (m: KcItem): Pick<KcCoreItem, 'place'> => {
+    const authored = members.map((m): Pick<KcCoreItem, 'place'> => {
       const e = g.sourceEntities?.get(m.id);
       return e ? { place: kcPlace(e.location) } : m;
-    };
-    return [clusterItem(cluster, members, href, clusterPlace(members.map(authored)))];
+    });
+    const place = clusterPlace(authored);
+    const translated = g.state && g.state(clusterItemId(cluster)) !== 'fallback';
+    const at = translated && place ? authored.findIndex((a) => a.place && a.place.name === place.name && a.place.lat === place.lat && a.place.lon === place.lon) : -1;
+    return [clusterItem(cluster, members, href, at >= 0 ? members[at].place : place)];
   });
   return groups.length ? [...items, ...groups].sort(byAnchor) : items;
 }

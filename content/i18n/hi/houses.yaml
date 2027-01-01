@@ -1,0 +1,78 @@
+# Hindi of the labels of content/houses.yaml, which the pages show. Each row has the basis of its own English row:
+# docs/i18n.md, "Registry labels". The notes on a polity (polityNote) are on no page and are not translated.
+- id: house.kashyapa
+  basis: 18501ddcd25cda72
+  label: कश्यप और दक्ष की पुत्रियों के वंशज
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.kushika
+  basis: 9caa8e9f0f8585b4
+  label: विश्वामित्र का कुशिक वंश
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.ikshvaku
+  basis: c3013ede5f0477ee
+  label: अयोध्या का इक्ष्वाकु वंश, रघु का कुल
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.videha
+  basis: ddbca9d727033759
+  label: मिथिला का विदेह वंश, जनक का कुल
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.pulastya
+  basis: 29abd4284f0778d6
+  label: पुलस्त्य का कुल, लंका के पौलस्त्य
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.sukesha
+  basis: 86d7a00fcb577fad
+  label: सुकेश का वंश, लंका के पहले राक्षस
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.kishkindha
+  basis: 9b34e9d63d881f0f
+  label: किष्किन्धा का वानर राजवंश
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.lunar
+  basis: 2b41f66a97e36f5a
+  label: पुरूरवा का चंद्रवंश, पूरु, भरत और कुरु का कुल
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.kuru
+  basis: 6b6b546820e5a440
+  label: हस्तिनापुर का कुरु कुल, कौरव और पांडव
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.bhrigu
+  basis: 7c5ac39363030a9f
+  label: भृगु का वंश, भार्गव, जैसा पौलोम-कथा उसे सुनाती है
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.nagas
+  basis: 1bcb165ad89d5dc4
+  label: नाग, कद्रू के सर्प पुत्र
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.panchala
+  basis: 9d58a6638f733690
+  label: पृषत और द्रुपद का पांचाल कुल
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.matsya
+  basis: 043c111b3388853f
+  label: विराट का मत्स्य कुल
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.gandhara
+  basis: a00cd6986fc6b498
+  label: सुबल का गांधार कुल, गांधारी और शकुनि का कुल
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.madra
+  basis: 197918a71a5cdfb3
+  label: शल्य और माद्री का मद्र कुल
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.sindhu
+  basis: 6e12c18506c4a856
+  label: वृद्धक्षत्र और जयद्रथ का सिंधु कुल
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.bharadvaja
+  basis: df97ba0f132cc670
+  label: ऋषि भरद्वाज का वंश, द्रोण और अश्वत्थामा का कुल
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.sharadvata
+  basis: 72a7b7afd22dc0c6
+  label: ऋषि शरद्वान गौतम का वंश, कृप और कृपी का कुल
+  review: { status: draft, author: claude-opus-5-6 }
+- id: house.yadava
+  basis: b6276722c4dbb2e3
+  label: यदु का यादव कुल, वृष्णि, अंधक, भोज और कुकुर
+  review: { status: draft, author: claude-opus-5-6 }

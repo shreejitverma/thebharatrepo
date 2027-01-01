@@ -13,7 +13,7 @@ import { createHandler, type WorkerRoutes } from '../hosting/worker';
 import { A2A_PATH, BOT_KEY_DIRECTORY_PATH, MCP_PATH, SEARCH_PATH } from '../agents/endpoints';
 import { DIRECTORY_MEDIA_TYPE, DIRECTORY_PATH, generateEd25519Jwk } from '../webbotauth/signatures';
 import { exportFiles, fakeAssets, isolateArchive } from './__fixtures__/export';
-import { astronomicalYear, historicalYear, normalizeText, searchLang, tokenize, type Archive, type Lang } from './archive';
+import { ENTITY_TYPES, astronomicalYear, historicalYear, normalizeText, searchLang, tokenize, type Archive, type Lang } from './archive';
 import { searchResponse } from './search';
 import { TOOLS, TOOL_NAMES, ToolError, checkArguments, type ToolContext } from './tools';
 import { ARCHIVE_PATH, createAgentEndpoints } from './worker';
@@ -346,7 +346,16 @@ describe('the Hindi translation files', () => {
     }
   });
 
-  it('are each read once per isolate, those of entities and articles only, however many requests come at once', async () => {
+  it('name the tellings, the houses and the figures only a lineage names, and give the context of a lineage', async () => {
+    const family = (await call('get_family', { focus: 'person.arjuna', lang: 'hi' })) as { people: { parents: { tellingLabel: string; asTold: string }[] }[]; tellings: { id: string; label: string }[] };
+    expect(family.people[0].parents[0]).toMatchObject({ tellingLabel: 'महाभारत, समीक्षित संस्करण', asTold: expect.stringMatching(/^महाभारत, समीक्षित संस्करण [\d.-]+.* के अनुसार$/) });
+    expect(family.tellings.filter((t) => /[A-Za-z]/.test(t.label))).toEqual([]);
+    const house = JSON.stringify(await call('get_lineage', { id: 'house.gandhara', lang: 'hi' }));
+    for (const text of ['सुबल का गांधार कुल', 'आदिपर्व के पाठभेद-संग्रह का एक अंश', 'दशार्णा']) expect(house).toContain(text);
+    expect(JSON.stringify(await call('get_lineage', { id: 'house.gandhara' }))).toContain('Gandhara house of Subala');
+  });
+
+  it('are each read once per isolate, those it answers with only, however many requests come at once', async () => {
     const load = isolateArchive(files);
     const [a, b, c] = await Promise.all([load('hi'), load(), load('hi')]);
     expect(a).toBe(b);
@@ -354,8 +363,8 @@ describe('the Hindi translation files', () => {
     await load('hi');
     expect(load.fetched).toEqual([ARCHIVE_PATH, ...a.hindiFiles().map((f) => `/data/${f.file}`)]);
     expect(new Set(load.fetched).size).toBe(load.fetched.length);
-    expect(load.fetched.some((p) => /source|learning-path/.test(p))).toBe(false);
-    expect(a.hiEntities.size).toBe(a.data.translationFiles.filter((f) => !['article', 'source', 'learning-path'].includes(f.records)).reduce((n, f) => n + f.count, 0));
+    expect(load.fetched.some((p) => /source|learning-path|order-of-battle|cluster/.test(p))).toBe(false);
+    expect(a.hiEntities.size).toBe(a.data.translationFiles.filter((f) => (ENTITY_TYPES as readonly string[]).includes(f.records)).reduce((n, f) => n + f.count, 0));
   });
 
   it('keeps only the text the server answers with', async () => {
@@ -406,7 +415,7 @@ describe('a Worker and assets from different builds', () => {
     expect(res.status).toBe(503);
     const a2a = (await endpoints[A2A_PATH](new Request(`${SITE}${A2A_PATH}`, { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'message/send', params: { message: { messageId: 'm', role: 'user', parts: [{ kind: 'text', text: 'ashoka' }] } } }) }), fakeAssets({ [ARCHIVE_PATH]: old }), {}))!;
     expect(a2a.status).toBe(500);
-    expect(errors).toEqual(Array(2).fill('archive.json schema version 6; this server reads version 7'));
+    expect(errors).toEqual(Array(2).fill('archive.json schema version 6; this server reads version 8'));
   });
 
   it('refuses a missing or different translation file, keeps answering in English, and recovers when the assets agree', async () => {

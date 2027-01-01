@@ -15,9 +15,10 @@ import PersonLink from './PersonLink';
 /**
  * The war of a hub, day by day (src/lib/epics/war.ts): for each war, its order of battle when it has one, a card per day with who led each side, how each
  * side was arrayed and who fell, then the fate of every warrior the days name. Server-rendered, no script; each day
- * has an anchor (its event's slug) and every statement opens where it is told.
+ * has an anchor (its event's slug) and every statement opens where it is told. `wars` is read from `g` (corpusWars), so
+ * its notes are in the page's language.
  */
-export default function WarView({ wars, g, i18n, primary }: { wars: readonly War[]; g: LocalizedGraph; i18n: PageI18n; primary: string | undefined }) {
+export default function WarView({ wars, g, i18n, primary, path }: { wars: readonly War[]; g: LocalizedGraph; i18n: PageI18n; primary: string | undefined; /** Locale-free path of the page. */ path: string }) {
   const x = i18n.t.epic.war;
   return (
     <>
@@ -56,7 +57,7 @@ export default function WarView({ wars, g, i18n, primary }: { wars: readonly War
                 ) : null}
               </ol>
             </nav>
-            {war.order ? <OrderOfBattle order={war.order} g={g} i18n={i18n} primary={primary} id={`${headId}-order`} /> : null}
+            {war.order ? <OrderOfBattle order={war.order} g={g} i18n={i18n} primary={primary} id={`${headId}-order`} path={path} /> : null}
             {war.days.length ? (
               <ol className="war__days">
                 {war.days.map((d) => (
@@ -148,11 +149,11 @@ function Day({ day, side: sideLabel, g, i18n, primary }: { day: WarDay; side: Si
                             return (
                               <li key={i}>
                                 {concept ? (
-                                  <Link href={href(entityHref(concept.id))} prefetch={false} lang={langAttr(g, concept.id)}>
+                                  <Link href={href(entityHref(concept.id))} prefetch={false} lang={langAttr(g, day.id)}>
                                     {f.name}
                                   </Link>
                                 ) : (
-                                  <span lang={i18n.locale === 'en' ? undefined : 'en'}>{f.name}</span>
+                                  <span lang={langAttr(g, day.id)}>{f.name}</span>
                                 )}{' '}
                                 <Cite statements={[{ telling: told, sources: f.sources }]} tellingLabel={telling} sources={g.sources} i18n={i18n} />
                               </li>
@@ -230,7 +231,7 @@ function Warriors({ warriors, side, g, i18n, primary, id }: { warriors: readonly
             {w.commanded.length || w.slew.length ? (
               <ul className="war-fate__facts">
                 {gather(w.commanded, (c) => c.side).map((cs) => (
-                  <li key={cs[0].side}>{fmt(x.led, { side: side(cs[0].side).name, day: spans(cs.map((c) => c.day)) })}</li>
+                  <li key={cs[0].side}>{rich(x.led, { side: <span lang={side(cs[0].side).lang}>{side(cs[0].side).name}</span>, day: spans(cs.map((c) => c.day)) })}</li>
                 ))}
                 {gather(w.slew, (s) => `${s.day} ${s.telling}`).map((ss) => (
                   <li key={`${ss[0].day} ${ss[0].telling}`}>

@@ -3,7 +3,7 @@ import type { PageI18n } from '@/i18n/server';
 export interface TellingOption {
   id: string;
   label: string;
-  /** Language of the label when it is not the page's: the registry's labels are English. */
+  /** Language of the label when it is not the page's: a label without a translation is English. */
   lang?: string;
 }
 

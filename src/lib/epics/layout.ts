@@ -19,7 +19,8 @@
 import { generations } from './houses';
 
 export const NODE_W = 152;
-export const NODE_H = 48;
+/** Three lines of text (text.ts, boxText) clear of the collapse button on the lower edge. */
+export const NODE_H = 64;
 /** Between spouses, wide enough for the junction mark. */
 export const SPOUSE_GAP = 28;
 /** Between units of one row. */

@@ -88,9 +88,9 @@ export default function TreeIsland({ width, height, labels, children }: { width:
   const fit = () => {
     const el = frame.current;
     if (!el) return;
-    // Fit the width, but never so small that names cannot be read (a phone needs a larger floor than a desktop):
-    // a wide tree starts at its top centre.
-    const floor = el.clientWidth < 600 ? 0.75 : 0.55;
+    // Fit the width, but never so small that the qualifiers under the names, 11 px at full size, cannot be read (a
+    // phone shows them at full size): a wide tree starts at its top centre.
+    const floor = el.clientWidth < 600 ? 1 : 0.8;
     const k = clampK(Math.max(floor, Math.min(1, el.clientWidth / width, el.clientHeight / height)));
     view.current = { k, x: (width - el.clientWidth / k) / 2, y: Math.min(0, (height - el.clientHeight / k) / 2) };
     apply();
@@ -116,7 +116,7 @@ export default function TreeIsland({ width, height, labels, children }: { width:
   /** Reads the line of descent of a focused person from their page; a name with no page of its own has none. */
   const showLine = (node: SVGGElement) => {
     const href = node.querySelector('a')?.getAttribute('href');
-    const name = node.querySelector('title')?.textContent ?? '';
+    const name = node.dataset.name ?? '';
     if (!href || href.includes('#')) {
       asked.current = '';
       setFocus(null);

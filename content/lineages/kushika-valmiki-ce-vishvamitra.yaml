@@ -10,49 +10,49 @@ context: >-
 source: { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31-33" }
 members:
   - node: brahma-recited
-    name: { en: Brahma, iast: Brahmā }
+    name: { en: Brahma, iast: Brahmā, native: "ब्रह्मा" }
     alignKey: person.brahma
   - node: kusha-recited
-    name: { en: Kusha, iast: Kuśa }
+    name: { en: Kusha, iast: Kuśa, native: "कुश" }
     link: child
     alignKey: person.kusha-son-of-brahma
     locator: "1.31.1"
   - node: kushamba-recited
-    name: { en: Kushamba, iast: Kuśāmba }
+    name: { en: Kushamba, iast: Kuśāmba, native: "कुशाम्ब" }
     link: child
     parent: kusha-recited
-    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī } }
+    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī, native: "वैदर्भी" } }
     alignKey: person.kushamba
     locator: "1.31.1"
   - node: kushanabha-recited
-    name: { en: Kushanabha, iast: Kuśanābha }
+    name: { en: Kushanabha, iast: Kuśanābha, native: "कुशनाभ" }
     link: child
     parent: kusha-recited
-    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī } }
+    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī, native: "वैदर्भी" } }
     alignKey: person.kushanabha
     locator: "1.31.1"
   - node: adhurtarajasa-recited
-    name: { en: Adhurtarajasa, iast: Ādhūrtarajasa }
+    name: { en: Adhurtarajasa, iast: Ādhūrtarajasa, native: "आधूर्तरजस" }
     link: child
     parent: kusha-recited
-    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī } }
+    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī, native: "वैदर्भी" } }
     alignKey: person.adhurtarajasa
     locator: "1.31.1"
   - node: vasu-son-of-kusha-recited
-    name: { en: Vasu, iast: Vasu }
+    name: { en: Vasu, iast: Vasu, native: "वसु" }
     link: child
     parent: kusha-recited
-    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī } }
+    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī, native: "वैदर्भी" } }
     alignKey: person.vasu-son-of-kusha
     locator: "1.31.1"
   - node: gadhi-recited
-    name: { en: Gadhi, iast: Gādhi }
+    name: { en: Gadhi, iast: Gādhi, native: "गाधि" }
     link: child
     parent: kushanabha-recited
     alignKey: person.gadhi
     locator: "1.33.5"
   - node: vishvamitra-recited
-    name: { en: Vishvamitra, iast: Viśvāmitra }
+    name: { en: Vishvamitra, iast: Viśvāmitra, native: "विश्वामित्र" }
     link: child
     alignKey: person.vishvamitra
     locator: "1.33.6"
