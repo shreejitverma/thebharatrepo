@@ -24,11 +24,13 @@ claims:
   - text: >-
       When Chanura falls, Balarama seizes Mushtika and Krishna takes on Tosalaka. After a long bout Balarama
       kills the wrestler from Andhra with one blow of his fist on the head. The verse that empties the ring
-      says that the Andhra and Mushtika have fallen, and leaves open whether these are one man or two.
+      says that the Andhra and Mushtika have fallen, and leaves open whether these are one man or two. Narada,
+      telling it again, names only Chanura and the Andhra.
     grade: D
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.1-9" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.63" }
   - text: >-
       Narada tells Vishnu that the danavas Varaha and Kishora have been born as Chanura and Mushtika. In
       passages that the edition of the Mahabharata prints in its apparatus, Bhishma says that Balarama killed
@@ -57,6 +59,8 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.1-9" }
+    note: >-
+      Balarama seizes Mushtika, but the man he kills is called the wrestler from Andhra (76.5-8).
   - bond: slain-by
     target: person.balarama
     telling: mbh-ce-apparatus
