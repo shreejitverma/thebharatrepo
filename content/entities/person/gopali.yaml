@@ -1,0 +1,44 @@
+id: person.gopali
+type: person
+kind: person
+names:
+  en: Gopali
+  iast: Gopālī
+  native: गोपाली
+  qualifier: "apsaras who bore Kalayavana"
+summary: >-
+  Gopali is an apsaras who takes the dress of a cowherd woman among the Yavana king's herds and conceives a
+  child by the brahmin Gargya. The boy, Kalayavana, grows up in the childless king's palace to be Krishna's
+  enemy. The Mahabharata has an apsaras of this name only among the dancers in Indra's hall.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Shiva has promised Gargya a son who can crush the Vrishnis and Andhakas. The Yavana king, who wants an
+      heir, sends the brahmin among the women of his herds, and there Gopali bears his mighty child. The next
+      line says that the boy was born at Shiva's bidding to Gargya's human wife, which can be read of the
+      apsaras in her disguise.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.9-12" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.11-15" }
+  - text: >-
+      Gopali is one of the apsarases who dance before Indra when Arjuna comes to heaven. Only the name joins her
+      to the mother of Kalayavana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.44.29-31" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.44.30" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.10" }
+tags:
+  - mahabharata
+  - harivamsha
+  - apsaras
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

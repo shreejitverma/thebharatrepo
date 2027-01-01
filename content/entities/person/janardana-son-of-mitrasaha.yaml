@@ -72,6 +72,15 @@ bonds:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2386-2390" }
     note: >-
       Devotion to Krishna and an early meeting with him.
+  - bond: child-of
+    target: person.mitrasaha-father-of-janardana
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2144-2159" }
+    note: >-
+      Given to him by Vishnu in answer to his worship.
 tags:
   - mahabharata
   - harivamsha

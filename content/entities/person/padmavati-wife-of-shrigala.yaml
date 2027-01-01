@@ -1,0 +1,43 @@
+id: person.padmavati-wife-of-shrigala
+type: person
+kind: person
+names:
+  en: Padmavati (wife of Shrigala)
+  iast: Padmāvatī Śṛgālapatnī
+  native: पद्मावती
+  shared:
+    - Padmavati
+  qualifier: "queen of Karavirapura who entrusts her son to Krishna"
+summary: >-
+  Padmavati is the chief queen of Shrigala, the king of Karavirapura whom Krishna kills in single combat, in the
+  appendix of the Harivamsha. Over her husband's body she leads her small son to Krishna and asks him to protect
+  the boy as his own. Krishna's anger ends, and he has the child made king the same day.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      She tells Krishna that the son of the man he has struck down in fair fight now comes to him for refuge. If
+      her husband had bowed to him as a kinsman he would not be lying on the ground. Krishna answers that his
+      anger went with the wicked man, that he is now her kinsman, and that Shrigala's son is his own.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1033-1066" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1048" }
+bonds:
+  - bond: spouse-of
+    target: person.shrigala
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1034" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1048" }
+tags:
+  - mahabharata
+  - harivamsha
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

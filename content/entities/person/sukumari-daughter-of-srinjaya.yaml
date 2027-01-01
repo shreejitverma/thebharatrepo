@@ -1,0 +1,82 @@
+id: person.sukumari-daughter-of-srinjaya
+type: person
+kind: person
+names:
+  en: Sukumari (daughter of Srinjaya)
+  iast: Sukumārī Sṛñjayātmajā
+  native: सुकुमारी
+  shared:
+    - Sukumari
+  qualifier: "princess who loved Narada with a monkey's face"
+summary: >-
+  Sukumari is the only daughter of King Srinjaya, who sets her to wait on his guests, the seers Narada and
+  Parvata. Narada falls in love and hides it from his nephew Parvata, who curses him: she will be his wife, but
+  will see him as a monkey. She loves him all the same, and runs from him when his own face comes back.
+summaries:
+  kids: >-
+    Princess Sukumari married the wise Narada. But because of a curse, from the moment they were married he
+    looked like a monkey! She did not mind one bit. She loved him and took good care of him. One day the curse
+    ended and a shining, handsome man stood there. Sukumari ran away from this stranger, until someone told her:
+    he is your own husband.
+  teen: >-
+    Two seers promise to hide nothing from each other, and then one of them falls in love and is too embarrassed
+    to say so. The curses that follow are about broken trust. Sukumari keeps the only promise in the story that
+    holds. She gives her heart to the man behind the monkey's face, and when beauty arrives she takes it for
+    someone else's.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Krishna tells the story to Yudhishthira. Her father calls her good, gentle and faultless, and tells her to
+      serve the two as gods and as fathers. Narada's love grows like the waxing moon. Parvata reads it in his
+      face and, angry that the pact was broken, says that from the wedding on she and everyone else shall see a
+      monkey.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.9-24" }
+  - text: >-
+      The curse takes effect with the words of the marriage rite. She does not look down on the seer with the
+      monkey's face but is glad of him, waits on him, and gives no thought to any other, god, sage or yaksha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.29-32" }
+  - text: >-
+      The two seers meet in a lonely wood and lift their curses from each other. Seeing Narada splendid as a
+      god, she flees in fear that he is another woman's husband, until Parvata tells her who he is and explains
+      the curse. Then she is herself again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.33-41" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.12" }
+bonds:
+  - bond: child-of
+    target: person.srinjaya-son-of-shvitya
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.11-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.29" }
+  - bond: spouse-of
+    target: person.narada
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.29-32" }
+  - bond: spouse-of
+    target: person.narada
+    telling: mbh-ce
+    speaker: person.parvata-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.39-40" }
+tags:
+  - mahabharata
+  - women
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

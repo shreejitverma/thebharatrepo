@@ -1,0 +1,55 @@
+id: person.karandhama
+type: person
+kind: person
+names:
+  en: Karandhama
+  iast: Karaṃdhama
+  native: करंधम
+  alternates:
+    - Suvarchas
+  qualifier: "king who blew an army out of his hand, father of Avikshit"
+summary: >-
+  Karandhama is a king in Vyasa's history of Marutta. Born Suvarchas, he is crowned by the people after they
+  drive out his cruel father Khaninetra. He rules so justly that his treasury runs dry, and his neighbours close
+  in on him. In the last need he blows upon his hand and an army appears, and from this he has his name.
+summaries:
+  kids: >-
+    King Suvarchas was kind and fair, but he had no money left and no horses. Kings from all around began to
+    attack him. His people were in great trouble. When things could not get any worse, he lifted his hand and
+    blew on it. Out came a whole army! He won, and after that everyone called him Karandhama, the one who blows
+    on his hand.
+  teen: >-
+    Karandhama learns from his father's fall. He has seen the people throw out a king who bullied them, and he
+    keeps himself in check for their good. Goodness empties his treasury and invites attack, yet even ruined he
+    cannot be finished off, Vyasa says, because he is devoted to dharma. The army from his hand is the story's
+    answer to that riddle.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Khaninetra wins the realm but cannot keep it, for the people do not love him. His son is careful, truthful
+      and calm, and they do love him. When wealth and mounts are gone the border kings torment him, his servants
+      and his city. He blows on his hand, an army comes into being, and he defeats them all.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.7-16" }
+  - text: >-
+      In the next chapter Vyasa tells it a little differently: whatever mounts, fighters and goods the king
+      needed arose from his thought and the breath of his mouth. Angiras sacrificed for him, and he went to
+      heaven in his body. His son is Avikshit and his grandson Marutta; to his own son Shuka, Vyasa calls
+      Marutta Karandhama's son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.5.8-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.226.28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.15" }
+tags:
+  - mahabharata
+  - king
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,44 @@
+id: person.mitrasaha-father-of-janardana
+type: person
+kind: person
+names:
+  en: Mitrasaha (father of Janardana)
+  iast: Mitrasaha Dvijottama
+  native: मित्रसह
+  shared:
+    - Mitrasaha
+  qualifier: "brahmin father of Janardana, devotee of Vishnu"
+summary: >-
+  Mitrasaha is a brahmin and great yogi, the friend of King Brahmadatta of the Shalvas, in the appendix of the
+  Harivamsha. Both are childless. The king worships Shiva for ten years and has Hamsa and Dibhaka; Mitrasaha
+  worships Vishnu for five and has one son, Janardana, who grows up with them as their friend.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He holds a Vaishnava rite for the sake of a son. Vishnu, pleased, gives him one like himself, and his wife
+      conceives by Vishnu's splendour as the two queens do by Shiva's. He performs the birth rites for a child
+      who seems to him the god in person.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2130-2160" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2130" }
+bonds:
+  - bond: boon-from
+    target: person.vishnu
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2142-2145" }
+    note: >-
+      A son.
+tags:
+  - mahabharata
+  - harivamsha
+  - brahmin
+review:
+  status: draft
+  author: claude-opus-5-6

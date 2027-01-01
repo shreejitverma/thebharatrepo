@@ -135,6 +135,12 @@ bonds:
       Karna had cut his bow, Kritavarma killed his horses and Kripa his drivers, six great warriors had together
       showered him with arrows once he had no chariot, and Drona and Karna had then cut away his sword and
       shield; the narrator says that one was killed by many.
+  - bond: incarnation-of
+    target: person.varchas
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.86" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.5.16-17" }
 tags:
   - mahabharata
   - kuru

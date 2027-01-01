@@ -1,0 +1,58 @@
+id: person.sudeshna-wife-of-bali
+type: person
+kind: person
+names:
+  en: Sudeshna (wife of Bali)
+  iast: Sudeṣṇā Balipatnī
+  native: सुदेष्णा
+  shared:
+    - Sudeshna
+  qualifier: "queen who bore Anga to the seer Dirghatamas"
+summary: >-
+  Sudeshna is the queen of King Bali, who asks the blind seer Dirghatamas to give his wives sons. She finds him
+  too old and blind and sends her nurse's daughter in her place. Sent a second time by her husband, she becomes
+  the mother of Anga. Bhishma tells this to Satyavati as a precedent for the Kuru house.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The nurse's daughter bears eleven sons, Kakshivat and his brothers. When Bali claims them, the seer says
+      that they are his own, since the queen had thought him blind and old, slighted him and given him a
+      servant.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.22-29" }
+  - text: >-
+      Bali wins the seer over and sends Sudeshna again. Dirghatamas touches her limbs and tells her that she
+      will have a son strong and true of word. The royal seer Anga is born of her, and Bhishma adds that many
+      other great kshatriyas were fathered so by brahmins.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.30-33" }
+  - text: >-
+      An added passage of the Harivamsha makes her the mother of all five of Bali's sons, fathered by the seer,
+      whom it calls Dirghatapas. The constituted Harivamsha does not name the queen.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.31*355" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.24" }
+bonds:
+  - bond: spouse-of
+    target: person.bali-father-of-anga
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.30" }
+tags:
+  - mahabharata
+  - women
+  - anga
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

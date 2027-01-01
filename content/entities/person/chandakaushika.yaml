@@ -1,0 +1,61 @@
+id: person.chandakaushika
+type: person
+kind: person
+names:
+  en: Chandakaushika
+  iast: Caṇḍakauśika
+  native: चण्डकौशिक
+  qualifier: "seer whose mango gave Jarasandha to Magadha"
+summary: >-
+  Chandakaushika is a seer, son of Kakshivat of the Gautamas, in Krishna's story of Jarasandha's birth. Resting
+  under a mango tree, he is moved by the childless King Brihadratha. A mango drops into his lap, and he gives it
+  to the king. Two queens share it and bear half a child each. He comes again to foretell the boy's power.
+summaries:
+  kids: >-
+    A king named Brihadratha was sad because he had no children. He found a holy man, Chandakaushika, sitting
+    under a mango tree. The seer felt sorry for him and began to think hard. Plop! A perfect mango fell into his
+    lap. "Take this, and go home," he said. The king gave it to his two queens, who cut it in half and ate it.
+    That was the start of a strange story.
+  teen: >-
+    Did the seer know what would happen? He gives one fruit to a man with two wives who has sworn to treat them
+    alike. The halves of the mango become halves of a child, joined only by the rakshasi Jara. When he returns
+    he says that he had seen it all with the eye of knowledge, and he praises the boy's future conquests without
+    a word of warning.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The king and his wives please him with every kind of treasure, and he offers a boon. Brihadratha weeps
+      that a man without a son has no use for boons or a kingdom and means to go to the forest. The seer sinks
+      into thought under the tree, a mango untouched by any parrot falls into his lap, and he speaks a charm
+      over it in his heart.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.22-30" }
+  - text: >-
+      On his second visit he says that no king will match the boy, that weapons thrown even by gods will not
+      hurt him, that he will outshine all crowned heads as the sun does the stars, and that he will see Shiva
+      with his own eyes. Then, thinking of his own affairs, he lets the king go.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.17.8-20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.22" }
+bonds:
+  - bond: child-of
+    target: person.kakshivat
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.22" }
+tags:
+  - mahabharata
+  - seer
+  - magadha
+review:
+  status: draft
+  author: claude-opus-5-6

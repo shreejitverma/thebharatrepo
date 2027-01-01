@@ -67,6 +67,14 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.28-29" }
+  - bond: child-of
+    target: person.sudeshna-wife-of-bali
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.32" }
 tags:
   - mahabharata
   - anga

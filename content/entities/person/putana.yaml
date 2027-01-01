@@ -123,6 +123,14 @@ bonds:
     speaker: person.vidura
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.45" }
+  - bond: child-of
+    target: person.danu
+    role: mother
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    speaker: person.ghantakarna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.739" }
 tags:
   - mahabharata
   - rakshasa

@@ -131,8 +131,7 @@ members:
     parent: person.ayu
     mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
     locator: "1.70.23"
-  - node: raji
-    name: { en: "Raji", iast: "Raji" }
+  - entity: person.raji
     link: child
     parent: person.ayu
     mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }

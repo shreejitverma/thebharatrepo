@@ -55,6 +55,14 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.20-21" }
     note: >-
       Freedom from age, death and sorrow.
+  - bond: child-of
+    target: person.vitahavya
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.55" }
 tags:
   - mahabharata
   - rishi

@@ -1,0 +1,61 @@
+id: person.matsya-son-of-uparichara
+type: person
+kind: person
+names:
+  en: Matsya (son of Uparichara)
+  iast: Matsya Auparicara
+  native: मत्स्य
+  qualifier: "twin brother of Satyavati, born from a fish"
+summary: >-
+  Matsya, "Fish", is the twin brother of Satyavati. Fishermen cut a boy and a girl out of a fish, the apsaras
+  Adrika under a curse, and bring them to King Uparichara Vasu, whose seed the fish had swallowed. The king
+  keeps the boy, who becomes a righteous king true to his word. The girl is given to the fisherman.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The seed fell into the Yamuna when two hawks fought in the air, and the fish was netted in the tenth
+      month. The fishermen bring the king word of two human children found in a fish. Once the twins are born,
+      Adrika regains her own form. The text does not tell where Matsya ruled.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.46-55" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.47-51" }
+  note: >-
+    Taken by fishermen from the belly of a fish, the apsaras Adrika under a curse.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.51" }
+bonds:
+  - bond: child-of
+    target: person.uparichara-vasu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.46-51" }
+  - bond: child-of
+    target: person.adrika
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.47-53" }
+  - bond: kin-of
+    target: person.satyavati
+    relation: twin
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.49-55" }
+tags:
+  - mahabharata
+  - king
+  - chedi
+review:
+  status: draft
+  author: claude-opus-5-6

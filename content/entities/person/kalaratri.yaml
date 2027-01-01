@@ -56,6 +56,15 @@ attested:
 relations:
   - { kind: related-to, target: event.ashvatthama-attacks-camp, note: "The warriors see her in the camp that night (10.8.64-69)." }
   - { kind: related-to, target: person.durga, note: "A title of the goddess in one version of Yudhishthira's hymn (4 App.I.4G.31)." }
+bonds:
+  - bond: devotee-of
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.vadanya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.21-22" }
+    note: >-
+      She attends the god with the seasons, in bodily form.
 tags:
   - mahabharata
   - deity

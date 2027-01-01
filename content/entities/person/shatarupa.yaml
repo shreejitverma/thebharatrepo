@@ -1,0 +1,49 @@
+id: person.shatarupa
+type: person
+kind: person
+names:
+  en: Shatarupa
+  iast: Śatarūpā
+  native: शतरूपा
+  qualifier: "first woman, wife of Svayambhuva Manu"
+summary: >-
+  Shatarupa is the wife of the first man, Svayambhuva Manu, in the Harivamsha's account of creation. She was not
+  born of a womb. She practises the hardest austerity for ten thousand years and so wins her husband, and she
+  bears him Vira. The constituted Mahabharata does not speak of her.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      When the Prajapati Apava had brought forth living things, the Purusha took Shatarupa for his wife. She
+      came into being through dharma while Apava filled the sky with his greatness. The Purusha is the Manu
+      Svayambhuva, whose age lasts seventy-one rounds of the four yugas. Their son Vira is the father of
+      Priyavrata and Uttanapada.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 2.1-5" }
+origin:
+  mode: other
+  telling: harivamsha-ce
+  sources:
+    - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 2.1-2" }
+  note: >-
+    Not born of a womb.
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 2.1" }
+bonds:
+  - bond: spouse-of
+    target: person.svayambhuva-manu
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 2.1-4" }
+tags:
+  - mahabharata
+  - harivamsha
+  - creation
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

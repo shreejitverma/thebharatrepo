@@ -68,6 +68,14 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.10-11" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.14-15" }
+  - bond: child-of
+    target: person.gopali
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.10-11" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.14-15" }
 tags:
   - mahabharata
   - king
