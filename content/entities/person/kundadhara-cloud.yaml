@@ -1,0 +1,67 @@
+id: person.kundadhara-cloud
+type: person
+kind: person
+names:
+  en: Kundadhara (the cloud)
+  iast: Kuṇḍadhāra Jaladhara
+  native: कुण्डधार
+  shared:
+    - Kundadhara
+  qualifier: "cloud who asks for goodness, not gold, for his worshipper"
+summary: >-
+  Kundadhara is a cloud and an attendant of the gods. A poor brahmin worships him in the hope of wealth.
+  Kundadhara begs the gods for something else, that the man's mind may delight in dharma. The brahmin is
+  hurt when no gold comes, and understands only after long austerity what he has been given.
+summaries:
+  kids: >-
+    A poor man prayed to a friendly cloud named Kundadhara and hoped to become rich. The cloud asked the
+    gods for a better present: that the man should love doing what is right. When no gold came, the man
+    was upset and went to live in the forest. Years later he could see more clearly, and saw that greed
+    made people unhappy. He thanked the cloud, and the cloud hugged him.
+  teen: >-
+    What should you ask for a friend: what he wants, or what is good for him? Manibhadra is ready to pour
+    out any amount of wealth, and the cloud Kundadhara keeps refusing it on his worshipper's behalf. The
+    brahmin feels cheated. Later, shown thousands of kings sunk in hell, he falls at the cloud's feet and
+    asks pardon for having thought ill of him.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells of a brahmin without money who wants wealth in order to sacrifice. The gods he
+      worships give him none. Then he sees the gentle cloud standing near, thinks that one so close to the
+      gods and not crowded by other worshippers will give quickly, and honours him with incense, garlands
+      and offerings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.263.2-9" }
+  - text: >-
+      In a dream the brahmin sees the gods handing out kingdoms and riches, with Manibhadra giving the
+      orders. Kundadhara falls to the ground before them. Offered as much wealth as the brahmin wants, he
+      answers that he asks neither for an earth full of jewels nor for a great heap of money, but that the
+      man be righteous. The gods grant it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.263.13-29" }
+  - text: >-
+      Waking, the brahmin finds only fine strips of cloth beside him and goes off to the forest, saying
+      that the cloud knows no gratitude. His austerity brings him divine sight. Kundadhara then appears,
+      shows him kings in hell and the desire, anger and greed that hem men in, and forgives him with an
+      embrace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.263.30-51" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.263.2" }
+relations:
+  - { kind: related-to, target: person.manibhadra, note: "He offers the wealth that Kundadhara declines (12.263.18-28)." }
+  - { kind: related-to, target: text.mokshadharma-parvan, note: "The story is told there (12.263)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - dharma
+  - wealth
+review:
+  status: draft
+  author: claude-opus-5-6

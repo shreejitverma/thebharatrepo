@@ -1,0 +1,80 @@
+id: person.sudeva-general
+type: person
+kind: person
+names:
+  en: Sudeva (general of Ambarisha)
+  iast: Sudeva Senāpati
+  native: सुदेव
+  shared:
+    - Sudeva
+  qualifier: "general who rises above his own king in heaven"
+summary: >-
+  Sudeva is a calm soldier, once the general of King Ambarisha. The king, who has ruled well, studied and
+  sacrificed all his life, reaches heaven and is astonished to see his general riding in a shining car far
+  above him. Indra explains that a battle fought without turning back is itself a great sacrifice, and
+  that Sudeva offered it.
+summaries:
+  teen: >-
+    King Ambarisha has done everything right, and still a soldier who never paid for a great sacrifice is
+    carried past him in heaven. Indra answers with a grim comparison in which elephants are the priests,
+    blood is the butter and lances are the ladles. Bhishma tells it when Yudhishthira asks what becomes of
+    warriors who do not run. It is the war speaking, and it also says whom no warrior may kill: the old,
+    women, brahmins and those who surrender.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells how Ambarisha, son of Nabhaga, sees Sudeva above him and asks Indra about it. He
+      himself, he says, governed the whole earth by the rules, studied with his teachers and honoured
+      guests, ancestors, seers and gods. This man had been only his general, and had not satisfied the
+      brahmins with great sacrifices.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.2-11" }
+  - text: >-
+      Indra says that Sudeva held a vast sacrifice of battle, and sets out its parts, with weapons for
+      ladles and the river of blood for the closing bath. Whoever fights for his lord without turning back
+      wins worlds like Indra's own; whoever is killed in flight goes to hell. The old, women, brahmins,
+      and a man who says "I am yours" must not be killed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.12-47" }
+  - text: >-
+      A passage in the edition's appendix gives him a story. Dismissed on the word of the king's ministers
+      and then sent against a rakshasa army he cannot beat, he sends his troops home and is about to cut
+      off his head when Shiva holds his hand and lends him his own chariot and bow. He frees the captured
+      people and falls in single combat with the rakshasa Vidhama, whom he kills.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.11.1-57" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.5" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.11.14" }
+relations:
+  - { kind: related-to, target: text.rajadharma-parvan, note: "The story is told there (12.99)." }
+bonds:
+  - bond: devotee-of
+    target: person.shiva
+    telling: mbh-ce-apparatus
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.11.30-32" }
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce-apparatus
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.11.42-54" }
+    note: >-
+      Shiva's own chariot, bow and weapons, on which no enemy can defeat him.
+tags:
+  - mahabharata
+  - sub-tale
+  - warfare
+  - heaven
+review:
+  status: draft
+  author: claude-opus-5-6

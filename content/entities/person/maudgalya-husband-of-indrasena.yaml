@@ -1,0 +1,83 @@
+id: person.maudgalya-husband-of-indrasena
+type: person
+kind: person
+names:
+  en: Maudgalya (husband of Indrasena)
+  iast: Maudgalya Brahmarṣi
+  native: मौद्गल्य
+  shared:
+    - Maudgalya
+    - Mudgala
+  qualifier: "aged seer served by the faithful Indrasena"
+summary: >-
+  Maudgalya, also called Mudgala, is an old seer whose wife Indrasena is praised in the epic as a model of
+  devotion. In a passage outside the constituted text he is a leper with a foul temper, who rewards her by
+  living with her in five shapes. When he tires of pleasure and she will not let him go, he curses her to
+  be born as Drupada's daughter with five husbands.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In the constituted text he appears only in comparisons. Lomasha says that Shanta served
+      Rishyashringa as Nadayani Indrasena was ever devoted to Mudgala. Bhima reminds Draupadi that
+      Nadayani Indrasena, famed for her beauty, followed her old husband of a thousand years.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.22-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.20.8" }
+  - text: >-
+      A long passage in the edition's appendix, which Vyasa speaks to Drupada, describes the husband as a
+      leper, skin and bone, jealous and harsh. When his thumb drops off into the food, she takes it out
+      and eats what he has left. Pleased, he offers her a wish, makes himself fivefold as she asks, and
+      travels with her through the worlds.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.100.7-38" }
+  - text: >-
+      After many years he turns to renunciation and leaves her. She begs him to stay, and he curses her to
+      be born as the daughter of the Panchala king and to have five husbands. The passage offers this as
+      one reason why Draupadi has five.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.100.53-81" }
+  - text: >-
+      The Harivamsha has a Maudgalya who is the heir of Mudgala of Panchala, and by him Indrasena bears
+      Vadhryashva. It says nothing of leprosy or of a curse.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.99" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.24" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.100.7" }
+relations:
+  - { kind: related-to, target: person.draupadi, note: "The appendix passage makes his curse a cause of her five husbands (1 App.I.100.75-80)." }
+  - { kind: related-to, target: person.mudgala-of-kurukshetra, note: "Another seer of the name, who lives by gleaning; no passage joins them." }
+bonds:
+  - bond: spouse-of
+    target: person.indrasena-daughter-of-nala
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.24" }
+    note: >-
+      Lomasha calls her Nadayani, "of Nada's family"; that she is the daughter of Nala and Damayanti is
+      said only in the appendix (1 App.I.100.51).
+  - bond: spouse-of
+    target: person.indrasena-daughter-of-nala
+    telling: mbh-ce-apparatus
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.100.7-12" }
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+  - draupadi
+review:
+  status: draft
+  author: claude-opus-5-6

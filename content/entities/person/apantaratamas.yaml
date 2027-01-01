@@ -1,0 +1,102 @@
+id: person.apantaratamas
+type: person
+kind: person
+names:
+  en: Apantaratamas
+  iast: Apāntaratamas
+  native: अपान्तरतमस्
+  shared:
+    - Sarasvata
+  qualifier: "son of Narayana, born of his speech, later reborn as Vyasa"
+summary: >-
+  Apantaratamas, also called Sarasvata, is a seer who comes into being when Narayana utters his voice. He
+  knows past, present and future, and divides the Vedas in the first age of the Manus. Narayana tells him
+  that he will do so again in the Tishya age, as the dark son of Parashara. Vyasa tells his pupils that he
+  himself was this seer.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "1971219102 BCE"
+      latest: "1664499102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: "Age of Svayambhuva Manu, the first manvantara"
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.40" }
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      Vyasa says that Apantaratamas divided the Vedas in the interval of Svayambhuva Manu. The range maps that
+      full manvantara using the Surya Siddhanta's lengths and the Kali epoch. It is a traditional placement
+      in cosmic time.
+claims:
+  - text: >-
+      Vyasa tells his pupils how Narayana, having planned his future descents, sounded the syllable bhoh
+      and uttered Sarasvati, Speech, and a son was born of the word. Ordered to arrange the Veda, he
+      divided it in the interval of Svayambhuva Manu, and Narayana was pleased with his work and his
+      austerity.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.35-40" }
+  - text: >-
+      Narayana foretells his return. In the Tishya age the Kurus will descend from him and destroy one
+      another. He will be dark in a dark age and divide the Vedas again. His father will be Parashara, of
+      Vasishtha's line, and his mother an unmarried girl in her father's house. He will not be free of
+      passion himself, but his son will be.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.42-48" }
+  - text: >-
+      Vyasa says that he was first born as Apantaratamas by Hari's command and then again as the joy of
+      Vasishtha's family. Vaishampayana adds that Apantaratamas is called the teacher of the Vedas, and
+      that some call this seer Prachinagarbha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.53-55" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.61" }
+  - text: >-
+      In a hymn printed in the appendix of the Harivamsha, Bali names Apantaratamas as a son born of the
+      god, by whom the meanings of the Veda were made.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.3014-3015" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.38" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.3014" }
+relations:
+  - { kind: related-to, target: text.narayaniya, note: "His story is told there (12.337)." }
+bonds:
+  - bond: child-of
+    target: person.vishnu
+    role: father
+    parentage: emanation
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.37-38" }
+    note: >-
+      Born of Narayana's speech.
+  - bond: incarnation-of
+    target: person.vishnu
+    portion: partial
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.55" }
+    note: >-
+      Vyasa says that this birth came from a portion of Narayana.
+  - bond: reborn-as
+    target: person.vyasa
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.53-54" }
+tags:
+  - mahabharata
+  - rishi
+  - veda
+  - vishnu
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,106 @@
+id: person.kavi-son-of-brahma
+type: person
+kind: person
+names:
+  en: Kavi (son of Brahma)
+  iast: Kavi Brāhma
+  native: कवि
+  shared:
+    - Kavi
+  qualifier: "one of three seers born from a sacrificial fire"
+summary: >-
+  Kavi is the third of the seers who rise from the fire at a great sacrifice when Brahma's seed is offered
+  in it, after Bhrigu and Angiras. Varuna, Agni and Brahma each claim the three as his own. In the
+  settlement Kavi falls to Brahma. He has eight sons, and with the lines of Bhrigu and Angiras his
+  descendants fill the world.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In the account of gold that Vasishtha gives to Parashurama, Shiva, bearing the form of Varuna, is
+      holding a sacrifice. Brahma sees the goddesses there and his seed falls, and he offers it in the
+      fire. Bhrigu comes from the flames, Angiras from the coals, and Kavi from the heap of coals.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.1-16" }
+  - text: >-
+      The holder of the sacrifice claims the three as its fruit, Agni because they came from his limbs,
+      Brahma because the seed was his. The gods ask Brahma to let the others have their wish. Varuna takes
+      Bhrigu, Agni is given Angiras, and Brahma keeps Kavi. Some verses later it is said that Varuna took
+      both Kavi and Bhrigu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.25-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.44" }
+  - text: >-
+      His eight sons are Kavi, Kavya, Vishnu, Ushanas, Bhrigu, Virajas, Kashi and Ugra, all called lords
+      of creatures. In the list of births of the first book Kavi is instead a son of Bhrigu and the father
+      of Shukra. The epic does not bring the two accounts together.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.40-42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.40" }
+origin:
+  mode: fire-altar
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.14-16" }
+  note: >-
+    Born from the coals of a sacrificial fire in which Brahma's seed was offered.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.16" }
+relations:
+  - { kind: related-to, target: person.bhrigu, note: "Born with him from the same fire (13.85.14-16); the list of births makes a Kavi his son (1.60.40)." }
+  - { kind: related-to, target: person.angiras, note: "Born with him from the same fire (13.85.14-16)." }
+bonds:
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.10-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.33-34" }
+  - bond: child-of
+    target: person.varuna
+    role: father
+    parentage: adoptive
+    telling: mbh-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.44" }
+    note: >-
+      Said after the verses that give Kavi to Brahma.
+  - bond: child-of
+    target: person.agni
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.agni
+    status: contested
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.27" }
+    note: >-
+      Agni claims the three because they came from his limbs.
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    speaker: person.brahma
+    status: contested
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.28-29" }
+    note: >-
+      Brahma claims the three because the seed was his.
+tags:
+  - mahabharata
+  - rishi
+  - prajapati
+  - creation
+review:
+  status: draft
+  author: claude-opus-5-6

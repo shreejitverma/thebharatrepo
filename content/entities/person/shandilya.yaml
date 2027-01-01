@@ -1,0 +1,66 @@
+id: person.shandilya
+type: person
+kind: person
+names:
+  en: Shandilya
+  iast: Śāṇḍilya
+  native: शाण्डिल्य
+  alternates:
+    - Sandilya
+  qualifier: "seer and teacher whose daughter reached heaven by yoga"
+summary: >-
+  Shandilya is a revered seer whom the epic quotes more often than it describes. It credits him with a
+  teaching on inner calm and another on gifts, and tells of his daughter, a celibate yogini whose
+  hermitage Balarama visits. In the Vedic texts a Shandilya is a master of the fire altar and the author
+  of a famous teaching on the self in the heart.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The seers tell Balarama that in this hermitage, where Vishnu once did penance, the daughter of the
+      great Shandilya lived chaste from girlhood, reached the highest yoga and went to heaven. They do not
+      give her name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.53.3-8" }
+  - text: >-
+      Vyasa, teaching how yogis come to see the self, cites Shandilya for the yoga of concentration that
+      he calls calm. Bhishma reports his view that the gift of a cart is worth more than any other gift.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.245.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.64.19" }
+  - text: >-
+      A passage in the edition's appendix counts him among those not born in the usual way: he came from
+      fire, and was the son of a Kashyapa. The Harivamsha too speaks of a birth of Agni that belongs to
+      Shandilya, and does not explain it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13 App.I.7.52" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 13.57" }
+  - text: >-
+      The Shatapatha Brahmana and the Chandogya Upanishad both give a teaching on the self within the
+      heart, as small as a grain of rice or smaller and yet greater than the sky, and both close it with
+      the words "so said Shandilya". Whoever is sure of reaching it after death, the teaching says, has no
+      more doubt.
+    grade: D
+    sources:
+      - { id: src.eggeling-1897-satapatha-brahmana-part-4, locator: "10.6.3.1-2" }
+      - { id: src.muller-1879-upanishads-part-1, locator: "Chandogya Upanishad 3.14.1-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.15" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 13.57" }
+relations:
+  - { kind: related-to, target: text.chandogya-upanishad, note: "Gives his teaching on the self (3.14)." }
+  - { kind: related-to, target: text.shatapatha-brahmana, note: "Quotes a Shandilya on the fire altar and on the self (10.6.3)." }
+  - { kind: related-to, target: event.balarama-sarasvati-pilgrimage, note: "Balarama hears of his daughter on the pilgrimage (9.53.1-9)." }
+tags:
+  - mahabharata
+  - rishi
+  - yoga
+  - gift-giving
+review:
+  status: draft
+  author: claude-opus-5-6

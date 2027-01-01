@@ -1,0 +1,53 @@
+id: person.vadanya
+type: person
+kind: person
+names:
+  en: Vadanya
+  iast: Vadānya
+  native: वदान्य
+  qualifier: "seer who sends Ashtavakra north before giving him his daughter"
+summary: >-
+  Vadanya is a seer whose daughter Suprabha the seer Ashtavakra wants to marry. He agrees on one
+  condition: Ashtavakra must travel north beyond Kubera's realm and the Himalaya, see an old ascetic woman
+  who lives there, honour her and come back. The journey is a test of his steadiness, and Vadanya has
+  arranged it.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In Bhishma's story Vadanya describes the road: past the lord of wealth and the Himalaya, past the
+      mountain home of Shiva, where Uma did her penance and where his attendants dance, to a dark blue
+      forest like a cloud. There Ashtavakra will find the old woman under her vow. If he keeps this
+      bargain he may take the girl's hand.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.14-25" }
+  - text: >-
+      Ashtavakra suspects that the seer is testing him. The woman, who has turned young and offered
+      herself to him in vain, says in the end that she is the North, and that the girl's father sent him
+      to her to be taught and won her goodwill on his account.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.21.20-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.22.3-11" }
+  - text: >-
+      Back home, Ashtavakra reports to Vadanya what he has seen. The seer tells him to take his daughter
+      under a good star, for there is no worthier man to give her to.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.22.13-17" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.11" }
+relations:
+  - { kind: related-to, target: person.ashtavakra, note: "He tests him before giving him his daughter (13.19-22)." }
+  - { kind: related-to, target: text.danadharma-parvan, note: "The story is told there (13.19-22)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+  - marriage
+review:
+  status: draft
+  author: claude-opus-5-6
