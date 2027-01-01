@@ -53,5 +53,10 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.199.35" }
+image:
+  commons: "File:Inside the Main Entrance of the Purana Qila, Delhi 1823.tif"
+  alt: Oil painting of 1823 by Robert Smith showing the ruined main gate of the Purana Qila in Delhi, where geographers place Indraprastha
+  credit: Robert Smith, Yale Center for British Art
+  license: CC0
 tags: [mahabharata, city, delhi]
 review: { status: draft, author: claude-opus-5-6 }

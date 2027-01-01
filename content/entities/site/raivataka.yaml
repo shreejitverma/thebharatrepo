@@ -51,5 +51,10 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.210.8" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 84.27" }
+image:
+  commons: "File:View of the Girnar Hills, outside Junagadh.jpg"
+  alt: Photograph of the 1890s by F. Nelson of Mount Girnar near Junagadh in Gujarat, the hill usually taken for Raivataka
+  credit: F. Nelson, British Library
+  license: Public domain
 tags: [mahabharata, harivamsha, mountain]
 review: { status: draft, author: claude-opus-5-6 }
