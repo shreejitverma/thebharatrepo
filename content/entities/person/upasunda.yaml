@@ -9,6 +9,17 @@ names:
 summary: >-
   Upasunda is the younger of the two asura brothers whose friendship no one can break until Brahma has the apsaras
   Tilottama made. He takes her left hand while Sunda holds her right, and the two kill each other.
+summaries:
+  kids: >-
+    Upasunda was the younger of two asura brothers. He and Sunda were such close friends that nothing could part
+    them. Brahma had promised that no one in the world could kill them except each other. Then the gods sent the
+    beautiful Tilottama. Sunda held her by the right hand, Upasunda by the left. "She is my wife," said each of
+    them. They were too angry to stop, and they killed each other.
+  teen: >-
+    The quarrel between the brothers is told in one sharp exchange. She is my wife and so your elder, says Sunda.
+    She is my wife and so your daughter-in-law, answers Upasunda. Both are drunk on wine, on riches and on the gift
+    that no one else can harm them. Each cries that he was first. They had asked Brahma for immortality and been
+    refused; the exception that they chose for themselves, each other, is what ends them.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -18,6 +29,12 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.13-19" }
+  - text: >-
+      With his brother he asks Brahma for immortality. Brahma refuses, since their penance was aimed at conquering
+      the three worlds, and the two then ask to have nothing to fear from any being except each other.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.201.17-24" }
 corpus:
   - mahabharata
 attested:
