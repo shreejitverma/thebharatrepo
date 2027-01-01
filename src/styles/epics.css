@@ -339,6 +339,13 @@
   font-weight: 600;
 }
 
+/* What tells a person from a namesake, under the name. */
+.family-mini .family-mini__qualifier {
+  fill: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 400;
+}
+
 .family-mini__lines path {
   fill: none;
   stroke: var(--line-strong);
@@ -392,17 +399,13 @@
   color: var(--bg);
 }
 
-.tree__drawing {
-  position: relative;
-}
-
+/* The tools have a row of their own above the frame: a tree fills its frame to the corners and can be panned anywhere,
+   so tools floating over the frame would cover somebody's box. */
 .tree__tools {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
   display: flex;
+  justify-content: flex-end;
   gap: 6px;
+  margin-bottom: 8px;
 }
 
 .tree__tool {
@@ -412,7 +415,6 @@
   padding: 4px 10px;
   font-size: 1.05rem;
   line-height: 1;
-  box-shadow: var(--shadow);
 }
 
 .tree__tool--text {
@@ -472,11 +474,15 @@
   font-size: 13px;
 }
 
+.tree__node .tree__qualifier {
+  fill: var(--ink-soft);
+  font-size: 11px;
+}
+
 .tree__node a:hover rect {
   stroke: var(--accent);
   stroke-width: 2;
 }
-
 
 /* House colours: the border of each box, in the pigments of the wheel's kinds. */
 .tree [data-hc='0'] { --house: var(--k-person); }
@@ -801,6 +807,22 @@
   font-size: 1.05rem;
 }
 
+/* An inline block, so the underline of the name's link does not run under it. */
+/* The comma of a link's name, "Lava, son of Rama and Sita", which the layout shows as space. It stays in the line, where
+   `.visually-hidden`, which takes it out of the line, would have a screen reader say "Lava , son of". */
+.qualifier-comma {
+  font-size: 0;
+}
+
+.tree-list__name .qualifier {
+  display: inline-block;
+  margin-left: 8px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
 /* One link per line: a parent line and a marriage never run together on a phone. */
 .tree-list .tree-list__links {
   display: grid;
@@ -855,14 +877,6 @@
 @media (max-width: 600px) {
   .tree__frame {
     height: min(64vh, var(--tree-h, 64vh));
-  }
-
-  /* On a phone the fitted drawing spans the frame's width, so tools floating over its top corner would cover the
-     nodes there: they sit in a row above the frame instead. */
-  .tree__tools {
-    position: static;
-    justify-content: flex-end;
-    margin-bottom: 8px;
   }
 }
 
@@ -944,6 +958,17 @@
   min-width: 6.5em;
   color: var(--ink-faint);
   font-size: 0.8rem;
+}
+
+/* A phone has no room for the links as a column: a long name would fall under its own while a short one stands beside. */
+@media (max-width: 600px) {
+  .lineage-members__link {
+    min-width: 0;
+  }
+
+  .lineage-members__link:empty {
+    display: none;
+  }
 }
 
 .lineage-members__name {
@@ -1121,6 +1146,46 @@
 .hub__house h3 .muted {
   font-family: var(--font-ui);
   font-size: 0.85rem;
+}
+
+/* One card a person: the name and, under it, what tells them from a namesake. */
+.hub__people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub__people li > * {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.hub__people a:hover {
+  border-color: var(--accent);
+}
+
+.hub__people .qualifier,
+.hub__episodes .qualifier {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.hub__episodes .qualifier {
+  display: block;
 }
 
 .hub__cards {

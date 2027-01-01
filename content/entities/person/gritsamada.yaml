@@ -29,11 +29,12 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.15-21" }
   - text: >-
-      Mandalas 2 to 7 of the Rigveda are known as the Family Books, and the second is the one attributed
-      to the lineage of Gritsamada.
+      The traditional index of the Rigveda's seers says that Gritsamada saw the second book. Born an
+      Angiras and a son of Shunahotra, it says, he became a Bhargava and a son of Shunaka. Its commentary
+      adds that asuras once seized him at a sacrifice, and that he had the name Gritsamada from Indra.
     grade: B
     sources:
-      - src.jamison-brereton-2014-rigveda
+      - { id: src.macdonell-1886-katyayana-sarvanukramani, locator: "Mandala 2, with the commentary" }
 corpus:
   - mahabharata
 attested:

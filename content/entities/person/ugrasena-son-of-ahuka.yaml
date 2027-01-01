@@ -41,7 +41,7 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.13" }
-    note: Named Svarbhanu in the verse.
+    note: The verse speaks of a King Ugrasena of fierce deeds and does not name his father.
   - bond: child-of
     target: person.ahuka
     role: father

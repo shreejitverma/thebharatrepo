@@ -7,6 +7,10 @@
  *   content/i18n/<locale>/sources/<slug>.yaml            translates a source's note
  *   content/i18n/<locale>/learning/<slug>.yaml           translates a learning path and its quiz
  *   content/i18n/<locale>/articles/<category>/<slug>.md  translates _content/<category>/<slug>.md
+ *   content/i18n/<locale>/orders-of-battle/<slug>.yaml   translates the notes of a war's order of battle
+ *   content/i18n/<locale>/lineages/<slug>.yaml           translates the context of a lineage
+ *   content/i18n/<locale>/houses.yaml                    translates the labels of content/houses.yaml, row by row, and
+ *   content/i18n/<locale>/tellings.yaml, clusters.yaml   those of the registries of the same names
  *
  * A translation carries text only. Datings, grades, sources, relations, bonds and every other fact stay in the
  * English record and are never repeated, so a translation cannot change what the archive claims.
@@ -25,7 +29,10 @@ import { z } from 'zod';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../i18n/locales';
 import { internalLinks } from './links';
 import type { Article, ArticleMetadata, ContentGraph, ContentProblem, LearningPathDoc } from './load';
-import { ENTITY_ID, LEARNING_ID, ReviewSchema, SOURCE_ID, type Entity, type LearningPath, type Source } from './schema';
+import { clusterItemId } from './clusters';
+import { registryKey } from './corpus-rules';
+import { noteKeys } from './order-of-battle';
+import { ENTITY_ID, EVENT_ID, LEARNING_ID, LINEAGE_ID, ReviewSchema, SOURCE_ID, type Cluster, type Entity, type House, type LearningPath, type Lineage, type OrderOfBattle, type Source, type Telling } from './schema';
 
 /* ---------- The translatable text of a record ---------- */
 
@@ -57,6 +64,7 @@ export function entityText(e: Entity) {
     qualifier: e.names.qualifier,
     originNote: e.origin?.note,
     battleNote: e.battle?.note,
+    formations: e.battle?.formations.length ? e.battle.formations.map((f) => f.name) : undefined,
   });
 }
 
@@ -73,6 +81,46 @@ export function learningPathText(p: LearningPath) {
     steps: p.steps.map((s) => compact({ title: s.title, note: s.note })),
     quiz: p.quiz.length ? p.quiz.map((q) => ({ question: q.question, choices: q.choices.map((c) => ({ text: c.text, explanation: c.explanation })) })) : undefined,
   });
+}
+
+/** The notes of rows that have one, by key. */
+const notesBy = (keys: readonly string[], rows: readonly { note?: string }[]) => compact(Object.fromEntries(rows.map((r, i) => [keys[i], r.note])));
+const tellingsOf = (strength: OrderOfBattle['sides'][number]['strength']) => strength.map((t) => t.telling);
+
+/**
+ * The notes of an order of battle, which are all of it a translation replaces: its names carry their own Devanagari
+ * form. Keyed by side, then by the telling of a total or by who a row names (noteKeys), and only where there is a note.
+ */
+export function orderText(o: OrderOfBattle) {
+  return compact({
+    unit: o.unit?.note,
+    sides: compact(Object.fromEntries(o.sides.map((s) => [s.side, compact({ strength: notesBy(tellingsOf(s.strength), s.strength), leaders: notesBy(noteKeys(s.leaders), s.leaders) })]))),
+    apart: notesBy(noteKeys(o.apart), o.apart),
+  });
+}
+
+/** The context of a lineage is all of it a translation replaces: a name only it gives carries its own Devanagari form (`native`). */
+export function lineageText(l: Pick<Lineage, 'context'>) {
+  return { context: l.context };
+}
+
+/**
+ * The registries whose labels the pages show, and the file each is in, in content/ and in a language's directory alike.
+ * A corpus and a dating profile are not among them: no page shows the label of either (a profile's reckonings reach a page
+ * as the datings of an entity, whose own translation has them).
+ */
+export const LABEL_FILES = { house: 'houses.yaml', telling: 'tellings.yaml', cluster: 'clusters.yaml' } as const;
+export type LabelRegistry = keyof typeof LABEL_FILES;
+export const LABEL_REGISTRIES = Object.keys(LABEL_FILES) as [LabelRegistry, ...LabelRegistry[]];
+
+/** What a page shows of a registry's row: its label, and the summary a wheel cluster has. */
+export function labelText(row: Pick<House | Telling | Cluster, 'label'> & { summary?: string }) {
+  return compact({ label: row.label, summary: row.summary });
+}
+
+/** The key of a registry's row in LocalizedGraph: a house's own id, the id of a cluster's Kaalchakra item, and for a telling, whose id is a bare slug, its registry key. */
+export function labelKey(registry: LabelRegistry, id: string): string {
+  return registry === 'house' ? id : registry === 'cluster' ? clusterItemId({ id }) : registryKey('telling', id);
 }
 
 export function articleText(a: Pick<Article, 'title' | 'summary' | 'body'>) {
@@ -119,6 +167,8 @@ export const EntityTranslationSchema = z.strictObject({
   originNote: text(3).optional(),
   /** `battle.note`. */
   battleNote: text(3).optional(),
+  /** One name per formation of `battle.formations`, in the same order. */
+  formations: z.array(text(2)).optional(),
   review: ReviewSchema,
 });
 export type EntityTranslation = z.infer<typeof EntityTranslationSchema>;
@@ -145,6 +195,40 @@ export const LearningPathTranslationSchema = z.strictObject({
 });
 export type LearningPathTranslation = z.infer<typeof LearningPathTranslationSchema>;
 
+const NotesByKey = z.record(text(), text(3));
+/** The notes of a war's order of battle (content/mahabharata/order-of-battle.yaml), each under the key orderText gives it. */
+export const OrderOfBattleTranslationSchema = z.strictObject({
+  /** The war: the `war` of the English record. */
+  id: z.string().regex(EVENT_ID),
+  basis: Basis,
+  /** `unit.note`. */
+  unit: text(3).optional(),
+  /** By side slug: the notes of its totals by telling, and of its leaders by person id, or by English name for one without a record. */
+  sides: z.record(text(), z.strictObject({ strength: NotesByKey.optional(), leaders: NotesByKey.optional() })).optional(),
+  /** The notes of those who joined neither side, keyed as the leaders are. */
+  apart: NotesByKey.optional(),
+  review: ReviewSchema,
+});
+export type OrderOfBattleTranslation = z.infer<typeof OrderOfBattleTranslationSchema>;
+
+export const LineageTranslationSchema = z.strictObject({
+  id: z.string().regex(LINEAGE_ID),
+  basis: Basis,
+  context: text(10),
+  review: ReviewSchema,
+});
+export type LineageTranslation = z.infer<typeof LineageTranslationSchema>;
+
+/** One row of a registry (LABEL_FILES): its label, and its summary where the English row has one. Each row has a basis of its own, so a new or changed row leaves the others as they are. */
+export const LabelTranslationSchema = z.strictObject({
+  id: text(),
+  basis: Basis,
+  label: text(2),
+  summary: text(20).max(400 * HEADROOM).optional(),
+  review: ReviewSchema,
+});
+export type LabelTranslation = z.infer<typeof LabelTranslationSchema>;
+
 export const ArticleTranslationFrontmatterSchema = z.strictObject({
   basis: Basis,
   title: text(3),
@@ -162,7 +246,8 @@ export interface ArticleTranslation extends ArticleTranslationFrontmatter {
   links: string[];
 }
 
-export const TRANSLATION_KINDS = ['entities', 'sources', 'learning', 'articles'] as const;
+/** The kinds of translated text. Each but the last is a directory of a language's, one file per record; the labels are the LABEL_FILES beside them. */
+export const TRANSLATION_KINDS = ['entities', 'sources', 'learning', 'articles', 'orders-of-battle', 'lineages', 'labels'] as const;
 export type TranslationKind = (typeof TRANSLATION_KINDS)[number];
 
 /** One parsed translation file, before it is checked against the record it translates. */
@@ -171,6 +256,9 @@ export type TranslationRecord = { locale: Locale; file: string } & (
   | { kind: 'sources'; data: SourceTranslation }
   | { kind: 'learning'; data: LearningPathTranslation }
   | { kind: 'articles'; data: ArticleTranslation }
+  | { kind: 'orders-of-battle'; data: OrderOfBattleTranslation }
+  | { kind: 'lineages'; data: LineageTranslation }
+  | { kind: 'labels'; registry: LabelRegistry; data: LabelTranslation }
 );
 
 /** A translation that passed its checks. `stale`: the English text changed after it was made. */
@@ -186,12 +274,22 @@ export interface TranslationSet {
   sources: Map<string, Checked<SourceTranslation>>;
   learningPaths: Map<string, Checked<LearningPathTranslation>>;
   articles: Map<string, Checked<ArticleTranslation>>;
+  /** By the war's event id. */
+  ordersOfBattle: Map<string, Checked<OrderOfBattleTranslation>>;
+  lineages: Map<string, Checked<LineageTranslation>>;
+  /** By labelKey. */
+  labels: Map<string, Checked<LabelTranslation> & { registry: LabelRegistry }>;
 }
 
 export type Translations = Map<Locale, TranslationSet>;
 
-function emptySet(): TranslationSet {
-  return { entities: new Map(), sources: new Map(), learningPaths: new Map(), articles: new Map() };
+export function emptyTranslations(): TranslationSet {
+  return { entities: new Map(), sources: new Map(), learningPaths: new Map(), articles: new Map(), ordersOfBattle: new Map(), lineages: new Map(), labels: new Map() };
+}
+
+/** Every translation of a language, of every kind. */
+export function allTranslations(set: TranslationSet): Checked<{ review: z.infer<typeof ReviewSchema> }>[] {
+  return Object.values(set).flatMap((kind: TranslationSet[keyof TranslationSet]) => [...kind.values()]);
 }
 
 /* ---------- Checks ---------- */
@@ -239,7 +337,12 @@ function listDiff(expected: string[], actual: string[], noun: string): string[] 
   return out;
 }
 
-type Graph = Pick<ContentGraph<ArticleMetadata>, 'entities' | 'sources' | 'articles' | 'learningPaths'>;
+type Graph = Pick<ContentGraph<ArticleMetadata>, 'entities' | 'sources' | 'articles' | 'learningPaths' | 'ordersOfBattle' | 'lineages' | 'houses' | 'tellings' | 'clusters'>;
+
+/** The rows of a registry by id. */
+export function labelRows(g: Pick<Graph, 'houses' | 'tellings' | 'clusters'>, registry: LabelRegistry): ReadonlyMap<string, House | Telling | Cluster> {
+  return registry === 'house' ? g.houses : registry === 'telling' ? g.tellings : new Map(g.clusters.map((c) => [c.id, c]));
+}
 
 /** The fields of a translation file that are text, without its bookkeeping (id, basis, review). */
 function textOf(data: object): TextTree {
@@ -256,27 +359,28 @@ export function assembleTranslations(records: readonly TranslationRecord[], g: G
   const out: Translations = new Map();
   const articleByRef = new Map(g.articles.map((a) => [`${a.category}/${a.slug}`, a]));
   const pathById = new Map(g.learningPaths.map((p) => [p.id, p]));
+  const lineageById = new Map(g.lineages.map((l) => [l.id, l]));
 
   for (const r of records) {
-    const set = out.get(r.locale) ?? emptySet();
+    const set = out.get(r.locale) ?? emptyTranslations();
     out.set(r.locale, set);
-    const problem = (message: string) => errors.push({ file: r.file, message });
+    const problem = (message: string) => void errors.push({ file: r.file, message });
     const lang = LOCALES[r.locale].name;
 
     /** Shared by every kind: basis and shape decide between current, stale-but-usable and set aside. */
-    const admit = (english: TextTree, translated: TextTree, basis: string, extra: string[] = []): { ok: boolean; stale: boolean } => {
+    const admit = (english: TextTree, translated: TextTree, basis: string, extra: string[] = [], row = ''): { ok: boolean; stale: boolean } => {
       const stale = basis !== basisOf(english);
       const misfit = [...shapeProblems(english, translated), ...extra];
       if (!stale) {
-        for (const m of misfit) problem(m);
-        for (const p of untranslated(english, translated)) problem(`${p}: still the English text; translate it into ${lang}`);
+        for (const m of misfit) problem(`${row}${m}`);
+        for (const p of untranslated(english, translated)) problem(`${row}${p}: still the English text; translate it into ${lang}`);
         return { ok: misfit.length === 0, stale };
       }
       if (misfit.length) {
-        warnings.push({ file: r.file, message: `stale translation not used: the English text changed (basis ${basis}, now ${basisOf(english)}) and no longer fits (${misfit[0]}); the page shows English until it is updated` });
+        warnings.push({ file: r.file, message: `${row}stale translation not used: the English text changed (basis ${basis}, now ${basisOf(english)}) and no longer fits (${misfit[0]}); the page shows English until it is updated` });
         return { ok: false, stale };
       }
-      warnings.push({ file: r.file, message: `stale translation: the English text changed after it was made (basis ${basis}, now ${basisOf(english)}); update it and set basis to the new digest` });
+      warnings.push({ file: r.file, message: `${row}stale translation: the English text changed after it was made (basis ${basis}, now ${basisOf(english)}); update it and set basis to the new digest` });
       return { ok: true, stale };
     };
 
@@ -304,6 +408,33 @@ export function assembleTranslations(records: readonly TranslationRecord[], g: G
       else {
         const { ok, stale } = admit(learningPathText(p), textOf(r.data), r.data.basis);
         if (ok) set.learningPaths.set(p.id, { file: r.file, data: r.data, stale });
+      }
+    } else if (r.kind === 'orders-of-battle') {
+      const o = g.ordersOfBattle.get(r.data.id);
+      if (!o) problem(`translates the order of battle of ${r.data.id}, which has none`);
+      else if (set.ordersOfBattle.has(o.war)) problem(`duplicate translation of the order of battle of ${o.war} (also ${set.ordersOfBattle.get(o.war)!.file})`);
+      else {
+        const { ok, stale } = admit(orderText(o), textOf(r.data), r.data.basis);
+        if (ok) set.ordersOfBattle.set(o.war, { file: r.file, data: r.data, stale });
+      }
+    } else if (r.kind === 'lineages') {
+      const l = lineageById.get(r.data.id);
+      if (!l) problem(`translates unknown lineage ${r.data.id}`);
+      else if (set.lineages.has(l.id)) problem(`duplicate translation of ${l.id} (also ${set.lineages.get(l.id)!.file})`);
+      else {
+        const { ok, stale } = admit(lineageText(l), textOf(r.data), r.data.basis);
+        if (ok) set.lineages.set(l.id, { file: r.file, data: r.data, stale });
+      }
+    } else if (r.kind === 'labels') {
+      // A file holds many rows, so each problem names its own.
+      const { registry, data } = r;
+      const row = labelRows(g, registry).get(data.id);
+      const key = labelKey(registry, data.id);
+      if (!row) problem(`translates unknown ${registry} ${data.id}`);
+      else if (set.labels.has(key)) problem(`duplicate translation of ${registry} ${data.id} (also ${set.labels.get(key)!.file})`);
+      else {
+        const { ok, stale } = admit(labelText(row), textOf(data), data.basis, [], `${registry} ${data.id}: `);
+        if (ok) set.labels.set(key, { file: r.file, data, stale, registry });
       }
     } else {
       const a = articleByRef.get(r.data.ref);
@@ -349,7 +480,7 @@ export type TranslationState =
  */
 export interface LocalizedGraph<T extends ArticleMetadata = Article> extends ContentGraph<T> {
   locale: Locale;
-  /** State of an entity (by id), source (id), learning path (id) or article ("<category>/<slug>"). */
+  /** State of an entity (by id), source (id), learning path (id), lineage (id), article ("<category>/<slug>"), order of battle (orderKey) or registry label (labelKey). */
   state(key: string): TranslationState;
   /** BCP 47 tag of the language a record's text is actually in: the page language, or English for a fallback. */
   lang(key: string): string;
@@ -379,8 +510,21 @@ export function applyEntityTranslation(e: Entity, t: EntityTranslation): Entity 
     routes: e.routes?.map((r, i) => ({ ...r, label: t.routes?.[i]?.label ?? r.label, note: t.routes?.[i]?.note ?? r.note })),
     bonds: e.bonds?.map((b, i) => ({ ...b, note: t.bonds?.[i]?.note ?? b.note, ...(b.marriage ? { marriage: t.bonds?.[i]?.marriage ?? b.marriage } : {}) })),
     origin: e.origin ? { ...e.origin, ...(e.origin.note ? { note: t.originNote ?? e.origin.note } : {}) } : undefined,
-    battle: e.battle ? { ...e.battle, ...(e.battle.note ? { note: t.battleNote ?? e.battle.note } : {}) } : undefined,
+    battle: e.battle ? { ...e.battle, ...(e.battle.note ? { note: t.battleNote ?? e.battle.note } : {}), formations: e.battle.formations.map((x, i) => ({ ...x, name: t.formations?.[i] ?? x.name })) } : undefined,
     image: e.image ? { ...e.image, alt: t.imageAlt ?? e.image.alt } : undefined,
+  };
+}
+
+/** The key of a war's order of battle in LocalizedGraph: the war's own id is its event record's. */
+export const orderKey = (war: string) => registryKey('order-of-battle', war);
+
+export function applyOrderTranslation(o: OrderOfBattle, t: OrderOfBattleTranslation): OrderOfBattle {
+  const noted = <R extends { note?: string }>(rows: readonly R[], keys: readonly string[], notes: Record<string, string> | undefined): R[] => rows.map((r, i) => (r.note ? { ...r, note: notes?.[keys[i]] ?? r.note } : r));
+  return {
+    ...o,
+    ...(o.unit ? { unit: { ...o.unit, note: t.unit ?? o.unit.note } } : {}),
+    sides: o.sides.map((s) => ({ ...s, strength: noted(s.strength, tellingsOf(s.strength), t.sides?.[s.side]?.strength), leaders: noted(s.leaders, noteKeys(s.leaders), t.sides?.[s.side]?.leaders) })),
+    apart: noted(o.apart, noteKeys(o.apart), t.apart),
   };
 }
 
@@ -406,7 +550,7 @@ export function localizeGraph<T extends ArticleMetadata>(g: ContentGraph<T>, loc
   if (locale === DEFAULT_LOCALE) {
     return { ...g, locale, state: () => 'source', lang: () => tag, translationReview: () => undefined, sourceEntities: g.entities };
   }
-  const set = g.translations.get(locale) ?? emptySet();
+  const set = g.translations.get(locale) ?? emptyTranslations();
   const used = new Map<string, Checked<{ review: z.infer<typeof ReviewSchema> }>>();
 
   const entities = new Map<string, Entity>();
@@ -439,9 +583,33 @@ export function localizeGraph<T extends ArticleMetadata>(g: ContentGraph<T>, loc
     if (t) used.set(p.id, t);
     return t ? applyLearningPathTranslation(p, t.data) : p;
   });
+  const ordersOfBattle = new Map(
+    [...g.ordersOfBattle].map(([war, o]) => {
+      const t = set.ordersOfBattle.get(war);
+      if (t) used.set(orderKey(war), t);
+      return [war, t ? applyOrderTranslation(o, t.data) : o];
+    }),
+  );
+
+  const lineages = g.lineages.map((l) => {
+    const t = set.lineages.get(l.id);
+    if (t) used.set(l.id, t);
+    return t ? { ...l, context: t.data.context } : l;
+  });
+  const labelled = <R extends { id: string; label: string }>(registry: LabelRegistry, row: R): R => {
+    const key = labelKey(registry, row.id);
+    const t = set.labels.get(key);
+    if (t) used.set(key, t);
+    return t ? { ...row, label: t.data.label, ...(t.data.summary ? { summary: t.data.summary } : {}) } : row;
+  };
 
   return {
     ...g,
+    ordersOfBattle,
+    lineages,
+    houses: new Map([...g.houses].map(([id, h]) => [id, labelled('house', h)])),
+    tellings: new Map([...g.tellings].map(([id, t]) => [id, labelled('telling', t)])),
+    clusters: g.clusters.map((c) => labelled('cluster', c)),
     entities,
     sources,
     articles,

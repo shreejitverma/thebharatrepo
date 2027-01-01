@@ -11,54 +11,54 @@ context: >-
 source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.7-9" }
 members:
   - node: puchchhandaka-naga
-    name: { en: "Puchchhandaka", iast: "Pucchaṇḍaka" }
+    name: { en: "Puchchhandaka", iast: "Pucchaṇḍaka", native: "पुच्छंडक" }
     locator: "1.52.7"
   - node: mandalaka-naga
-    name: { en: "Mandalaka", iast: "Maṇḍalaka" }
+    name: { en: "Mandalaka", iast: "Maṇḍalaka", native: "मंडलक" }
     locator: "1.52.7"
   - node: pindabhettri-naga
-    name: { en: "Pindabhettri", iast: "Piṇḍabhettṛ" }
+    name: { en: "Pindabhettri", iast: "Piṇḍabhettṛ", native: "पिंडभेत्ता" }
     locator: "1.52.7"
   - node: rabhenaka-naga
-    name: { en: "Rabhenaka", iast: "Rabheṇaka" }
+    name: { en: "Rabhenaka", iast: "Rabheṇaka", native: "रभेणक" }
     locator: "1.52.7"
   - node: uchchhikha-naga
-    name: { en: "Uchchhikha", iast: "Ucchikha" }
+    name: { en: "Uchchhikha", iast: "Ucchikha", native: "उच्छिख" }
     locator: "1.52.8"
   - node: surasa-naga
-    name: { en: "Surasa", iast: "Surasa" }
+    name: { en: "Surasa", iast: "Surasa", native: "सुरस" }
     locator: "1.52.8"
   - node: dranga-naga
-    name: { en: "Dranga", iast: "Draṅga" }
+    name: { en: "Dranga", iast: "Draṅga", native: "द्रंग" }
     locator: "1.52.8"
   - node: balaheda-naga
-    name: { en: "Balaheda", iast: "Balaheḍa" }
+    name: { en: "Balaheda", iast: "Balaheḍa", native: "बलहेड" }
     locator: "1.52.8"
   - node: virohana-naga
-    name: { en: "Virohana", iast: "Virohaṇa" }
+    name: { en: "Virohana", iast: "Virohaṇa", native: "विरोहण" }
     locator: "1.52.8"
   - node: shilishalakara-naga
-    name: { en: "Shilishalakara", iast: "Śilīśalakara" }
+    name: { en: "Shilishalakara", iast: "Śilīśalakara", native: "शिलीशलकर" }
     locator: "1.52.8"
   - node: muka-naga
-    name: { en: "Muka", iast: "Mūka" }
+    name: { en: "Muka", iast: "Mūka", native: "मूक" }
     locator: "1.52.8"
   - node: sukumara-naga
-    name: { en: "Sukumara", iast: "Sukumāra" }
+    name: { en: "Sukumara", iast: "Sukumāra", native: "सुकुमार" }
     locator: "1.52.8"
   - node: pravepana-naga
-    name: { en: "Pravepana", iast: "Pravepana" }
+    name: { en: "Pravepana", iast: "Pravepana", native: "प्रवेपन" }
     locator: "1.52.8"
   - node: mudgara-naga
-    name: { en: "Mudgara", iast: "Mudgara" }
+    name: { en: "Mudgara", iast: "Mudgara", native: "मुद्गर" }
     locator: "1.52.9"
   - node: shasharoman-naga
-    name: { en: "Shasharoman", iast: "Śaśaroman" }
+    name: { en: "Shasharoman", iast: "Śaśaroman", native: "शशरोमा" }
     locator: "1.52.9"
   - node: sumanas-naga
-    name: { en: "Sumanas", iast: "Sumanas" }
+    name: { en: "Sumanas", iast: "Sumanas", native: "सुमना" }
     locator: "1.52.9"
   - node: vegavahana-naga
-    name: { en: "Vegavahana", iast: "Vegavāhana" }
+    name: { en: "Vegavahana", iast: "Vegavāhana", native: "वेगवाहन" }
     locator: "1.52.9"
 review: { status: draft, author: claude-opus-5-5 }

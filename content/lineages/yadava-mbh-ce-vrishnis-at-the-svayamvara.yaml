@@ -16,29 +16,29 @@ members:
   - entity: person.samba
   - entity: person.charudeshna
   - node: sarana-yadava
-    name: { en: "Sarana", iast: "Sāraṇa" }
+    name: { en: "Sarana", iast: "Sāraṇa", native: "सारण" }
   - entity: person.gada
   - entity: person.akrura
   - entity: person.satyaki
   - entity: person.uddhava
   - entity: person.kritavarman
   - node: prithu-yadava
-    name: { en: "Prithu", iast: "Pṛthu" }
+    name: { en: "Prithu", iast: "Pṛthu", native: "पृथु" }
   - entity: person.viprithu
   - node: viduratha-yadava
-    name: { en: "Viduratha", iast: "Viḍūratha" }
+    name: { en: "Viduratha", iast: "Viḍūratha", native: "विडूरथ" }
   - node: kanka-yadava
-    name: { en: "Kanka", iast: "Kaṅka" }
+    name: { en: "Kanka", iast: "Kaṅka", native: "कंक" }
   - node: samika
-    name: { en: "Samika", iast: "Samīka" }
+    name: { en: "Samika", iast: "Samīka", native: "समीक" }
   - node: saramejaya
-    name: { en: "Saramejaya", iast: "Sāramejaya" }
+    name: { en: "Saramejaya", iast: "Sāramejaya", native: "सारमेजय" }
   - node: vatapati
-    name: { en: "Vatapati", iast: "Vātapati" }
+    name: { en: "Vatapati", iast: "Vātapati", native: "वातपति" }
   - node: jhilli
-    name: { en: "Jhilli", iast: "Jhillī" }
+    name: { en: "Jhilli", iast: "Jhillī", native: "झिल्ली" }
   - node: pindaraka
-    name: { en: "Pindaraka", iast: "Piṇḍāraka" }
+    name: { en: "Pindaraka", iast: "Piṇḍāraka", native: "पिंडारक" }
   - node: ushinara-yadava
-    name: { en: "Ushinara", iast: "Uśīnara" }
+    name: { en: "Ushinara", iast: "Uśīnara", native: "उशीनर" }
 review: { status: draft, author: claude-opus-5-5 }

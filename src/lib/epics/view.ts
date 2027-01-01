@@ -7,7 +7,7 @@ import { joinList, plural } from '@/i18n/format';
 import type { PageI18n } from '@/i18n/server';
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales';
 import type { LocalizedGraph } from '../content/translations';
-import { langAttr } from '../content/translations';
+import { labelKey, langAttr } from '../content/translations';
 import { entityHref } from '../content/hrefs';
 import { parseNodeRef } from '../content/kinship';
 import type { TellingLabel } from '@/components/epics/Cite';
@@ -16,15 +16,16 @@ import { HUBS, lineageHref } from './hubs';
 
 type Graph = Pick<LocalizedGraph, 'entities' | 'tellings' | 'lineages' | 'houses' | 'lang' | 'locale'>;
 
-/** The registry's labels are English: on a page in another language they carry lang="en". */
+/** The names of tellings in the page's language; one without a translation is English and carries lang="en". */
 export function tellingLabeller(g: Graph): (id: string) => TellingLabel {
-  const lang = g.locale === DEFAULT_LOCALE ? undefined : LOCALES[DEFAULT_LOCALE].htmlLang;
-  return (id) => ({ label: g.tellings.get(id)?.label ?? id, lang });
+  return (id) => ({ label: g.tellings.get(id)?.label ?? id, lang: langAttr(g, labelKey('telling', id)) });
 }
 
 export interface PersonRef {
   id: string;
   name: string;
+  /** The few words that tell them from a namesake (names.qualifier), in the same language as the name. */
+  qualifier?: string;
   /** Path of the person's page in the page's language; for a name-only member of a lineage, its place on the lineage's page, if a hub shows that lineage. */
   href?: string;
   lang?: string;
@@ -48,18 +49,22 @@ export function personRef(g: Graph, id: string, href: (path: string) => string):
     const member = lineage?.members.find((m) => 'node' in m && m.node === node.node);
     const page = lineagePageHref(g, node.lineage, href);
     return {
+      ...namedRef(g, member && 'node' in member ? member.name : { en: node.node }),
       id,
-      name: member && 'node' in member ? member.name.en : node.node,
       href: page ? `${page}#${memberAnchor(node.node)}` : undefined,
-      lang: langAttr(g, id),
     };
   }
   const e = g.entities.get(id);
-  return { id, name: e?.names.en ?? id, href: href(entityHref(id)), lang: e ? langAttr(g, id) : undefined };
+  return { id, name: e?.names.en ?? id, ...(e?.names.qualifier ? { qualifier: e.names.qualifier } : {}), href: href(entityHref(id)), lang: e ? langAttr(g, id) : undefined };
+}
+
+/** A person in full, as an accessible name gives them: "Bahlika (son of Pratipa), elder brother of Shantanu". */
+export function fullName(p: Pick<PersonRef, 'name' | 'qualifier'>): string {
+  return p.qualifier ? `${p.name}, ${p.qualifier}` : p.name;
 }
 
 /**
- * A name an author wrote for someone or something without a record (a name-only king, a realm, a side): the Devanagari
+ * A name an author wrote for someone or something without a record (a name-only king or member of a lineage, a realm, a side): the Devanagari
  * name on a page in Hindi where there is one, else the English name, tagged as English there. It links nowhere.
  */
 export function namedRef(g: Pick<LocalizedGraph, 'locale'>, name: { en: string; native?: string }): PersonRef {
@@ -74,7 +79,7 @@ export function lineagePageHref(g: Pick<LocalizedGraph, 'entities' | 'lineages' 
   return hub ? href(lineageHref(hub, lineageId)) : undefined;
 }
 
-/** The name of a house a lineage names: its row of the houses registry, else the entity an older lineage names, else its id. */
+/** The name of a house a lineage names, in the page's language: its row of the houses registry, else the entity an older lineage names, else its id. `langAttr(g, house)` is its language. */
 export function houseLabel(g: Pick<LocalizedGraph, 'houses' | 'entities'>, house: string): string {
   return g.houses.get(house)?.label ?? g.entities.get(house)?.names.en ?? house;
 }

@@ -25,6 +25,7 @@ import { rich } from '@/i18n/rich';
 import { alternates, metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
 import { breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { debateHref, visibleDebates } from '@/lib/content/debates';
+import { kinshipOf } from '@/lib/content/kinship';
 import { alignLineages } from '@/lib/content/lineages';
 import { getGraph } from '@/lib/content/site';
 import type { LocalizedGraph } from '@/lib/content/translations';
@@ -36,12 +37,13 @@ import { inCorpus, tellingsOf } from '@/lib/epics/corpus';
 import { hubData, hubHasContent, lineageSummary, type HubData } from '@/lib/epics/hub-data';
 import { COMPARE_SEGMENT, compareHref, lineageHref, slugOf, treeHref, warHref, type Hub } from '@/lib/epics/hubs';
 import { hubJourneys, isJourney } from '@/lib/epics/summary';
-import { warDayCount, warHasContent } from '@/lib/epics/war';
-import { houseLabel, memberAnchor, personRef, tellingLabeller } from '@/lib/epics/view';
+import { corpusWars, warDayCount, warHasContent } from '@/lib/epics/war';
+import { houseLabel, memberAnchor, namedRef, personRef, tellingLabeller } from '@/lib/epics/view';
 import { socialMetadata } from '@/lib/seo/metadata';
 import { hubOg } from '@/lib/seo/og';
 import type { Messages } from '@/i18n/messages';
 import PersonLink from './PersonLink';
+import Qualifier from './Qualifier';
 import TellingFilter from './TellingFilter';
 import TreeView from './TreeView';
 import WarView from './WarView';
@@ -57,7 +59,7 @@ function data(hub: Hub): HubData {
   return hubData(getGraph(), hub);
 }
 
-/** A house's name in the page's language: its registry label or entity's name (houseLabel), or "Family of <root>". */
+/** A house's name in the page's language: its registry label or entity's name (houseLabel), or "Family of <root>". `langAttr(g, house)` is the language it is in. */
 export function houseName(g: LocalizedGraph, i18n: PageI18n, d: HubData, house: string): string {
   const h = d.houses.find((x) => x.id === house);
   const name = houseLabel(g, house);
@@ -206,6 +208,7 @@ export function hubRoute(hub: Hub) {
                           <li key={id}>
                             <Link href={href(entityHref(id))} prefetch={false} lang={langAttr(g, id)}>
                               {e.names.en}
+                              <Qualifier text={e.names.qualifier} />
                             </Link>
                           </li>
                         );
@@ -228,7 +231,7 @@ export function hubRoute(hub: Hub) {
                 <section key={h.id} className="hub__house" aria-labelledby={`house-${slugOf(h.id)}`}>
                   <h3 id={`house-${slugOf(h.id)}`}>
                     {h.named ? (
-                      <Link href={href(treeHref(hub, h.id))} prefetch={false}>
+                      <Link href={href(treeHref(hub, h.id))} prefetch={false} lang={langAttr(g, h.id)}>
                         {h.name}
                       </Link>
                     ) : (
@@ -236,12 +239,12 @@ export function hubRoute(hub: Hub) {
                     )}{' '}
                     <span className="muted">{plural(locale, h.members.length, x.members)}</span>
                   </h3>
-                  <ul className="relations">
+                  <ul className="hub__people">
                     {h.members.map((id) => {
                       const e = g.entities.get(id);
                       return (
                         <li key={id} data-t={e ? [...tellingsOf(e)].join(' ') || undefined : undefined}>
-                          <PersonLink person={person(id)} />
+                          <PersonLink person={person(id)} qualified />
                         </li>
                       );
                     })}
@@ -323,6 +326,7 @@ export function hubRoute(hub: Hub) {
                     <li key={e.id}>
                       <Link className="card" href={href(entityHref(e.id))} prefetch={false} lang={langAttr(g, e.id)}>
                         <h3>{e.names.en}</h3>
+                        {e.names.qualifier ? <p>{e.names.qualifier}</p> : null}
                         {(e.routes ?? [])
                           .filter(isJourney)
                           .map((r, i) => (
@@ -350,7 +354,7 @@ export function hubRoute(hub: Hub) {
                 </p>
               </>
             )}
-            {cluster ? <WheelLink i18n={i18n} cluster={cluster} /> : null}
+            {cluster ? <WheelLink g={g} i18n={i18n} cluster={cluster} /> : null}
           </section>
         ) : null}
 
@@ -363,6 +367,7 @@ export function hubRoute(hub: Hub) {
                 <li key={e.id}>
                   <Link className="card" href={href(entityHref(e.id))} prefetch={false} lang={langAttr(g, e.id)}>
                     <h3>{e.names.en}</h3>
+                    {e.names.qualifier ? <p>{e.names.qualifier}</p> : null}
                     {e.names.iast ? (
                       <p className="muted" lang="sa-Latn">
                         {e.names.iast}
@@ -372,7 +377,7 @@ export function hubRoute(hub: Hub) {
                 </li>
               ))}
             </ul>
-            {cluster && !shown.has('route') ? <WheelLink i18n={i18n} cluster={cluster} /> : null}
+            {cluster && !shown.has('route') ? <WheelLink g={g} i18n={i18n} cluster={cluster} /> : null}
           </section>
         ) : null}
 
@@ -450,14 +455,14 @@ export function hubRoute(hub: Hub) {
 }
 
 /** The hub's mark on the Kaalchakra: its wheel cluster, opened. */
-function WheelLink({ i18n, cluster }: { i18n: PageI18n; cluster: LocalizedGraph['clusters'][number] }) {
+function WheelLink({ g, i18n, cluster }: { g: LocalizedGraph; i18n: PageI18n; cluster: LocalizedGraph['clusters'][number] }) {
   const x = i18n.t.epic.hub;
   return (
     <>
       <h3>{x.wheel}</h3>
       <p className="hub__text">{x.wheelText}</p>
       <p>
-        <Link href={i18n.href(`/kaalchakra?id=${encodeURIComponent(clusterItemId(cluster))}`)} prefetch={false}>
+        <Link href={i18n.href(`/kaalchakra?id=${encodeURIComponent(clusterItemId(cluster))}`)} prefetch={false} lang={langAttr(g, clusterItemId(cluster))}>
           {cluster.label}
         </Link>
       </p>
@@ -545,6 +550,11 @@ export function treeRoute(hub: Hub) {
 
 /* ---------- Lineages ---------- */
 
+/** The context of a lineage in the page's language: the lineages of a hub's data are the English ones. */
+function contextOf(g: LocalizedGraph, l: HubData['lineages'][number]): string {
+  return g.lineages.find((x) => x.id === l.id)?.context ?? l.context;
+}
+
 type LineageParams = Promise<{ lang: string; path?: string[] }>;
 
 export function lineagesRoute(hub: Hub) {
@@ -586,7 +596,7 @@ export function lineagesRoute(hub: Hub) {
     }
     if (found.view === 'compare') return meta(i18n, hub, compareHref(hub, found.house), fmt(x.compareTitle, { house: houseName(g, i18n, found.d, found.house) }), description);
     const l = found.lineage;
-    return meta(i18n, hub, lineageHref(hub, l.id), fmt(x.metaRecitation, { house: houseName(g, i18n, found.d, l.house), telling: tellingLabeller(g)(l.telling).label }), l.context);
+    return meta(i18n, hub, lineageHref(hub, l.id), fmt(x.metaRecitation, { house: houseName(g, i18n, found.d, l.house), telling: tellingLabeller(g)(l.telling).label }), contextOf(g, l));
   }
 
   async function Page({ params }: { params: LineageParams }) {
@@ -659,7 +669,7 @@ export function lineagesRoute(hub: Hub) {
             </div>
             <div>
               <dt>{x.context}</dt>
-              <dd lang={locale === 'en' ? undefined : 'en'}>{l.context}</dd>
+              <dd lang={langAttr(g, l.id)}>{contextOf(g, l)}</dd>
             </div>
             <div>
               <dt>{x.source}</dt>
@@ -669,7 +679,7 @@ export function lineagesRoute(hub: Hub) {
           <ol className="lineage-members">
             {l.members.map((m, i) => (
               <li key={i} id={'node' in m ? memberAnchor(m.node) : undefined}>
-                <span className="lineage-members__link">{m.link ? t.labels.lineageLink[m.link] : null}</span>
+                {l.kind === 'catalogue' ? null : <span className="lineage-members__link">{m.link ? t.labels.lineageLink[m.link] : null}</span>}
                 <Member g={g} i18n={i18n} m={m} />
               </li>
             ))}
@@ -730,7 +740,7 @@ export function lineagesRoute(hub: Hub) {
                         <PersonLink person={label} />
                       ) : (
                         <span>
-                          {first.name?.en}
+                          {first.name ? <NameOnly g={g} name={first.name} /> : null}
                           {first.name?.iast ? (
                             <span className="muted" lang="sa-Latn">
                               {' '}
@@ -745,7 +755,7 @@ export function lineagesRoute(hub: Hub) {
                         <td key={i} className={c.displaced ? 'is-displaced' : undefined}>
                           <span className="lineage-compare__n">{fmt(x.position, { n: c.position })}</span>
                           {c.link ? <span className="muted"> {t.labels.lineageLink[c.link]}</span> : null}
-                          {c.name && c.name.en !== first.name?.en ? <span className="lineage-compare__variant">{c.name.en}</span> : null}
+                          {c.name && c.name.en !== first.name?.en ? <span className="lineage-compare__variant"><NameOnly g={g} name={c.name} /></span> : null}
                           {c.displaced ? <span className="lineage-compare__flag">{x.displaced}</span> : null}
                         </td>
                       ) : (
@@ -786,6 +796,8 @@ export function warRoute(hub: Hub) {
     const s = strings(i18n, hub);
     const g = getGraph(locale);
     const d = data(hub);
+    // From this language's graph, unlike the hub's own: the view shows the notes of the days, the deaths and the order of battle.
+    const wars = corpusWars(g, kinshipOf(g), hub.corpus);
     return (
       <div className="main-content war-page">
         <JsonLd data={breadcrumbJsonLd(locale, [{ name: s.name, path: hub.path }, { name: x.title, path: warHref(hub) }])} />
@@ -794,12 +806,18 @@ export function warRoute(hub: Hub) {
         <h1>{x.title}</h1>
         <p className="lede">{x.lede}</p>
         <p className="hub__note">{t.epic.hub.storyNote}</p>
-        {warHasContent(d.wars) ? <WarView wars={d.wars} g={g} i18n={i18n} primary={d.primary} /> : <p className="muted">{fmt(x.empty, { hub: s.name })}</p>}
+        {warHasContent(wars) ? <WarView wars={wars} g={g} i18n={i18n} primary={d.primary} path={warHref(hub)} /> : <p className="muted">{fmt(x.empty, { hub: s.name })}</p>}
       </div>
     );
   }
 
   return { generateMetadata, Page };
+}
+
+/** The name of a figure only a lineage names: its Devanagari form on a page in Hindi where it has one, else English. */
+function NameOnly({ g, name }: { g: LocalizedGraph; name: { en: string; native?: string } }) {
+  const shown = namedRef(g, name);
+  return <span lang={shown.lang}>{shown.name}</span>;
 }
 
 function Member({ g, i18n, m }: { g: LocalizedGraph; i18n: PageI18n; m: LocalizedGraph['lineages'][number]['members'][number] }) {
@@ -813,7 +831,9 @@ function Member({ g, i18n, m }: { g: LocalizedGraph; i18n: PageI18n; m: Localize
   }
   return (
     <span>
-      <span className="lineage-members__name">{m.name.en}</span>
+      <span className="lineage-members__name">
+        <NameOnly g={g} name={m.name} />
+      </span>
       {m.name.iast ? (
         <span className="muted" lang="sa-Latn">
           {' '}

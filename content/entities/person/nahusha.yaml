@@ -85,6 +85,14 @@ bonds:
     speaker: person.shalya
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.18.13" }
+  - bond: kin-of
+    target: person.svarbhanu
+    relation: grandparent
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23" }
+    note: >-
+      The verse names his mother only as Svarbhanavi, the daughter of Svarbhanu.
 tags:
   - ramayana
   - ikshvaku

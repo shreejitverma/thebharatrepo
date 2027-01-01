@@ -3,12 +3,12 @@ import { fmt } from '@/i18n/format';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
 import type { Parentage } from '@/lib/content/labels';
-import type { LocalizedGraph } from '@/lib/content/translations';
+import { langAttr, type LocalizedGraph } from '@/lib/content/translations';
 import { NODE_H, NODE_W } from '@/lib/epics/layout';
 import { tellersOf } from '@/lib/epics/spoken';
-import { nameLines } from '@/lib/epics/text';
-import { EDGE_STYLES, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
-import { personRef, saidBy, tellingLabeller } from '@/lib/epics/view';
+import { boxBaselines, boxText } from '@/lib/epics/text';
+import { badgeWidth, EDGE_STYLES, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
+import { fullName, personRef, saidBy, tellingLabeller } from '@/lib/epics/view';
 import StaticMarkup from '@/components/StaticMarkup';
 import Cite from './Cite';
 import SpokenMark, { SpokenMarkShape } from './SpokenMark';
@@ -19,6 +19,12 @@ import PersonLink from './PersonLink';
 /** Houses beyond the palette's length share its colours, in order. */
 export const HOUSE_COLOURS = 6;
 
+/** Characters a line of a box holds, and its height: of the name at 13 px and of the qualifier at 11 px (epics.css). */
+const NAME_CHARS = 19;
+const NAME_LINE = 16;
+const QUALIFIER_CHARS = 23;
+const QUALIFIER_LINE = 13;
+
 /**
  * A family tree: the drawing (static SVG, laid out at build time, made pannable, zoomable and collapsible by a small
  * client island), its key, and the complete nested list that is its accessible form and its reduced-motion view.
@@ -26,7 +32,7 @@ export const HOUSE_COLOURS = 6;
  * the drawing can be moved.
  * The telling filter is CSS only (TellingFilter): every node, line and list line carries the tellings it is in.
  */
-export default function TreeView({ model, g, i18n, houseName, id }: { model: TreeModel; g: LocalizedGraph; i18n: PageI18n; houseName: (house: string) => string; id: string }) {
+export default function TreeView({ model, g, i18n, houseName, id }: { model: TreeModel; g: LocalizedGraph; i18n: PageI18n; /** A house's name in the page's language, else in English. */ houseName: (house: string) => string; id: string }) {
   const { t } = i18n;
   const x = t.epic.tree;
   const telling = tellingLabeller(g);
@@ -96,20 +102,25 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
           <g className="tree__nodes">
             {model.nodes.map((n) => {
               const p = person(n.id);
-              const [first, second] = nameLines(p.name, 19);
+              const text = boxText(p, NAME_CHARS, QUALIFIER_CHARS);
+              const at = boxBaselines(text, NODE_H, NAME_LINE, QUALIFIER_LINE);
               const cx = n.x + NODE_W / 2;
               return (
-                <g key={n.id} className="tree__node" data-id={n.id} data-t={n.tellings.join(' ') || undefined} data-h={n.hiddenBy.join(' ') || undefined} data-hc={n.house === undefined ? undefined : n.house % HOUSE_COLOURS}>
+                <g key={n.id} className="tree__node" data-id={n.id} data-name={p.name} data-t={n.tellings.join(' ') || undefined} data-h={n.hiddenBy.join(' ') || undefined} data-hc={n.house === undefined ? undefined : n.house % HOUSE_COLOURS}>
                   <NodeBox href={p.href}>
-                    <title>{p.name}</title>
+                    <title>{fullName(p)}</title>
                     <rect x={n.x} y={n.y} width={NODE_W} height={NODE_H} rx={7} />
-                    <text x={cx} y={n.y + (second ? 20 : 28)} textAnchor="middle" lang={p.lang}>
-                      <tspan x={cx}>{first}</tspan>
-                      {second ? (
-                        <tspan x={cx} dy={16}>
-                          {second}
+                    <text textAnchor="middle" lang={p.lang}>
+                      {text.name.map((line, i) => (
+                        <tspan key={i} x={cx} y={n.y + at.name[i]}>
+                          {line}
                         </tspan>
-                      ) : null}
+                      ))}
+                      {text.qualifier.map((line, i) => (
+                        <tspan key={`q${i}`} className="tree__qualifier" x={cx} y={n.y + at.qualifier[i]}>
+                          {line}
+                        </tspan>
+                      ))}
                     </text>
                   </NodeBox>
                   {n.collapsible ? (
@@ -186,7 +197,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
             {model.houses.map((h, i) => (
               <li key={h} data-hc={i % HOUSE_COLOURS}>
                 <span className="tree__house-dot" aria-hidden="true" />
-                {houseName(h)}
+                <span lang={langAttr(g, h)}>{houseName(h)}</span>
               </li>
             ))}
           </ul>
@@ -298,7 +309,7 @@ function edgeTitle(e: TreeEdge, person: (id: string) => { name: string }, i18n: 
 /** A variant line's badge: the numbers of its tellings, "2,3", on a pill that widens with them. */
 function Badge({ x, y, ns }: NonNullable<TreeEdge['badge']>) {
   const label = ns.join(',');
-  const w = Math.max(16, label.length * 6 + 6);
+  const w = badgeWidth(label);
   return (
     <g className="tree__badge" aria-hidden="true">
       <rect x={x - w / 2} y={y - 8} width={w} height={16} rx={8} />
@@ -404,18 +415,16 @@ function TreeList({
   for (const [s, other] of marriedIn) after.set(other, [...(after.get(other) ?? []), s]);
   const roots = model.nodes.map((n) => n.id).filter((id) => !forestParent.has(id) && !marriedIn.has(id)).sort(order);
 
+  /** The note of a bond as the page's language has it: the model is the same for every language, so its own note is English. */
+  const noteOf = ({ note, authored }: TreeBond) => (note && authored ? { note: g.entities.get(authored.on)?.bonds?.[authored.index]?.note ?? note, noteLang: langAttr(g, authored.on) } : { note });
   const cite = (e: TreeEdge, withId: boolean) => (
-    <Cite id={withId ? `cite-${citeId(e)}` : undefined} statements={e.bonds.map((b) => ({ telling: b.telling, sources: b.sources, note: b.note, said: b.speaker ? saidBy([b.speaker], person, i18n) : undefined }))} tellingLabel={telling} sources={g.sources} i18n={i18n} />
+    <Cite id={withId ? `cite-${citeId(e)}` : undefined} statements={e.bonds.map((b) => ({ telling: b.telling, sources: b.sources, ...noteOf(b), said: b.speaker ? saidBy([b.speaker], person, i18n) : undefined }))} tellingLabel={telling} sources={g.sources} i18n={i18n} />
   );
   const variantNote = (e: TreeEdge) =>
     e.variant ? (
       <span className="kin__telling">
         {rich(i18n.t.epic.telling.asToldIn, {
-          telling: (
-            <span lang={telling(e.tellings[0]).lang}>
-              {e.tellings.map((tid) => telling(tid).label).join(', ')}
-            </span>
-          ),
+          telling: tellingNames(e.tellings),
         })}
       </span>
     ) : null;
@@ -456,7 +465,7 @@ function TreeList({
       const kids = (children.get(id) ?? []).sort(order);
       return (
         <li key={id} data-id={id}>
-          <PersonLink person={p} className="tree-list__name" />
+          <PersonLink person={p} className="tree-list__name" qualified />
           {asChild.length || asSpouse.length ? (
             <ul className="tree-list__links">
               {asChild.map((e) => (

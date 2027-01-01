@@ -52,6 +52,8 @@ attested:
 relations:
   - { kind: related-to, target: person.drupada, note: "They perform the rite that gives him two children (1.155.20-50)." }
   - { kind: related-to, target: person.dhrishtadyumna, note: "He rises from the fire of Yaja's offering (1.155.37)." }
+  - { kind: related-to, target: person.draupadi, note: "She rises from the altar at Yaja's offering (1.155.41)." }
+  - { kind: related-to, target: person.prishati, note: "Yaja calls her to receive the offering (1.155.34-36)." }
 tags:
   - mahabharata
   - rishi

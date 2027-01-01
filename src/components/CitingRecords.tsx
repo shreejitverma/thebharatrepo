@@ -2,7 +2,6 @@ import { Fragment } from 'react';
 import Link from 'next/link';
 import GradeBadge from '@/components/GradeBadge';
 import { fmt, plural } from '@/i18n/format';
-import { DEFAULT_LOCALE } from '@/i18n/locales';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
 import { entityHref } from '@/lib/content/hrefs';
@@ -122,7 +121,7 @@ function BondList({ contexts, g, i18n }: { contexts: readonly EntityContext[]; g
   );
 }
 
-/** "as told in <telling>" beside a bond or a birth. The registry's telling labels are English. */
+/** "as told in <telling>" beside a bond or a birth. */
 function ToldIn({ telling, g, i18n }: { telling: string; g: LocalizedGraph; i18n: PageI18n }) {
   const label = tellingLabeller(g)(telling);
   return <span className="muted">{rich(i18n.t.sources.record.toldIn, { telling: <span lang={label.lang}>{label.label}</span> })}</span>;
@@ -180,7 +179,7 @@ function Context({ ctx, lang, g, i18n }: { ctx: EntityContext; /** `lang` of the
   if (ctx.kind === 'formation') {
     return (
       <>
-        <span className="cited-by__what">{x.formation}</span> <span lang={i18n.locale === DEFAULT_LOCALE ? undefined : 'en'}>{ctx.formation.name}</span>
+        <span className="cited-by__what">{x.formation}</span> <span lang={lang}>{ctx.formation.name}</span>
         {locator}
       </>
     );

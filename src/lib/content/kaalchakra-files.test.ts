@@ -77,7 +77,11 @@ describe('the Kaalchakra files', async () => {
   });
 
   describe.each(LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE))('in %s, over the shared core', (locale) => {
-    const lg = localizeGraph(graph, locale);
+    // Every entry has a translation, so one goes without here, for what an untranslated one is shown as.
+    const all = graph.translations.get(locale)!;
+    const bare = [...all.entities.keys()].find((id) => graph.entities.get(id)!.location)!;
+    const without = { ...all, entities: new Map([...all.entities].filter(([id]) => id !== bare)) };
+    const lg = localizeGraph({ ...graph, translations: new Map([[locale, without]]) }, locale);
     const localized = buildKaalchakraIndex(lg, (path) => localePath(locale, path));
     const translated = localized.filter((i) => lg.state(i.id) !== 'fallback');
     const lang = LOCALES[locale].htmlLang;
@@ -115,8 +119,8 @@ describe('the Kaalchakra files', async () => {
     });
 
     it('an untranslated entry keeps the English name and gets a link in that language', () => {
-      const ids = new Set(translated.map((i) => i.id));
-      const english = core.find((i) => !ids.has(i.id))!;
+      const english = core.find((i) => i.id === bare)!;
+      expect(translated.some((i) => i.id === bare)).toBe(false);
       const there = shown.find((i) => i.id === english.id)!;
       expect(there.name).toBe(english.name);
       expect(there.href).toBe(localePath(locale, english.href));
@@ -139,8 +143,7 @@ describe('the Kaalchakra files', async () => {
         expect(search.text[t.id]).toContain(t.summary);
         if (english.get(t.id) !== t.name) expect(search.text[t.id].startsWith(`${english.get(t.id)} `)).toBe(true);
       }
-      const ids = new Set(translated.map((i) => i.id));
-      const untranslated = localized.find((i) => !ids.has(i.id))!;
+      const untranslated = localized.find((i) => i.id === bare)!;
       expect(search.text[untranslated.id]).toBe(searchTextOf(untranslated));
     });
 

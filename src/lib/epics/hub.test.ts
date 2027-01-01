@@ -8,16 +8,18 @@ import { familyGraph, FIRST_TELLING, HOUSE, SECOND_TELLING, p } from '../content
 import { LUNAR, epicGraph, f } from '../content/__fixtures__/fixture-epic';
 import { deriveKinship, kinshipOf, nodeRef, type BondHolder } from '../content/kinship';
 import type { Parentage } from '../content/labels';
-import type { ContentGraph, LineageDoc } from '../content/load';
+import { loadContentUncached, type ContentGraph, type LineageDoc } from '../content/load';
 import { localizeGraph } from '../content/translations';
+import { LOCALE_CODES } from '../../i18n/locales';
 import { publicPages } from '../agents/pages';
 import { entityJsonLd } from '../agents/jsonld';
 import { corpusTellings, primaryTelling, primaryTellingOf, registryDefault } from './corpus';
 import { hubHouses } from './houses';
 import { lineagePageHref, personRef } from './view';
 import { hubData, lineageSummary } from './hub-data';
-import { MAHABHARATA, RAMAYANA, treeHref, compareHref, lineageHref } from './hubs';
-import { nameLines } from './text';
+import { HUBS, MAHABHARATA, RAMAYANA, treeHref, compareHref, lineageHref } from './hubs';
+import { NODE_H } from './layout';
+import { boxBaselines, boxText, clampLines, nameLines } from './text';
 
 describe('the hub', () => {
   const g = familyGraph();
@@ -393,5 +395,55 @@ describe('nameLines', () => {
     expect(nameLines('Test fixture: the neighbour king', 19)).toEqual(['Test fixture: the', 'neighbour king']);
     expect(nameLines('one two three four five six seven', 10)).toEqual(['one two', 'three fou…']);
     expect(nameLines('Vishvamitraputrasya', 8)).toEqual(['Vishvam-', 'itraput…']);
+  });
+});
+
+describe('boxText', () => {
+  it('sets a name and its qualifier on three lines at most', () => {
+    expect(boxText({ name: 'Rama' }, 19, 23)).toEqual({ name: ['Rama'], qualifier: [] });
+    expect(boxText({ name: 'Lava', qualifier: 'son of Rama and Sita, twin of Kusha' }, 19, 23)).toEqual({ name: ['Lava'], qualifier: ['son of Rama and Sita,', 'twin of Kusha'] });
+    expect(boxText({ name: 'The five Kekaya brothers', qualifier: 'princes of the Kekayas, kin of Kunti' }, 19, 23)).toEqual({ name: ['The five Kekaya', 'brothers'], qualifier: ['princes of the…'] });
+  });
+
+  it('lets the qualifier stand in for the parenthesis of a title, and keeps a parenthesis that has none', () => {
+    expect(boxText({ name: 'Lakshmana (son of Duryodhana)', qualifier: 'son of Duryodhana, killed by Abhimanyu' }, 19, 23)).toEqual({ name: ['Lakshmana'], qualifier: ['son of Duryodhana,', 'killed by Abhimanyu'] });
+    expect(boxText({ name: 'Lakshmana (son of Duryodhana)' }, 19, 23).name.join(' ')).toContain('(son of');
+  });
+
+  it('cuts a qualifier after a whole word, and only a word longer than the line inside it', () => {
+    expect(clampLines('younger son of Shantanu and Satyavati, legal father', 23, 2)).toEqual(['younger son of Shantanu', 'and Satyavati, legal…']);
+    expect(clampLines('one two three, four five', 15, 1)).toEqual(['one two three…']);
+    expect(clampLines('Chitravahanaputrika', 10, 1)).toEqual(['Chitravah…']);
+    // The signs above and below a Devanagari letter take no room on the line.
+    expect(clampLines('कुंती के पुत्र', 9, 1)).toEqual(['कुंती के पुत्र']);
+  });
+
+  it('keeps every line inside the box, clear of the collapse button, whatever it holds', () => {
+    for (const name of ['Lava', 'The five Kekaya brothers']) {
+      for (const qualifier of [undefined, 'son of Rama', 'son of Rama and Sita, twin of Kusha']) {
+        const at = boxBaselines(boxText({ name, qualifier }, 19, 23), NODE_H, 16, 13);
+        const lines = [...at.name, ...at.qualifier];
+        expect(lines[0]).toBeGreaterThan(12);
+        // The button reaches 10 units into the box from its lower edge; a letter 3 below its baseline.
+        expect(lines.at(-1)! + 3).toBeLessThanOrEqual(NODE_H - 10 + 1);
+      }
+    }
+  });
+
+  it('tells every two persons of one name in a tree of the real content apart, in both languages', () => {
+    const real = loadContentUncached();
+    for (const locale of LOCALE_CODES) {
+      const g = localizeGraph(real, locale);
+      for (const hub of HUBS) {
+        const seen = new Map<string, string>();
+        for (const { id } of hubData(real, hub).combined.nodes) {
+          const person = personRef(g, id, (x) => x);
+          const box = JSON.stringify(boxText(person, 19, 23));
+          // A name only a lineage gives has no record and so no qualifier.
+          if (!id.includes('#')) expect(seen.get(box), `${locale} ${hub.id}: ${id} reads as ${seen.get(box)} does, ${box}`).toBeUndefined();
+          seen.set(box, id);
+        }
+      }
+    }
   });
 });

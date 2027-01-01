@@ -80,6 +80,22 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.13-14" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
+  - bond: child-of
+    target: person.mitra
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce
+    speaker: person.ila
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.7-11" }
+  - bond: child-of
+    target: person.varuna
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce
+    speaker: person.ila
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.7-11" }
 tags:
   - ramayana
 review:

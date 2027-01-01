@@ -17,7 +17,7 @@ claims:
       He drinks in Krishna's company at Prabhasa. When nearly all are dead he and Daruka ask Krishna to follow
       Balarama, and the three find him alone by a tree. Krishna tells Babhru to go and protect the women from
       robbers. He sets out, still drunk and shaken by the death of his kin, and a great club under the
-      brahmins' curse, loosed from a hunter's trap, strikes him dead.
+      brahmins' curse, let loose from a hunter's trap or hammer (the word can mean either), strikes him dead.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.15" }
@@ -49,6 +49,7 @@ attested:
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.96" }
 relations:
   - { kind: related-to, target: event.yadavas-destroyed-at-prabhasa, note: "He outlives the brawl and dies soon after it (16.5.5)." }
+  - { kind: related-to, target: person.gada, note: "Both drink in Krishna's company before the brawl (16.4.15)." }
 bonds:
   - bond: ally-of
     target: person.krishna

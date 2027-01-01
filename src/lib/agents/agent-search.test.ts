@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createAgentSearch, fold, pagePath, words, type AgentIndex } from './agent-search';
+import { createAgentSearch, fold, pagePath, words, type AgentIndex, type AgentRecord } from './agent-search';
 
 const SITE = 'https://www.thebharatrepo.com';
 
@@ -66,7 +66,53 @@ describe('agent search', () => {
     const first = s.browse('entity', 0, 1);
     expect(first).toMatchObject({ total: 2, offset: 0, nextOffset: 1 });
     expect(s.browse('entity', 1, 1).nextOffset).toBeNull();
-    expect(s.counts()).toEqual({ entity: 2, article: 1, learning: 1, debate: 0, source: 1 });
+    expect(s.counts()).toEqual({ entity: 2, article: 1, learning: 1, debate: 0, source: 1, 'lineage-name': 0 });
+  });
+});
+
+describe('a query that is a whole name', () => {
+  const entity = (slug: string, title: string, more: Partial<AgentRecord> = {}): AgentRecord => ({ path: `/archive/person/${slug}`, type: 'entity', title, label: 'People', summary: 'A figure of the epic.', ...more });
+  const inLineage = (member: string, title: string, names: string[] = []): AgentRecord => ({ path: `/epic/lineages/line#member-${member}`, type: 'lineage-name', title, label: 'Name in a lineage', summary: 'Named only in a lineage of the Solar house.', names, lineage: 'lineage.line' });
+  // In the reverse of the order they should be found in, so nothing rests on the order of the index.
+  const names = createAgentSearch({
+    site: SITE,
+    records: [
+      inLineage('nala', 'Nala', ['नल']),
+      inLineage('nalaka', 'Nalaka'),
+      { path: '/history/nala', type: 'article', title: 'Kings in exile', label: 'History', summary: 'Nala and Rama.', tags: ['nala'] },
+      entity('nala-builder', 'Nala (bridge builder)', { shared: ['Nala'], qualifier: 'vanara who builds the bridge' }),
+      entity('bahuka', 'Bahuka', { names: ['Naḷa', 'नल'] }),
+      { path: '/sources/nala', type: 'source', title: 'The Nala', label: 'Source', summary: 'A. Editor. 1900' },
+      entity('nala', 'Nala'),
+    ],
+  });
+  const paths = (query: string, options = {}) => names.search(query, options).map((r) => r.url.replace(SITE, ''));
+
+  it('lists the record titled with it, those that have it, those that share it, the figures only a lineage names, then the rest', () => {
+    const found = paths('nala');
+    expect(found[0]).toBe('/archive/person/nala');
+    expect(new Set(found.slice(1, 3))).toEqual(new Set(['/sources/nala', '/archive/person/bahuka']));
+    expect(found.slice(3, 5)).toEqual(['/archive/person/nala-builder', '/epic/lineages/line#member-nala']);
+    // A tag is a word of the article and no name of it; a longer name only begins with the query.
+    expect(new Set(found.slice(5))).toEqual(new Set(['/history/nala', '/epic/lineages/line#member-nalaka']));
+  });
+
+  it('compares names as the site does: accents, case, punctuation and a leading "The" aside', () => {
+    for (const query of ['NALA', 'Nāla', 'the Nala', 'Nala.']) expect(paths(query)[0], query).toBe('/archive/person/nala');
+    expect(paths('नल')).toEqual(['/archive/person/bahuka', '/epic/lineages/line#member-nala']);
+  });
+
+  it('says which lineage names a figure without a record, and gives no Markdown page for it', () => {
+    const [found] = names.search('nala', { type: 'lineage-name' });
+    expect(found).toEqual({ title: 'Nala', type: 'lineage-name', label: 'Name in a lineage', summary: 'Named only in a lineage of the Solar house.', url: `${SITE}/epic/lineages/line#member-nala`, lineage: 'lineage.line' });
+    // Only the names are searched: its house would otherwise return every member.
+    expect(names.search('solar')).toEqual([]);
+    expect([names.lineageOn('/epic/lineages/line'), names.lineageOn('/epic/lineages'), names.lineageOn('/archive/person/nala')]).toEqual(['lineage.line', undefined, undefined]);
+  });
+
+  it('tells namesakes apart by their qualifier, which is searched as the summary is', () => {
+    expect(names.search('nala').find((r) => r.url.endsWith('nala-builder'))!.qualifier).toBe('vanara who builds the bridge');
+    expect(paths('vanara bridge')).toEqual(['/archive/person/nala-builder']);
   });
 });
 

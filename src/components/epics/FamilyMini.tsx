@@ -5,12 +5,17 @@ import type { AssertedLink, Family } from '@/lib/content/kinship';
 import type { Entity } from '@/lib/content/schema';
 import type { LocalizedGraph } from '@/lib/content/translations';
 import { spokenKin, tellersOf } from '@/lib/epics/spoken';
-import { personRef, saidBy, tellingLabeller } from '@/lib/epics/view';
-import { nameLines } from '@/lib/epics/text';
+import { fullName, personRef, saidBy, tellingLabeller } from '@/lib/epics/view';
+import { boxBaselines, boxText } from '@/lib/epics/text';
 import SpokenMark from './SpokenMark';
 
+/** A box of names alone, and one with room for a qualifier under them; every box of a drawing is the same. */
 const BOX_H = 40;
-const ROW = 76;
+const BOX_H_QUALIFIED = 56;
+/** Between two rows. */
+const ROW_GAP = 36;
+const NAME_LINE = 15;
+const QUALIFIER_LINE = 13;
 
 /**
  * Two drawings of the same family: three boxes a row for wider screens, two for phones. Each is drawn at most at its
@@ -23,13 +28,14 @@ interface Shape {
   boxW: number;
   gap: number;
   pad: number;
-  /** Characters a name line holds in a box. */
+  /** Characters a line of a box holds, of the name and of the qualifier. */
   chars: number;
+  qualifierChars: number;
 }
 
 const SHAPES: readonly Shape[] = [
-  { name: 'wide', max: 3, boxW: 124, gap: 12, pad: 8, chars: 17 },
-  { name: 'narrow', max: 2, boxW: 136, gap: 10, pad: 4, chars: 18 },
+  { name: 'wide', max: 3, boxW: 124, gap: 12, pad: 8, chars: 17, qualifierChars: 20 },
+  { name: 'narrow', max: 2, boxW: 136, gap: 10, pad: 4, chars: 18, qualifierChars: 22 },
 ];
 
 const widthOf = (s: Shape) => s.max * s.boxW + (s.max - 1) * s.gap + 2 * s.pad;
@@ -37,6 +43,7 @@ const widthOf = (s: Shape) => s.max * s.boxW + (s.max - 1) * s.gap + 2 * s.pad;
 interface Box {
   id: string;
   name: string;
+  qualifier?: string;
   href?: string;
   lang?: string;
   x: number;
@@ -71,7 +78,7 @@ function row(shape: Shape, ids: readonly Kin[], y: number, make: (id: string) =>
 /**
  * Three generations around a person in one telling: parents above, the person and their spouses, children below. Kin
  * only a character gives them follow the narrator's in each row, on a line of their own class with a quotation mark,
- * and the caption names who tells it.
+ * and the caption names who tells it. A person with a qualifier has it under the name, so that namesakes are told apart.
  * Server-rendered SVG, decorative: the lists beside it carry the same links for keyboards and screen readers.
  */
 export default function FamilyMini({ g, focus, family, telling, i18n }: { g: LocalizedGraph; focus: Entity; family: Family; telling: string; i18n: PageI18n }) {
@@ -85,18 +92,21 @@ export default function FamilyMini({ g, focus, family, telling, i18n }: { g: Loc
   if (!parents.length && !spouses.length && !children.length) return null;
   const make = (id: string): Omit<Box, 'x' | 'y'> => {
     const p = person(id);
-    return { id, name: p.name, href: p.href, lang: p.lang, kind: 'kin' };
+    return { id, name: p.name, qualifier: p.qualifier, href: p.href, lang: p.lang, kind: 'kin' };
   };
   const more = (n: number) => plural(i18n.locale, n, t.more);
   const label = tellingLabeller(g)(telling);
   const caption = rich(t.mini, { telling: <span lang={label.lang}>{label.label}</span> });
 
+  const boxH = [{ id: focus.id }, ...parents, ...spouses, ...children].some((k) => person(k.id).qualifier) ? BOX_H_QUALIFIED : BOX_H;
+  const rowH = boxH + ROW_GAP;
+
   const draw = (shape: Shape) => {
     const W = widthOf(shape);
     const BOX_W = shape.boxW;
     const top = shape.pad;
-    const midY = (parents.length ? ROW : 0) + shape.pad;
-    const bottom = midY + ROW;
+    const midY = (parents.length ? rowH : 0) + shape.pad;
+    const bottom = midY + rowH;
     const up = parents.length ? row(shape, parents, top, make, more) : [];
     // The focus in the middle, spouses split around it.
     // Spouses beyond the row's room are counted in a last box; every one is in the list beside the drawing.
@@ -107,19 +117,19 @@ export default function FamilyMini({ g, focus, family, telling, i18n }: { g: Loc
     const hidden = spouses.length - slots;
     const MORE = 'more-spouses';
     const middleIds = [...left, { id: focus.id }, ...right, ...(hidden > 0 ? [{ id: MORE, tellers: tellersOfAll(spouses.slice(slots)) }] : [])];
-    const mid = row(shape, middleIds, midY, (id) => (id === focus.id ? { id, name: focus.names.en, kind: 'focus' } : id === MORE ? { id, name: more(hidden), kind: 'more' } : make(id)), more);
+    const mid = row(shape, middleIds, midY, (id) => (id === focus.id ? { id, name: focus.names.en, qualifier: focus.names.qualifier, kind: 'focus' } : id === MORE ? { id, name: more(hidden), kind: 'more' } : make(id)), more);
     const down = children.length ? row(shape, children, bottom, make, more) : [];
-    const height = (children.length ? bottom : midY) + BOX_H + shape.pad;
+    const height = (children.length ? bottom : midY) + boxH + shape.pad;
     const focusBox = mid.find((b) => b.id === focus.id)!;
     const cx = (b: Box) => b.x + BOX_W / 2;
     const lines: { d: string; dashed?: boolean; mark?: { x: number; y: number; scale?: number } }[] = [];
     /** Between a row and the bus beside it, where a line is one person's alone. */
-    const stub = (ROW - BOX_H) / 4;
-    const busUp = midY - (ROW - BOX_H) / 2;
-    for (const p of up) lines.push({ d: `M${cx(p)} ${p.y + BOX_H}V${busUp}H${cx(focusBox)}V${midY}`, dashed: p.dashed, mark: p.tellers ? { x: cx(p), y: p.y + BOX_H + stub } : undefined });
-    for (const b of mid) if (b !== focusBox) lines.push({ d: b.x < focusBox.x ? `M${b.x + BOX_W} ${midY + BOX_H / 2}H${focusBox.x}` : `M${focusBox.x + BOX_W} ${midY + BOX_H / 2}H${b.x}`, mark: b.tellers ? { x: b.x < focusBox.x ? b.x + BOX_W + shape.gap / 2 : b.x - shape.gap / 2, y: midY + BOX_H / 2, scale: 0.75 } : undefined });
-    const busDown = bottom - (ROW - BOX_H) / 2;
-    for (const c of down) lines.push({ d: `M${cx(focusBox)} ${midY + BOX_H}V${busDown}H${cx(c)}V${c.y}`, dashed: c.dashed, mark: c.tellers ? { x: cx(c), y: c.y - stub } : undefined });
+    const stub = (rowH - boxH) / 4;
+    const busUp = midY - (rowH - boxH) / 2;
+    for (const p of up) lines.push({ d: `M${cx(p)} ${p.y + boxH}V${busUp}H${cx(focusBox)}V${midY}`, dashed: p.dashed, mark: p.tellers ? { x: cx(p), y: p.y + boxH + stub } : undefined });
+    for (const b of mid) if (b !== focusBox) lines.push({ d: b.x < focusBox.x ? `M${b.x + BOX_W} ${midY + boxH / 2}H${focusBox.x}` : `M${focusBox.x + BOX_W} ${midY + boxH / 2}H${b.x}`, mark: b.tellers ? { x: b.x < focusBox.x ? b.x + BOX_W + shape.gap / 2 : b.x - shape.gap / 2, y: midY + boxH / 2, scale: 0.75 } : undefined });
+    const busDown = bottom - (rowH - boxH) / 2;
+    for (const c of down) lines.push({ d: `M${cx(focusBox)} ${midY + boxH}V${busDown}H${cx(c)}V${c.y}`, dashed: c.dashed, mark: c.tellers ? { x: cx(c), y: c.y - stub } : undefined });
     // A spoken line runs beneath the narrator's where the two share a way.
     lines.sort((a, b) => Number(!a.mark) - Number(!b.mark));
     // Who tells the marked lines this drawing has room for: kin counted in a last box have no line to explain.
@@ -132,23 +142,29 @@ export default function FamilyMini({ g, focus, family, telling, i18n }: { g: Loc
           ))}
         </g>
         {[...up, ...mid, ...down].map((b) => {
-          const [first, second] = nameLines(b.name, shape.chars);
+          const text = boxText(b, shape.chars, shape.qualifierChars);
+          const at = boxBaselines(text, boxH, NAME_LINE, QUALIFIER_LINE);
+          const x = b.x + BOX_W / 2;
           const box = (
             <>
-              <rect x={b.x} y={b.y} width={BOX_W} height={BOX_H} rx={6} />
-              <text x={b.x + BOX_W / 2} y={b.y + (second ? 16 : 24)} textAnchor="middle" lang={b.lang}>
-                <tspan x={b.x + BOX_W / 2}>{first}</tspan>
-                {second ? (
-                  <tspan x={b.x + BOX_W / 2} dy={15}>
-                    {second}
+              <rect x={b.x} y={b.y} width={BOX_W} height={boxH} rx={6} />
+              <text textAnchor="middle" lang={b.lang}>
+                {text.name.map((line, i) => (
+                  <tspan key={i} x={x} y={b.y + at.name[i]}>
+                    {line}
                   </tspan>
-                ) : null}
+                ))}
+                {text.qualifier.map((line, i) => (
+                  <tspan key={`q${i}`} className="family-mini__qualifier" x={x} y={b.y + at.qualifier[i]}>
+                    {line}
+                  </tspan>
+                ))}
               </text>
             </>
           );
           return (
             <g key={`${b.id}-${b.y}`} className={`family-mini__box family-mini__box--${b.kind}`}>
-              <title>{b.tellers ? `${b.name}, ${saidBy(b.tellers, person, i18n)}` : b.name}</title>
+              <title>{[fullName(b), ...(b.tellers ? [saidBy(b.tellers, person, i18n)] : [])].join(', ')}</title>
               {b.href ? (
                 <a href={b.href} tabIndex={-1}>
                   {box}

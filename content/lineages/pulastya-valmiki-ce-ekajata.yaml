@@ -10,20 +10,20 @@ context: >-
 source: { id: src.bhatt-1960-valmiki-ramayana, locator: "5.21.6-8" }
 members:
   - node: brahma-recited
-    name: { en: Brahma, iast: Brahmā }
+    name: { en: Brahma, iast: Brahmā, native: "ब्रह्मा" }
     alignKey: person.brahma
   - node: pulastya-recited
-    name: { en: Pulastya, iast: Pulastya }
+    name: { en: Pulastya, iast: Pulastya, native: "पुलस्त्य" }
     link: child
     alignKey: person.pulastya
     locator: "5.21.6"
   - node: vishravas-recited
-    name: { en: Vishrava, iast: Viśravas }
+    name: { en: Vishrava, iast: Viśravas, native: "विश्रवा" }
     link: child
     alignKey: person.vishravas
     locator: "5.21.7"
   - node: ravana-recited
-    name: { en: Ravana, iast: Rāvaṇa }
+    name: { en: Ravana, iast: Rāvaṇa, native: "रावण" }
     link: child
     alignKey: person.ravana
     locator: "5.21.8"

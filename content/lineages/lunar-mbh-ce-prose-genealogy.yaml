@@ -67,81 +67,81 @@ members:
     mother: { entity: person.sharmishtha }
     locator: "1.90.8-9"
   - node: janamejaya-puru-son
-    name: { en: "Janamejaya", iast: "Janamejaya" }
+    name: { en: "Janamejaya", iast: "Janamejaya", native: "जनमेजय" }
     link: child
-    mother: { name: { en: "Kausalya", iast: "Kausalyā" } }
+    mother: { name: { en: "Kausalya", iast: "Kausalyā", native: "कौसल्या" } }
     locator: "1.90.11"
   - node: pracinvant
-    name: { en: "Pracinvant", iast: "Prācinvant" }
+    name: { en: "Pracinvant", iast: "Prācinvant", native: "प्राचिन्वान" }
     link: child
-    mother: { name: { en: "Ananta", iast: "Anantā" } }
+    mother: { name: { en: "Ananta", iast: "Anantā", native: "अनंता" } }
     locator: "1.90.12"
   - node: samyati-pracinvant-son
-    name: { en: "Samyati", iast: "Saṃyāti" }
+    name: { en: "Samyati", iast: "Saṃyāti", native: "संयाति" }
     link: child
-    mother: { name: { en: "Ashmaki", iast: "Aśmakī" } }
+    mother: { name: { en: "Ashmaki", iast: "Aśmakī", native: "अश्मकी" } }
     locator: "1.90.13"
   - node: ahampati
-    name: { en: "Ahampati", iast: "Ahaṃpāti" }
+    name: { en: "Ahampati", iast: "Ahaṃpāti", native: "अहंपाति" }
     link: child
-    mother: { name: { en: "Varangi", iast: "Varāṅgī" } }
+    mother: { name: { en: "Varangi", iast: "Varāṅgī", native: "वरांगी" } }
     locator: "1.90.14"
   - node: sarvabhauma
-    name: { en: "Sarvabhauma", iast: "Sārvabhauma" }
+    name: { en: "Sarvabhauma", iast: "Sārvabhauma", native: "सार्वभौम" }
     link: child
-    mother: { name: { en: "Bhanumati", iast: "Bhānumatī" } }
+    mother: { name: { en: "Bhanumati", iast: "Bhānumatī", native: "भानुमती" } }
     locator: "1.90.15"
   - node: jayatsena-sarvabhauma-son
-    name: { en: "Jayatsena", iast: "Jayatsena" }
+    name: { en: "Jayatsena", iast: "Jayatsena", native: "जयत्सेन" }
     link: child
-    mother: { name: { en: "Sunanda", iast: "Sunandā" } }
+    mother: { name: { en: "Sunanda", iast: "Sunandā", native: "सुनंदा" } }
     locator: "1.90.16"
   - node: aracina
-    name: { en: "Aracina", iast: "Arācīna" }
+    name: { en: "Aracina", iast: "Arācīna", native: "अराचीन" }
     link: child
-    mother: { name: { en: "Sushuva", iast: "Suṣuvā" } }
+    mother: { name: { en: "Sushuva", iast: "Suṣuvā", native: "सुषुवा" } }
     locator: "1.90.17"
   - node: mahabhauma
-    name: { en: "Mahabhauma", iast: "Mahābhauma" }
+    name: { en: "Mahabhauma", iast: "Mahābhauma", native: "महाभौम" }
     link: child
-    mother: { name: { en: "Maryada", iast: "Maryādā" } }
+    mother: { name: { en: "Maryada", iast: "Maryādā", native: "मर्यादा" } }
     locator: "1.90.18"
   - node: ayutanayin
-    name: { en: "Ayutanayin", iast: "Ayutanāyin" }
+    name: { en: "Ayutanayin", iast: "Ayutanāyin", native: "अयुतनायी" }
     link: child
-    mother: { name: { en: "Suyajna", iast: "Suyajñā" } }
+    mother: { name: { en: "Suyajna", iast: "Suyajñā", native: "सुयज्ञा" } }
     locator: "1.90.19"
   - node: akrodhana
-    name: { en: "Akrodhana", iast: "Akrodhana" }
+    name: { en: "Akrodhana", iast: "Akrodhana", native: "अक्रोधन" }
     link: child
-    mother: { name: { en: "Bhasa", iast: "Bhāsā" } }
+    mother: { name: { en: "Bhasa", iast: "Bhāsā", native: "भासा" } }
     locator: "1.90.20"
   - node: devatithi
-    name: { en: "Devatithi", iast: "Devātithi" }
+    name: { en: "Devatithi", iast: "Devātithi", native: "देवातिथि" }
     link: child
-    mother: { name: { en: "Karandu", iast: "Karaṇḍu" } }
+    mother: { name: { en: "Karandu", iast: "Karaṇḍu", native: "करंडु" } }
     locator: "1.90.21"
   - node: richa
-    name: { en: "Richa", iast: "Ṛca" }
+    name: { en: "Richa", iast: "Ṛca", native: "ऋच" }
     link: child
-    mother: { name: { en: "Maryada", iast: "Maryādā" } }
+    mother: { name: { en: "Maryada", iast: "Maryādā", native: "मर्यादा" } }
     locator: "1.90.22"
   - node: riksha-richa-son
-    name: { en: "Riksha", iast: "Ṛkṣa" }
+    name: { en: "Riksha", iast: "Ṛkṣa", native: "ऋक्ष" }
     link: child
-    mother: { name: { en: "Sudeva", iast: "Sudevā" } }
+    mother: { name: { en: "Sudeva", iast: "Sudevā", native: "सुदेवा" } }
     locator: "1.90.23"
   - entity: person.matinara
     link: child
-    mother: { name: { en: "Jvala", iast: "Jvālā" } }
+    mother: { name: { en: "Jvala", iast: "Jvālā", native: "ज्वाला" } }
     locator: "1.90.24"
   - entity: person.tamsu
     link: child
-    mother: { name: { en: "Sarasvati", iast: "Sarasvatī" } }
+    mother: { name: { en: "Sarasvati", iast: "Sarasvatī", native: "सरस्वती" } }
     locator: "1.90.26; 1.90.28"
   - entity: person.ilina
     link: child
-    mother: { name: { en: "Kalindi", iast: "Kālindī" } }
+    mother: { name: { en: "Kalindi", iast: "Kālindī", native: "कालिन्दी" } }
     locator: "1.90.28"
   - entity: person.dushyanta
     link: child
@@ -153,24 +153,24 @@ members:
     locator: "1.90.30"
   - entity: person.bhumanyu
     link: child
-    mother: { name: { en: "Sunanda", iast: "Sunandā" } }
+    mother: { name: { en: "Sunanda", iast: "Sunandā", native: "सुनंदा" } }
     locator: "1.90.34"
   - entity: person.suhotra-son-of-bhumanyu
     link: child
-    mother: { name: { en: "Jaya", iast: "Jayā" } }
+    mother: { name: { en: "Jaya", iast: "Jayā", native: "जया" } }
     locator: "1.90.35"
   - entity: person.hastin
     link: child
-    mother: { name: { en: "Suvarna", iast: "Suvarṇā" } }
+    mother: { name: { en: "Suvarna", iast: "Suvarṇā", native: "सुवर्णा" } }
     locator: "1.90.36"
   - node: vikunthana
-    name: { en: "Vikunthana", iast: "Vikuṇṭhana" }
+    name: { en: "Vikunthana", iast: "Vikuṇṭhana", native: "विकुंठन" }
     link: child
-    mother: { name: { en: "Yashodhara", iast: "Yaśodharā" } }
+    mother: { name: { en: "Yashodhara", iast: "Yaśodharā", native: "यशोधरा" } }
     locator: "1.90.37"
   - entity: person.ajamidha
     link: child
-    mother: { name: { en: "Sudeva", iast: "Sudevā" } }
+    mother: { name: { en: "Sudeva", iast: "Sudevā", native: "सुदेवा" } }
     locator: "1.90.38"
   - entity: person.samvarana
     link: child
@@ -180,42 +180,42 @@ members:
     mother: { entity: person.tapati }
     locator: "1.90.40"
   - node: viduratha-kuru-son
-    name: { en: "Viduratha", iast: "Viḍūratha" }
+    name: { en: "Viduratha", iast: "Viḍūratha", native: "विडूरथ" }
     link: child
-    mother: { name: { en: "Shubhangi", iast: "Śubhāṅgī" } }
+    mother: { name: { en: "Shubhangi", iast: "Śubhāṅgī", native: "शुभांगी" } }
     locator: "1.90.41"
   - node: arugvant
-    name: { en: "Arugvant", iast: "Arugvant" }
+    name: { en: "Arugvant", iast: "Arugvant", native: "अरुग्वान" }
     link: child
-    mother: { name: { en: "Sampriya", iast: "Saṃpriyā" } }
+    mother: { name: { en: "Sampriya", iast: "Saṃpriyā", native: "संप्रिया" } }
     locator: "1.90.42"
   - node: parikshit-kuru-line
-    name: { en: "Parikshit", iast: "Parikṣit" }
+    name: { en: "Parikshit", iast: "Parikṣit", native: "परीक्षित" }
     link: child
-    mother: { name: { en: "Amrita", iast: "Amṛtā" } }
+    mother: { name: { en: "Amrita", iast: "Amṛtā", native: "अमृता" } }
     locator: "1.90.43"
   - node: bhimasena-parikshit-son
-    name: { en: "Bhimasena", iast: "Bhīmasena" }
+    name: { en: "Bhimasena", iast: "Bhīmasena", native: "भीमसेन" }
     link: child
-    mother: { name: { en: "Suyasha", iast: "Suyaśā" } }
+    mother: { name: { en: "Suyasha", iast: "Suyaśā", native: "सुयशा" } }
     locator: "1.90.44"
   - entity: person.pratipa
     link: child
-    mother: { name: { en: "Sukumari", iast: "Sukumārī" } }
+    mother: { name: { en: "Sukumari", iast: "Sukumārī", native: "सुकुमारी" } }
     locator: "1.90.45"
   - entity: person.devapi
     link: child
-    mother: { name: { en: "Sunanda", iast: "Sunandā" } }
+    mother: { name: { en: "Sunanda", iast: "Sunandā", native: "सुनंदा" } }
     locator: "1.90.46"
   - entity: person.shantanu
     link: child
     parent: person.pratipa
-    mother: { name: { en: "Sunanda", iast: "Sunandā" } }
+    mother: { name: { en: "Sunanda", iast: "Sunandā", native: "सुनंदा" } }
     locator: "1.90.46"
   - entity: person.bahlika-son-of-pratipa
     link: child
     parent: person.pratipa
-    mother: { name: { en: "Sunanda", iast: "Sunandā" } }
+    mother: { name: { en: "Sunanda", iast: "Sunandā", native: "सुनंदा" } }
     locator: "1.90.46"
   - entity: person.bhishma
     link: child
@@ -314,21 +314,21 @@ members:
     parent: person.nakula
     locator: "1.90.82"
   - node: shrutakarman-sahadeva-son
-    name: { en: "Shrutakarman", iast: "Śrutakarman" }
+    name: { en: "Shrutakarman", iast: "Śrutakarman", native: "श्रुतकर्मा" }
     link: child
     parent: person.sahadeva
     locator: "1.90.82"
   - node: yaudheya
-    name: { en: "Yaudheya", iast: "Yaudheya" }
+    name: { en: "Yaudheya", iast: "Yaudheya", native: "यौधेय" }
     link: child
     parent: person.yudhishthira
-    mother: { name: { en: "Devika", iast: "Devikā" } }
+    mother: { name: { en: "Devika", iast: "Devikā", native: "देविका" } }
     locator: "1.90.83"
   - node: sarvaga
-    name: { en: "Sarvaga", iast: "Sarvaga" }
+    name: { en: "Sarvaga", iast: "Sarvaga", native: "सर्वग" }
     link: child
     parent: person.bhima
-    mother: { name: { en: "Baladhara", iast: "Baladharā" } }
+    mother: { name: { en: "Baladhara", iast: "Baladharā", native: "बलधरा" } }
     locator: "1.90.84"
   - entity: person.abhimanyu
     link: child
@@ -336,16 +336,16 @@ members:
     mother: { entity: person.subhadra }
     locator: "1.90.85"
   - node: niramitra
-    name: { en: "Niramitra", iast: "Niramitra" }
+    name: { en: "Niramitra", iast: "Niramitra", native: "निरमित्र" }
     link: child
     parent: person.nakula
-    mother: { name: { en: "Karenuvati", iast: "Kareṇuvatī" } }
+    mother: { name: { en: "Karenuvati", iast: "Kareṇuvatī", native: "करेणुवती" } }
     locator: "1.90.86"
   - node: suhotra-sahadeva-son
-    name: { en: "Suhotra", iast: "Suhotra" }
+    name: { en: "Suhotra", iast: "Suhotra", native: "सुहोत्र" }
     link: child
     parent: person.sahadeva
-    mother: { name: { en: "Vijaya", iast: "Vijayā" } }
+    mother: { name: { en: "Vijaya", iast: "Vijayā", native: "विजया" } }
     locator: "1.90.87"
   - entity: person.ghatotkacha
     link: child
