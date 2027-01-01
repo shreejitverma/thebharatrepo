@@ -40,8 +40,8 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.58.26" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.69.24-25" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.92.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.69.23-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.92.6-8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.101" }
 corpus:
   - mahabharata

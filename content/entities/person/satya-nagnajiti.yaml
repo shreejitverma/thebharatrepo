@@ -36,6 +36,9 @@ claims:
     telling: bhagavata-purana
     sources:
       - { id: src.gretil-bhagavata-purana-10, locator: "10.58.32-55" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.1-9" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.76-82" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.186-202" }
 corpus:
   - mahabharata
 attested:
