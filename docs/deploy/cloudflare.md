@@ -213,7 +213,7 @@ What the files are, by category:
 A record costs 9 files: in each of two languages a page, its page payload and a search fragment, plus a Markdown rendition and its Kaalchakra entry file per translated language.
 A source costs 7: the same without the entry files.
 The lists of records by kind, of sources by letter and type and of corrections by day are 97 pages a language, 388 files; the build of 2027-01-01 that added them had 51,659, 370 more than the one before it, because the segment files of the corrections log, the methodology and the open data page left it.
-The room below the budget is 4,380 more records, or 2,900 if sources keep growing with them at today's rate (0.65 sources a record).
+At that count the room below the budget is 4,260 more records, or 2,800 if sources keep growing with them at today's rate (0.65 sources a record).
 A third language would add about 4 files a record.
 Wrangler's own line, "Read N files from the assets directory", counts directories as well; the limit applies to files.
 
@@ -234,7 +234,7 @@ Measured in Chromium on 2026-12-23 on the Cloudflare build, scrolling once throu
 | Downloaded for prefetching | 1,703 KiB | 74 KiB |
 | Files per page | 5 | 2 |
 
-The archive index gains most: one scroll through `/archive` made 3,136 billed requests and downloaded 28 MiB of prefetches, and now makes none and 39 KiB.
+The archive index, which listed every record at the time, gained most: one scroll through `/archive` made 3,136 billed requests and downloaded 28 MiB of prefetches before, and none and 39 KiB after.
 
 The price is one round trip on the click: the router then fetches `<page>.txt`, about 12 KB compressed for a record, and still navigates without a reload.
 Median time from a click on a connected record to its heading, five runs each, against a local server with the network throttled in Chromium:
@@ -306,7 +306,8 @@ It builds commits but serves no production host.
 It was paused for part of 2026-12-23; while a project is paused, its check on a pull request stays pending or fails, which says nothing about the code.
 The deploy build checks out the whole history, so the sitemap dates every page by its last commit (Vercel's shallow clone dated only recent changes).
 The sitemap index and its children (`/sitemap.xml`, `/sitemaps/<section>-<code>.xml`) are plain files of the export: the asset layer serves them as `application/xml` with no rule of their own in `_headers`, `_redirects` or `run_worker_first`, and they count as six files against the file limit.
-Before the build is stamped as deployable, `scripts/build-cloudflare.ts` runs the indexing checks of `scripts/seo-verify.ts` on `out/` (sitemap URLs, canonical URLs and `hreflang`; `README.md`, "For agents and crawlers") and the click-depth check of `scripts/check-click-depth.ts` (every indexable record, source and correction within three static links of a home page; `README.md`, "Titles and descriptions"), and the page weight budget of `scripts/check-page-weight.ts` (100 KB compressed, 1.5 MB unpacked and 6,000 elements a page); any problem fails the build, so it cannot be deployed.
+Before the build is stamped as deployable, `scripts/build-cloudflare.ts` runs the indexing checks of `scripts/seo-verify.ts` on `out/` (sitemap URLs, canonical URLs and `hreflang`; `README.md`, "For agents and crawlers"), the click-depth check of `scripts/check-click-depth.ts` (every indexable record, source and correction within three static links of a home page; `README.md`, "Titles and descriptions"), and the page weight budget of `scripts/check-page-weight.ts` (`README.md`, "Quality gates"); any problem fails the build, so it cannot be deployed.
+A build that is not for deployment, such as one with the e2e fixtures, only reports a page over the weight budget.
 
 `wrangler.jsonc` names no route or custom domain.
 A deploy therefore changes only what the Worker serves, never which hostnames reach it: Wrangler 4.171.0 publishes routes and custom domains only when the configuration lists some (`triggersDeploy` in its source), so the ones attached in the dashboard are left alone.

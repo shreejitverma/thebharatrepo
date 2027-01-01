@@ -127,9 +127,9 @@ jobs:
           retention-days: 14
 
   # The export exactly as the deploy job builds it: production content, no e2e fixtures, and the export-wide checks the deploy
-  # would otherwise be the first to run (seo-verify's canonical, hreflang and sitemap rules, click depth). The e2e builds fill
-  # empty states with fixture content, so a page that is empty, and therefore noindex, only in production is checked here,
-  # before a merge instead of in a failed deploy.
+  # would otherwise be the first to run (seo-verify's canonical, hreflang and sitemap rules, click depth, page weight). The
+  # e2e builds fill empty states with fixture content, so a page that is empty, and therefore noindex, only in production is
+  # checked here, before a merge instead of in a failed deploy.
   production-export:
     name: Production export (the deploy build and its SEO checks)
     runs-on: ubuntu-latest

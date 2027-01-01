@@ -12,7 +12,7 @@
  * 3. The 404 page: out/404.html stays (the Worker serves it for every path that matches no file); the export's internal
  *    /_not-found route is removed so that it is not a page. The whole-page segment copies no browser asks for
  *    (`__next._full.txt`, one per page) are removed too; see removeUnrequestedPayloadCopies. So are the segment files of
- *    the archive and source pages, which no link prefetches; see removeUnprefetchedSegments.
+ *    the pages no link prefetches (UNPREFETCHED_SECTIONS); see removeUnprefetchedSegments.
  * 4. Routing: out/_redirects and out/_headers, and build/cloudflare/routes.json for the Worker; and
  *    build/cloudflare/mcp.json, the verified source identifiers its MCP server reports (src/lib/mcp/).
  * 5. Limits: every file is checked against Cloudflare's limit on a file, with a warning above 80% of it (fileSizeCheck in
