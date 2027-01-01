@@ -5,7 +5,7 @@ It names every being, group, place, object, tale and event of the Pune critical 
 It is a working document for editors, not content: nothing under `docs/` is built into the site, and no page, export or search index reads these files.
 
 <!-- figures:state -->
-The sweep is not finished: 30 of 201 chunks are drafted and reviewed, so the files are not committed yet and the figures below are provisional.
+Every chunk is drafted and reviewed.
 <!-- /figures:state -->
 
 ## Files
@@ -13,9 +13,9 @@ The sweep is not finished: 30 of 201 chunks are drafted and reviewed, so the fil
 <!-- figures:files -->
 | File | What it holds | Rows | Size |
 |---|---|---|---|
-| `ledger.csv` | One row per named being, group, place, object, tale or event. | 15,789 | 3.04 MB |
-| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 16,587 | 2.06 MB |
-| `lineages.csv` | One row per recited genealogy or list, with its members in order. | 2,867 | 0.62 MB |
+| `ledger.csv` | One row per named being, group, place, object, tale or event. | 16,246 | 3.13 MB |
+| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 18,369 | 2.28 MB |
+| `lineages.csv` | One row per recited genealogy or list, with its members in order. | 2,967 | 0.63 MB |
 <!-- /figures:files -->
 
 `ledger-stats.md` stands beside them: counts by kind, tier, book and bond, the state of every chunk, and the keys that may be wrong.
@@ -80,6 +80,7 @@ The chunks' notes quote words of the electronic texts, so they stay in the desk'
    For each chunk one model read every verse, star passage and Appendix passage of the range in Sanskrit, and recorded the beings, the statements and the recitations.
    A validator checked the columns, the vocabulary and the keys, and that every locator exists in the index of the edition; a name that is not in the cited verse or within two verses of it needs a note saying why.
 3. A model other than the drafter then reviewed the chunk against the Sanskrit and corrected it.
+   Most reviews were made by a newer model of the drafter's own vendor; the table under [Reviewers](#reviewers) counts them.
    Each review records what it read in full, what it sampled and what it changed.
 4. The desk's `sweep/assemble.py` merged the chunks into the files above.
    It rewrites merged keys through `aliases.csv`, gives a statement one row with all its places, and matches the beings to the archive's records.
@@ -91,14 +92,14 @@ The chunks' notes quote words of the electronic texts, so they stay in the desk'
 | Part | Chunks | Drafted | Reviewed by another model |
 |---|---|---|---|
 | Critical edition, pilot (1.57-1.123) | 1 | 1 | 1 |
-| Critical edition, the rest | 184 | 184 | 29 |
-| Harivamsha | 16 | 16 | 0 |
+| Critical edition, the rest | 184 | 184 | 184 |
+| Harivamsha | 16 | 16 | 16 |
 <!-- /figures:progress -->
 
 <!-- figures:summary -->
-The 201 drafted chunks name 15,789 beings, places, things and stories, of which 8,701 are persons, deities or groups.
-They hold 30,566 kinship rows, which make 16,587 distinct statements; a character makes at least one of the rows in 8,966 of them.
-3,456 rows of `ledger.csv` rest on reviewed chunks only, 1,905 on some, and 10,428 on none.
+The 201 drafted chunks name 16,246 beings, places, things and stories, of which 8,997 are persons, deities or groups.
+They hold 34,622 kinship rows, which make 18,369 distinct statements; a character makes at least one of the rows in 10,210 of them.
+16,246 rows of `ledger.csv` rest on reviewed chunks only, 0 on some, and 0 on none.
 <!-- /figures:summary -->
 
 ### Reviewers
@@ -106,11 +107,14 @@ They hold 30,566 kinship rows, which make 16,587 distinct statements; a characte
 <!-- figures:reviewers -->
 | Drafted by | Reviewed by | Chunks |
 |---|---|---|
-| claude-opus-5-5 | gemini-4-carbon | 10 |
+| claude-opus-5-5 | claude-opus-5-6 | 165 |
+| claude-opus-5-5 | gemini-4-carbon | 16 |
 | claude-opus-5-5 | gpt-codex | 12 |
 | gpt-codex | claude-opus-5-5 | 5 |
 | grok-4.7 | gemini-4-carbon | 1 |
 | grok-4.7 | gpt-codex | 2 |
+
+In 165 of the 201 reviewed chunks the reviewer was another model of the drafter's own vendor, which may share its blind spots; in the other 36 it was a model of another vendor.
 <!-- /figures:reviewers -->
 
 ## Limits
@@ -119,6 +123,7 @@ They hold 30,566 kinship rows, which make 16,587 distinct statements; a characte
   A statement taken from the ledger into the archive is read again in the edition, like any other claim.
 - Chunks were drafted side by side, so one being can have two keys and one key can hold two beings.
   The doubtful keys were decided by the verses, never by spelling alone, and two fathers for one man in two passages count as a disagreement of the text, not as two men.
+  A Claude model made these decisions; on 2027-01-01 a Codex model read all 606 of them against the verses and disputed 11, and after a second reading all 11 were changed.
   `ledger-stats.md` lists the questions the verses leave open and the doubts nobody has read; the checks see shared parents, spouses and killers, spellings, kinds and sexes, and miss a namesake who differs in none of these.
 - `role`, `name_en` and `first_locator` come from single chunks, and the first chunk to give a role is not always the one that matters most.
 - `mentions` depends on how many statements the chunks wrote, so it ranks beings only roughly.
