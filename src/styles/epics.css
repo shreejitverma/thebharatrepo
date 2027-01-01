@@ -399,17 +399,13 @@
   color: var(--bg);
 }
 
-.tree__drawing {
-  position: relative;
-}
-
+/* The tools have a row of their own above the frame: a tree fills its frame to the corners and can be panned anywhere,
+   so tools floating over the frame would cover somebody's box. */
 .tree__tools {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
   display: flex;
+  justify-content: flex-end;
   gap: 6px;
+  margin-bottom: 8px;
 }
 
 .tree__tool {
@@ -419,7 +415,6 @@
   padding: 4px 10px;
   font-size: 1.05rem;
   line-height: 1;
-  box-shadow: var(--shadow);
 }
 
 .tree__tool--text {
@@ -876,14 +871,6 @@
 @media (max-width: 600px) {
   .tree__frame {
     height: min(64vh, var(--tree-h, 64vh));
-  }
-
-  /* On a phone the fitted drawing spans the frame's width, so tools floating over its top corner would cover the
-     nodes there: they sit in a row above the frame instead. */
-  .tree__tools {
-    position: static;
-    justify-content: flex-end;
-    margin-bottom: 8px;
   }
 }
 

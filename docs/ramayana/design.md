@@ -272,9 +272,10 @@ Choices made while building:
   `elkjs` was not needed.
 - Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): the main line (birth, legal, unstated) solid, adoption or fostering a double line, a begetter a long dash, divine, boon or emanation dots in the accent colour, a rite's child dash and dot in gold; an edge no bond of the first telling states is dashed and grey, with a badge numbering its tellings in the key.
   The Mahabharata desk added the begetter and ritual styles and the badges (docs/mahabharata/design.md, "Phase 2 as built").
-  Main-line and adoptive edges of the first telling are drawn square on bus lines; secondary and variant edges are curves.
+  Main-line and adoptive edges of the first telling are drawn square on bus lines; secondary and variant edges are curves, which run clear of every box too (`src/lib/epics/routing.ts`).
   One descent line from a married couple's junction carries both parents' bonds.
   A person may have several parents of one role (a birth father and a divine father, or two birth fathers in two tellings); each is its own edge.
+- The zoom and Fit buttons have a row above the frame at every width: a tree fills its frame to the corners, so buttons over the frame would cover somebody.
 - The telling filter is CSS only: radio buttons read with `:has()`, and every item carries the tellings it is in (`data-t`).
 - The island is about 2.4 KB gzipped.
   It moves the SVG's `viewBox` (drag, wheel, pinch, keys), hides collapsed branches with one generated rule per person (`data-h`), opens a line's citation by cloning it from the list, and follows `#focus=<id>`.
