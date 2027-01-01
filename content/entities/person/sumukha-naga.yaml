@@ -1,0 +1,98 @@
+id: person.sumukha-naga
+type: person
+kind: person
+names:
+  en: Sumukha (naga)
+  iast: Sumukha Nāga
+  native: सुमुख
+  shared:
+    - Sumukha
+  qualifier: "young naga saved from Garuda, grandson of Aryaka"
+summary: >-
+  Sumukha is a young naga of Airavata's line whom Matali, Indra's charioteer, chooses as a husband for his
+  daughter Gunakeshi. Garuda has eaten his father and means to eat him in another month. Indra gives him long
+  life, and when Garuda protests Vishnu humbles the bird. The seer Kanva tells the tale to Duryodhana.
+summaries:
+  kids: >-
+    Matali, who drove Indra's chariot, looked everywhere for a good husband for his daughter. He chose Sumukha,
+    a handsome young naga from the world of serpents. But the great bird Garuda had said that he would eat
+    Sumukha in another month. Matali took him to Indra, who gave him a long life, and Sumukha married and went
+    home happy.
+  teen: >-
+    The seer Kanva tells this tale to warn Duryodhana against trusting in strength. A young naga is about to
+    become Garuda's meal when he is chosen as a bridegroom and given long life. Garuda boasts that he could
+    carry all the worlds. Vishnu lays one arm on his shoulder, and the bird falls under its weight.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Matali has found no husband for Gunakeshi among gods or men and goes down to the nagas. In Bhogavati he
+      sees a handsome youth standing before Kauravya and Aryaka. Narada tells him that this is Sumukha, of
+      Airavata's line, the son of Aryaka's son and of Vamana's daughter, whose father Chikura Garuda has lately
+      killed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.95.11-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.18-26" }
+  - text: >-
+      Garuda has told Aryaka that he will eat Sumukha in another month. Matali and Narada bring Sumukha before
+      Indra. Vishnu, who is there, asks that he be given the amrita; Indra gives him long life and not the
+      amrita. Sumukha's face is glad, as his name says, and he takes a wife and goes home.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.15-28" }
+  - text: >-
+      Garuda complains to Indra that his food has been taken from him, and boasts of his strength. Vishnu lays
+      his right arm on the bird's shoulder. Garuda falls senseless under it and begs pardon. Kanva tells
+      Duryodhana that he too will live only until he meets the Pandavas in battle, and urges him to make peace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.103.1-34" }
+  - text: >-
+      Lines that many manuscripts add say that Sumukha took his serpent's form and clung to Vishnu's footstool,
+      and Vishnu promised him safety. With his toe Vishnu then tossed him onto Garuda's chest, and Garuda has
+      lived with the serpent ever since.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.103.7*442" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.103.30*449" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.22" }
+bonds:
+  - bond: kin-of
+    target: person.aryaka
+    relation: grandparent
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.6" }
+  - bond: kin-of
+    target: person.aryaka
+    relation: grandparent
+    telling: mbh-ce
+    speaker: person.matali
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.17" }
+  - bond: kin-of
+    target: person.matali
+    relation: parent-in-law
+    telling: mbh-ce
+    speaker: person.matali
+    status: foretold
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.25-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.102.17" }
+    note: >-
+      Matali has chosen him for a son-in-law. Kanva later says that he has taken a wife and does not name her.
+tags:
+  - mahabharata
+  - naga
+  - garuda
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

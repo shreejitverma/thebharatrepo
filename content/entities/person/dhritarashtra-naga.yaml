@@ -1,0 +1,106 @@
+id: person.dhritarashtra-naga
+type: person
+kind: person
+names:
+  en: Dhritarashtra (naga)
+  iast: Dhṛtarāṣṭra Nāga
+  native: धृतराष्ट्र
+  shared:
+    - Dhritarashtra
+  qualifier: "chief serpent, not the Kuru king"
+summary: >-
+  Dhritarashtra is one of the chief serpents, not the blind Kuru king. Yudhishthira names him as the best of the
+  nagas, the gods make ten serpent lords with him at their head into the pole of Shiva's chariot, and he is
+  among the nagas who welcome the white serpent that leaves Balarama's mouth.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The bard names him among the chief serpents. Of the serpents who fell into the fire of Janamejaya's
+      sacrifice he names thirty-five from Dhritarashtra's line, more than from any of the other four families he
+      lists. He does not say that Dhritarashtra himself fell.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.4-18" }
+  - text: >-
+      Uttanka, praising the nagas to get back the earrings, says that serpents in their thousands go with
+      Dhritarashtra when he moves. Asking what work Arjuna can do in the year of hiding, Yudhishthira compares
+      him to the best of every kind, Dhritarashtra among nagas and Airavata among elephants.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.142" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.2.11-14" }
+  - text: >-
+      In the tale of the three cities that Duryodhana tells Shalya, the gods build Shiva's chariot out of the
+      parts of the world. Ten lords of the nagas, Dhritarashtra first, become its pole.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.24.62-72" }
+  - text: >-
+      When a great white serpent has come out of Balarama's mouth and gone to the sea, the noble naga
+      Dhritarashtra is among those who go to meet him and receive him as a guest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.5.12-15" }
+  - text: >-
+      In the Harivamsha's account of the milking of the earth, the nagas and serpents have Takshaka as their
+      calf and draw poison into a gourd. Dhritarashtra, whom the verse calls Airavata, that is, of Airavata's
+      blood, does the milking.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 6.22-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.142" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.88" }
+bonds:
+  - bond: child-of
+    target: person.kadru
+    role: mother
+    parentage: unstated
+    patronymic: true
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.86-88" }
+  - bond: child-of
+    target: person.airavata-naga
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 6.23" }
+    note: >-
+      Read from the form airavata, which may mean a descendant and not a son. Three chapters earlier the same
+      text lists both nagas among the sons of Kadru.
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.17" }
+    note: >-
+      Narada says so of all the nagas he has just named in Bhogavati.
+  - bond: child-of
+    target: person.surasa
+    role: mother
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.4-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.15" }
+    note: >-
+      Narada calls the nagas of Bhogavati the sons of Surasa before he names the chief of them.
+tags:
+  - mahabharata
+  - naga
+review:
+  status: draft
+  author: claude-opus-5-6

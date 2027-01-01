@@ -1,7 +1,7 @@
 # The chief serpents as the bard names them in the Astika tale (1.31.5-15). Only the first two are given a birth order
 # (Shesha first, Vasuki next); the rest stand in the order of recital. The passage names no parent, so the catalogue
-# carries no shared bond: the sons of Kadru are named as her sons elsewhere (1.14.8-14, 1.33.1). Airavata, Nahusha,
-# Dhritarashtra and the other serpents who share a name with a different figure are name-only nodes with the suffix
+# carries no shared bond: the sons of Kadru are named as her sons elsewhere (1.14.8-14, 1.33.1). Nahusha and
+# the other serpents who share a name with a different figure and have no record are name-only nodes with the suffix
 # -naga. The additions printed as star passages 375 and 376 are apparatus and are left out.
 id: lineage.nagas-mbh-ce-chief-serpents
 kind: catalogue
@@ -16,8 +16,7 @@ members:
     locator: "1.31.5"
   - entity: person.vasuki
     locator: "1.31.5"
-  - node: airavata-naga
-    name: { en: "Airavata", iast: "Airāvata" }
+  - entity: person.airavata-naga
     locator: "1.31.5"
   - entity: person.takshaka
     locator: "1.31.5"
@@ -55,8 +54,7 @@ members:
   - node: shabala-naga
     name: { en: "Shabala", iast: "Śabala" }
     locator: "1.31.7"
-  - node: aryaka-naga
-    name: { en: "Aryaka", iast: "Āryaka" }
+  - entity: person.aryaka
     locator: "1.31.7"
   - node: adika-naga
     name: { en: "Adika", iast: "Ādika" }
@@ -175,8 +173,7 @@ members:
   - node: kauravya-naga
     name: { en: "Kauravya", iast: "Kauravya" }
     locator: "1.31.13"
-  - node: dhritarashtra-naga
-    name: { en: "Dhritarashtra", iast: "Dhṛtarāṣṭra" }
+  - entity: person.dhritarashtra-naga
     locator: "1.31.13"
   - node: pushkara-naga
     name: { en: "Pushkara", iast: "Puṣkara" }
