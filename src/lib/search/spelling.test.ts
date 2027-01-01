@@ -256,7 +256,8 @@ describe('English words', () => {
 /**
  * The same over every Hindi translation in the archive, so a word that new content brings cannot be lost again. A
  * query takes a few milliseconds and there are thousands of words, so it asks for every word that ends in "र्ण" and an
- * even sample of the rest.
+ * even sample of the rest. The sample shifts as content grows, and so do the words whose pages the index cuts in two
+ * (LAST_LETTER in pagefind.ts).
  */
 describe('the words of the Hindi translations', () => {
   const SAMPLE = 600;

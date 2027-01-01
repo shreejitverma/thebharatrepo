@@ -87,6 +87,14 @@ export function loadPagefind(): Promise<PagefindHandle> {
 const INDIC = /[\u0900-\u0dff]/;
 
 /**
+ * A letter that sorts after those of every script the site is searched in. Pagefind cuts its index into files in the
+ * order of the words, sometimes in the middle of one word's pages, and a search reads only the first file that holds the
+ * word: the first search for "पड़ती" gave 42 of its 44 pages. The word with this letter after it lies in the file where
+ * the word ends, which is nearly always the same one, so reading both costs nothing then.
+ */
+const LAST_LETTER = '\u097f';
+
+/**
  * Readies Pagefind for a query and returns the term to search for. Every search goes through it.
  *
  * Pagefind files a word under its letters without their marks, so that "asoka" finds "Aśoka". In an Indic script the
@@ -100,6 +108,7 @@ const INDIC = /[\u0900-\u0dff]/;
 export async function prepareQuery(pagefind: Pagefind, query: string): Promise<string> {
   await pagefind.options({ exactDiacritics: INDIC.test(query) });
   const words = normaliseQuery(query).split(/(\s+)/);
+  await Promise.all(words.filter((w) => w.trim()).flatMap((w) => [pagefind.preload(w), pagefind.preload(w + LAST_LETTER)]));
   return (await Promise.all(words.map((w) => indexedSpelling(pagefind, w)))).join('');
 }
 
