@@ -54,6 +54,16 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.27.5-17" }
   - text: >-
+      In a passage that the critical edition prints only in an appendix, Markandeya tells how Indra visits the
+      aged Baka in his hermitage by the eastern sea. Asked what pains those who live long, Baka names life with
+      the unloved, parting from the loved and the fall of good families. Their joy is a dish of greens cooked at
+      home, owed to nobody, and eaten when the guests have had theirs. The passage speaks of Baka and Dalbhya
+      as two long-lived friends of Indra.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.21" }
+  - text: >-
       The Chandogya Upanishad knows a Baka Dalbhya who was singer-priest of the people of Naimisha. It
       also tells how he, or Glava Maitreya, once watched a pack of dogs chant for food as priests do.
     grade: D
