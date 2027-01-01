@@ -4,7 +4,8 @@
 # Two readings are the ledger's and are recorded as the text stands: Martanda, son of Yama, as Manu's father
 # (1.70.10-11), where the prose genealogy has Vivasvat; and Ila, named among Manu's sons in the feminine, as both
 # mother and father of Pururavas (1.70.16). The mother of Nahusha's sons is left out: the locative priyavāsasi at
-# 1.70.28 may be a name or an epithet.
+# 1.70.28 may be a name or an epithet. Dhimat, "wise", is entered as a son of Pururavas because 1.70.22 counts six
+# sons and has six only if the word is a name.
 id: lineage.lunar-mbh-ce-verse-genealogy
 house: house.lunar
 telling: mbh-ce
@@ -93,6 +94,12 @@ members:
     locator: "1.70.16"
   - entity: person.ayu
     link: child
+    mother: { entity: person.urvashi }
+    locator: "1.70.22"
+  - node: dhimat-pururavas-son
+    name: { en: "Dhimat", iast: "Dhīmat", native: "धीमान" }
+    link: child
+    parent: person.pururavas
     mother: { entity: person.urvashi }
     locator: "1.70.22"
   - node: amavasu

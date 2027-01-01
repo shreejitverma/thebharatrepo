@@ -4371,3 +4371,24 @@
   reason: These are the three that Vasudeva names (16.7.22). The city is to be flooded by the sea as soon as Arjuna leaves (16.7.17).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: person.yudhishthira
+  before: The text for teenagers placed the test of the dog at the gate of heaven.
+  after: It says that Indra comes with a chariot to take Yudhishthira to heaven.
+  reason: Indra drives up to him on the road (17.3.1), and Yudhishthira mounts the chariot and rises to heaven only after Dharma has praised him (17.3.16-24).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: lineage.gandhara-mbh-ce-apparatus-daughters-of-subala
+  before: The list named nine daughters of Subala.
+  after: It names ten, with Shubha after Nikriti.
+  reason: The passage counts ten twice (1.103.17*1113, lines 1 and 5), and its names come to ten only if the word śubhām is one of them (line 4).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2027-01-01
+  target: lineage.lunar-mbh-ce-verse-genealogy
+  before: The line named five sons of Pururavas and Urvashi.
+  after: It names six, with Dhimat after Ayu.
+  reason: The verse counts six sons and has six names only if the word dhīmān, "wise", is one of them (1.70.22). The same verse stands in the Harivamsha (HV 21.10).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
