@@ -3,7 +3,8 @@ import { expect, test, type APIRequestContext, type Page } from '@playwright/tes
 import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
 import { untranslatedEntity } from './i18n-samples';
-import { CLOUDFLARE, cancelledLoad, rscPayload } from './target';
+import { entryText } from './kaalchakra-fixture';
+import { CLOUDFLARE, cancelledLoad, expectMergedDeepLink, rscPayload } from './target';
 import { expectUrl } from './url';
 
 /** Stable pages, also measured by Lighthouse CI (lighthouserc.js). */
@@ -973,11 +974,11 @@ test.describe('Kaalchakra data files', () => {
   });
 
   test('a link to an entry paints its panel complete, with no loading state', async ({ page, request }) => {
-    const text = await (await request.get(`/data/kaalchakra/${ASHOKA}.json`)).json();
+    const text = await entryText(request, ASHOKA);
     await openKaalchakra(page, `?view=list&id=${ASHOKA}`);
     // Read at once, without waiting: the panel arrives in the same commit as the live toolbar.
-    expect(await page.locator('.kc-panel__summary').evaluate((el) => el.textContent)).toBe(text.summary);
-    expect(await page.locator('.kc-panel .name-iast').evaluate((el) => el.textContent)).toBe(text.iast);
+    expect(await page.locator('.kc-panel__summary').evaluate((el) => el.textContent)).toBe(text!.summary);
+    expect(await page.locator('.kc-panel .name-iast').evaluate((el) => el.textContent)).toBe(text!.iast);
   });
 
   test('a filter link matches summaries, not only names, from its first paint', async ({ page, request }) => {
@@ -1013,11 +1014,7 @@ test.describe('merged entities keep their old URLs', () => {
   });
 
   test('an old Kaalchakra deep link selects the surviving entity', async ({ page, request }) => {
-    const res = await request.get('/kaalchakra?view=list&id=event.dholavira-unesco-inscription', { maxRedirects: 0 });
-    expect(res.status()).toBe(308);
-    const loc = new URL(res.headers()['location'], 'http://x');
-    expect(loc.searchParams.get('id')).toBe('site.dholavira');
-    expect(loc.searchParams.get('view')).toBe('list');
+    await expectMergedDeepLink(request, '/kaalchakra?view=list&id=event.dholavira-unesco-inscription', '/kaalchakra?view=list&id=site.dholavira');
     await page.goto('/kaalchakra?view=list&id=event.dholavira-unesco-inscription');
     await expect(page.locator('.kc-list button[aria-current="true"]')).toHaveCount(1);
     await expect(page.locator('.kc-panel .btn--primary')).toHaveAttribute('href', '/archive/site/dholavira');
@@ -1245,8 +1242,8 @@ test('open data page links every export file, each matching its manifest checksu
     expect(response.status()).toBe(200);
     expect(createHash('sha256').update(await response.body()).digest('hex')).toBe(sha256);
     expect((await response.body()).length, name).toBe(manifest.bytes[name]);
-    // A file has a card of its own; the translation files of a language share one, each with its checksum.
-    const listed = name.startsWith('translations/') ? page.locator('.data-file__list > li', { hasText: name }) : page.locator('.data-file', { hasText: `Download ${name}` });
+    // A file has a card of its own; entity and translation files share lists, each with its checksum.
+    const listed = name.startsWith('translations/') || name.startsWith('entities/') ? page.locator('.data-file__list > li', { hasText: name }) : page.locator('.data-file', { hasText: `Download ${name}` });
     await expect(listed.locator('code')).toHaveText(sha256 as string);
   }
   // Compared as the page writes it ("1,027"), through the page's own formatter.

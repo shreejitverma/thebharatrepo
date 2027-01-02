@@ -29,7 +29,7 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { ROOT, loadContentUncached } from '../src/lib/content/load';
 import { buildCitationIndex } from '../src/lib/content/references';
-import { DATA_DIR, DATA_FILES, readManifest, type DataFile } from '../src/lib/content/open-data';
+import { DATA_DIR, DATA_FILES, entityFilesOf, readManifest, type DataFile } from '../src/lib/content/open-data';
 import { AGENT_FILE_ROOTS, agentFileRoot, markdownPath, publicPages, sitemapLastModified } from '../src/lib/agents/pages';
 import { atomFeed, feedEntries, feedPath, feeds } from '../src/lib/agents/feed';
 import { localizeGraph } from '../src/lib/content/translations';
@@ -83,7 +83,8 @@ async function main() {
 
   const llms = llmsTxt({ graph: g, manifest, dataSizes, markdownBytes });
   const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
-  const skill = researchSkill(undefined, MCP_TOOL_NAMES);
+  const split = entityFilesOf(manifest).length > 0;
+  const skill = researchSkill(undefined, MCP_TOOL_NAMES, split);
   const card = json(serverCard());
   const catalog = json(aiCatalog(undefined, MCP_TOOL_NAMES));
   // The Web Bot Auth key directory of the outbound bot (src/lib/webbotauth), only while a published key is valid.
@@ -105,7 +106,7 @@ async function main() {
     ['robots.txt', robotsTxt()],
     ['llms.txt', llms],
     ['home.md', homeMarkdown(llms)],
-    ['auth.md', authMd()],
+    ['auth.md', authMd(undefined, split)],
     ['.well-known/api-catalog', json(apiCatalog())],
     [SERVER_CARD_PATH.slice(1), card],
     [SERVER_CARD_WELL_KNOWN_PATH.slice(1), card],

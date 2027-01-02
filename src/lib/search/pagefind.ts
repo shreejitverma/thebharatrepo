@@ -3,6 +3,7 @@
  * The module is loaded at runtime from the static site, never bundled.
  */
 
+import { DEFAULT_LOCALE, isLocale, localePath, type Locale } from '../../i18n/locales';
 import { FACETS } from './facets';
 import { NAMESAKES, foldNasals, foldNukta, nasalSpellings, normaliseWord } from './normalise';
 
@@ -39,7 +40,17 @@ export interface Pagefind {
   preload: (term: string) => Promise<void>;
 }
 
-export const PAGEFIND_URL = '/pagefind/pagefind.js';
+/**
+ * Directory of a language's index: Pagefind's files and the name index (./names.ts). Each language has its own, under its own prefix, so that a
+ * language served by a Worker of its own brings its index along (`languageWorkers` in src/lib/hosting/switches.ts).
+ */
+export function pagefindDirectory(locale: Locale): string {
+  return localePath(locale, '/pagefind/');
+}
+
+export function pagefindUrl(locale: Locale): string {
+  return `${pagefindDirectory(locale)}pagefind.js`;
+}
 
 /**
  * Ranking. Pagefind's default page-length penalty (0.75) let short bibliography records outrank the entity
@@ -47,7 +58,7 @@ export const PAGEFIND_URL = '/pagefind/pagefind.js';
  * ranked 4th or 5th for three of them. At 0.25 all but "ashoka" ranked first; lower values changed nothing
  * further. At 1,027 entities shorter pages that mention a name in their titles outrank its own record again
  * ("ashoka" 8th, "buddha" 6th), so ranking alone cannot do it: Search pins the record whose title or alternate
- * name is exactly the query (see pinExact and the `exact` filter in SearchIndexMeta). An entity's qualifier is metadata
+ * name is exactly the query (see pinExact and ./names.ts). An entity's qualifier is metadata
  * that its page's text already holds, so it weighs nothing a second time.
  */
 export const RANKING = { pageLength: 0.25, metaWeights: { qualifier: 0 } } as const;
@@ -61,27 +72,34 @@ export interface PagefindHandle {
   filtersReady: Promise<unknown>;
 }
 
-let loading: Promise<PagefindHandle> | undefined;
+const loading = new Map<Locale, Promise<PagefindHandle>>();
+
+/** The language of the page, as its <html lang> says it: the index a search on it uses. */
+export function pageLocale(): Locale {
+  const lang = document.documentElement.lang;
+  return isLocale(lang) ? lang : DEFAULT_LOCALE;
+}
 
 /**
- * Loads and initialises Pagefind once. Resolves as soon as the index entry is ready, with the filter index
+ * Loads and initialises a language's Pagefind once. Resolves as soon as the index entry is ready, with the filter index
  * still loading, so a caller can fetch the filter index and a query's index chunks in parallel.
  */
-export function loadPagefind(): Promise<PagefindHandle> {
-  if (!loading) {
-    loading = (async () => {
-      const url = PAGEFIND_URL;
+export function loadPagefind(locale: Locale = pageLocale()): Promise<PagefindHandle> {
+  let handle = loading.get(locale);
+  if (!handle) {
+    handle = (async () => {
+      const url = pagefindUrl(locale);
       const mod = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ url)) as Pagefind;
-      await mod.options({ excerptLength: 28, ranking: RANKING });
+      // The records carry the addresses of their pages whole. Without a base Pagefind takes the directory above its own, "/hi/", and puts it before them.
+      await mod.options({ baseUrl: '/', excerptLength: 28, ranking: RANKING });
       await mod.init();
       return { pagefind: mod, filtersReady: mod.filters() };
     })();
+    loading.set(locale, handle);
     // A failed load (offline, missing index in `next dev`) must be retryable.
-    loading.catch(() => {
-      loading = undefined;
-    });
+    handle.catch(() => loading.delete(locale));
   }
-  return loading;
+  return handle;
 }
 
 const INDIC = /[\u0900-\u0dff]/;
@@ -139,9 +157,33 @@ function normaliseQuery(query: string): string {
   return query.normalize('NFC').replace(/[\u200c\u200d]/g, '');
 }
 
-/** Only the facets the filter panel shows: the `exact` lookup filter never reaches the panel or its counts. */
+/** Only the facets the filter panel shows: the house of a lineage's member is a filter of the index too, and never reaches the panel. */
 export function facetCounts(counts: FilterCounts): FilterCounts {
   return Object.fromEntries(FACETS.filter((f) => counts[f]).map((f) => [f, counts[f]]));
+}
+
+const fragmentIds = new WeakMap<Pick<Pagefind, 'search'>, Set<string>>();
+
+/** The name index names a record that the loaded index does not have: a deploy replaced the files since the page was opened. */
+export class IndexUpdatedError extends Error {}
+
+/** A name absent from ranked hits may be an alternate spelling or a newer deployment.
+ * Ask the loaded index for its IDs once, without downloading result fragments. */
+export async function pinCurrent(pagefind: Pick<Pagefind, 'search'>, ranked: PagefindResult[], groups: readonly PagefindResult[][]): Promise<PagefindResult[]> {
+  const exact = groups.flat();
+  if (!exact.length) return ranked;
+  const present = new Set(ranked.map((r) => r.id));
+  if (exact.some((hit) => !present.has(hit.id))) {
+    let ids = fragmentIds.get(pagefind);
+    if (!ids) {
+      ids = new Set((await pagefind.search(null)).results.map((r) => r.id));
+      fragmentIds.set(pagefind, ids);
+    }
+    for (const hit of exact) {
+      if (!ids.has(hit.id)) throw new IndexUpdatedError(`the loaded search index has no record ${hit.id}, which the name index has`);
+    }
+  }
+  return pinExact(ranked, groups);
 }
 
 /**
@@ -150,8 +192,8 @@ export function facetCounts(counts: FilterCounts): FilterCounts {
  * others, only named it by a lineage. So "elephanta caves" pins the site titled Elephanta Caves before the bibliography
  * entry of that title, and "nala" lists everyone who bears that name before Nalanda. A hit in several groups counts in
  * the first. Within a group, hits keep the order the ranked results give them, as the ranked result objects; one the
- * ranked results lack (a name matched only through an alternate spelling) follows those, in the order the lookup
- * returned it. A reader who types a name expects those records first, even when shorter pages that mention the name in
+ * ranked results lack (a name matched only through an alternate spelling) follows those, in the order the name index
+ * has it. A reader who types a name expects those records first, even when shorter pages that mention the name in
  * their own titles score higher.
  */
 export function pinExact<T extends { id: string }>(ranked: T[], groups: readonly T[][]): T[] {
@@ -163,7 +205,7 @@ export function pinExact<T extends { id: string }>(ranked: T[], groups: readonly
     .map(({ hit, group }, i) => ({ hit, group, at: rank.get(hit.id) ?? ranked.length + i }))
     .sort((a, b) => a.group - b.group || a.at - b.at)
     // The ranked result, where there is one, carries the query's matched words for excerpts and the
-    // genuine-match check; a filter-only lookup result has none.
+    // genuine-match check; a result of the name index has none.
     .map(({ hit, at }) => (at < ranked.length ? ranked[at] : hit));
   return [...pinned, ...ranked.filter((r) => !hits.has(r.id))];
 }

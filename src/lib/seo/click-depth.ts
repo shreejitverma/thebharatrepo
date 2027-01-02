@@ -9,6 +9,7 @@
  * an <a>, such as links a script adds after load.
  */
 
+import { detach } from './detach';
 import { decodeEntities } from './audit';
 
 /** Home page, a type's A to Z listing (in the footer of every page), the listing's page, the record. */
@@ -41,7 +42,7 @@ export function followedLinks(html: string, site: string): string[] {
     const target = href === null ? null : linkTarget(href, site);
     if (target) seen.add(target);
   }
-  return [...seen];
+  return detach([...seen]);
 }
 
 /**

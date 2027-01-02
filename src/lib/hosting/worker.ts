@@ -15,6 +15,8 @@
  * 3. Markdown content negotiation: an English content page asked for with `Accept: text/markdown` is served its
  *    .md rendition (src/lib/agents/negotiation.ts). Pages in other languages have no rendition and no Worker path,
  *    so they are never served as Markdown.
+ *    The zone can do this instead, by rewriting the address before the Worker sees it (`staticPages` in ./switches.ts); then
+ *    pages are static assets, and only a rewritten request with no .md file to answer it arrives here.
  * 4. The headers of those responses: the Markdown's content type, canonical Link, Content-Signal and Vary, and the
  *    HTML page's Link to its Markdown. `_headers` rules do not apply to responses a Worker builds.
  * 5. The home page asked for as Markdown, and the Link header of its HTML that names the agent discovery files
@@ -27,6 +29,7 @@
  *    loaded only when /mcp is asked for, so the rest of the site never pays for it), the A2A agent, Search for Agents,
  *    the OAuth provider and the signed bot key directory, passed in as `endpoints` (src/lib/mcp/worker.ts) and given
  *    the site's headers and noindex.
+ * 8. What belongs to a language served by a Worker of its own (`languageWorkers` in ./switches.ts), for the few requests its routes do not catch.
  *
  * No node or Next.js imports: this file is bundled into the Worker. Everything it knows about the content comes in
  * as WorkerRoutes, generated at build time (scripts/build-cloudflare.ts).
@@ -66,6 +69,10 @@ export interface WorkerRoutes {
    * a copy of the site, so every response from them says noindex, as `_headers` does for the static files.
    */
   noindexHostSuffix: string;
+  /** Languages whose pages another Worker serves: the path of the home page, "/hi", and that Worker's binding. Empty while `languageWorkers` is off. */
+  languageWorkers: readonly { prefix: string; binding: string }[];
+  /** Directory of the scripts and styles, whose names change with their content: "/_next/static/". */
+  hashedFiles: string;
 }
 
 /** The static assets of the Worker: `env.ASSETS` in production, a fake in tests. */
@@ -105,6 +112,13 @@ function withPath(request: Request, pathname: string): Request {
   return new Request(url, request);
 }
 
+/** Another Worker, over its service binding. */
+function fetcher(env: WorkerEnv, binding: string): Assets {
+  const service = env[binding] as Assets | undefined;
+  if (!service) throw new Error(`the Worker has no binding ${binding}`);
+  return service;
+}
+
 export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<string, Endpoint>> = {}) {
   const markdownPage = new RegExp(`^(?:${routes.markdownPages})$`);
   const kaalchakra = new Set(routes.kaalchakraPaths);
@@ -132,7 +146,15 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
   return async function handle(request: Request, assets: Assets, env: WorkerEnv = {}): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
-    const site = siteHeaders(url);
+    const isPage = markdownPage.test(pathname);
+    const negotiated = isPage || Object.hasOwn(routes.negotiated, pathname);
+    // No shared cache keeps an answer that depends on Accept. Not no-store: a browser would then drop the page it leaves, and load it anew on Back.
+    const site = negotiated ? { ...siteHeaders(url), Vary: 'Accept', 'Cache-Control': 'private, max-age=0, must-revalidate' } : siteHeaders(url);
+
+    // A language with a Worker of its own. Its routes in the zone send it nearly everything; what still comes here is what a route cannot name
+    // ("/hi?from=x": a route without a wildcard matches no query, and "/hi*" would match /history), and the workers.dev address.
+    const language = routes.languageWorkers.find(({ prefix }) => pathname === prefix || pathname.startsWith(`${prefix}/`) || pathname === `${prefix}.html` || pathname === `${prefix}.txt`);
+    if (language) return fetcher(env, language.binding).fetch(request);
 
     // The agent endpoints: APIs, not pages, so never indexed; their own CORS and caching headers stand beside the site's.
     if (Object.prototype.hasOwnProperty.call(endpoints, pathname)) {
@@ -161,27 +183,40 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
       const response = await assets.fetch(markdown ? withPath(request, page.markdown) : request);
       if (response.status === 404) return notFound(request, assets, { ...site, Vary: 'Accept' });
       if (response.status !== 200 && response.status !== 304) return withHeaders(response, site);
-      return withHeaders(response, { ...site, ...(markdown ? page.markdownHeaders : page.pageHeaders), Vary: 'Accept' });
+      return withHeaders(response, { ...site, ...(markdown ? { ...page.markdownHeaders, 'Content-Location': page.markdown, 'X-Markdown-Asset': 'negotiated' } : page.pageHeaders), Vary: 'Accept' });
     }
 
-    const isMarkdownFile = pathname.endsWith('.md') && markdownPage.test(pathname.slice(0, -'.md'.length));
-    const isPage = markdownPage.test(pathname);
+    const withoutExtension = pathname.endsWith('.md') ? pathname.slice(0, -'.md'.length) : null;
+    const isMarkdownFile = withoutExtension !== null && markdownPage.test(withoutExtension);
     if (isMarkdownFile || (isPage && acceptsMarkdown(request))) {
-      const page = isMarkdownFile ? pathname.slice(0, -'.md'.length) : pathname;
+      const page = isMarkdownFile ? withoutExtension : pathname;
       const response = await assets.fetch(isMarkdownFile ? request : withPath(request, `${pathname}.md`));
-      // No rendition: an unknown record, or an unpublished debate.
-      if (response.status === 404) return notFound(request, assets, { ...site, Vary: 'Accept' });
+      if (response.status === 404) {
+        if (isMarkdownFile && (request.method === 'GET' || request.method === 'HEAD') && Object.hasOwn(routes.pathRedirects, page)) {
+          return redirect(`${routes.pathRedirects[page]}${url.search}`, site);
+        }
+        return notFound(request, assets, site);
+      }
       return withHeaders(response, {
         ...site,
         'Content-Type': MARKDOWN_TYPE,
         Link: `<${routes.siteUrl}${page}>; rel="canonical"`,
         'Content-Signal': routes.contentSignal,
         Vary: 'Accept',
+        // The address of what was negotiated, which also tells a deploy that the Worker answered and not the zone's rules (scripts/cloudflare-deploy.ts).
+        ...(isMarkdownFile ? { 'X-Markdown-Asset': pathname } : { 'X-Markdown-Asset': 'negotiated', 'Content-Location': `${pathname}.md` }),
       });
     }
 
     const response = await assets.fetch(request);
-    if (response.status === 404) return notFound(request, assets, isPage ? { ...site, Vary: 'Accept' } : site);
+    // A script of another build than this Worker's: a language's pages are of an earlier or later deploy, and their own Worker has it.
+    if (response.status === 404 && pathname.startsWith(routes.hashedFiles)) {
+      for (const { binding } of routes.languageWorkers) {
+        const other = await fetcher(env, binding).fetch(request);
+        if (other.status === 200 || other.status === 304) return other;
+      }
+    }
+    if (response.status === 404) return notFound(request, assets, site);
     // An English content page as HTML: name its Markdown, and tell caches the answer depends on Accept.
     if (isPage && (response.status === 200 || response.status === 304)) {
       return withHeaders(response, { ...site, Link: `<${pathname}.md>; rel="alternate"; type="text/markdown"`, Vary: 'Accept' });

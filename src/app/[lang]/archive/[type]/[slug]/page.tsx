@@ -5,6 +5,7 @@ import { entityKindOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { preconnect } from 'react-dom';
+import Picture from '@/components/Picture';
 import EntityNames from '@/components/EntityNames';
 import GradeBadge from '@/components/GradeBadge';
 import DatingList from '@/components/DatingList';
@@ -31,6 +32,7 @@ import { primaryTellingOf } from '@/lib/epics/corpus';
 import { relatedRecords } from '@/lib/content/related-records';
 import { typeListingHref } from '@/lib/content/listing';
 import { isTraditional, citationId, reviewStatusText, type ReadingLevel } from '@/lib/content/schema';
+import { commonsKey, servedPicture } from '@/lib/content/media';
 import { langAttr } from '@/lib/content/translations';
 import { verifiedImage } from '@/lib/content/verification';
 import { formatYear } from '@/lib/time';
@@ -43,6 +45,9 @@ import { rich } from '@/i18n/rich';
 import { alternates, metadataI18n, pageI18n } from '@/i18n/server';
 
 type Params = Promise<{ lang: string; type: string; slug: string }>;
+
+/** How wide .entity-head shows its picture (src/app/globals.css): a column of 320 px, or that much of a narrow screen. */
+const ENTITY_PICTURE_SIZES = '(max-width: 352px) calc(100vw - 32px), 320px';
 
 export const dynamicParams = false;
 
@@ -97,7 +102,8 @@ export default async function EntityPage({ params }: { params: Params }) {
   const english = locale === DEFAULT_LOCALE ? undefined : LOCALES[DEFAULT_LOCALE].htmlLang;
   const translationReview = g.translationReview(e.id);
   const img = e.image ? verifiedImage(e.image.commons) : null;
-  if (img) preconnect(new URL(img.thumb).origin);
+  const own = e.image && img ? servedPicture(commonsKey(e.image.commons)) : null;
+  if (img) preconnect(new URL(own?.src ?? img.thumb).origin);
   const ordered = rankDatings(e.datings, (d) => isTraditional(d.method));
   const primary = ordered[0];
   const anchor = primary.range.best ?? (primary.range.earliest + primary.range.latest) / 2;
@@ -185,13 +191,18 @@ export default async function EntityPage({ params }: { params: Params }) {
         </div>
         {img && e.image ? (
           <figure data-pagefind-ignore>
-            {/* Anonymous CORS keeps Wikimedia from reading or setting third-party cookies. Lazy, because React turns an eager image
-                into a preload hint in this page's RSC payload, which would download it ahead of the text. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img.thumb} alt={e.image.alt} lang={lang} width={img.width} height={img.height} loading="lazy" decoding="async" crossOrigin="anonymous" />
+            {own ? (
+              <Picture picture={own} alt={e.image.alt} lang={lang} sizes={ENTITY_PICTURE_SIZES} />
+            ) : (
+              /* Anonymous CORS keeps Wikimedia from reading or setting third-party cookies. Lazy, because React turns an eager image
+                 into a preload hint in this page's RSC payload, which would download it ahead of the text. */
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img src={img.thumb} alt={e.image.alt} lang={lang} width={img.width} height={img.height} loading="lazy" decoding="async" crossOrigin="anonymous" />
+            )}
             <figcaption>
               <a href={img.pageUrl} rel="noopener noreferrer" target="_blank">Wikimedia Commons</a>, {img.license}
               , {e.image.credit}
+              {own ? `. ${x.pictureChanged}` : ''}
             </figcaption>
           </figure>
         ) : null}

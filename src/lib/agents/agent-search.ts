@@ -17,6 +17,7 @@
  */
 
 import { NAMESAKES, exactKey, foldNasals, foldWord, nasalSpellings } from '../search/normalise';
+import { fieldOfStart, fieldOfWord, fieldWords, type FieldWords } from '../text-match';
 
 /** Where the build publishes the index (scripts/build-agent-files.ts). */
 export const AGENT_INDEX_PATH = '/agents/index.json';
@@ -101,61 +102,54 @@ export function words(text: string): string[] {
 interface Prepared {
   record: AgentRecord;
   order: number;
-  title: string[];
-  names: string[];
-  summary: string[];
-  /** How a query that is a whole name of the record ranks it, by the name's key: see RANK. */
-  exact: Map<string, number>;
+  /** The words of the title, of the other names, shared names, tags and label, and of the summary, qualifier and date, in the order of WEIGHTS. */
+  words: FieldWords;
+  /** The same with the nasals of Devanagari written one way (foldNasals), where that differs: what the start of a word is compared with. */
+  folded?: FieldWords;
 }
 
 /** The order of records for a query that is one of their names, lowest first; any other match comes after them all. */
 const RANK = { title: 0, name: 1, shared: 2, lineage: 3, none: 4 } as const;
 
-function exactNames(r: AgentRecord): Map<string, number> {
+/**
+ * How a query that is a whole name, whose key is `key`, ranks a record (RANK): as the first of its names with that key, the title
+ * first. Worked out for the records a query matches, not kept for each record, as the index holds every page.
+ */
+function exactRank(r: AgentRecord, key: string): number {
+  if (!key) return RANK.none;
   const own = r.type === LINEAGE_NAME_TYPE ? RANK.lineage : RANK.name;
-  const ranked: [name: string, rank: number][] = [
-    [r.title, r.type === LINEAGE_NAME_TYPE || r.type === 'source' ? own : RANK.title],
-    ...(r.names ?? []).map((n): [string, number] => [n, own]),
-    ...(r.shared ?? []).map((n): [string, number] => [n, RANK.shared]),
-  ];
-  const out = new Map<string, number>();
-  for (const [name, rank] of ranked) {
-    const key = exactKey(name);
-    // A name given twice ranks as the better of the two, which comes first here.
-    if (key && !out.has(key)) out.set(key, rank);
-  }
-  return out;
+  if (exactKey(r.title) === key) return r.type === LINEAGE_NAME_TYPE || r.type === 'source' ? own : RANK.title;
+  if ((r.names ?? []).some((n) => exactKey(n) === key)) return own;
+  if ((r.shared ?? []).some((n) => exactKey(n) === key)) return RANK.shared;
+  return RANK.none;
 }
 
-const WEIGHT = { title: 8, names: 5, label: 2, summary: 1 } as const;
+/** What a match in the title, the names and the summary counts, for the start of a word; a whole word counts twice. */
+const WEIGHTS = [8, 5, 1] as const;
 
-/** How well one query term matches a field: 2 for a whole word, 1 for a longer word it begins (from three letters), else 0. */
-function termMatch(term: string, fieldWords: readonly string[]): number {
-  const start = foldNasals(term);
-  let best = 0;
-  for (const w of fieldWords) {
-    if (w === term) return 2;
-    // Folding never changes a word's first letter, so most words need none.
-    if (term.length < 3 || w[0] !== start[0]) continue;
-    const folded = foldNasals(w);
-    if (folded !== start && folded.startsWith(start)) best = 1;
-  }
-  return best;
+function prepare(record: AgentRecord, order: number): Prepared {
+  const names = [...(record.names ?? []), ...(record.shared ?? []), ...(record.tags ?? [])];
+  const lineageName = record.type === LINEAGE_NAME_TYPE;
+  const fields = [
+    words(record.title),
+    [...names.flatMap(words), ...(lineageName ? [] : words(record.label))],
+    // What a lineage-name says is the same of each: only its names are searched.
+    lineageName ? [] : words(`${record.summary} ${record.qualifier ?? ''} ${record.when ?? ''}`),
+  ];
+  const own = fieldWords(fields);
+  const folded = fieldWords(fields.map((list) => list.map(foldNasals)));
+  return folded.wide === own.wide ? { record, order, words: own } : { record, order, words: own, folded: { latin: own.latin, wide: folded.wide } };
+}
+
+/** How well one query term matches a record: a whole word, or a longer word it begins (from three letters), in the field where that counts most; else 0. */
+function termMatch(term: string, { words: own, folded }: Prepared): number {
+  const whole = fieldOfWord(own, term);
+  const start = term.length >= 3 ? fieldOfStart(folded ?? own, foldNasals(term)) : -1;
+  return Math.max(whole === -1 ? 0 : 2 * WEIGHTS[whole], start === -1 ? 0 : WEIGHTS[start]);
 }
 
 export function createAgentSearch(index: AgentIndex) {
-  const prepared: Prepared[] = index.records.map((record, order) => {
-    const names = [...(record.names ?? []), ...(record.shared ?? []), ...(record.tags ?? [])];
-    return {
-      record,
-      order,
-      title: words(record.title),
-      names: [...names.flatMap(words), ...(record.type === LINEAGE_NAME_TYPE ? [] : words(record.label))],
-      // What a lineage-name says is the same of each: only its names are searched.
-      summary: record.type === LINEAGE_NAME_TYPE ? [] : words(`${record.summary} ${record.qualifier ?? ''} ${record.when ?? ''}`),
-      exact: exactNames(record),
-    };
-  });
+  const prepared = index.records.map(prepare);
 
   const toResult = (r: AgentRecord): AgentSearchResult => ({
     title: r.title,
@@ -171,7 +165,7 @@ export function createAgentSearch(index: AgentIndex) {
   /** A namesake in the spelling some record has, the typed one first; any other word as it is. */
   function indexedSpelling(term: string): string {
     if (!NAMESAKES.has(foldNasals(term))) return term;
-    const has = (word: string) => prepared.some((p) => p.title.includes(word) || p.names.includes(word) || p.summary.includes(word));
+    const has = (word: string) => prepared.some((p) => fieldOfWord(p.words, word) !== -1);
     return nasalSpellings(term).find(has) ?? term;
   }
 
@@ -187,10 +181,7 @@ export function createAgentSearch(index: AgentIndex) {
       let score = 0;
       let all = true;
       for (const term of indexed) {
-        const t = termMatch(term, p.title) * WEIGHT.title;
-        const n = termMatch(term, p.names) * WEIGHT.names;
-        const s = termMatch(term, p.summary) * WEIGHT.summary;
-        const best = Math.max(t, n, s);
+        const best = termMatch(term, p);
         if (best === 0) {
           all = false;
           break;
@@ -198,7 +189,7 @@ export function createAgentSearch(index: AgentIndex) {
         score += best;
       }
       if (!all) continue;
-      scored.push({ p, rank: p.exact.get(key) ?? RANK.none, score });
+      scored.push({ p, rank: exactRank(p.record, key), score });
     }
     scored.sort((a, b) => a.rank - b.rank || b.score - a.score || a.p.order - b.p.order);
     return scored.slice(0, limit).map(({ p }) => toResult(p.record));

@@ -13,7 +13,7 @@
  *   files        100,000 per Worker version on Workers Paid (20,000 on Free), 25 MiB each
  */
 
-import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from '../../i18n/locales';
+import { DEFAULT_LOCALE, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
 import { WORKER_ENDPOINTS } from '../agents/endpoints';
 import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite } from '../agents/negotiation';
 import { contentSignalValue } from '../agents/robots';
@@ -24,7 +24,10 @@ import { sourceIdentifiers } from '../content/verification';
 import type { Source } from '../content/schema';
 import type { AgentData } from '../mcp/worker';
 import type { IdentifierKind } from '../mcp/archive';
+import { switches, type Switches } from './switches';
+import { languageBinding } from './language-binding';
 import type { NegotiatedPage, WorkerRoutes } from './worker';
+import { markdownSections } from './zone-rules';
 
 export const LIMITS = {
   staticRedirects: 2000,
@@ -108,7 +111,7 @@ export const IMMUTABLE = 'public, max-age=31536000, immutable';
  * content hash, and fonts sit in a versioned directory (public/fonts/v1) and are never edited in place. A segment
  * starting with ":" stands for any one directory name. next.config.ts builds its header rules from this list too.
  */
-export const IMMUTABLE_DIRECTORIES: readonly string[] = ['/pagefind/fragment', '/pagefind/index', '/pagefind/filter', '/fonts/:version'];
+export const IMMUTABLE_DIRECTORIES: readonly string[] = [...['/pagefind', '/:lang/pagefind'].flatMap((dir) => [`${dir}/fragment`, `${dir}/index`, `${dir}/filter`]), '/fonts/:version'];
 
 /** Next.js serves its own hashed build output as immutable without being told; a static host has to be told. */
 const NEXT_STATIC = '/_next/static';
@@ -120,7 +123,7 @@ export const NOT_FOUND_PAGE = '/404';
  * Pagefind's index files have extensions no host knows, and Cloudflare sends a file of unknown type with no
  * Content-Type at all. They are binary; say so, as Vercel does.
  */
-export const BINARY_FILES: readonly string[] = ['/pagefind/*.pf_meta', '/pagefind/*.pagefind', '/pagefind/fragment/*.pf_fragment', '/pagefind/index/*.pf_index', '/pagefind/filter/*.pf_filter'];
+export const BINARY_FILES: readonly string[] = ['/pagefind', '/:lang/pagefind'].flatMap((dir) => [`${dir}/*.pf_meta`, `${dir}/*.pagefind`, `${dir}/fragment/*.pf_fragment`, `${dir}/index/*.pf_index`, `${dir}/filter/*.pf_filter`]);
 
 export interface Aliases {
   /** Entity id of a merged entity to the id of the survivor (ContentGraph.aliases). */
@@ -192,10 +195,13 @@ export function discoveryRouting(): { negotiated: Record<string, NegotiatedPage>
     if (rewrite.has.length !== 1 || rewrite.has[0] !== ACCEPTS_MARKDOWN) throw new Error(`the rewrite of ${rewrite.source} has a condition the Cloudflare Worker does not implement`);
     negotiated[rewrite.source] ??= { markdown: rewrite.destination, markdownHeaders: {}, pageHeaders: {} };
   }
+  for (const [path, headers] of files) {
+    if (rewrites.some((rewrite) => rewrite.destination === path)) headers['X-Markdown-Asset'] = path;
+  }
   return { negotiated, files };
 }
 
-export function workerRoutes(aliases: Aliases): WorkerRoutes {
+export function workerRoutes(aliases: Aliases, { languageWorkers }: Pick<Switches, 'languageWorkers'> = switches()): WorkerRoutes {
   return {
     markdownPages: markdownPagesPattern(),
     negotiated: discoveryRouting().negotiated,
@@ -207,6 +213,8 @@ export function workerRoutes(aliases: Aliases): WorkerRoutes {
     contentSignal: contentSignalValue(),
     headers: SITE_HEADERS,
     noindexHostSuffix: WORKERS_DEV_SUFFIX,
+    languageWorkers: languageWorkers.map((locale) => ({ prefix: localePath(locale, '/'), binding: languageBinding(locale) })),
+    hashedFiles: `${NEXT_STATIC}/`,
   };
 }
 
@@ -238,16 +246,28 @@ export function agentData(sources: Iterable<Source>): AgentData {
  *   exists there, so they would reach the Worker anyway; listing them keeps POST and OPTIONS away from the asset layer.
  * - Not the React Server Component payloads beside each page (".txt", fetched on every in-site navigation and
  *   prefetch): they need nothing from the Worker.
+ *
+ * With `staticPages` on, only the last two kinds are left (the 404 page's address and the endpoints): the zone's rewrite
+ * rules answer a request for Markdown (./zone-rules.ts), `_headers` carries the Link headers (pageHeaderRules), `_redirects` the old
+ * pages, and the Kaalchakra resolves the id of a merged entity in the browser (src/components/kaalchakra/urlState.ts).
  */
-export function workerFirstPatterns(): string[] {
-  const first = [...new Set(MARKDOWN_PAGE_PATTERNS.map((p) => p.split('/')[1]))].flatMap((segment) => {
-    if (!segment.startsWith(':')) return [segment];
-    if (segment.startsWith(':category(')) return [...CATEGORIES];
-    throw new Error(`Markdown page pattern starts with the parameter ${segment}, which cannot be listed as paths`);
-  });
-  const patterns = [...Object.keys(discoveryRouting().negotiated), ...LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')), ...first.map((segment) => `/${segment}/*`), NOT_FOUND_PAGE, ...WORKER_ENDPOINTS, '!/*.txt'];
+export function workerFirstPatterns({ staticPages, languageWorkers }: Pick<Switches, 'staticPages' | 'languageWorkers'> = switches()): string[] {
+  const pages = staticPages
+    ? []
+    : [
+        ...Object.keys(discoveryRouting().negotiated),
+        ...LOCALE_CODES.filter((locale) => !languageWorkers.includes(locale)).map((locale) => localePath(locale, '/kaalchakra')),
+        ...markdownSections().map((segment) => `/${segment}/*`),
+      ];
+  // "!/*.txt" only takes paths out of the page patterns; with none of those it would have nothing to do.
+  const patterns = [...pages, NOT_FOUND_PAGE, ...WORKER_ENDPOINTS, ...(pages.length ? ['!/*.txt'] : [])];
   if (patterns.length > LIMITS.workerFirstEntries) throw new Error(`run_worker_first would have ${patterns.length} entries; Cloudflare allows ${LIMITS.workerFirstEntries}`);
   return patterns;
+}
+
+/** The same for the Worker of one language (`languageWorkers`): only its Kaalchakra page needs a decision, and with static pages nothing does. */
+export function languageWorkerFirstPatterns(locale: Locale, { staticPages }: Pick<Switches, 'staticPages'>): string[] {
+  return staticPages ? [] : [localePath(locale, '/kaalchakra')];
 }
 
 const PERMANENT = 308;
@@ -294,25 +314,59 @@ export function redirectsFile(aliases: Aliases): string {
   ].join('\n');
 }
 
+/** The attribute of a Link header that names a page's Markdown. */
+const markdownLink = (page: string) => `<${page}.md>; rel="alternate"; type="text/markdown"`;
+
+/**
+ * The `_headers` rules that give a page served as a static asset what the Worker gives it otherwise: its Link to its Markdown, the
+ * home page's Link to the discovery files, `Vary: Accept` on every address that has a Markdown answer, and the headers
+ * of the .md files. Cloudflare applies every rule that matches, in the byte order of their patterns, so the rule for
+ * "/learn/:slug.md" runs after the one for "/learn/:slug", which matches the file too, and first takes back what that one set ("! Link").
+ * Anything else at an address that looks like a content page's must be taken back as well: see NO_MARKDOWN. The
+ * build checks the result against every file (pageHeaderProblems in scripts/build-cloudflare.ts).
+ */
+export function pageHeaderRules(): [string, string[]][] {
+  const line = (headers: Readonly<Record<string, string>>) => Object.entries(headers).map(([name, value]) => `${name}: ${value}`);
+  const takeBack = ['! Link', '! Vary'];
+  const rules: [string, string[]][] = Object.entries(discoveryRouting().negotiated).map(([page, { pageHeaders }]) => [page, line({ ...pageHeaders, Vary: 'Accept' })]);
+  for (const section of markdownSections()) {
+    const page = section === 'archive' ? '/archive/:type/:slug' : `/${section}/:slug`;
+    rules.push(
+      [page, line({ Link: markdownLink(page), Vary: 'Accept' })],
+      [`${page}.md`, [...takeBack, ...line({ 'X-Markdown-Asset': `${page}.md`, 'Content-Type': 'text/markdown; charset=utf-8', Link: `<${SITE_URL}${page}>; rel="canonical"`, 'Content-Signal': contentSignalValue(), Vary: 'Accept' })]],
+      [`${page}.txt`, takeBack],
+    );
+  }
+  for (const pages of NO_MARKDOWN) rules.push([pages, takeBack]);
+  return rules;
+}
+
+/** What is not a content page at an address shaped like one: the lists of records by kind, and each category's feed. */
+const NO_MARKDOWN: readonly string[] = ['/archive/by-kind/:kind', ...CATEGORIES.map((category) => `/${category}/feed.xml`)];
+
 /**
  * The `_headers` file, for the responses the asset layer serves on its own. The Worker sets the headers of the
- * responses it handles (the Markdown renditions, the English content pages and the home page), where these rules do
- * not apply. The agent discovery files (the home page's Markdown, auth.md, the API catalog) are plain files, so
- * their headers are here.
+ * responses it handles, where these rules do not apply: the Markdown renditions, the English content pages and the home
+ * page, unless `staticPages` is on, when those are static assets too and their rules are here (pageHeaderRules). The agent
+ * discovery files (the home page's Markdown, auth.md, the API catalog) are plain files, so their headers are always here.
  */
-export function headersFile(): string {
-  const rules: [string, Record<string, string>][] = [
-    ['/*', SITE_HEADERS],
-    [WORKERS_DEV_HOSTS, { 'X-Robots-Tag': 'noindex' }],
-    ...[NEXT_STATIC, ...IMMUTABLE_DIRECTORIES].map((dir) => [`${dir}/*`, { 'Cache-Control': IMMUTABLE }] as [string, Record<string, string>]),
-    ...BINARY_FILES.map((files) => [files, { 'Content-Type': 'application/octet-stream' }] as [string, Record<string, string>]),
-    ...discoveryRouting().files,
+export function headersFile({ staticPages, agentsWorker, languageWorkers }: Pick<Switches, 'staticPages' | 'agentsWorker' | 'languageWorkers'> = switches()): string {
+  const rules: [string, string[]][] = [
+    ...(
+      [
+        ['/*', SITE_HEADERS],
+        [WORKERS_DEV_HOSTS, { 'X-Robots-Tag': 'noindex' }],
+        ...[NEXT_STATIC, ...IMMUTABLE_DIRECTORIES].map((dir) => [`${dir}/*`, { 'Cache-Control': IMMUTABLE }] as [string, Record<string, string>]),
+        ...BINARY_FILES.map((files) => [files, { 'Content-Type': 'application/octet-stream' }] as [string, Record<string, string>]),
+        ...discoveryRouting().files,
+      ] as [string, Record<string, string>][]
+    ).map(([path, headers]): [string, string[]] => [path, Object.entries(headers).map(([name, value]) => `${name}: ${value}`)]),
+    ...(!agentsWorker && !languageWorkers.length ? [['/sitemap.xml', ['X-Service-Bindings: none']] as [string, string[]]] : []),
+    ...(staticPages ? pageHeaderRules() : []),
   ];
   if (rules.length > LIMITS.headerRules) throw new Error(`_headers would hold ${rules.length} rules; Cloudflare allows ${LIMITS.headerRules}`);
   const lines = ['# Generated by scripts/build-cloudflare.ts from src/lib/hosting/cloudflare.ts. Do not edit.'];
-  for (const [path, headers] of rules) {
-    lines.push(path, ...Object.entries(headers).map(([name, value]) => `  ${name}: ${value}`));
-  }
+  for (const [path, headers] of rules) lines.push(path, ...headers.map((header) => `  ${header}`));
   const long = lines.find((l) => l.length > LIMITS.headerLineCharacters);
   if (long) throw new Error(`_headers line is longer than ${LIMITS.headerLineCharacters} characters: ${long.slice(0, 120)}...`);
   return `${lines.join('\n')}\n`;

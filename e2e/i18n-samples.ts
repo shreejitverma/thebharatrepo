@@ -15,6 +15,7 @@
  * links the site, so the link check always has something to check.
  */
 import { expect, type APIRequestContext } from '@playwright/test';
+import { entryText } from './kaalchakra-fixture';
 
 export interface EntitySample {
   id: string;
@@ -52,9 +53,18 @@ export const FIXTURE_ARTICLE: ArticleSample = {
 };
 
 const entityPath = (id: string) => `/archive/${id.replace('.', '/')}`;
-/** A Kaalchakra entry's English text file: the entity is in the Kaalchakra, and so on the archive list. */
-const kaalchakraEntry = (id: string) => `/data/kaalchakra/${id}.json`;
 const byKey = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Every entity of the open data: in archive.json, or in its files by type when the export is split (src/lib/content/entity-files.ts). */
+export async function exportedEntities<T>(request: APIRequestContext): Promise<T[]> {
+  const read = async (file: string) => {
+    const res = await request.get(`/data/${file}`);
+    expect(res.ok(), `/data/${file}`).toBe(true);
+    return (await res.json()) as { entities?: T[]; entityFiles?: { file: string }[] };
+  };
+  const archive = await read('archive.json');
+  return archive.entities ?? (await Promise.all((archive.entityFiles ?? []).map(async ({ file }) => (await read(file)).entities ?? []))).flat();
+}
 
 /** Ids (or article refs) with a usable Hindi translation, from the translation files archive.json lists. */
 async function translatedIntoHindi(request: APIRequestContext, { translationFiles }: Archive): Promise<Set<string>> {
@@ -75,7 +85,9 @@ async function readArchive(request: APIRequestContext): Promise<Archive> {
   if (!cache.archive) {
     const res = await request.get('/data/archive.json');
     expect(res.ok(), '/data/archive.json').toBe(true);
-    cache.archive = (await res.json()) as Archive;
+    const archive = (await res.json()) as Omit<Archive, 'entities'>;
+    const entities = await exportedEntities<Archive['entities'][number]>(request);
+    cache.archive = { ...archive, entities };
   }
   return cache.archive;
 }
@@ -90,8 +102,8 @@ export async function untranslatedEntity(request: APIRequestContext): Promise<En
   const translated = await translatedIntoHindi(request, archive);
   const candidates = archive.entities.filter((e) => !translated.has(e.id) && e.datings.length > 0).sort((a, b) => byKey(a.id, b.id));
   for (const e of candidates) {
-    if ((await request.get(kaalchakraEntry(e.id))).ok()) return (cache.entity = { id: e.id, name: e.names.en, path: entityPath(e.id) });
+    if (await entryText(request, e.id)) return (cache.entity = { id: e.id, name: e.names.en, path: entityPath(e.id) });
   }
-  expect((await request.get(kaalchakraEntry(FIXTURE_ENTITY.id))).ok(), 'every real entity is translated and the fixture entity is not in this build: build with `npm run build:e2e`').toBe(true);
+  expect(await entryText(request, FIXTURE_ENTITY.id), 'every real entity is translated and the fixture entity is not in this build: build with `npm run build:e2e`').toBeTruthy();
   return (cache.entity = FIXTURE_ENTITY);
 }

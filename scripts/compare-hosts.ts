@@ -33,8 +33,10 @@ import {
 import { publicPages, type PageKind } from '../src/lib/agents/pages';
 import { E2E_FIXTURE_ROOT, ROOT, loadContentUncached } from '../src/lib/content/load';
 import { aliasPagePaths } from '../src/lib/hosting/cloudflare';
+import { switches } from '../src/lib/hosting/switches';
 import { feedPath, feeds } from '../src/lib/agents/feed';
 import { SITEMAP_CHUNK_DIR } from '../src/lib/agents/sitemap';
+import { pagefindDirectory } from '../src/lib/search/pagefind';
 import { OG_DIR } from '../src/lib/seo/og';
 
 interface Probe {
@@ -132,6 +134,21 @@ const DOCUMENTED: Documented[] = [
     reason: 'A static export has no server to read the RSC request header: the browser asks for the payload at <page>.txt instead (Next.js does this itself in an export), and the header is ignored.',
     matches: (_field, _a, _b, probe) => probe.kind === 'rsc header',
   },
+  // Only for a build with pages as static assets (SITE_SWITCHES=staticPages here as in the build, src/lib/hosting/switches.ts).
+  ...(switches().staticPages
+    ? [
+        {
+          id: 'link-on-redirect',
+          reason: 'The headers of a static page come from its address (`_headers`), which the asset layer also gives the redirect of an old page, or of a page asked for with .html, at such an address. Browsers ignore it, and the page redirected to names its own Markdown.',
+          matches: (field: Field, a: Answer, b: Answer) => field === 'link' && b.status >= 300 && b.status < 400 && a.link === null && MARKDOWN_ALTERNATE.test(b.link ?? ''),
+        },
+        {
+          id: 'kaalchakra-id-in-the-browser',
+          reason: 'With pages as static assets no server reads the query string: the page is served, and the Kaalchakra itself resolves the id of a merged entity (src/components/kaalchakra/urlState.ts). The page is the same for every id, and its canonical URL has none.',
+          matches: (_field: Field, a: Answer, b: Answer, probe: Probe) => probe.kind === 'kaalchakra alias redirect' && a.status === 308 && b.status === 200,
+        },
+      ]
+    : []),
   {
     id: 'html-extension',
     reason: 'The asset layer redirects <page>.html to <page>; Next.js has no such address and answers 404. Nothing links to the .html form.',
@@ -269,12 +286,17 @@ function buildProbes(size: number): Probe[] {
   for (const f of listFiles(data)) add('open data', `/data/${f}`);
   for (const f of sample(listFiles(path.join(data, 'kaalchakra')), size, rand)) add('kaalchakra data', `/data/kaalchakra/${f}`);
   for (const locale of others) {
-    for (const f of listFiles(path.join(data, locale))) add('kaalchakra data', `/data/${locale}/${f}`);
-    for (const f of sample(listFiles(path.join(data, locale, 'kaalchakra')), size, rand)) add('kaalchakra data', `/data/${locale}/kaalchakra/${f}`);
+    const own = path.join(data, locale);
+    for (const f of listFiles(own)) add('kaalchakra data', `/data/${locale}/${f}`);
+    for (const f of sample(listFiles(path.join(own, 'kaalchakra')), size, rand)) add('kaalchakra data', `/data/${locale}/kaalchakra/${f}`);
   }
-  const pagefind = path.join(ROOT, 'public', 'pagefind');
-  for (const f of listFiles(pagefind)) add('search index', `/pagefind/${f}`);
-  for (const dir of ['fragment', 'index', 'filter']) for (const f of sample(listFiles(path.join(pagefind, dir)), Math.ceil(size / 2), rand)) add('search index (immutable)', `/pagefind/${dir}/${f}`);
+  for (const locale of LOCALE_CODES) {
+    const url = pagefindDirectory(locale);
+    const dir = path.join(ROOT, 'public', url);
+    for (const f of listFiles(dir)) add('search index', `${url}${f}`);
+    for (const f of sample(listFiles(path.join(dir, 'names')), Math.ceil(size / 2), rand)) add('search index', `${url}names/${f}`);
+    for (const kind of ['fragment', 'index', 'filter']) for (const f of sample(listFiles(path.join(dir, kind)), Math.ceil(size / 2), rand)) add('search index (immutable)', `${url}${kind}/${f}`);
+  }
   for (const version of fs.readdirSync(path.join(ROOT, 'public', 'fonts'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
     for (const f of sample(listFiles(path.join(ROOT, 'public', 'fonts', version)), Math.ceil(size / 2), rand)) add('font (immutable)', `/fonts/${version}/${f}`);
   }

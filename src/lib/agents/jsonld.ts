@@ -30,8 +30,10 @@ import { buildReferences, toCitationUse } from '../content/references';
 import { entityHref, sourceHref } from '../content/hrefs';
 import { learnHref, pathPlacement, resolveSteps } from '../content/learning';
 import { placementLabel } from '../content/debates';
-import { sourceIdentifiers, verifiedImage } from '../content/verification';
-import { DATA_FILES, DATA_LICENSE_URL, TRANSLATION_FILES_DESCRIPTION, translationFilesByLanguage, type DataFile, type Manifest } from '../content/open-data';
+import { commonsKey, servedPicture } from '../content/media';
+import { sourceIdentifiers, verifiedImage, type VerifiedImage } from '../content/verification';
+import { DATA_FILES, DATA_LICENSE_URL, fileDescription, translationFilesDescription, entityFilesOf, translationFilesByLanguage, type DataFile, type Manifest } from '../content/open-data';
+import { ENTITY_FILES_DESCRIPTION, parseEntityFileName } from '../content/entity-files';
 import { SITE_NAME, SITE_URL } from '../content/site-url';
 import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from '../../i18n/locales';
 import { getMessages, timeFormat } from '../../i18n/messages';
@@ -289,6 +291,25 @@ function isoYear(year: number): string | undefined {
   return year >= 1 && year <= 9999 ? String(Math.round(year)).padStart(4, '0') : undefined;
 }
 
+/**
+ * The picture of a record. From the site's own host it is an ImageObject, with the credit and licence page that image search shows;
+ * while it is Wikimedia's own file, its address, as before.
+ */
+function entityImage(img: VerifiedImage, image: NonNullable<Entity['image']>): string | JsonLd {
+  const own = servedPicture(commonsKey(image.commons));
+  if (!own) return img.thumb;
+  return compact({
+    '@type': 'ImageObject',
+    contentUrl: own.src,
+    width: own.width,
+    height: own.height,
+    creditText: `${image.credit}, Wikimedia Commons, ${img.license}`,
+    // The file's page on Commons states the licence and how to reuse the original.
+    license: img.pageUrl,
+    acquireLicensePage: img.pageUrl,
+  });
+}
+
 export function entityJsonLd(g: Graph, e: Entity): JsonLd {
   const page = pageUrl(g.locale, entityHref(e.id));
   const type = entitySchemaType(e);
@@ -310,7 +331,7 @@ export function entityJsonLd(g: Graph, e: Entity): JsonLd {
     description: e.summary,
     url: page,
     sameAs: entitySameAs(e),
-    image: img?.thumb,
+    image: img && e.image ? entityImage(img, e.image) : undefined,
     // Places carry their coordinates; an event or a person is located at a place.
     geo: type === 'LandmarksOrHistoricalBuildings' || type === 'AdministrativeArea' ? (e.location ? geo(e.location) : undefined) : undefined,
     location: type === 'Event' ? place : undefined,
@@ -498,9 +519,10 @@ export function datasetJsonLd(
     keywords: ['India', 'Bharat', 'history', 'chronology', 'archaeology', 'Sanatana Dharma', 'evidence grades', 'open data'],
     variableMeasured: ['dating method', 'evidence grade', 'earliest year', 'latest year', 'precision'],
     distribution: [
-      ...(Object.keys(DATA_FILES) as DataFile[]).map((name) => file(name, DATA_FILES[name].label, DATA_FILES[name].description, ENCODING[name])),
+      ...(Object.keys(DATA_FILES) as DataFile[]).map((name) => file(name, DATA_FILES[name].label, fileDescription(name, manifest), ENCODING[name])),
+      ...entityFilesOf(manifest).map((name) => file(name, `Entities, ${parseEntityFileName(name)}`, ENTITY_FILES_DESCRIPTION, 'application/json')),
       ...[...translationFilesByLanguage(manifest)].flatMap(([language, files]) =>
-        files.map(({ file: name, records }) => file(name, `Translations, ${LOCALES[language as Locale].htmlLang}, ${records}`, TRANSLATION_FILES_DESCRIPTION, 'application/json')),
+        files.map(({ file: name, records }) => file(name, `Translations, ${LOCALES[language as Locale].htmlLang}, ${records}`, translationFilesDescription(manifest), 'application/json')),
       ),
       file('manifest.json', 'Manifest', 'The schema version, licence, record counts, content date, and the size and SHA-256 checksum of every other file.', ENCODING['manifest.json']),
     ],

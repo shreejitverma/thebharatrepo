@@ -5,12 +5,19 @@
  */
 
 import { nasalSpellingWarnings } from '../src/lib/content/hindi-spelling';
-import { loadContentUncached } from '../src/lib/content/load';
+import { contentRoots, loadContentUncached } from '../src/lib/content/load';
+import { loadMedia, readLock } from '../src/lib/content/media';
 import { orderStatements } from '../src/lib/content/order-of-battle';
 import { GRADES, KINDS, ORDER_OF_BATTLE_FILE, citationId, isTraditional } from '../src/lib/content/schema';
 import { allTranslations } from '../src/lib/content/translations';
 
 const g = loadContentUncached();
+const media = loadMedia(contentRoots());
+g.errors.push(...media.problems);
+// A record the last media-sync did not verify has nothing to show yet: the page says so in words, and so does this.
+const { pictures } = readLock();
+const unsynced = [...media.records.keys()].filter((id) => !Object.hasOwn(pictures, id));
+g.warnings.push(...unsynced.map((id) => ({ file: `content/media/${id.slice('media.'.length)}.yaml`, message: `${id} is not in content/media.lock.json: run scripts/media-sync.ts (docs/media.md)` })));
 const hindi = g.translations.get('hi');
 // The names of figures only a lineage or an order of battle names are shown as Hindi text, so they are spelled as the translations are.
 const shownNames = (file: string, record: unknown) => ({ file, data: [...JSON.stringify(record).matchAll(/"native":"([^"]+)"/g)].map((m) => m[1]) });

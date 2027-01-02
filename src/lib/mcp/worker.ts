@@ -2,16 +2,15 @@
  * The agent endpoints the Cloudflare Worker answers itself (src/lib/agents/endpoints.ts): the MCP server at /mcp,
  * the A2A agent at /a2a (src/lib/a2a/server.ts), Search for Agents at /.well-known/search, and the OAuth provider
  * (src/lib/oauth/provider.ts). The MCP server and
- * the search read the archive from the static assets: the open data export (/data/archive.json) once per Worker
- * isolate, its Hindi translation files once per isolate when a request first needs them, and each page's Markdown
- * rendition when a tool returns it.
+ * the search read the archive from the static assets (./agent-files.ts): what every answer may need once per Worker
+ * isolate, its Hindi text once per isolate when a request first needs it, the whole record of an entity when it is asked for, and each page's
+ * Markdown rendition when a tool returns it.
  *
  * Every endpoint is rate limited (src/lib/agents/rate-limit.ts): by client address, or by registered agent for a
  * request with a valid access token. A token that is present but invalid is refused with 401 on the MCP server, so
  * a client knows to fetch a new one; an anonymous request is always served.
  *
- * Cost (docs/deploy/cloudflare.md, "How the MCP server reads the archive"): the first request in an isolate reads and indexes the 12.5 MB
- * export, and the first that needs Hindi the 15 MB of Hindi files; every later request is answered from memory.
+ * Cost: docs/deploy/cloudflare.md, "How the MCP server reads the archive".
  */
 
 import { createA2AServer } from '../a2a/server';
@@ -22,7 +21,7 @@ import { SITE_URL } from '../content/site-url';
 import type { Assets, Endpoint, WorkerEnv } from '../hosting/worker';
 import { authenticate, createOAuthEndpoints } from '../oauth/provider';
 import type { TranslationFileRef } from '../content/translation-files';
-import { Archive, trimTranslationFile, type ArchiveExport, type Lang, type TranslationFileExport, type VerifiedIdentifiers } from './archive';
+import { Archive, ArchiveMismatchError, type ArchiveExport, type Lang, type RecordPack, type TranslationFileExport, type VerifiedIdentifiers } from './archive';
 import { searchResponse } from './search';
 import type { ToolContext } from './tools';
 
@@ -31,7 +30,9 @@ export interface AgentData {
   verifiedIdentifiers: VerifiedIdentifiers;
 }
 
-export const ARCHIVE_PATH = '/data/archive.json';
+/** Where the files of ./agent-files.ts are. */
+const AGENTS_DIRECTORY = '/agents/';
+export const ARCHIVE_PATH = `${AGENTS_DIRECTORY}archive.json`;
 
 type OnError = (error: unknown, where: string) => void;
 
@@ -59,19 +60,16 @@ export interface ArchiveLoader {
   (request: Request, assets: Assets, lang?: Lang): Promise<Archive>;
 }
 
-/** The assets hold another version of the export than the archive in memory, or than this Worker reads. */
-export class ArchiveMismatchError extends Error {}
-
-/** The part of a translation file the server reads, checked against its entry in archive.json: its digest ties it to that archive. */
+/** A translation file, checked against its entry in archive.json: its digest ties it to that archive. */
 async function readTranslationFile(ref: TranslationFileRef, request: Request, assets: Assets): Promise<TranslationFileExport> {
-  const path = `/data/${ref.file}`;
+  const path = `${AGENTS_DIRECTORY}${ref.file}`;
   const response = await assets.fetch(assetRequest(request, path));
   if (response.status === 404) throw new ArchiveMismatchError(`${path} is listed in ${ARCHIVE_PATH} but missing: the assets are from different builds`);
   if (response.status !== 200) throw new Error(`${path} answered ${response.status}`);
   const bytes = await response.arrayBuffer();
   const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
   if (digest !== ref.sha256) throw new ArchiveMismatchError(`${path} is not the file ${ARCHIVE_PATH} lists (SHA-256 ${digest}, listed ${ref.sha256}): the assets are from different builds`);
-  return trimTranslationFile(JSON.parse(new TextDecoder().decode(bytes)) as TranslationFileExport);
+  return JSON.parse(new TextDecoder().decode(bytes)) as TranslationFileExport;
 }
 
 /**
@@ -87,7 +85,17 @@ export function archiveLoader(data: AgentData): ArchiveLoader {
     loading ??= (async () => {
       const response = await assets.fetch(assetRequest(request, ARCHIVE_PATH));
       if (response.status !== 200) throw new Error(`${ARCHIVE_PATH} answered ${response.status}`);
-      return new Archive((await response.json()) as ArchiveExport, data.verifiedIdentifiers, SITE_URL);
+      // Read for one answer and not kept: the assets binding is the same for the life of the isolate.
+      const readPack = async (name: string) => {
+        const path = `${AGENTS_DIRECTORY}records/${name}.json`;
+        const pack = await assets.fetch(assetRequest(request, path));
+        if (pack.status !== 200) throw new Error(`${path} answered ${pack.status}`);
+        return (await pack.json()) as RecordPack;
+      };
+      return new Archive((await response.json()) as ArchiveExport, data.verifiedIdentifiers, SITE_URL, readPack, () => {
+        loading = null;
+        hindi = null;
+      });
     })();
     const current = loading;
     current.catch(() => {
@@ -100,7 +108,7 @@ export function archiveLoader(data: AgentData): ArchiveLoader {
     if (lang === 'en') return english(request, assets);
     hindi ??= (async () => {
       const archive = await english(request, assets);
-      // One at a time, each trimmed before the next is read, so the load needs no more memory than archive.json's own did.
+      // One at a time, so that only one is held as text.
       const files: TranslationFileExport[] = [];
       for (const ref of archive.hindiFiles()) files.push(await readTranslationFile(ref, request, assets));
       archive.addHindi(files);

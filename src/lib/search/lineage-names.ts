@@ -14,8 +14,8 @@
  * house is a filter value, which a result carries and no query matches: in the text or the metadata it would make a
  * search for "Kuru" return every member of the Kuru house.
  *
- * The names go in the `exact` filter under a mark of their own, so a search for exactly that name lists the figure
- * after every record that bears it and before pages that only mention it.
+ * The names go in the name index (./names.ts) under a mark of their own, so a search for exactly that name lists the
+ * figure after every record that bears it and before pages that only mention it.
  */
 
 import { localePath } from '../../i18n/locales';
@@ -24,7 +24,7 @@ import type { LocalizedGraph } from '../content/translations';
 import { hubLineages } from '../epics/houses';
 import { HUBS, lineageHref } from '../epics/hubs';
 import { houseLabel, memberAnchor, namedRef } from '../epics/view';
-import { EXACT_FILTER, exactKey, nameOnlyValues } from './normalise';
+import { exactKey, nameOnlyValues } from './normalise';
 import { HOUSE_FILTER } from './pagefind';
 
 /** The `kind` of these records (a facet value; src/lib/search/facets.ts). */
@@ -38,7 +38,9 @@ export interface LineageNameRecord {
   meta: { title: string; kind: string };
   filters: Record<string, string[]>;
   sort: { title: string };
-  /** The keys its exact values hash, for the build's collision check. */
+  /** Its values in the name index (./names.ts). */
+  values: string[];
+  /** The keys they hash, for the build's collision check. */
   keys: string[];
 }
 
@@ -84,7 +86,8 @@ export function lineageNameRecords(g: LocalizedGraph): LineageNameRecord[] {
       url: localePath(g.locale, r.path),
       content: names.join(' '),
       meta: { title, kind: LINEAGE_NAME_KIND },
-      filters: { kind: [LINEAGE_NAME_KIND], [HOUSE_FILTER]: [r.house], [EXACT_FILTER]: nameOnlyValues(names) },
+      filters: { kind: [LINEAGE_NAME_KIND], [HOUSE_FILTER]: [r.house] },
+      values: nameOnlyValues(names),
       sort: { title: title.toLowerCase() },
       keys: [...new Set(names.map(exactKey).filter(Boolean))],
     };

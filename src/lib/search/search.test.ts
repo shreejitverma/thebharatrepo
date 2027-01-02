@@ -5,7 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import { LOCALE_CODES } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
-import { ALIAS_MARK, EXACT_FILTER, aliasValue, exactFilterValues, exactHash, exactKey, exactKeys, foldNasals, lookupValues, nameOnlyValues, nasalSpellings, normaliseWord, sharedNames } from './normalise';
+import { fnv1a } from '../hash';
+import { ALIAS_MARK, EXACT_ATTRIBUTE, aliasValue, exactValues, exactHash, exactKey, exactKeys, foldNasals, lookupValues, nameOnlyValues, nasalSpellings, normaliseWord, sharedNames } from './normalise';
 import { exactHits, excerptParts, excerptWithEllipses, facetCounts, isGenuineMatch, matchedWords, pinExact } from './pagefind';
 
 describe('search URL state', () => {
@@ -190,14 +191,15 @@ describe('the two spellings of a nasal in Devanagari', () => {
   });
 });
 
-describe('the exact filter written at index time', () => {
-  const valuesIn = (html: string) => [...html.matchAll(new RegExp(`data-pagefind-filter="${EXACT_FILTER}\\[data-v\\]" data-v="([^"]*)"`, 'g'))].map((m) => m[1]);
+describe('the exact values written at index time', () => {
+  const valuesIn = (html: string) => (new RegExp(`${EXACT_ATTRIBUTE}="([^"]*)"`).exec(html)?.[1] ?? '').split(' ').filter(Boolean);
 
-  it('hashes keys with 32-bit FNV-1a, matching the published test vectors', () => {
-    expect(exactHash('')).toBe((0x811c9dc5).toString(36));
-    expect(exactHash('a')).toBe((0xe40c292c).toString(36));
-    expect(exactHash('foobar')).toBe((0xbf9cf968).toString(36));
-    expect(exactHash('ashoka')).toMatch(/^[0-9a-z]{1,7}$/);
+  it('hashes keys in 64 bits, so that no two of an archive many times this size are likely to share one', () => {
+    expect(exactHash('ashoka')).toMatch(/^[0-9a-z]{8,14}$/);
+    // Two names that share their first 32 bits, found in an archive of 15,000 records.
+    const [a, b] = [exactKey('दिल्ली सल्तनत की स्थापना'), exactKey('Natarikapa: Chhau Dance of Purulia')];
+    expect(fnv1a(a)).toBe(fnv1a(b));
+    expect(exactHash(a)).not.toBe(exactHash(b));
   });
 
   it('carries the hashed title and the marked hashed alternate names, which the query hash matches', () => {
@@ -211,14 +213,14 @@ describe('the exact filter written at index time', () => {
   it('marks alternate names so they never collide with a title hash', () => {
     expect(ALIAS_MARK).not.toMatch(/[0-9a-z]/);
     expect(aliasValue('abc')).toBe(`${ALIAS_MARK}abc`);
-    expect(exactFilterValues('Mahavira (mathematician)', ['Mahāvīra'])).toEqual([exactHash('mahavira mathematician'), aliasValue(exactHash('mahavira'))]);
+    expect(exactValues('Mahavira (mathematician)', ['Mahāvīra'])).toEqual([exactHash('mahavira mathematician'), aliasValue(exactHash('mahavira'))]);
   });
 
   it('writes one value when the alternate name folds to the title, and none for an empty name', () => {
     const html = renderToStaticMarkup(createElement(SearchIndexMeta, { title: 'Gautama Buddha', names: [undefined, 'Gautama  Buddha'], kind: 'person', filters: {} }));
     expect(valuesIn(html)).toEqual([exactHash('gautama buddha')]);
-    expect(exactFilterValues(' . ', [''])).toEqual([]);
-    expect(exactFilterValues(' . ', ['Ashoka'])).toEqual([aliasValue(exactHash('ashoka'))]);
+    expect(exactValues(' . ', [''])).toEqual([]);
+    expect(exactValues(' . ', ['Ashoka'])).toEqual([aliasValue(exactHash('ashoka'))]);
   });
 
   it('writes shared names and the bare name of a qualified title under a mark of their own', () => {
@@ -227,9 +229,9 @@ describe('the exact filter written at index time', () => {
     expect(sharedNames('Nala')).toEqual([]);
     const [title, alias, shared, nameOnly] = lookupValues(exactHash('nala'));
     expect(new Set([title[0], alias[0], shared[0], nameOnly[0]].filter((c) => !/[0-9a-z]/.test(c))).size).toBe(3);
-    expect(exactFilterValues('Nala (king of Nishadha)', ['Bahuka'], { shared: ['Nala', 'Nala'] })).toEqual([exactHash('nala king of nishadha'), aliasValue(exactHash('bahuka')), shared]);
+    expect(exactValues('Nala (king of Nishadha)', ['Bahuka'], { shared: ['Nala', 'Nala'] })).toEqual([exactHash('nala king of nishadha'), aliasValue(exactHash('bahuka')), shared]);
     // A name the record already has alone is not written again as shared.
-    expect(exactFilterValues('Mahavira (mathematician)', ['Mahāvīra'], { shared: ['Mahavira'] })).toEqual([exactHash('mahavira mathematician'), aliasValue(exactHash('mahavira'))]);
+    expect(exactValues('Mahavira (mathematician)', ['Mahāvīra'], { shared: ['Mahavira'] })).toEqual([exactHash('mahavira mathematician'), aliasValue(exactHash('mahavira'))]);
     expect(nameOnlyValues(['Nala', 'nala'])).toEqual([nameOnly]);
     const html = renderToStaticMarkup(createElement(SearchIndexMeta, { title: 'Angaraparna', shared: ['Chitraratha'], kind: 'person', filters: {} }));
     expect(valuesIn(html)).toEqual([exactHash('angaraparna'), lookupValues(exactHash('chitraratha'))[2]]);
@@ -240,8 +242,8 @@ describe('the exact filter written at index time', () => {
     // a reader who types the name means, so the source joins the pinned hits only as an alternate-name match.
     const html = renderToStaticMarkup(createElement(SearchIndexMeta, { title: 'The Mahabharata', titleIsAlias: true, kind: 'source', filters: { kind: ['source'] } }));
     expect(valuesIn(html)).toEqual([aliasValue(exactHash('mahabharata'))]);
-    expect(exactFilterValues('The Mahabharata', [], { titleIsAlias: true })).toEqual([aliasValue(exactHash('mahabharata'))]);
-    expect(exactFilterValues('Mahabharata')).toEqual([exactHash('mahabharata')]);
+    expect(exactValues('The Mahabharata', [], { titleIsAlias: true })).toEqual([aliasValue(exactHash('mahabharata'))]);
+    expect(exactValues('Mahabharata')).toEqual([exactHash('mahabharata')]);
   });
 
   it('gives a debate titled "The ..." the key a reader types without "the"', () => {
@@ -250,7 +252,7 @@ describe('the exact filter written at index time', () => {
   });
 
   it('is not a facet: facet counts drop it', () => {
-    const counts = { kind: { person: 3 }, [EXACT_FILTER]: { ashoka: 1, asoka: 1 }, grade: { A: 2 } };
+    const counts = { kind: { person: 3 }, house: { Kuru: 1 }, grade: { A: 2 } };
     expect(facetCounts(counts)).toEqual({ kind: { person: 3 }, grade: { A: 2 } });
     expect(facetCounts({})).toEqual({});
   });

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { boundEndpoints } from './agents-binding';
+import { rewriteMarkdownRequest } from './zone-rules';
 import { workerRoutes } from './cloudflare';
 import { createHandler, type Assets } from './worker';
 
@@ -12,15 +14,17 @@ const routes = workerRoutes({
     ['event.dholavira-unesco-inscription', 'site.dholavira'],
   ]),
   sources: new Map([['src.steinkellner-1999-tabo-renovation', 'src.petech-luczanits-1999-tabo-inscriptions']]),
-});
+}, { languageWorkers: [] });
 const handle = createHandler(routes);
 
 const FILES: Record<string, { type: string; body: string }> = {
+  '/robots.txt': { type: 'text/plain', body: 'rules' },
   '/': { type: 'text/html; charset=utf-8', body: '<html lang="en">home' },
   '/home.md': { type: 'text/markdown', body: '# The Bharat Repo' },
   '/hi': { type: 'text/html; charset=utf-8', body: '<html lang="hi">home' },
   '/kaalchakra': { type: 'text/html; charset=utf-8', body: '<html lang="en">kaalchakra' },
   '/hi/kaalchakra': { type: 'text/html; charset=utf-8', body: '<html lang="hi">kaalchakra' },
+  '/archive/person': { type: 'text/html; charset=utf-8', body: '<html lang="en">people' },
   '/archive/person/ashoka': { type: 'text/html; charset=utf-8', body: '<html lang="en">Ashoka' },
   '/archive/person/ashoka.md': { type: 'text/markdown', body: '# Ashoka' },
   '/hi/archive/person/ashoka': { type: 'text/html; charset=utf-8', body: '<html lang="hi">अशोक' },
@@ -51,6 +55,100 @@ function get(path: string, headers: Record<string, string> = {}, method = 'GET')
   const assets = fakeAssets();
   return handle(new Request(`${ORIGIN}${path}`, { method, headers }), assets).then((response) => ({ response, assets }));
 }
+
+describe('a language with a Worker of its own', () => {
+  const split = createHandler({ ...routes, languageWorkers: [{ prefix: '/hi', binding: 'LANGUAGE_HI' }] });
+  const asked: string[] = [];
+  const other = { async fetch(request: Request) { const { pathname, search } = new URL(request.url); asked.push(pathname + search); return pathname.endsWith('/missing.js') ? new Response(null, { status: 404 }) : new Response(`other ${pathname}`, { headers: { 'X-From': 'hi' } }); } };
+  const ask = async (path: string, env: Record<string, unknown> = { LANGUAGE_HI: other }) => {
+    asked.length = 0;
+    const response = await split(new Request(`${ORIGIN}${path}`), fakeAssets(), env);
+    return { status: response.status, from: response.headers.get('x-from'), cache: response.headers.get('cache-control'), asked: [...asked] };
+  };
+
+  it('gets what its routes do not name, with the query, and nothing else', async () => {
+    for (const path of ['/hi', '/hi.html', '/hi?from=x', '/hi.txt?_rsc=1', '/hi/archive/person/ashoka']) expect(await ask(path), path).toMatchObject({ status: 200, from: 'hi', asked: [path] });
+    for (const path of ['/', '/history', '/hindi', '/hi.json', '/hi.txt.js', '/archive/person/ashoka']) expect((await ask(path)).asked, path).toEqual([]);
+  });
+
+  it('is asked for a script this build does not have, and a script nobody has is a 404 that is not kept', async () => {
+    expect(await ask('/_next/static/chunks/old.js')).toMatchObject({ status: 200, from: 'hi' });
+    const none = await ask('/_next/static/chunks/missing.js');
+    expect([none.status, none.cache, none.asked]).toEqual([404, 'public, max-age=0, must-revalidate', ['/_next/static/chunks/missing.js']]);
+  });
+
+  it('fails loudly without its binding', async () => {
+    await expect(ask('/hi', {})).rejects.toThrow(/no binding LANGUAGE_HI/);
+  });
+});
+
+describe('the agent endpoints in a Worker of their own', () => {
+  const errors: string[] = [];
+  const forward = createHandler(routes, boundEndpoints((_error, where) => errors.push(where)));
+  const ask = (path: string, answer: (request: Request, secrets: Record<string, string>) => Promise<Response | null>, env: Record<string, unknown> = {}) => forward(new Request(`${ORIGIN}${path}`, { method: 'POST', body: '{}' }), fakeAssets(), { AGENTS: { answer }, ...env });
+
+  it('are answered by it at their own addresses, with the secrets this Worker holds and no others', async () => {
+    let given: Record<string, string> = {};
+    const response = await ask('/mcp', async (request, secrets) => { given = secrets; return new Response(`${request.method} ${new URL(request.url).pathname} ${await request.text()}`); }, { OAUTH_SIGNING_KEY: 'key', OTHER: 'no', OAUTH_PREVIOUS_KEYS: '' });
+    expect(await response.text()).toBe('POST /mcp {}');
+    expect(response.headers.get('x-robots-tag')).toBe('noindex');
+    expect(given).toEqual({ OAUTH_SIGNING_KEY: 'key' });
+  });
+
+  it('answer 503 when it fails, say where the same knowledge is, and touch no page', async () => {
+    const response = await ask('/a2a', async () => { throw new Error('out of memory'); });
+    expect([response.status, response.headers.get('retry-after')]).toEqual([503, '60']);
+    expect(await response.text()).toContain('/data/manifest.json');
+    expect(errors).toEqual(["agents' Worker, /a2a"]);
+    expect((await forward(new Request(`${ORIGIN}/archive/person/ashoka`), fakeAssets(), {})).status).toBe(200);
+  });
+
+  it('may decline, and the path is then like any other', async () => {
+    expect((await ask('/.well-known/http-message-signatures-directory', async () => null)).status).toBe(404);
+  });
+});
+
+describe('a request the zone rewrote to a page\'s .md address', () => {
+  const MARKDOWN = { Accept: 'text/markdown' };
+
+  it('is the Markdown where there is one, without the mark of a page the Worker negotiated itself', async () => {
+    const zone = (await get('/archive/person/ashoka.md', MARKDOWN)).response;
+    expect([zone.status, await zone.text(), zone.headers.get('content-location')]).toEqual([200, '# Ashoka', null]);
+    expect(zone.headers.get('x-markdown-asset')).toBe('/archive/person/ashoka.md');
+    const worker = (await get('/archive/person/ashoka', MARKDOWN)).response;
+    expect(worker.headers.get('x-markdown-asset')).not.toBe('/archive/person/ashoka.md');
+    expect([worker.status, await worker.text(), worker.headers.get('content-location')]).toEqual([200, '# Ashoka', '/archive/person/ashoka.md']);
+  });
+
+  it.each([MARKDOWN, {}])('answers old pages and listings consistently for %j', async (headers) => {
+    const old = (await get('/archive/concept/rigvedic-sarasvati.md?x=1', headers)).response;
+    expect([old.status, old.headers.get('location')]).toEqual([308, '/archive/concept/ghaggar-hakra-sarasvati-debate?x=1']);
+    for (const path of ['/learn/how-we-date-ashoka/print', '/archive/person']) {
+      const target = rewriteMarkdownRequest({ host: new URL(SITE).host, method: 'GET', path, accept: new Headers(headers).get('accept') ?? '' });
+      const listing = (await get(target, headers)).response;
+      expect([listing.status, listing.headers.get('content-type')]).toEqual([200, 'text/html; charset=utf-8']);
+      expect(await listing.text()).toBe(FILES[path].body);
+      expect((await get(`${path}.md`, headers)).response.status).toBe(404);
+    }
+  });
+
+  it('never aliases assets outside the rewrite surface', async () => {
+    for (const path of ['/archive/person/nobody.md', '/nowhere.md']) expect((await get(path, MARKDOWN)).response.status, path).toBe(404);
+    for (const path of ['/robots.txt.md', '/archive/person/ashoka.txt.md', '/archive/person/ashoka.md.md']) {
+      expect((await get(path, MARKDOWN)).response.status, path).toBe(404);
+    }
+  });
+
+  it('protects every negotiated outcome from shared caches', async () => {
+    for (const path of ['/', '/archive/person/ashoka', '/archive/person/nobody', '/archive/concept/rigvedic-sarasvati']) {
+      for (const headers of [MARKDOWN, {}]) {
+        const { response } = await get(path, headers);
+        expect(response.headers.get('vary'), path).toContain('Accept');
+        expect(response.headers.get('cache-control'), path).toBe('private, max-age=0, must-revalidate'); // and never no-store, which would end the browser's instant Back
+      }
+    }
+  });
+});
 
 describe('Kaalchakra deep links of merged entities', () => {
   it('redirects an old id to the surviving entity, keeping every other parameter, in each language', async () => {

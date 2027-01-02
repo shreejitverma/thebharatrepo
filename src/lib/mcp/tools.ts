@@ -11,7 +11,7 @@
 import { DATA_LICENSE, DATA_LICENSE_URL } from '../content/site-url';
 import {
   Archive, CATEGORIES, ENTITY_TYPES, GRADES, KINDS, LANGS, LENS_FILTERS, RECORD_TYPES, astronomicalYear, gradeLabel, historicalYear, lensOf, searchLang, timeFormat,
-  type ExportEntity, type Lang, type LensFilter, type RecordRef, type RecordType,
+  type ExportEntity, type ExportEntityTranslation, type Lang, type LensFilter, type RecordRef, type RecordType,
 } from './archive';
 import type { EntityType, Kind } from '../content/labels';
 import { formatRange } from '../time';
@@ -128,9 +128,9 @@ function summaryLine(a: Archive, ref: RecordRef, lang: Lang) {
   }
 }
 
-function entityRecord(a: Archive, e: ExportEntity, lang: Lang) {
+/** `e` is the whole record and `hi` its Hindi text (Archive.fullEntity). */
+function entityRecord(a: Archive, e: ExportEntity, hi: ExportEntityTranslation | undefined, lang: Lang) {
   const ref: RecordRef = { kind: 'entity', id: e.id };
-  const hi = lang === 'hi' ? a.hiEntities.get(e.id) : undefined;
   const ranked = a.ranked(e.datings);
   return {
     id: e.id,
@@ -146,7 +146,7 @@ function entityRecord(a: Archive, e: ExportEntity, lang: Lang) {
     dating: a.datingLine(e.datings, lang),
     datings: ranked.map((d) => a.dating(d, lang, hi?.datings?.[e.datings.indexOf(d)]?.label)),
     claims: e.claims.map((c, i) => ({ text: hi?.claims?.[i] ?? c.text, grade: c.grade, gradeLabel: gradeLabel(c.grade), sources: a.citations(c.sources) })),
-    relations: a.relations(e.id, lang),
+    relations: a.relations(e, lang),
     ...(e.region ? { region: hi?.region ?? e.region } : {}),
     ...(e.location ? { location: e.location } : {}),
     ...(e.wikidata ? { wikidata: `https://www.wikidata.org/wiki/${e.wikidata}` } : {}),
@@ -215,7 +215,8 @@ export const TOOLS: readonly ToolDefinition[] = [
       const lang = args.lang as Lang;
       const a = await ctx.archive(lang);
       const ref = resolveAs(a, args.id as string, 'entity', 'entity');
-      return { ...entityRecord(a, a.entities.get(ref.id)!, lang), ...(await markdownOf(ctx, a, ref, args.include_markdown)) };
+      const { entity, translation } = await a.fullEntity(ref.id, lang);
+      return { ...entityRecord(a, entity, translation, lang), ...(await markdownOf(ctx, a, ref, args.include_markdown)) };
     },
   }),
   tool({
@@ -264,7 +265,7 @@ export const TOOLS: readonly ToolDefinition[] = [
       const a = await ctx.archive(lang);
       const ref = resolveAs(a, args.id as string, 'source', 'source');
       const s = a.sources.get(ref.id)!;
-      const cited = a.citedBy.get(ref.id);
+      const cited = a.citedBy(ref.id);
       const MAX = 50;
       const list = (refs: RecordRef[]) => ({ total: refs.length, records: refs.slice(0, MAX).map((r) => ({ id: r.id, name: a.name(r, lang), url: a.url(r, lang) })) });
       return {
@@ -275,9 +276,9 @@ export const TOOLS: readonly ToolDefinition[] = [
         record: s,
         identifiers: a.identifiers(s),
         citedBy: {
-          entities: list([...(cited?.entities ?? [])].map((id) => ({ kind: 'entity' as const, id }))),
-          articles: list([...(cited?.articles ?? [])].map((id) => ({ kind: 'article' as const, id }))),
-          debates: list([...(cited?.debates ?? [])].map((id) => ({ kind: 'debate' as const, id }))),
+          entities: list(cited.entities.map((id) => ({ kind: 'entity' as const, id }))),
+          articles: list(cited.articles.map((id) => ({ kind: 'article' as const, id }))),
+          debates: list(cited.debates.map((id) => ({ kind: 'debate' as const, id }))),
         },
       };
     },

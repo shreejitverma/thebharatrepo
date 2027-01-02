@@ -13,7 +13,8 @@ import { kindListingHref, typeListingHref } from '../content/listing';
 import { CATEGORIES, CATEGORY_LABELS, GRADES, GRADE_LABELS, KINDS, KIND_LABELS, READING_LEVEL_LABELS } from '../content/labels';
 import { debateHref, publishedDebates } from '../content/debates';
 import { learnHref } from '../content/learning';
-import { DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, TRANSLATION_FILES_DESCRIPTION, translationFilesByLanguage, type DataFile, type Manifest } from '../content/open-data';
+import { DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, fileDescription, translationFilesDescription, entityFilesOf, translationFilesByLanguage, type DataFile, type Manifest } from '../content/open-data';
+import { ENTITY_FILES_DESCRIPTION, parseEntityFileName } from '../content/entity-files';
 import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import { entityHref } from '../content/hrefs';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
@@ -91,6 +92,7 @@ function epicLines(g: LlmsInput['graph'], site: string): string[] {
 }
 
 export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = SITE_URL }: LlmsInput): string {
+  const split = entityFilesOf(manifest).length > 0;
   const md = (path: string) => `${site}${markdownPath(path)}`;
   const debates = publishedDebates(g.debates);
   const kinds = KINDS.map((k) => [k, [...g.entities.values()].filter((e) => e.kind === k).length] as const).filter(([, n]) => n > 0);
@@ -121,8 +123,8 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     '- Requesting a page URL with an `Accept: text/markdown` header returns the same Markdown.',
     '- Each page names its Markdown version in `<link rel="alternate" type="text/markdown">` and in a `Link` response header.',
     `- A Markdown page lists its datings and claims with grades, numbered citations, relations as links, and the cited works with their verified identifiers, then the review status, licence and how to cite. A person with recorded kinship has a Family section: parents, spouses, siblings and children, each tie with the telling that states it and its locator.`,
-    `- Kinship is told per telling: a tie reads "as told in <telling> <locator>", and tellings that disagree are all listed. The MCP tools get_family and get_lineage give a family and a recited lineage as data; archive.json carries the bonds on each entity and the lists tellings, lineages, clusters and ordersOfBattle. Other site pages are HTML; ${site}/sitemap.xml lists them all.`,
-    `- There is no llms-full.txt: the Markdown of every page together is ${mb(markdownBytes)}, too large to read in one request. For the whole archive use archive.json (${size(dataSizes['archive.json'])}) under Open data below; for one record, its Markdown page.`,
+    `- Kinship is told per telling: a tie reads "as told in <telling> <locator>", and tellings that disagree are all listed. The MCP tools get_family and get_lineage give a family and a recited lineage as data; ${split ? 'entity files carry the bonds on each entity and archive.json carries' : 'archive.json carries the bonds on each entity and'} the lists tellings, lineages, clusters and ordersOfBattle. Other site pages are HTML; ${site}/sitemap.xml lists them all.`,
+    `- There is no llms-full.txt: the Markdown of every page together is ${mb(markdownBytes)}, too large to read in one request. For the whole archive use archive.json${split ? ' and every file listed under entityFiles' : ` (${size(dataSizes['archive.json'])})`} under Open data below; for one record, its Markdown page.`,
     '',
     '### Interfaces for agents',
     '',
@@ -159,7 +161,7 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
       ? [
           '## The epics',
           '',
-          'The figures and episodes of each epic, as its named tellings give them and never as dated history. These pages are HTML; each figure and episode has a Markdown record, and the bonds and lineages are in archive.json.',
+          `The figures and episodes of each epic, as its named tellings give them and never as dated history. These pages are HTML; each figure and episode has a Markdown record, and ${split ? 'the bonds are in the entity files and the lineages are in archive.json' : 'the bonds and lineages are in archive.json'}.`,
           '',
           ...epics,
           '',
@@ -169,10 +171,11 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     '',
     `Regenerated from the validated content on every build and checked by re-importing it through the same validators. Schema version ${manifest.schemaVersion}${manifest.contentCommitDate ? `, content as of ${manifest.contentCommitDate.slice(0, 10)}` : ''}.`,
     '',
-    ...(Object.keys(DATA_FILES) as DataFile[]).map((name) => `- [${name}](${site}/data/${name}): ${DATA_FILES[name].description} ${DATA_FILES[name].format}, ${size(dataSizes[name])}`),
+    ...(Object.keys(DATA_FILES) as DataFile[]).map((name) => `- [${name}](${site}/data/${name}): ${fileDescription(name, manifest)} ${DATA_FILES[name].format}, ${size(dataSizes[name])}`),
+    ...(entityFilesOf(manifest).length ? [`- Entities by type: ${entityFilesOf(manifest).map((file) => `[${parseEntityFileName(file)}](${site}/data/${file})`).join(', ')}. ${ENTITY_FILES_DESCRIPTION} JSON, ${size(entityFilesOf(manifest).reduce((sum, file) => sum + manifest.bytes[file], 0))} together`] : []),
     ...[...translationFilesByLanguage(manifest)].map(
       ([language, files]) =>
-        `- Translations into ${new Intl.DisplayNames(['en'], { type: 'language' }).of(LOCALES[language as Locale].htmlLang)}: ${files.map(({ file, records }) => `[${records}](${site}/data/${file})`).join(', ')}. ${TRANSLATION_FILES_DESCRIPTION} JSON, ${size(files.reduce((sum, { file }) => sum + manifest.bytes[file], 0))} together`,
+        `- Translations into ${new Intl.DisplayNames(['en'], { type: 'language' }).of(LOCALES[language as Locale].htmlLang)}: ${files.map(({ file, records }) => `[${records}](${site}/data/${file})`).join(', ')}. ${translationFilesDescription(manifest)} JSON, ${size(files.reduce((sum, { file }) => sum + manifest.bytes[file], 0))} together`,
     ),
     `- [manifest.json](${site}/data/manifest.json): schema version, licence, record counts, content date, and the size and SHA-256 checksum of every other file`,
     `- [Open data page](${site}/data): how to read the files`,

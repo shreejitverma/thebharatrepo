@@ -509,7 +509,6 @@ function KaalchakraInner({
           item={selected}
           byId={byId}
           onSelect={select}
-          version={version}
           lens={s.lens}
           cal={s.cal}
           level={level}

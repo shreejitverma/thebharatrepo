@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { cancelledLoad } from './target';
+import { exportedEntities } from './i18n-samples';
 
 /**
  * Entity pages load without an uncaught error or a console error, above all React's hydration mismatch (error #418),
@@ -34,9 +35,7 @@ let sample: string[] | undefined;
 
 async function entityPages(request: APIRequestContext): Promise<string[]> {
   if (sample) return sample;
-  const res = await request.get('/data/archive.json');
-  expect(res.ok(), '/data/archive.json').toBe(true);
-  const { entities } = (await res.json()) as Archive;
+  const entities = await exportedEntities<Archive['entities'][number]>(request);
   const sorted = [...entities].sort((a, b) => byKey(a.id, b.id));
   const firstOfType = new Map<string, string>();
   for (const e of sorted) if (!firstOfType.has(e.type)) firstOfType.set(e.type, e.id);

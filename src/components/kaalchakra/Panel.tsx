@@ -10,6 +10,7 @@ import type { KcCoreItem, KcEntryText } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import type { CalendarSystem } from '@/lib/time';
 import { loadEntryText, useEntryTextResult } from './data';
+import { datingsStamp } from '@/lib/content/kaalchakra-files';
 import PanelIntro from './PanelIntro';
 import { useLocale } from '@/i18n/LocaleContext';
 import { localePath, type Locale } from '@/i18n/locales';
@@ -23,8 +24,6 @@ export interface PanelProps {
   byId: ReadonlyMap<string, KcCoreItem>;
   /** Select an entry in the views: a member from its cluster's panel, or the cluster from a member's. */
   onSelect: (id: string) => void;
-  /** Version of the core the item comes from; text written by another build is not shown beside it. */
-  version: string;
   lens: Lens;
   cal: CalendarSystem;
   level: Level;
@@ -49,23 +48,24 @@ type TextState = { status: 'loading' } | { status: 'ready'; text: KcEntryText; l
  * has it before the first paint (see KaalchakraMount); a selection made afterwards shows the drawn part of the panel at
  * once and the text when it arrives, usually within one round trip since the neighbours' text is requested in advance.
  */
-function useEntryText(id: string | undefined, version: string, locale: Locale): TextState {
+function useEntryText(item: KcCoreItem | undefined, locale: Locale): TextState {
+  const id = item?.id;
   const result = useEntryTextResult(id, locale);
   useEffect(() => {
     if (id) void loadEntryText(id, locale);
   }, [id, locale]);
-  if (!id || !result) return { status: 'loading' };
+  if (!item || !id || !result) return { status: 'loading' };
   if (!result.ok) return { status: 'failed', error: result.error, retry: () => void loadEntryText(id, locale, { retry: true }) };
   // Written by another build (the site was deployed while this page was open), so its datings may not line up.
-  if (result.version !== version) return { status: 'failed', error: 'the archive was updated after this page loaded' };
+  if (result.stamp !== datingsStamp(item.datings)) return { status: 'failed', error: 'the archive was updated after this page loaded' };
   return { status: 'ready', text: result.text, lang: result.lang };
 }
 
-export default function Panel({ item, byId, onSelect, version, lens, cal, level, onLevel, onPrev, onNext, total, view, filteredOut, filteredNote, shareUrl }: PanelProps) {
+export default function Panel({ item, byId, onSelect, lens, cal, level, onLevel, onPrev, onNext, total, view, filteredOut, filteredNote, shareUrl }: PanelProps) {
   const [copied, setCopied] = useState(false);
   const locale = useLocale();
   const methodology = localePath(locale, '/methodology');
-  const text = useEntryText(item?.id, version, locale);
+  const text = useEntryText(item, locale);
 
   if (!item) return <PanelIntro view={view} total={total} methodologyHref={methodology} />;
   const cluster = item.cluster ? byId.get(item.cluster) : undefined;

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import { switches } from '../src/lib/hosting/switches';
 import { createHash } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import { CLOUDFLARE } from './target';
@@ -70,7 +72,23 @@ test.describe('Worker endpoints', () => {
     data: body,
   });
 
+  test('both rewrite probes distinguish a static asset from Worker negotiation', async ({ request }) => {
+    for (const path of ['/', '/archive/person/ashoka', '/history/maurya-empire']) {
+      const response = await request.get(path, { headers: { Accept: 'text/markdown' }, maxRedirects: 0 });
+      expect(response.status()).toBe(200);
+      const asset = path === '/' ? '/home.md' : `${path}.md`;
+      expect(response.headers()['x-markdown-asset']).toBe(switches().staticPages ? asset : 'negotiated');
+      if (!switches().staticPages) expect(response.headers()['cache-control']).toContain('private');
+    }
+  });
+
   test('the MCP server: handshake, tools, a record call and a page read', async ({ request }) => {
+    if (switches().agentsWorker) {
+      // Exercise the named RPC entrypoint, even if a stale single-Worker build would also answer /mcp.
+      const config = JSON.parse(fs.readFileSync('build/cloudflare/wrangler.json', 'utf8'));
+      expect(config.main).toBe('../../cloudflare/site.ts');
+      expect(config.services).toContainEqual({ binding: 'AGENTS', service: 'thebharatrepo-agents', entrypoint: 'AgentEndpoints' });
+    }
     const init = await request.post('/mcp', mcp({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'e2e', version: '1' } } }));
     expect(init.status()).toBe(200);
     expect(init.headers()['access-control-allow-origin']).toBe('*');

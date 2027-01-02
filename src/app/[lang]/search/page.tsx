@@ -7,7 +7,7 @@ import { preloadModule } from 'react-dom';
 import Search from '@/components/Search';
 import { SITE_URL } from '@/lib/content/site-url';
 import { CATEGORIES } from '@/lib/content/labels';
-import { PAGEFIND_URL } from '@/lib/search/pagefind';
+import { pagefindUrl } from '@/lib/search/pagefind';
 import { alternates, metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
 import { rich } from '@/i18n/rich';
 import { plural } from '@/i18n/format';
@@ -88,7 +88,7 @@ export default async function SearchPage({ params }: { params: Params }) {
   const g = getGraph(locale);
   const indexed = g.entities.size + g.articles.length + g.sources.size + g.learningPaths.length + publishedDebates(g.debates).length;
   // Fetch the Pagefind runtime while the page's own scripts load, instead of after hydration.
-  preloadModule(PAGEFIND_URL, { as: 'script' });
+  preloadModule(pagefindUrl(locale), { as: 'script' });
   // Only the labels the filters and results show reach the browser, not the whole labels namespace.
   const { kind, category, grade, gradeTitle, lens } = t.labels;
   return (

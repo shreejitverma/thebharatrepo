@@ -4,20 +4,20 @@
  * no node APIs.
  */
 
+import { fnv1a } from '../hash';
+
 /**
- * Pagefind filter holding, for each page, the hash (exactHash) of its normalised title and of each alternate
- * name, the alternate names marked with ALIAS_MARK. It is a lookup key, not a facet: Search queries it by exact
- * value and never shows it in the filter panel or its counts. The mark lets Search put a record whose title is the
+ * The attribute in which a page declares its exact values (SearchIndexMeta): the hash (exactHash) of its normalised title
+ * and of each alternate name, the alternate names marked with ALIAS_MARK. scripts/build-search.ts collects them into the
+ * name index (./names.ts), which Search asks who bears exactly the query. The mark lets Search put a record whose title is the
  * query before one that only has it as an alternate name ("mahavira" is the Jain teacher's title and the
  * mathematician's IAST name), then the records that share the name with others, then figures only a lineage names.
  *
- * Hashes, not the keys themselves: every search waits for the filter file, and hashes keep it under half the
- * size of the text keys (measured in README.md, Search). scripts/build-search.ts fails the build if two
- * distinct keys ever share a hash.
+ * Hashes, not the keys themselves, keep the index small. The build fails if two distinct keys ever share a hash.
  */
-export const EXACT_FILTER = 'exact';
+export const EXACT_ATTRIBUTE = 'data-exact';
 
-/** Prefix of an alternate name's `exact` value. Not a base-36 digit, so it never collides with a title hash. */
+/** Prefix of an alternate name's exact value. Not a base-36 digit, so it never collides with a title hash. */
 export const ALIAS_MARK = '~';
 
 /** Prefix of the value of a name a record shares with others: `names.shared`, or a title without its closing "(son of X)". */
@@ -128,19 +128,15 @@ export function exactKeys(names: (string | null | undefined)[]): string[] {
   return [...new Set(names.map((n) => exactKey(n ?? '')).filter(Boolean))];
 }
 
-const encoder = new TextEncoder();
-
-/** 32-bit FNV-1a of a key's UTF-8 bytes, in base 36 (at most 7 characters): the `exact` filter value. */
+/**
+ * A 64-bit hash of a key in base 36 (at most 14 characters), from two 32-bit ones. One alone was enough for 13,000 names; an archive of 15,000 records
+ * has 42,000 in Hindi, among which two with the same 32 bits are likely sooner or later (it happened in the trial), and the build then fails.
+ */
 export function exactHash(key: string): string {
-  let h = 0x811c9dc5;
-  for (const byte of encoder.encode(key)) {
-    h ^= byte;
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return h.toString(36);
+  return fnv1a(key).toString(36) + fnv1a(key, 0x9747b28c).toString(36).padStart(7, '0');
 }
 
-/** The `exact` value of an alternate name's key: its hash, marked so a lookup can tell it from a title. */
+/** The exact value of an alternate name's key: its hash, marked so a lookup can tell it from a title. */
 export function aliasValue(hash: string): string {
   return `${ALIAS_MARK}${hash}`;
 }
@@ -151,7 +147,7 @@ export function lookupValues(hash: string): [title: string, alias: string, share
 }
 
 /**
- * The names an entity shares with others, for its `exact` values: those it lists (`names.shared`), and its title without
+ * The names an entity shares with others, for its exact values: those it lists (`names.shared`), and its title without
  * a closing parenthesis, which is how a title tells namesakes apart ("Nala (king of Nishadha)"). The second also holds
  * in a language whose sidecar translates the title but not the shared names.
  */
@@ -161,7 +157,7 @@ export function sharedNames(title: string, shared: readonly string[] = []): stri
 }
 
 /**
- * The `exact` filter values for a page: the hash of its title's key, then the marked hash of each alternate
+ * The exact values of a page: the hash of its title's key, then the marked hash of each alternate
  * name whose key differs from the title's. A title with no key (punctuation only) adds no value of its own.
  *
  * With `titleIsAlias`, the title is written as an alternate name too. A bibliography entry is titled with the
@@ -171,7 +167,7 @@ export function sharedNames(title: string, shared: readonly string[] = []): stri
  * `shared` names, which others bear too, come last: they rank a record before partial matches and after every record
  * the name means alone.
  */
-export function exactFilterValues(title: string, names: (string | null | undefined)[] = [], { titleIsAlias = false, shared = [] }: { titleIsAlias?: boolean; shared?: readonly string[] } = {}): string[] {
+export function exactValues(title: string, names: (string | null | undefined)[] = [], { titleIsAlias = false, shared = [] }: { titleIsAlias?: boolean; shared?: readonly string[] } = {}): string[] {
   const own = exactKey(title);
   const aliasKeys = exactKeys(names).filter((k) => k !== own);
   const aliases = aliasKeys.map((k) => aliasValue(exactHash(k)));
@@ -183,7 +179,7 @@ export function exactFilterValues(title: string, names: (string | null | undefin
   return [titleIsAlias ? aliasValue(exactHash(own)) : exactHash(own), ...aliases, ...others];
 }
 
-/** The `exact` values of a figure only a lineage names: each of its names, marked so that every record comes before it. */
+/** The exact values of a figure only a lineage names: each of its names, marked so that every record comes before it. */
 export function nameOnlyValues(names: readonly string[]): string[] {
   return exactKeys([...names]).map((k) => `${NAME_ONLY_MARK}${exactHash(k)}`);
 }

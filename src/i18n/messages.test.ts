@@ -5,6 +5,7 @@ import { fmt, plural, PLURAL_CATEGORIES } from './format';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, isLocale, localePath, splitLocale } from './locales';
 import { MESSAGES, getMessages, timeFormat } from './messages';
 import { DATA_FILES } from '../lib/content/open-data';
+import { switches } from '../lib/hosting/switches';
 import { formatRange, formatYear } from '../lib/time';
 
 type Tree = string | { [key: string]: Tree };
@@ -98,7 +99,9 @@ describe('message catalogue', () => {
 describe('messages that restate text kept elsewhere', () => {
   it('describes the open data files exactly as the export does', () => {
     // scripts and the export use DATA_FILES; the /data page reads the same text from the catalogue so it can be translated.
-    const files = Object.values(getMessages(DEFAULT_LOCALE).pages.data.files).map((f) => [f.label, f.description]);
+    // `archive` is archive.json with the entities in it and `archiveSplit` without; which one it is depends on a switch (src/lib/content/entity-files.ts).
+    const { archive, archiveSplit, ...others } = getMessages(DEFAULT_LOCALE).pages.data.files;
+    const files = [switches().entityFiles ? archiveSplit : archive, ...Object.values(others)].map((f) => [f.label, f.description]);
     expect(files.sort()).toEqual(Object.values(DATA_FILES).map((f) => [f.label, f.description]).sort());
   });
 });

@@ -4,16 +4,18 @@
  *   core     /data/kaalchakra.json              every entry, with only what the views draw from: id, kind, name, the
  *                                               range, grade and method of each dating, place, extents and routes.
  *                                               Loaded before the first paint.
- *   entry    /data/kaalchakra/<id>.json         one entry's text: summaries, the native and romanised names, and the
- *                                               label and note of each dating. Loaded when the panel opens the entry.
+ *   entry    /data/kaalchakra/<pack>.json       the text of the entries filed in one of 512 packs by a hash of their id
+ *                                               (kcEntryPackUrl): summaries, the native and romanised names, and the
+ *                                               label and note of each dating. Loaded when the panel opens an entry.
  *   search   /data/kaalchakra-search.json       per entry, the text the filter matches beyond the name (romanised
  *                                               and native names, region, summary). Loaded when the filter is used.
  *
  * The text is about two thirds of the bytes and only the panel and the filter read it, so the first paint carries only
  * the core. Fields the browser can derive are left out of the core and restored by decodeCore: the lens of each dating
  * (from its method) and of each extent and route (from its grade), the anchors, and the href.
- * Every file carries the version of the build that wrote it; a text file whose version differs from the core's comes
- * from another build and is not used.
+ * The core, the names and the search text carry the version of the content they were built from; one whose version differs from the core's comes
+ * from another build and is not used. An entry's text carries a stamp of that entry's datings instead (datingsStamp), which is all that has to line
+ * up, so that editing one record changes its pack and not every pack.
  *
  * Only text depends on the language, so every language shares the core, and a translation adds three kinds of file
  * under /data/<code>/ (URLs in public-data.ts):
@@ -21,9 +23,9 @@
  *   names    /data/<code>/kaalchakra-names.json   for each translated entry, the text the core carries in English: its
  *                                                 name and, where they differ, its place name and the labels of its
  *                                                 extents and routes. Loaded with the core and laid over it (applyNames).
- *   entry    /data/<code>/kaalchakra/<id>.json    the text of one translated entry, in the same format as the English
- *                                                 file. Only translated entries have one: an entry absent from the
- *                                                 names file reads the English entry file, and its text is English.
+ *   entry    /data/<code>/kaalchakra/<pack>.json  the text of the translated entries of a pack, in the same format as the English
+ *                                                 one. Only translated entries have one: an entry absent from the
+ *                                                 names file reads the English pack, and its text is English.
  *   search   /data/<code>/kaalchakra-search.json  the filter's text for every entry in that language: the translated text
  *                                                 and the English name of a translated entry, English text for the rest.
  *
@@ -33,6 +35,8 @@
 import { isTraditional } from './labels';
 import { lensAnchors } from './lens';
 import { entityHref } from './hrefs';
+import { fnv1a, packOf } from '../hash';
+import { KC_ENTRY_PACKS } from './public-data';
 import type { KcCoreDating, KcCoreItem, KcEntryText, KcExtent, KcItem, KcRoute } from './kaalchakra';
 
 /** A dating as stored: its lens follows from the method, and `circa` is present only when true. */
@@ -62,8 +66,12 @@ export interface KcCoreFile {
 }
 
 export interface KcEntryFile extends KcEntryText {
-  version: string;
+  /** datingsStamp of the entry the text was written for. */
+  stamp: string;
 }
+
+/** Entry id -> its text, for every entry filed in the pack. */
+export type KcEntryPack = Record<string, KcEntryFile>;
 
 export interface KcSearchFile {
   version: string;
@@ -119,9 +127,24 @@ export function encodeCore(items: readonly KcItem[], version: string): KcCoreFil
   };
 }
 
-export function encodeEntryText(i: KcItem, version: string): KcEntryFile {
+/**
+ * What an entry's text has to agree on with the core: its datings, to whose order the labels and notes refer. The page works it out
+ * from the core it has and the build from the record.
+ */
+export function datingsStamp(datings: readonly KcCoreDating[]): string {
+  return fnv1a(datings.map((d) => [d.method, d.grade, d.earliest, d.latest, d.best ?? '', d.precision, !!d.circa].join()).join(';')).toString(36);
+}
+
+/** The packs of a language's entry texts, by file name without its extension; an empty pack is written too, so that every pack exists. */
+export function packEntries(items: readonly KcItem[]): Map<string, KcEntryPack> {
+  const packs = new Map<string, KcEntryPack>(Array.from({ length: KC_ENTRY_PACKS }, (_, i) => [i.toString(16).padStart(3, '0'), {}]));
+  for (const item of items) (packs.get(packOf(item.id, KC_ENTRY_PACKS)) as KcEntryPack)[item.id] = encodeEntryText(item);
+  return packs;
+}
+
+export function encodeEntryText(i: KcItem): KcEntryFile {
   return defined({
-    version,
+    stamp: datingsStamp(i.datings),
     iast: i.iast,
     native: i.native,
     nativeLang: i.nativeLang,

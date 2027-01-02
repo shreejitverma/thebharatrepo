@@ -294,7 +294,7 @@ export const RESEARCH_SKILL_DESCRIPTION =
   'Research the history, knowledge and traditions of India in The Bharat Repo and cite it correctly: find records, read their evidence grades (A to E) and the scholarship and tradition lenses, follow their sources, and attribute under CC BY-SA 4.0. Use when answering questions about Indian history, Sanatana Dharma, or Indian texts, sites, people or dates.';
 
 /** The skill file (https://agentskills.io/specification): YAML frontmatter with name and description, then instructions. */
-export function researchSkill(site = SITE_URL, tools: readonly string[] = MCP_TOOL_NAMES): string {
+export function researchSkill(site = SITE_URL, tools: readonly string[] = MCP_TOOL_NAMES, split = false): string {
   const front = YAML.stringify({ name: RESEARCH_SKILL, description: RESEARCH_SKILL_DESCRIPTION, license: DATA_LICENSE }, { lineWidth: 0 }).trimEnd();
   const toolList = tools.map((t) => `\`${t}\``).join(', ');
   return `---
@@ -310,7 +310,7 @@ ${SITE_NAME} (${site}/) is an evidence-based archive of the history, knowledge a
 1. **MCP server** at ${site}${MCP_PATH} (Streamable HTTP, read-only, no authentication needed).${toolList ? ` Tools: ${toolList}.` : ''} Server Card: ${site}${SERVER_CARD_PATH}.
 2. **Search for Agents**: \`GET ${site}${SEARCH_PATH}?q=<words>\` returns the best matches as Markdown, with ids, one-line datings and URLs. Optional \`lang=hi\`, \`type=\` and \`limit=\`.
 3. **Markdown pages**: every record, article, source, learning path and debate is Markdown at its page URL plus \`.md\` (for example ${site}/archive/person/ashoka.md), or at its page URL requested with \`Accept: text/markdown\`.
-4. **Bulk data**: ${site}/data/archive.json, the whole archive as JSON in English, with the files of its translations listed under \`translationFiles\`; described by ${site}/data/manifest.json. Download it once rather than crawling pages.
+4. **Bulk data**: ${site}/data/archive.json${split ? ' and every file listed under entityFiles' : ''}, the whole archive as JSON in English, with the files of its translations listed under \`translationFiles\`; described by ${site}/data/manifest.json. Download it once rather than crawling pages.
 5. **Reading guide**: ${site}/llms.txt.
 
 The MCP server and the search endpoint are answered by the site's Cloudflare Worker. If either answers 404, use the Markdown pages and the open data, which hold the same records.
@@ -374,7 +374,7 @@ For a specific claim, also cite the works the record cites for it, and give its 
  * format asks when a reader may not fetch the OAuth metadata: who it is for, the registration endpoint, the one
  * method (anonymous), and what the credential is for. The endpoints are the Worker's (src/lib/oauth/provider.ts).
  */
-export function authMd(site = SITE_URL): string {
+export function authMd(site = SITE_URL, split = false): string {
   return `# ${SITE_NAME} auth.md
 
 For AI agents and other automated clients. **No authentication is needed**: every interface of ${SITE_NAME} answers anonymous requests, and nothing is behind a login. There are no user accounts, API keys or paid tiers.
@@ -441,7 +441,7 @@ Content Signals (https://contentsignals.org): \`${contentSignalValue()}\`. Searc
 ## Good practice
 
 - Prefer the MCP server, the Markdown renditions and the open data export to parsing the HTML pages: they hold the same text, with every citation.
-- For bulk use, download ${site}/data/archive.json once instead of crawling every page.
+- For bulk use, download ${site}/data/archive.json${split ? ' and every file listed under entityFiles' : ''} once instead of crawling every page.
 - Send a User-Agent that names your agent and links to a page about it.
 - On 429, wait for the \`Retry-After\` seconds.
 

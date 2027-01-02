@@ -3,8 +3,8 @@
  * static assets of the Cloudflare Worker (wrangler.jsonc). Runs last in `npm run build:cloudflare`, after the
  * search index. Design and runbook: docs/deploy/cloudflare.md.
  *
- * 1. Search index: the export copied public/ before scripts/build-search.ts wrote public/pagefind, so out/pagefind
- *    is replaced with the fresh index.
+ * 1. Search index: the export copied public/ before scripts/build-search.ts wrote public/pagefind, so out/pagefind,
+ *    and out/<language>/pagefind, are replaced with the fresh indexes.
  * 2. English at the unprefixed URLs: every route is under app/[lang], so the export has out/en.html and out/en/.
  *    They move to out/index.html and out/, beside the public files, which is the address Vercel serves them at
  *    through a rewrite. Other languages stay under their code (out/hi.html, out/hi/). The React Server Component
@@ -12,8 +12,10 @@
  * 3. The 404 page: out/404.html stays (the Worker serves it for every path that matches no file); the export's internal
  *    /_not-found route is removed so that it is not a page. The whole-page segment copies no browser asks for
  *    (`__next._full.txt`, one per page) are removed too; see removeUnrequestedPayloadCopies. So are the segment files of
- *    the pages no link prefetches (UNPREFETCHED_SECTIONS); see removeUnprefetchedSegments.
- * 4. Routing: out/_redirects and out/_headers, and build/cloudflare/routes.json for the Worker; and
+ *    the pages no link prefetches (UNPREFETCHED_SECTIONS); see removeUnprefetchedSegments. What is left gets its build id,
+ *    a hash of the client code, so that an unchanged page is an unchanged file (src/lib/hosting/build-id.ts).
+ * 4. Routing: out/_redirects and out/_headers, build/cloudflare/routes.json for the Worker, and the configuration
+ *    of every Worker of the build (wrangler.jsonc and the switches of src/lib/hosting/switches.ts), with the files of each; and
  *    build/cloudflare/mcp.json, the verified source identifiers its MCP server reports (src/lib/mcp/).
  * 5. Limits: every file is checked against Cloudflare's limit on a file, with a warning above 80% of it (fileSizeCheck in
  *    src/lib/hosting/cloudflare.ts), and the file count against the build's budget,
@@ -41,16 +43,37 @@ import { performance } from 'node:perf_hooks';
 import { DEFAULT_LOCALE, LOCALE_CODES } from '../src/i18n/locales';
 import { assertPreviewNotDeployed, debateHref, debatesPreview } from '../src/lib/content/debates';
 import { E2E_FIXTURE_ARTICLES, E2E_FIXTURE_ROOT, ROOT, assertFixturesNotDeployed, contentRoots, loadContentUncached } from '../src/lib/content/load';
+import { stampBuildId } from '../src/lib/hosting/build-id';
 import { LIMITS, agentData, fileCountCheck, fileSizeCheck, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
+import { deployments, parseJsonc, type WranglerConfig } from '../src/lib/hosting/deployments';
+import { headerRules } from '../src/lib/hosting/headers-file';
+import { languageAssets } from '../src/lib/hosting/language-binding';
+import { switchedOn, switches, type Switches } from '../src/lib/hosting/switches';
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
+import { HOME_MARKDOWN_PATH } from '../src/lib/agents/discovery';
 import { MAX_RECORD_DEPTH } from '../src/lib/seo/click-depth';
+import { pagefindDirectory } from '../src/lib/search/pagefind';
 import { checkClickDepth } from './check-click-depth';
+import { layOutAgentAssets, layOutLanguageAssets, walk, walkAssets, writeAssetsIgnore } from './cloudflare-assets';
 import { checkPageWeight } from './check-page-weight';
 import { reportLines, verifyExport } from './seo-verify';
 
 export const OUT_DIR = path.join(ROOT, 'out');
 export const BUILD_DIR = path.join(ROOT, 'build', 'cloudflare');
 export const STAMP_FILE = path.join(BUILD_DIR, 'build.json');
+
+/** The configurations of this build's Workers, in the order they are deployed (src/lib/hosting/deployments.ts). */
+export function buildDeployments(on: Switches) {
+  const read = (file: string) => parseJsonc(fs.readFileSync(path.join(ROOT, file), 'utf8')) as WranglerConfig;
+  return deployments({ site: read('wrangler.jsonc'), agents: read('wrangler.agents.jsonc'), monitor: read('wrangler.monitor.jsonc') }, on);
+}
+
+/** The assets directory of a Worker of this build, and the languages in it that another one serves; null for the monitor, which serves nothing. */
+export function assetsOf(id: string, on: Pick<Switches, 'languageWorkers'>): { dir: string; without: readonly string[] } | null {
+  if (id === 'monitor') return null;
+  if (id === 'site') return { dir: OUT_DIR, without: on.languageWorkers };
+  return { dir: path.join(BUILD_DIR, id === 'agents' ? 'agents-assets' : languageAssets(id)), without: [] };
+}
 
 export interface BuildStamp {
   /** True only for a build made with DEPLOY_TARGET=cloudflare, the one the deploy guards ran for. */
@@ -60,6 +83,11 @@ export interface BuildStamp {
   /** The commit the build was made from, or null when the checkout cannot say. */
   commit: string | null;
   contentRoots: string[];
+  /** The switches that were on (switchedOn in src/lib/hosting/switches.ts). */
+  switches: string[];
+  /** The Workers of the build in the order they are deployed, and the files each is uploaded with. */
+  workers: { id: string; config: string; files: number }[];
+  /** Files and bytes of the whole export. */
   files: number;
   bytes: number;
   builtAt: string;
@@ -77,23 +105,6 @@ function mergeMove(from: string, to: string): void {
   }
   for (const name of fs.readdirSync(from)) mergeMove(path.join(from, name), path.join(to, name));
   fs.rmdirSync(from);
-}
-
-function walk(dir: string, visit: (file: string, size: number) => void): void {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, visit);
-    else visit(p, fs.statSync(p).size);
-  }
-}
-
-/** Every file Wrangler uploads from out/: all of it but the two routing files, which Cloudflare reads as configuration. */
-export function walkAssets(visit: (file: string, size: number) => void): void {
-  walk(OUT_DIR, (file, size) => {
-    const name = path.basename(file);
-    if (path.dirname(file) === OUT_DIR && (name === '_redirects' || name === '_headers')) return;
-    visit(path.relative(OUT_DIR, file), size);
-  });
 }
 
 export function headCommit(): string | null {
@@ -254,6 +265,42 @@ export function removeUnprefetchedSegments(outDir: string): number {
   return segments.length;
 }
 
+/**
+ * With `staticPages` on, a page's Link to its Markdown comes from a few `_headers` patterns and not from the Worker, which looked at the
+ * page. So every page of the export is checked against them: a page must name its Markdown where that file exists, and nothing else may name any.
+ */
+export function pageHeaderProblems(outDir: string, headers: string): string[] {
+  const headersOf = headerRules(headers);
+  const problems: string[] = [];
+  const markdownIn = (link: string | undefined) => /<([^>]+)>; rel="alternate"; type="text\/markdown"/.exec(link ?? '')?.[1] ?? null;
+  walk(outDir, (file) => {
+    if (!file.endsWith('.html')) {
+      const address = `/${path.relative(outDir, file).split(path.sep).join('/')}`;
+      const named = markdownIn(headersOf(address).get('link'));
+      if (named) problems.push(`${address} is not a page, and its Link header would name ${named}`);
+      return;
+    }
+    const page = `/${path.relative(outDir, file).split(path.sep).join('/').slice(0, -'.html'.length)}`;
+    const address = page === '/index' ? '/' : page;
+    const markdown = address === '/' ? HOME_MARKDOWN_PATH : `${address}.md`;
+    const named = markdownIn(headersOf(address).get('link'));
+    const exists = fs.existsSync(path.join(outDir, markdown));
+    if (named !== (exists ? markdown : null)) problems.push(`${address}: its Link header would name ${named ?? 'no Markdown'}, and ${markdown} ${exists ? 'exists' : 'does not exist'}`);
+  });
+  return problems;
+}
+
+export function inspectUpload(id: string, assets: ReturnType<typeof assetsOf>) {
+  let files = 0;
+  const oversize: NonNullable<ReturnType<typeof fileSizeCheck>>[] = [];
+  if (assets) walkAssets(assets.dir, (file, size) => {
+    files += 1;
+    const check = fileSizeCheck(`${id}: ${file}`, size);
+    if (check) oversize.push(check);
+  }, assets.without);
+  return { files, oversize };
+}
+
 function mib(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MiB`;
 }
@@ -274,15 +321,20 @@ function main() {
   if (g.errors.length) fail(`${g.errors.length} content problem(s); run npm run content:validate`);
   const aliases = { entities: g.aliases, sources: g.sourceAliases };
   const redirects = redirectsFile(aliases);
-  const headers = headersFile();
-  const routes = workerRoutes(aliases);
+  const on = switches();
+  const headers = headersFile(on);
+  const workers = buildDeployments(on);
+  const routes = workerRoutes(aliases, on);
   const agents = agentData(g.sources.values());
-  const pagefind = path.join(ROOT, 'public', 'pagefind');
-  if (!fs.existsSync(path.join(pagefind, 'pagefind.js'))) fail('public/pagefind has no search index: scripts/build-search.ts must run before this script');
+  // Each language's index, by its place in public/ and in the export: pagefind, hi/pagefind.
+  const indexes = LOCALE_CODES.map((locale) => path.join(...pagefindDirectory(locale).split('/').filter(Boolean)));
+  for (const index of indexes) if (!fs.existsSync(path.join(ROOT, 'public', index, 'pagefind.js'))) fail(`public/${index} has no search index: scripts/build-search.ts must run before this script`);
 
   // 1. The search index, built after the export copied public/.
-  fs.rmSync(path.join(OUT_DIR, 'pagefind'), { recursive: true, force: true });
-  fs.cpSync(pagefind, path.join(OUT_DIR, 'pagefind'), { recursive: true });
+  for (const index of indexes) {
+    fs.rmSync(path.join(OUT_DIR, index), { recursive: true, force: true });
+    fs.cpSync(path.join(ROOT, 'public', index), path.join(OUT_DIR, index), { recursive: true });
+  }
 
   // 2. English to the unprefixed URLs. Each move happens only if it is still to do, so the script can be run again
   // on an output it has already laid out (after changing the routing, or after it was interrupted).
@@ -299,6 +351,7 @@ function main() {
   for (const name of ['_not-found.html', '_not-found.txt', '_not-found']) fs.rmSync(path.join(OUT_DIR, name), { recursive: true, force: true });
   const unrequested = removeUnrequestedPayloadCopies(OUT_DIR);
   const unprefetched = removeUnprefetchedSegments(OUT_DIR);
+  const buildId = stampBuildId(OUT_DIR);
 
   for (const file of ['index.html', 'index.txt', '404.html', ...LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE).map((l) => `${l}.html`)]) {
     if (!fs.existsSync(path.join(OUT_DIR, file))) fail(`out/${file} is missing from the export`);
@@ -311,21 +364,35 @@ function main() {
   fs.writeFileSync(path.join(BUILD_DIR, 'routes.json'), `${JSON.stringify(routes, null, 2)}\n`);
   fs.writeFileSync(path.join(BUILD_DIR, 'mcp.json'), `${JSON.stringify(agents)}\n`);
 
-  // 5. Limits.
+  for (const { file, config } of workers) fs.writeFileSync(path.join(BUILD_DIR, file), `${JSON.stringify(config, null, 2)}\n`);
+  if (on.staticPages) {
+    const wrong = pageHeaderProblems(OUT_DIR, headers);
+    if (wrong.length) fail(`${wrong.length} page(s) would not name their Markdown correctly (pageHeaderRules in src/lib/hosting/cloudflare.ts): ${wrong.slice(0, 5).join('; ')}`);
+  }
+
+  // The Workers beside the site's, each with the files it serves (scripts/cloudflare-assets.ts).
+  writeAssetsIgnore(OUT_DIR, on.languageWorkers);
+  layOutAgentAssets(OUT_DIR, BUILD_DIR, on.agentsWorker);
+  for (const locale of on.languageWorkers) layOutLanguageAssets(OUT_DIR, BUILD_DIR, locale);
+
+  // 5. Limits: on a file, and on the files of each Worker.
   let files = 0;
   let bytes = 0;
   let largest = { file: '', size: 0 };
   const kinds = new Map<string, number>();
   const oversize: NonNullable<ReturnType<typeof fileSizeCheck>>[] = [];
-  walkAssets((file, size) => {
+  walkAssets(OUT_DIR, (file, size) => {
     const name = path.basename(file);
     files += 1;
     bytes += size;
     if (size > largest.size) largest = { file, size };
-    const check = fileSizeCheck(file, size);
-    if (check) oversize.push(check);
     const kind = name.startsWith('__next.') ? 'segment .txt' : path.extname(name) || name;
     kinds.set(kind, (kinds.get(kind) ?? 0) + 1);
+  });
+  const counted = workers.map(({ id, file }) => {
+    const upload = inspectUpload(id, assetsOf(id, on));
+    oversize.push(...upload.oversize);
+    return { id, config: file, files: upload.files };
   });
   for (const { level, message } of oversize) {
     console.log(`build-cloudflare: ${level}: ${message}`);
@@ -333,12 +400,16 @@ function main() {
   }
   const tooLarge = oversize.filter((check) => check.level === 'error');
   if (tooLarge.length) fail(tooLarge.map((check) => check.message).join(' '));
-  const fileCount = fileCountCheck(files);
-  console.log(`build-cloudflare: ${fileCount.message}`);
-  if (process.env.GITHUB_ACTIONS === 'true') {
-    console.log(`::${fileCount.level === 'ok' ? 'notice' : fileCount.level} title=Cloudflare static asset files::${fileCount.message}`);
+  const overBudget: string[] = [];
+  for (const { id, files: own } of counted) {
+    if (!assetsOf(id, on)) continue;
+    const { level, message } = fileCountCheck(own);
+    const line = counted.length > 1 ? `${id}: ${message}` : message;
+    console.log(`build-cloudflare: ${line}`);
+    if (process.env.GITHUB_ACTIONS === 'true') console.log(`::${level === 'ok' ? 'notice' : level} title=Cloudflare static asset files::${line}`);
+    if (level === 'error') overBudget.push(line);
   }
-  if (fileCount.level === 'error') fail(fileCount.message);
+  if (overBudget.length) fail(overBudget.join(' '));
 
   // 6. Indexing: what the sitemaps, canonical URLs and hreflang of the export say together.
   const indexing = verifyExport();
@@ -371,6 +442,8 @@ function main() {
     reason,
     commit: headCommit(),
     contentRoots: contentRoots().map((r) => path.relative(ROOT, r)),
+    switches: switchedOn(on),
+    workers: counted,
     files,
     bytes,
     builtAt: new Date().toISOString(),
@@ -385,7 +458,7 @@ function main() {
   const rules = redirects.split('\n').filter((l) => l && !l.startsWith('#')).length;
   console.log(
     `build-cloudflare: out/ has ${files} files, ${mib(bytes)} (${top}); largest ${largest.file} ${mib(largest.size)} of ${mib(LIMITS.fileBytes)}; ` +
-      `${unrequested} unrequested ${FULL_PAGE_SEGMENT} and ${unprefetched} unprefetched segment files removed; ${rules} redirects; ${stamp.deployable ? 'deployable' : `not deployable (${reason})`}; ${((performance.now() - started) / 1000).toFixed(1)} s`,
+      `${unrequested} unrequested ${FULL_PAGE_SEGMENT} and ${unprefetched} unprefetched segment files removed; build id ${buildId.id}; ${rules} redirects; switched on: ${stamp.switches.join(', ') || 'nothing'}; ${stamp.deployable ? 'deployable' : `not deployable (${reason})`}; ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
 }
 
