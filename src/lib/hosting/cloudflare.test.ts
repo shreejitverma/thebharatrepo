@@ -374,6 +374,9 @@ describe('Workers of their own', () => {
     expect(agents.routes).toBeUndefined();
     // The same counters go on counting.
     expect(agents.ratelimits).toEqual(wranglerJsonc().ratelimits);
+    const changed = [{ name: 'AGENT_RATE_LIMIT', namespace_id: 'test', simple: { limit: 17, period: 60 } }];
+    const [custom] = deployments({ site: { ...wranglerJsonc(), ratelimits: changed }, agents: agentsJsonc(), monitor: own }, { ...OFF, agentsWorker: true });
+    expect(custom.config.ratelimits).toEqual(changed);
     expect(own.ratelimits).toBeUndefined();
     expect(own).toMatchObject({ main: '../../cloudflare/site.ts', services: [{ binding: 'AGENTS', service: 'thebharatrepo-agents', entrypoint: 'AgentEndpoints' }] });
     // Every public address of the endpoints still runs the site's Worker first.

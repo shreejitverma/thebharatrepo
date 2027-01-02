@@ -58,7 +58,7 @@ export function deployments({ site, agents, monitor }: { site: WranglerConfig; a
   const list: Deployment[] = [];
   const services: NonNullable<WranglerConfig['services']> = [];
   if (on.agentsWorker) {
-    list.push({ id: 'agents', file: 'wrangler.agents.json', config: inBuildDirectory(agents) });
+    list.push({ id: 'agents', file: 'wrangler.agents.json', config: inBuildDirectory({ ...agents, ratelimits: site.ratelimits }) });
     services.push({ binding: AGENTS_BINDING, service: agents.name, entrypoint: AGENTS_ENTRYPOINT });
   }
   // The limits are the endpoints': they go where the endpoints are.
