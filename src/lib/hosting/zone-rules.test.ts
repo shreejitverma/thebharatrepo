@@ -12,22 +12,22 @@ const request = (path: string, accept = MARKDOWN, method = 'GET', host = 'www.th
 // Refuse unknown forms, including a disjunction that escapes its parentheses.
 function applies(expression: string, r: RuleRequest): boolean {
   if (!expression.startsWith('(') || !expression.endsWith(')')) throw new Error(expression);
-  return expression.slice(1, -1).split(' and ').map((term) => {
+  function matches(term: string): boolean {
+    if (term.startsWith('not ')) return !matches(term.slice(4));
+    if (term.startsWith('(') && term.endsWith(')')) return term.slice(1, -1).split(' or ').map(matches).some(Boolean);
+    const pathTest = /^(starts_with|ends_with)\(http\.request\.uri\.path, "([^"]+)"\)$/.exec(term);
+    if (pathTest) return pathTest[1] === 'starts_with' ? r.path.startsWith(pathTest[2]) : r.path.endsWith(pathTest[2]);
+    const contains = /^http\.request\.uri\.path contains "([^"]+)"$/.exec(term);
+    if (contains) return r.path.includes(contains[1]);
     const equal = /^(http\.host|http\.request\.uri\.path) eq "([^"]+)"$/.exec(term);
     if (equal) return (equal[1] === 'http.host' ? r.host : r.path) === equal[2];
     const methods = /^http\.request\.method in \{("[A-Z]+"(?: "[A-Z]+")*)\}$/.exec(term);
     if (methods) return methods[1].split(' ').includes(JSON.stringify(r.method));
     const accept = /^any\(http\.request\.headers\["accept"\]\[\*\] contains "([^"]+)"\)$/.exec(term);
     if (accept) return r.accept.includes(accept[1]);
-    const suffix = /^not ends_with\(http\.request\.uri\.path, "([^"]+)"\)$/.exec(term);
-    if (suffix) return !r.path.endsWith(suffix[1]);
-    if (!term.startsWith('(') || !term.endsWith(')')) throw new Error(term);
-    return term.slice(1, -1).split(' or ').map((prefix) => {
-      const match = /^starts_with\(http\.request\.uri\.path, "([^"]+)"\)$/.exec(prefix);
-      if (!match) throw new Error(prefix);
-      return r.path.startsWith(match[1]);
-    }).some(Boolean);
-  }).every(Boolean);
+    throw new Error(term);
+  }
+  return expression.slice(1, -1).split(' and ').map(matches).every(Boolean);
 }
 
 describe('the zone rules that answer a request for Markdown', () => {
@@ -36,7 +36,7 @@ describe('the zone rules that answer a request for Markdown', () => {
     expect(rewriteMarkdownRequest(request('/archive/person/ashoka'))).toBe('/archive/person/ashoka.md');
     expect(rewriteMarkdownRequest(request('/history/maurya-empire', MARKDOWN, 'HEAD'))).toBe('/history/maurya-empire.md');
     // The files beside a page, pages without a rendition, other languages, and addresses that redirect.
-    for (const path of ['/archive/person/ashoka.md', '/archive/person/ashoka.txt', '/archive/person/ashoka/', '/hi', '/hi/archive/person/ashoka', '/kaalchakra', '/archive', '/search', '/robots.txt', '/mcp']) expect(rewriteMarkdownRequest(request(path)), path).toBe(path);
+    for (const path of ['/archive/person/ashoka.md', '/archive/person/ashoka.txt', '/archive/person/ashoka/', '/archive/person/page/2', '/archive/by-kind/temple', '/sources/by-type/book', '/learn/x/print', '/hi', '/hi/archive/person/ashoka', '/kaalchakra', '/archive', '/search', '/robots.txt', '/mcp']) expect(rewriteMarkdownRequest(request(path)), path).toBe(path);
     expect(rewriteMarkdownRequest(request('/archive/person/ashoka', MARKDOWN, 'POST'))).toBe('/archive/person/ashoka');
     expect(rewriteMarkdownRequest(request('/archive/person/ashoka', MARKDOWN, 'GET', 'thebharatrepo.com'))).toBe('/archive/person/ashoka');
   });
@@ -50,7 +50,7 @@ describe('the zone rules that answer a request for Markdown', () => {
     for (const path of pages) {
       expect(rewriteMarkdownRequest(request(path, BROWSER), rules)).toBe(path);
       // Every page the Worker negotiates is one the rules rewrite, to the same file.
-      if (rendition.test(path)) expect(rewriteMarkdownRequest(request(path), rules)).toBe(`${path}.md`);
+      expect(rewriteMarkdownRequest(request(path), rules), path).toBe(path === '/' ? '/home.md' : rendition.test(path) ? `${path}.md` : path);
     }
   }, 60_000);
 
@@ -59,7 +59,7 @@ describe('the zone rules that answer a request for Markdown', () => {
     expect(rules).toHaveLength(2);
     for (const path of ['/', '/archive/person/ashoka', '/learn/x']) expect(rules.filter((r) => r.matches(request(path)))).toHaveLength(1);
     for (const rule of rules) expect(rule.expression.length).toBeLessThan(4096);
-    for (const path of ['/', '/archive/person/ashoka', '/learn/x', '/music/x', '/history/x', '/hi/archive/person/ashoka', '/robots.txt', '/learn/x.md', '/learn/x.txt', '/learn/x/']) {
+    for (const path of ['/', '/archive/person/ashoka', '/learn/x', '/music/x', '/history/x', '/archive/person/page/2', '/archive/by-kind/temple', '/sources/by-type/book', '/learn/x/print', '/learn/print', '/hi/archive/person/ashoka', '/robots.txt', '/learn/x.md', '/learn/x.txt', '/learn/x/']) {
       for (const r of [request(path), request(path, MARKDOWN, 'HEAD'), request(path, BROWSER), request(path, MARKDOWN, 'POST'), request(path, MARKDOWN, 'GET', 'example.org')]) {
         expect(rules.map((rule) => applies(rule.expression, r)), JSON.stringify(r)).toEqual(rules.map((rule) => rule.matches(r)));
       }

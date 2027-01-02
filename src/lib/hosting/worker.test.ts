@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { boundEndpoints } from './agents-binding';
+import { rewriteMarkdownRequest } from './zone-rules';
 import { workerRoutes } from './cloudflare';
 import { createHandler, type Assets } from './worker';
 
@@ -23,6 +24,7 @@ const FILES: Record<string, { type: string; body: string }> = {
   '/hi': { type: 'text/html; charset=utf-8', body: '<html lang="hi">home' },
   '/kaalchakra': { type: 'text/html; charset=utf-8', body: '<html lang="en">kaalchakra' },
   '/hi/kaalchakra': { type: 'text/html; charset=utf-8', body: '<html lang="hi">kaalchakra' },
+  '/archive/person': { type: 'text/html; charset=utf-8', body: '<html lang="en">people' },
   '/archive/person/ashoka': { type: 'text/html; charset=utf-8', body: '<html lang="en">Ashoka' },
   '/archive/person/ashoka.md': { type: 'text/markdown', body: '# Ashoka' },
   '/hi/archive/person/ashoka': { type: 'text/html; charset=utf-8', body: '<html lang="hi">अशोक' },
@@ -121,9 +123,13 @@ describe('a request the zone rewrote to a page\'s .md address', () => {
   it.each([MARKDOWN, {}])('answers old pages and listings consistently for %j', async (headers) => {
     const old = (await get('/archive/concept/rigvedic-sarasvati.md?x=1', headers)).response;
     expect([old.status, old.headers.get('location')]).toEqual([308, '/archive/concept/ghaggar-hakra-sarasvati-debate?x=1']);
-    const listing = (await get('/learn/how-we-date-ashoka/print.md', headers)).response;
-    expect([listing.status, listing.headers.get('content-type'), listing.headers.get('vary')]).toEqual([200, 'text/html; charset=utf-8', 'Accept']);
-    expect(await listing.text()).toBe('<html lang="en">print');
+    for (const path of ['/learn/how-we-date-ashoka/print', '/archive/person']) {
+      const target = rewriteMarkdownRequest({ host: new URL(SITE).host, method: 'GET', path, accept: new Headers(headers).get('accept') ?? '' });
+      const listing = (await get(target, headers)).response;
+      expect([listing.status, listing.headers.get('content-type')]).toEqual([200, 'text/html; charset=utf-8']);
+      expect(await listing.text()).toBe(FILES[path].body);
+      expect((await get(`${path}.md`, headers)).response.status).toBe(404);
+    }
   });
 
   it('never aliases assets outside the rewrite surface', async () => {

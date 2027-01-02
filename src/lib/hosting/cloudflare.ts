@@ -204,7 +204,6 @@ export function discoveryRouting(): { negotiated: Record<string, NegotiatedPage>
 export function workerRoutes(aliases: Aliases, { languageWorkers }: Pick<Switches, 'languageWorkers'> = switches()): WorkerRoutes {
   return {
     markdownPages: markdownPagesPattern(),
-    markdownSections: markdownSections(),
     negotiated: discoveryRouting().negotiated,
     kaalchakraPaths: LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')),
     kaalchakraAliases: Object.fromEntries(sorted(aliases.entities)),

@@ -14,7 +14,8 @@
 
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
 import { MARKDOWN_PAGE_PATTERNS, homeMarkdownRewrite } from '../agents/negotiation';
-import { CATEGORIES } from '../content/labels';
+import { SOURCE_LISTS } from '../content/source-listing';
+import { CATEGORIES, ENTITY_TYPES } from '../content/labels';
 import { SITE_URL } from '../content/site-url';
 
 /** Cloudflare's limit on a rule's expression (https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
@@ -46,6 +47,7 @@ export interface RewriteRule {
 const PATH = 'http.request.uri.path';
 const quoted = (s: string) => `"${s}"`;
 const startsWith = (prefix: string): Condition => ({ text: `starts_with(${PATH}, ${quoted(prefix)})`, test: (r) => r.path.startsWith(prefix) });
+const notStartsWith = (prefix: string): Condition => ({ text: `not starts_with(${PATH}, ${quoted(prefix)})`, test: (r) => !r.path.startsWith(prefix) });
 const notEndsWith = (suffix: string): Condition => ({ text: `not ends_with(${PATH}, ${quoted(suffix)})`, test: (r) => !r.path.endsWith(suffix) });
 const is = (path: string): Condition => ({ text: `${PATH} eq ${quoted(path)}`, test: (r) => r.path === path });
 const all = (conditions: readonly Condition[]): Condition => ({ text: conditions.map((c) => c.text).join(' and '), test: (r) => conditions.every((c) => c.test(r)) });
@@ -73,7 +75,15 @@ export function markdownRewriteRules(site: string = SITE_URL): RewriteRule[] {
   const home = homeMarkdownRewrite();
   const homePage = all([onSite, reads, is(home.source), asksForMarkdown]);
   // Not the files beside a page (its .md and .txt), and not an address with a trailing slash, which redirects first.
-  const page = all([onSite, reads, asksForMarkdown, notEndsWith('.md'), notEndsWith('.txt'), notEndsWith('/'), any(sections.map((s) => startsWith(`/${s}/`)))]);
+  // Keep listings and printable lessons at their HTML address. A direct miss at .md must never alias the HTML.
+  const prefixes = sections.flatMap((s) => s === 'archive' ? ENTITY_TYPES.map((type) => `/archive/${type}/`) : [`/${s}/`]);
+  const page = all([
+    onSite, reads, asksForMarkdown, notEndsWith('.md'), notEndsWith('.txt'), notEndsWith('/'),
+    ...SOURCE_LISTS.map((list) => notStartsWith(`/sources/${list}/`)),
+    { text: `not (${PATH} contains "/page/")`, test: (r) => !r.path.includes('/page/') },
+    any([notStartsWith('/learn/'), notEndsWith('/print'), is('/learn/print')]),
+    any(prefixes.map(startsWith)),
+  ]);
   const rules: RewriteRule[] = [
     { name: 'Markdown for agents: home page', expression: `(${homePage.text})`, path: { type: 'static', value: home.destination }, matches: homePage.test, rewrite: () => home.destination },
     { name: 'Markdown for agents: content pages', expression: `(${page.text})`, path: { type: 'dynamic', value: `concat(${PATH}, ".md")` }, matches: page.test, rewrite: (path) => `${path}.md` },

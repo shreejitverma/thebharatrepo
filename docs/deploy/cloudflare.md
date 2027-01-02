@@ -156,7 +156,8 @@ Before enabling static pages, deploy the Worker with the switches off so it can 
 The deploy checks that each home and content probe carries the exact rewritten path in `X-Markdown-Asset`.
 Negotiated responses are private and cannot satisfy this check.
 
-A rewritten request with no `.md` file behind it (a listing, an old page, an unknown record) falls through to the Worker, which answers as the page's own address would.
+The rules leave listings and printable lessons at their HTML addresses.
+A missing `.md` address redirects for a known old page and returns 404 otherwise, regardless of Accept.
 
 Options compared, at 375 million page views a month, of which 80% are of pages that run the Worker:
 
