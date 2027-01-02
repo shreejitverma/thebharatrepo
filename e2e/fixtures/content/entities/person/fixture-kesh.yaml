@@ -22,7 +22,7 @@ bonds:
   - { bond: child-of, target: person.fixture-calen, role: father, parentage: legal, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.34" }] }
   - { bond: child-of, target: person.fixture-jorun, role: father, parentage: divine, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.35" }] }
   - { bond: child-of, target: person.fixture-fara, role: mother, parentage: birth, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.36" }] }
-  - { bond: child-of, target: person.fixture-elin, role: mother, parentage: birth, telling: fixture-variant, note: "The variant telling makes all three brothers sons of one mother.", sources: [{ id: src.fixture-epic-edition, locator: "1.1.37" }] }
+  - { bond: child-of, target: person.fixture-elin, role: mother, parentage: birth, telling: fixture-variant, note: "The variant telling makes all three brothers sons of one mother.", sources: [{ id: src.fixture-epic-edition, locator: "1.1.37" }, { id: src.fixture-epic-edition, locator: "1.1.39" }] }
   - { bond: pupil-of, target: person.fixture-rhun, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.38" }] }
 tags: ["test-fixture"]
 review: { status: draft, author: test-fixture }

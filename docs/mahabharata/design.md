@@ -5,16 +5,16 @@ Phase 1 (the shared schema, validator, loader, export, tests, fixtures and docum
 Phase 3 is complete for the critical edition and the Harivamsha: the ledger of every named being, statement and recitation is beside this file ([`ledger.md`](ledger.md)).
 What the archive holds of the epic, counted on 2027-01-01 in the records whose `corpus` names it:
 
-- 741 records: 541 persons, 133 events, 29 places, 15 objects, 12 texts and 11 concepts, every one with its Hindi; the persons include gods and seers the Ramayana shares.
-  The sixth release adds 217 persons: gods, asuras and forms of Vishnu, seers and kings of the old lines, the people of the frame story and of the tales, Krishna's queens and the figures of the Harivamsha, and the last warriors with a part in the war.
+- 748 records: 548 persons, 133 events, 29 places, 15 objects, 12 texts and 11 concepts, every one with its Hindi; the persons include gods and seers the Ramayana shares.
+  The sixth release adds 224 persons: gods, asuras and forms of Vishnu, seers and kings of the old lines, the people of the frame story and of the tales, Krishna's queens and the figures of the Harivamsha, and the last warriors with a part in the war.
 - Phase 4, the houses: all twelve are entered, `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu`, `house.nagas`, `house.panchala`, `house.matsya`, `house.gandhara`, `house.madra`, `house.sindhu`, `house.bharadvaja`, `house.sharadvata` and `house.yadava` (rooted at Yadu).
 - Phases 5 and 6: the events of all eighteen books, the eighteen days of the war with their slain, the order of battle, the sub-tales, places, journeys and campaigns, weapons and objects, the Bhagavad Gita's concepts and the teaching books.
 - Phase 7: the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings).
   The comparison layer has seven sweeps of later tellings and the sources of the motifs the contract lists; see [`tellings/sources.md`](tellings/sources.md).
 - Phase 8: three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made).
-- Summaries for children and for teenagers: 196 persons have both, all 57 principals of the ledger among them, and 3 more have the one for teenagers only.
-  A story of a rape, of a child's sacrifice or of a mother's murder has no text for children, on purpose.
-- Images: 149 of the 741 records have a verified image, 97 of them persons, and of the 57 principals all but 8.
+- Summaries for children and for teenagers: 198 persons have both, all 57 principals of the ledger among them, 4 more have the one for teenagers only and 1 the one for children only.
+  A story of a rape, or of a child's sacrifice or of a mother's murder that is carried out, has no text for children, on purpose.
+- Images: 149 of the 748 records have a verified image, 97 of them persons, and of the 57 principals all but 8.
 
 Open are:
 

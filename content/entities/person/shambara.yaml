@@ -11,8 +11,9 @@ names:
 summary: >-
   Shambara, also called Timidhvaja, is an asura master of illusion whose city Vaijayanta lay to the south toward the
   Dandaka forest. In the battle in which Dasharatha fought on Indra's side against him, Kaikeyi carried the wounded
-  king from the field and won the two boons on which the exile turns. Elsewhere the epic recalls Indra's victory over
-  Shambara in comparisons.
+  king from the field and won the two boons on which the exile turns. Elsewhere the Ramayana recalls Indra's victory
+  over Shambara in comparisons. In the Harivamsha a Shambara steals the infant Pradyumna, who grows up and kills
+  him.
 datings:
   - method: traditional-puranic
     range:
@@ -39,10 +40,33 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.9.9-14" }
+  - text: >-
+      In the Harivamsha Kalashambara steals Krishna's son Pradyumna from the birth chamber on the seventh night and
+      gives him to his childless wife Mayavati. When Pradyumna has grown up and she has told him who he is, he
+      challenges Shambara and kills him in battle.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.3-7" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.26-28" }
+  - text: >-
+      The Mahabharata recalls both deaths. Matali says that he drove Indra's chariot in the great battle in which
+      Shambara was killed, Brihaspati praises Indra for killing him, and Arjuna wants to kill Karna as Indra killed
+      Shambara. Krishna counts twelve years from the day Rukmini's son killed Shambara. The texts do not say whether
+      the two are one asura.
+    grade: D
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.168.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.16.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.52.24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.12" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.9.10-11" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.22" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.3" }
 bonds:
   - bond: slain-by
     target: person.indra
@@ -52,9 +76,32 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.14.8" }
     note: >-
       A comparison: Rama killed Viradha as Mahendra killed Shambara.
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.matali
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.168.18" }
+    note: >-
+      Matali says only that he was Indra's charioteer in the battle in which Shambara was killed.
+  - bond: slain-by
+    target: person.pradyumna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.27" }
+  - bond: slain-by
+    target: person.pradyumna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.12" }
+    note: >-
+      The verse calls the killer only the son of Rukmini.
 tags:
   - ramayana
   - asura
+  - mahabharata
+  - harivamsha
 review:
   status: draft
   author: claude-opus-5-5

@@ -183,6 +183,35 @@ test.describe('two fathers in the tree', () => {
     await expect(pop).toContainText('1.1.23');
   });
 
+  test('opens each place a line is stated, and its note, on a line of its own', async ({ page }) => {
+    // The variant telling makes Fixture Kesh the child of Fixture Elin at two places, with a note (fixture-kesh.yaml).
+    await page.goto('/mahabharata/tree/fixture-lunar');
+    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    const line = page.locator('.tree__edges .tree__edge', { has: page.locator('title', { hasText: 'Fixture Kesh, child of Fixture Elin' }) });
+    await line.locator('.tree__edge-hit').dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
+    const pop = page.locator('.tree__pop .cite__pop');
+    await expect(pop).toContainText('1.1.39');
+    /** Where the first letter of each of the three is drawn. */
+    const starts = await pop.evaluate((el) => {
+      const letters: { node: Node; at: number }[] = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) for (let at = 0; at < node.textContent!.length; at++) letters.push({ node, at });
+      const text = el.textContent!;
+      const first = text.indexOf('As told in');
+      return [first, text.indexOf('As told in', first + 1), text.indexOf('The variant telling makes all three brothers')].map((i) => {
+        const range = document.createRange();
+        range.setStart(letters[i].node, letters[i].at);
+        range.setEnd(letters[i].node, letters[i].at + 1);
+        const { left, top } = range.getBoundingClientRect();
+        return { left: Math.round(left), top };
+      });
+    });
+    const [place, second, note] = starts;
+    expect([second.left, note.left]).toEqual([place.left, place.left]);
+    expect(second.top).toBeGreaterThan(place.top);
+    expect(note.top).toBeGreaterThan(second.top);
+  });
+
   test('keeps its zoom and Fit buttons off the drawing at every width, at first and after Fit', async ({ page }) => {
     /** The boxes drawn in the frame that lie under a tool: what a box shows is cut at the edge of its frame. */
     const covered = () =>
@@ -313,14 +342,16 @@ test.describe('the page of a tree and the file of its drawing', () => {
   });
 
   test('has its list and its drawing when a link inside the site leads to it, and after going back', async ({ page }) => {
+    // The list is in the page within half a second, but on a page of some 10,000 elements Playwright's expect can hold
+    // Firefox's main thread for 1 to 5 s, so the two looks at the list have 20 s.
     await page.goto(PATH);
     await page.locator('.tree-page__nav a').first().click();
     await expect(page).toHaveURL(/\/mahabharata\/tree$/);
-    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible();
+    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible({ timeout: 20_000 });
     await drawn(page);
     await page.goBack();
     await expect(page).toHaveURL(new RegExp(`${PATH}$`));
-    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible();
+    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible({ timeout: 20_000 });
     await drawn(page);
   });
 

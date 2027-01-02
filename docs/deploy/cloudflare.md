@@ -469,8 +469,8 @@ Listing them only in the Cloudflare build was rejected for three reasons: the tw
 
 ### How the MCP server reads the archive
 
-Its page tools (`search_archive`, `read_page`, `browse_archive`, `get_overview`) read `/agents/index.json` (2.6 MB) and the Markdown renditions. Its record tools, the A2A agent and Search for Agents read the open data export, `/data/archive.json` (about 10 MB), from the static assets on the first request an isolate serves, parse it and build an in-memory index; every later request in that isolate is answered from memory, and a tool that returns a page's Markdown fetches that one `.md` file from the assets.
-The Hindi text is in `/data/translations/hi/` (about 12 MB in ten files of entities and articles; the server never reads the three of sources, learning paths and orders of battle).
+Its page tools (`search_archive`, `read_page`, `browse_archive`, `get_overview`) read `/agents/index.json` (2.7 MB) and the Markdown renditions. Its record tools, the A2A agent and Search for Agents read the open data export, `/data/archive.json` (about 12.5 MB), from the static assets on the first request an isolate serves, parse it and build an in-memory index; every later request in that isolate is answered from memory, and a tool that returns a page's Markdown fetches that one `.md` file from the assets.
+The Hindi text is in `/data/translations/hi/` (about 15 MB in thirteen files of entities, articles, tellings, houses and lineages; the server never reads the four of sources, learning paths, orders of battle and clusters).
 An isolate reads those files once, one after another, on the first request that needs them: one with `lang=hi`, or a search with a word that is not plain Latin letters, such as a Devanagari name or a year (`searchLang` in `src/lib/mcp/archive.ts`).
 The rule looks at the request alone, so a query has the same results whatever the isolate has read before; code that asks for Hindi text before it is read throws rather than answer in English.
 

@@ -739,6 +739,7 @@
 
 .tree__pop .cite__pop {
   margin: 0;
+  white-space: pre-line;
 }
 
 .tree__pop-title {
