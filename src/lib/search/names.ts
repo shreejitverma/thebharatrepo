@@ -108,10 +108,12 @@ export function loadNamePack(directory: string, query: string): Promise<NamePack
   const url = `${directory}${NAMES_DIRECTORY}/${namePackOf(exactHash(name))}.json`;
   let pack = loading.get(url);
   if (!pack) {
-    pack = fetch(url).then((r) => {
+    const read = async () => {
+      const r = await fetch(url);
       if (!r.ok) throw new Error(`${url} answered ${r.status}`);
       return r.json() as Promise<NamePack>;
-    });
+    };
+    pack = read().catch(read);
     loading.set(url, pack);
     pack.catch(() => loading.delete(url));
   }

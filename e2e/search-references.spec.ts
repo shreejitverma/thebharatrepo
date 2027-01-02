@@ -43,6 +43,18 @@ test.describe('search', () => {
     expect(errors).toEqual([]);
   });
 
+  test('a failed exact name lookup retries once and shows the search error', async ({ page }) => {
+    let requests = 0;
+    await page.route('**/pagefind/names/**', (route) => {
+      requests += 1;
+      return route.fulfill({ status: 503 });
+    });
+    await page.goto('/search?q=Ashoka');
+    await expect(page.getByText(/^Search is unavailable:/)).toBeVisible();
+    expect(requests).toBe(2);
+    await expect(results(page)).toHaveCount(0);
+  });
+
   test('a failed search does not outlive the next search that succeeds', async ({ page }) => {
     // Result fragments are fetched per search; the first search's fail, as on a brief network drop.
     await page.route('**/pagefind/fragment/**', (route) => route.abort());

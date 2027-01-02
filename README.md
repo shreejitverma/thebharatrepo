@@ -204,7 +204,7 @@ A debate's positions, common ground, what would change it and related records ar
 The lookup values (`lookupValues` in `src/lib/search/normalise.ts`) store alternate names with a `~` mark, and shared and name-only names with `=` and `+`, so Search pins records titled with the query first, then those that have it as an alternate name, then those that share it, then figures only a lineage names.
 A source page writes its own title as an alternate name (`titleIsAlias` on `SearchIndexMeta`), so a bibliography entry titled with a name pins after the archive record of that name: "mahabharata" finds the text record Mahabharata before Debroy's translation The Mahabharata.
 The name index (`src/lib/search/names.ts`) says who bears a name: 1,024 small files a language, filed by a hash of the name, each with what a result shows of its records.
-Search reads the one its query is in while Pagefind loads; if it cannot be read, the results are only ranked.
+Search reads one pack per query and retries a failed read once before showing the search error.
 It was a Pagefind filter until 2027-01-01, which every search downloaded whole: 75 KB in English and 99 KB in Hindi, and growing with the names.
 `scripts/build-search.ts` fails the build if a page's values do not match its title and names or two names share a hash.
 `npm run dev` serves the index from the last production build; run `npm run build` once before testing search locally.

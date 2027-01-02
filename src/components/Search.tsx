@@ -31,7 +31,6 @@ import {
   isGenuineResult,
   loadPagefind,
   matchedWords,
-  pageLocale,
   pagefindDirectory,
   exactHits,
   pinExact,
@@ -58,8 +57,6 @@ const TYPING_DEBOUNCE_MS = 180;
 // pagefind.js. Errors surface through the loadPagefind() call in the component, which retries.
 if (typeof window !== 'undefined') {
   loadPagefind().catch(() => undefined);
-  // And who bears the name a link to results asks for, which needs nothing of Pagefind.
-  loadNamePack(pagefindDirectory(pageLocale()), new URLSearchParams(window.location.search).get('q') ?? '')?.catch(() => undefined);
 }
 
 /** The search interface's strings in the page language. */
@@ -149,17 +146,15 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
         if (!cancelled) setOutcome({ status: 'idle', counts });
         return;
       }
-      // Who bears exactly the query as a name: one small file, read beside the index chunks. Without it the results are only ranked, so a
-      // failure to read it is logged and does not take the search away.
-      const names = loadNamePack(pagefindDirectory(locale), state.q)?.catch((e: Error) => {
-        console.error(`search: the name index could not be read: ${e.message}`);
-        return null;
-      });
-      const term = state.q ? await prepareQuery(pagefind, state.q) : null;
+      // Reject the whole search if exact matching fails twice.
+      const [term, pack] = await Promise.all([
+        state.q ? prepareQuery(pagefind, state.q) : null,
+        loadNamePack(pagefindDirectory(locale), state.q),
+      ]);
       const nFilters = activeFilterCount(state.filters);
       // Fetch the filter index and this query's index chunks in parallel; every search below then runs
       // in memory, and all of them (and their result fragments) are issued together.
-      const [pack] = await Promise.all([names, filtersReady, term ? pagefind.preload(term) : null]);
+      await Promise.all([filtersReady, term ? pagefind.preload(term) : null]);
       // Everything named so, within the selected filters, by how the name is theirs.
       const { groups, counts: pinnedCounts } = pack ? hitsIn(pack, state.q, state.filters) : { groups: [], counts: {} };
       const pinned = groups.flat().length;

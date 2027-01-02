@@ -55,6 +55,13 @@ describe('reading the name index', () => {
     await loadNamePack('/hi/pagefind/', 'Ashoka');
     await loadNamePack('/hi/pagefind/', 'ashoka.');
     const url = `/hi/pagefind/names/${namePackOf(exactHash('ashoka'))}.json`;
-    expect(asked).toEqual([url, url]);
+    expect(asked).toEqual([url, url, url]);
+  });
+
+  it('retries a transient failure once before returning the exact matches', async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(new Response(null, { status: 503 })).mockResolvedValueOnce(Response.json({ values: {}, records: [] }));
+    vi.stubGlobal('fetch', fetch);
+    await expect(loadNamePack('/pagefind/', 'Mahavira')).resolves.toEqual({ values: {}, records: [] });
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 });
