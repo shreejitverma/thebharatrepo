@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import { parse } from 'yaml';
+import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
 import { describe, expect, it } from 'vitest';
 import type { BuildStamp } from './build-cloudflare';
 import { markdownRuleProblem, refusal, release, type ReleaseSteps } from './cloudflare-deploy';
@@ -52,17 +54,52 @@ describe('the Cloudflare deploy guard', () => {
     expect((await attempt({ agents: 2 }, false)).log).toEqual(['deploy agents', 'agents bad', 'agents bad', 'rollback agents']);
   });
 
-  it('is the only way the package scripts and CI reach Cloudflare, and the deployable build names no content root', () => {
+  it('can reach the guarded release after a deployable build on a main push', () => {
+    type Step = { run?: string; if?: string; id?: string };
+    const ci = parse(fs.readFileSync('.github/workflows/ci.yml', 'utf8')) as {
+      on: { push: { branches: string[] } };
+      jobs: Record<string, { if?: string; needs?: string[]; steps: Step[] }>;
+    };
+    expect(ci.on.push.branches).toContain('main');
+    const job = ci.jobs['deploy-cloudflare'];
+    expect(job.if).toBe("github.event_name == 'push' && github.ref == 'refs/heads/main'");
+    for (const name of job.needs ?? []) {
+      expect(ci.jobs[name]).toBeDefined();
+      expect(ci.jobs[name].if).toBeUndefined();
+    }
+    const configured = job.steps.findIndex((s) => s.id === 'cloudflare');
+    expect(configured).toBeGreaterThanOrEqual(0);
+    const steps = job.steps.slice(configured + 1).filter((s) => !s.if || s.if === "steps.cloudflare.outputs.configured == 'true'");
+    const commands = steps.flatMap((s) => s.run?.trim().split('\n') ?? []);
+    const build = commands.indexOf('npm run build:cloudflare');
+    expect(build).toBeGreaterThanOrEqual(0);
+    expect(commands.indexOf('npm run deploy:cloudflare -- release')).toBeGreaterThan(build);
+    for (const { steps } of Object.values(ci.jobs)) {
+      for (const step of steps) expect(step.run ?? '').not.toMatch(/\bwrangler\s+(deploy|versions)\b/);
+    }
+
+    // Follow npm aliases and their environment assignments without executing an upload.
     const scripts = JSON.parse(fs.readFileSync('package.json', 'utf8')).scripts as Record<string, string>;
-    expect(scripts['build:cloudflare']).toBe('DEPLOY_TARGET=cloudflare npm run build:cloudflare:steps');
-    expect(scripts['build:cloudflare:steps']).not.toContain('CONTENT_ROOTS');
-    // The end-to-end export loads the fixture records and so never declares itself a deployment.
-    expect(scripts['build:cloudflare:e2e']).toContain('CONTENT_ROOTS=content:e2e/fixtures/content');
-    expect(scripts['build:cloudflare:e2e']).not.toContain('DEPLOY_TARGET');
-    expect(scripts['deploy:cloudflare']).toBe('tsx scripts/cloudflare-deploy.ts');
-    const ci = fs.readFileSync('.github/workflows/ci.yml', 'utf8');
-    const direct = ci.split('\n').filter((line) => /wrangler (deploy|versions)/.test(line) && !line.trim().startsWith('#'));
-    expect(direct).toEqual([]);
-    expect(ci).toContain('npm run deploy:cloudflare -- release');
+    function expand(name: string, inherited: Record<string, string> = {}): { command: string; env: Record<string, string> }[] {
+      return scripts[name].split('&&').flatMap((part) => {
+        const words = part.trim().split(/\s+/);
+        const env = { ...inherited };
+        while (/^\w+=/.test(words[0])) {
+          const [key, value] = words.shift()!.split('=');
+          env[key] = value;
+        }
+        return words[0] === 'npm' && words[1] === 'run' ? expand(words[2], env) : [{ command: words.join(' '), env }];
+      });
+    }
+    for (const [name, production] of [['build:cloudflare', true], ['build:cloudflare:e2e', false]] as const) {
+      const actions = expand(name);
+      for (const command of ['next build', 'tsx scripts/build-cloudflare.ts']) {
+        const { env } = actions.find((action) => action.command === command)!;
+        expect(cloudflareBuild(env)).toBe(true);
+        expect(deploymentHost(env)).toBe(production ? 'Cloudflare' : null);
+        expect(env.CONTENT_ROOTS).toBe(production ? undefined : 'content:e2e/fixtures/content');
+      }
+    }
+    expect(expand('deploy:cloudflare')).toEqual([{ command: 'tsx scripts/cloudflare-deploy.ts', env: {} }]);
   });
 });

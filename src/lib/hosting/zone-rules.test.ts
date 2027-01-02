@@ -8,6 +8,28 @@ const MARKDOWN = 'text/markdown, text/html;q=0.9';
 const BROWSER = 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8';
 const request = (path: string, accept = MARKDOWN, method = 'GET', host = 'www.thebharatrepo.com'): RuleRequest => ({ host, method, path, accept });
 
+// Interpret the emitted subset independently of the local proxy's matches callbacks.
+// Refuse unknown forms, including a disjunction that escapes its parentheses.
+function applies(expression: string, r: RuleRequest): boolean {
+  if (!expression.startsWith('(') || !expression.endsWith(')')) throw new Error(expression);
+  return expression.slice(1, -1).split(' and ').map((term) => {
+    const equal = /^(http\.host|http\.request\.uri\.path) eq "([^"]+)"$/.exec(term);
+    if (equal) return (equal[1] === 'http.host' ? r.host : r.path) === equal[2];
+    const methods = /^http\.request\.method in \{("[A-Z]+"(?: "[A-Z]+")*)\}$/.exec(term);
+    if (methods) return methods[1].split(' ').includes(JSON.stringify(r.method));
+    const accept = /^any\(http\.request\.headers\["accept"\]\[\*\] contains "([^"]+)"\)$/.exec(term);
+    if (accept) return r.accept.includes(accept[1]);
+    const suffix = /^not ends_with\(http\.request\.uri\.path, "([^"]+)"\)$/.exec(term);
+    if (suffix) return !r.path.endsWith(suffix[1]);
+    if (!term.startsWith('(') || !term.endsWith(')')) throw new Error(term);
+    return term.slice(1, -1).split(' or ').map((prefix) => {
+      const match = /^starts_with\(http\.request\.uri\.path, "([^"]+)"\)$/.exec(prefix);
+      if (!match) throw new Error(prefix);
+      return r.path.startsWith(match[1]);
+    }).some(Boolean);
+  }).every(Boolean);
+}
+
 describe('the zone rules that answer a request for Markdown', () => {
   it('rewrite a page asked for as Markdown to its own .md file, and nothing else', () => {
     expect(rewriteMarkdownRequest(request('/'))).toBe('/home.md');
@@ -36,11 +58,11 @@ describe('the zone rules that answer a request for Markdown', () => {
     const rules = markdownRewriteRules();
     expect(rules).toHaveLength(2);
     for (const path of ['/', '/archive/person/ashoka', '/learn/x']) expect(rules.filter((r) => r.matches(request(path)))).toHaveLength(1);
-    for (const { expression } of rules) {
-      expect(expression).not.toMatch(/ matches | ~ |regex_replace/);
-      expect(expression).toContain('http.host eq "www.thebharatrepo.com"');
-      expect(expression.length).toBeLessThan(4096);
-      expect(expression.split('(').length).toBe(expression.split(')').length);
+    for (const rule of rules) expect(rule.expression.length).toBeLessThan(4096);
+    for (const path of ['/', '/archive/person/ashoka', '/learn/x', '/music/x', '/history/x', '/hi/archive/person/ashoka', '/robots.txt', '/learn/x.md', '/learn/x.txt', '/learn/x/']) {
+      for (const r of [request(path), request(path, MARKDOWN, 'HEAD'), request(path, BROWSER), request(path, MARKDOWN, 'POST'), request(path, MARKDOWN, 'GET', 'example.org')]) {
+        expect(rules.map((rule) => applies(rule.expression, r)), JSON.stringify(r)).toEqual(rules.map((rule) => rule.matches(r)));
+      }
     }
     expect(rules[0].path).toEqual({ type: 'static', value: '/home.md' });
     expect(rules[1].path).toEqual({ type: 'dynamic', value: 'concat(http.request.uri.path, ".md")' });

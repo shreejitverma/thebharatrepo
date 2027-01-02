@@ -134,6 +134,8 @@ describe('_headers', () => {
       expect(headerRules(headersFile(on))('/sitemap.xml').has('x-service-bindings')).toBe(false);
     }
     expect(Object.fromEntries(headers('/robots.txt'))).toMatchObject({ 'strict-transport-security': 'max-age=63072000', 'access-control-allow-origin': '*' });
+    expect(headers('https://pr-12-thebharatrepo.owner.workers.dev/home.md').get('x-robots-tag')).toBe('noindex');
+    expect(headers('https://www.thebharatrepo.com/home.md').has('x-robots-tag')).toBe(false);
     expect(headers('/home.md').get('x-markdown-asset')).toBe('/home.md');
     for (const path of ['/_next/static/chunks/a.js', '/fonts/v1/a.woff2']) expect(headers(path).get('cache-control')).toBe('public, max-age=31536000, immutable');
     for (const root of ['/pagefind', '/hi/pagefind']) {
@@ -381,7 +383,7 @@ describe('Workers of their own', () => {
     expect(own).toMatchObject({ main: '../../cloudflare/site.ts', services: [{ binding: 'AGENTS', service: 'thebharatrepo-agents', entrypoint: 'AgentEndpoints' }] });
     // Every public address of the endpoints still runs the site's Worker first.
     for (const path of WORKER_ENDPOINTS) expect(own.assets.run_worker_first).toContain(path);
-    expect(fs.readFileSync('cloudflare/agents.ts', 'utf8')).toContain('export class AgentEndpoints extends WorkerEntrypoint');
+    // The Cloudflare MCP handshake in e2e/agents.spec.ts exercises this entrypoint in workerd.
   });
 
   it('for the monitor: last, on a clock, with no address and no files, asking by the front door', () => {

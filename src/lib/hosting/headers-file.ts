@@ -1,8 +1,7 @@
 /**
  * What a `_headers` file does to the response for a path, worked out as Cloudflare's asset layer does it: every rule
  * whose pattern matches applies, in the byte order of the patterns; a rule first takes back the headers it names with
- * "!", then sets its own, and a header set by two rules is joined with a comma. Only rules for a path are read, not the
- * ones for a whole URL (https://developers.cloudflare.com/workers/static-assets/headers/).
+ * "!", then sets its own, and a header set by two rules is joined with a comma. Pass a full URL to include host-specific rules (https://developers.cloudflare.com/workers/static-assets/headers/).
  *
  * The build uses it to check every page of the export (scripts/build-cloudflare.ts), and the tests to check the rules.
  */
@@ -39,11 +38,12 @@ export function headerRules(text: string): (path: string) => Map<string, string>
     if (header.startsWith('! ')) rule.unset.push(header.slice(2).toLowerCase());
     else rule.set.push([header.slice(0, header.indexOf(':')).toLowerCase(), header.slice(header.indexOf(':') + 1).trim()]);
   }
-  const inOrder = rules.filter((r) => r.pattern.startsWith('/')).sort((a, b) => Buffer.compare(Buffer.from(a.pattern), Buffer.from(b.pattern)));
+  const inOrder = rules.sort((a, b) => Buffer.compare(Buffer.from(a.pattern), Buffer.from(b.pattern)));
   return (path) => {
+    const url = path.startsWith('https://') ? new URL(path) : null;
     const headers = new Map<string, string>();
-    for (const { matches, unset, set } of inOrder) {
-      const found = matches.exec(path);
+    for (const { pattern, matches, unset, set } of inOrder) {
+      const found = matches.exec(pattern.startsWith('/') ? url?.pathname ?? path : path);
       if (!found) continue;
       for (const name of unset) headers.delete(name);
       for (const [name, template] of set) {

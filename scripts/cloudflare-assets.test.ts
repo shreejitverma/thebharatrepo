@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -61,7 +62,12 @@ describe('the files of each Worker', () => {
   it('tell Wrangler to leave another Worker\'s files out of the site, only while there is one', () => {
     const { out } = exported();
     writeAssetsIgnore(out, ['hi']);
-    expect(fs.readFileSync(path.join(out, '.assetsignore'), 'utf8').split('\n').slice(1, 4)).toEqual(['/hi/', '/hi.html', '/hi.txt']);
+    // Let Git apply the whole ignore file, including any later negation.
+    const root = path.dirname(out);
+    execFileSync('git', ['init', '--quiet', root]);
+    const actual = execFileSync('git', ['ls-files', '--others', '--exclude-per-directory=.assetsignore'], { cwd: out, encoding: 'utf8' })
+      .trim().split('\n').filter((file) => !['_headers', '_redirects', '.assetsignore'].includes(file)).sort();
+    expect(actual).toEqual(files(out, ['hi']));
     expect(files(out)).not.toContain('.assetsignore');
     writeAssetsIgnore(out, []);
     expect(fs.existsSync(path.join(out, '.assetsignore'))).toBe(false);
