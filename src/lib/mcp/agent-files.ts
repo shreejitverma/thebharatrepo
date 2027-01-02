@@ -1,7 +1,7 @@
 /**
  * The archive as the agent endpoints read it, made from the open data export at build time (scripts/build-cloudflare.ts). The export is
- * one document with everything in it; a Worker isolate has 128 MB, and holding the export, its Hindi files and the indexes over
- * them would have filled that at about 7,400 records. So it is split by when it is needed:
+ * one document with everything in it, too much for the 128 MB of a Worker isolate as the archive grows (measured in
+ * docs/deploy/cloudflare.md, "How the MCP server reads the archive"). So it is split by when it is needed:
  *
  *   /agents/archive.json              what every answer may need, held in memory: each entity's names, summary, datings in short, relations
  *                                     and bonds, and every source, article, debate, learning path, telling and lineage whole.

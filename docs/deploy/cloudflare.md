@@ -350,9 +350,12 @@ Not compared by the script, and worth knowing:
 
 - `/index.html` and `/index` redirect to `/` for the same reason as `.html`.
 - The `.txt` payload files are new public URLs (`/history.txt`). They are not linked from anywhere a crawler follows.
-- `Cache-Control` on pages and files is `public, max-age=0, must-revalidate` from both Vercel and Cloudflare.
+- `Cache-Control` on pages and files is `public, max-age=0, must-revalidate` from both Vercel and Cloudflare, except where the Worker's answer depends on `Accept` (the home page and English content pages, as HTML or negotiated Markdown).
+  Those are sent `private, max-age=0, must-revalidate`, so no shared cache keeps them; not `no-store`, which would end the browser's instant Back.
   Production once sent `max-age=14400` on a few files (`robots.txt`, `pagefind.js`, the icons), which matched a Cloudflare zone Browser Cache TTL rather than anything in this repository.
   On 2026-12-23 those files answered `max-age=0` ([Production checks](#production-checks), zone settings).
+- The Worker marks Markdown with `X-Markdown-Asset`: the path for a direct `.md` request, `negotiated` (with a `Content-Location`) for one chosen by `Accept`.
+  The deploy check for [static pages](#every-page-a-static-asset) reads it.
 - Vercel sent `Content-Disposition: inline; filename=...`; Cloudflare sends none.
 - Range requests: Workers static assets answer a `Range` request with the whole file and status 200. The site serves no media that needs ranges.
 
@@ -489,7 +492,7 @@ The same two rules now cover Cloudflare (`src/lib/hosting/target.ts`):
 
 | Job | Runs | Does |
 |---|---|---|
-| `cloudflare` | Every pull request and `main` | Builds the export with the fixture content and the `next start` build, runs `compare-hosts.ts` between them, and runs the Chromium Playwright project against the Cloudflare build. |
+| `cloudflare` | Every pull request and `main` | Builds the export with the fixture content and the `next start` build, runs `compare-hosts.ts` between them, and runs the Chromium Playwright project against the Cloudflare build. Then lays the same export out again with `staticPages`, `agentsWorker` and `languageWorkers` on, and repeats the comparison and the agents, site and language specs. |
 | `production-export` | Every pull request and `main` | Builds with `npm run build:cloudflare`, as the deploy does, so the `seo-verify`, click-depth and page weight checks run on the production content (the fixture builds fill empty states and would hide a problem). It needs no secrets and uploads nothing. |
 | `deploy-cloudflare` | `main` only, after `verify`, every `e2e` project, both `lighthouse` shards, `cloudflare` and `production-export` pass | Builds with `npm run build:cloudflare` and runs `npm run deploy:cloudflare -- release`. |
 | `preview-cloudflare` | Pull requests from this repository, when the repository variable `CLOUDFLARE_PREVIEWS` is `true` | Builds and uploads a version with the alias `pr-<number>`, which takes no traffic; its address is in the job summary. |

@@ -30,7 +30,7 @@ export const WIDTHS = [320, 640, 960] as const;
 export const ZOOM_WIDTH = 1600;
 /**
  * Quality to try, best first: the first whose 960-pixel file is within the budget is used for every width, and the last whatever
- * it gives. Measured on seven of the site's Commons pictures: 81 KB on average for AVIF at 50, 130 KB for WebP at 72 (SCALE.md 3.3).
+ * it gives. Measured on seven of the site's Commons pictures: 81 KB on average for AVIF at 50, 130 KB for WebP at 72.
  */
 export const ENCODERS: Readonly<Record<PictureFormat, { qualities: readonly number[]; effort: number; budget: number }>> = {
   avif: { qualities: [50, 45, 40], effort: 6, budget: 120_000 },
