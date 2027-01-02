@@ -240,6 +240,7 @@ describe('Search for Agents', () => {
 /* ---------- In the Worker ---------- */
 
 const ROUTES: WorkerRoutes = {
+  markdownSections: ['archive'],
   markdownPages: '/archive/[a-z]+/[a-z0-9-]+',
   negotiated: {},
   kaalchakraPaths: [],

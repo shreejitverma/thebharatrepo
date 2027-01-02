@@ -17,6 +17,7 @@ const routes = workerRoutes({
 const handle = createHandler(routes);
 
 const FILES: Record<string, { type: string; body: string }> = {
+  '/robots.txt': { type: 'text/plain', body: 'rules' },
   '/': { type: 'text/html; charset=utf-8', body: '<html lang="en">home' },
   '/home.md': { type: 'text/markdown', body: '# The Bharat Repo' },
   '/hi': { type: 'text/html; charset=utf-8', body: '<html lang="hi">home' },
@@ -64,8 +65,8 @@ describe('a language with a Worker of its own', () => {
   };
 
   it('gets what its routes do not name, with the query, and nothing else', async () => {
-    for (const path of ['/hi', '/hi?from=x', '/hi.txt?_rsc=1', '/hi/archive/person/ashoka']) expect(await ask(path), path).toMatchObject({ status: 200, from: 'hi', asked: [path] });
-    for (const path of ['/', '/history', '/hindi', '/archive/person/ashoka']) expect((await ask(path)).asked, path).toEqual([]);
+    for (const path of ['/hi', '/hi.html', '/hi?from=x', '/hi.txt?_rsc=1', '/hi/archive/person/ashoka']) expect(await ask(path), path).toMatchObject({ status: 200, from: 'hi', asked: [path] });
+    for (const path of ['/', '/history', '/hindi', '/hi.json', '/hi.txt.js', '/archive/person/ashoka']) expect((await ask(path)).asked, path).toEqual([]);
   });
 
   it('is asked for a script this build does not have, and a script nobody has is a 404 that is not kept', async () => {
@@ -115,17 +116,29 @@ describe('a request the zone rewrote to a page\'s .md address', () => {
     expect([worker.status, await worker.text(), worker.headers.get('content-location')]).toEqual([200, '# Ashoka', '/archive/person/ashoka.md']);
   });
 
-  it('is sent on from an old page, and is the page itself where there is no Markdown', async () => {
-    const old = (await get('/archive/concept/rigvedic-sarasvati.md?x=1', MARKDOWN)).response;
+  it.each([MARKDOWN, {}])('answers old pages and listings consistently for %j', async (headers) => {
+    const old = (await get('/archive/concept/rigvedic-sarasvati.md?x=1', headers)).response;
     expect([old.status, old.headers.get('location')]).toEqual([308, '/archive/concept/ghaggar-hakra-sarasvati-debate?x=1']);
-    const listing = (await get('/learn/how-we-date-ashoka/print.md', MARKDOWN)).response;
+    const listing = (await get('/learn/how-we-date-ashoka/print.md', headers)).response;
     expect([listing.status, listing.headers.get('content-type'), listing.headers.get('vary')]).toEqual([200, 'text/html; charset=utf-8', 'Accept']);
     expect(await listing.text()).toBe('<html lang="en">print');
   });
 
-  it('is the 404 page for an unknown record, and a .md address nobody asked Markdown of is never the page', async () => {
+  it('never aliases assets outside the rewrite surface', async () => {
     for (const path of ['/archive/person/nobody.md', '/nowhere.md']) expect((await get(path, MARKDOWN)).response.status, path).toBe(404);
-    for (const path of ['/archive/concept/rigvedic-sarasvati.md', '/learn/how-we-date-ashoka/print.md']) expect((await get(path)).response.status, path).toBe(404);
+    for (const path of ['/robots.txt.md', '/archive/person/ashoka.txt.md', '/archive/person/ashoka.md.md']) {
+      expect((await get(path, MARKDOWN)).response.status, path).toBe(404);
+    }
+  });
+
+  it('protects every negotiated outcome from shared caches', async () => {
+    for (const path of ['/', '/archive/person/ashoka', '/archive/person/nobody', '/archive/concept/rigvedic-sarasvati']) {
+      for (const headers of [MARKDOWN, {}]) {
+        const { response } = await get(path, headers);
+        expect(response.headers.get('vary'), path).toContain('Accept');
+        expect(response.headers.get('cache-control'), path).toMatch(/private|no-store/);
+      }
+    }
   });
 });
 

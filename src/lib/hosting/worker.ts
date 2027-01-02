@@ -48,6 +48,7 @@ export interface NegotiatedPage {
 export interface WorkerRoutes {
   /** Source of a regular expression matching, whole, the path of every English page kind that has a Markdown rendition. */
   markdownPages: string;
+  markdownSections: readonly string[];
   /** Pages negotiated by exact path: the home page, "/". */
   negotiated: Readonly<Record<string, NegotiatedPage>>;
   /** The Kaalchakra page in every language: "/kaalchakra", "/hi/kaalchakra". */
@@ -146,10 +147,11 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
   /**
    * A request for a page that asked for Markdown, after the zone's rules rewrote it to `<page>.md` (./zone-rules.ts), where there is no such file.
    * It is answered as the page's own address would be: an old page redirects, a page without a Markdown rendition (a
-   * listing) is served as it is. Null when it is neither, or when the request never asked for Markdown.
+   * listing) is served as it is. Only the address determines this fallback, including for direct .md requests.
    */
   async function rewritten(request: Request, url: URL, page: string, assets: Assets, site: Record<string, string>): Promise<Response | null> {
-    if (!acceptsMarkdown(request)) return null;
+    if (!['GET', 'HEAD'].includes(request.method) || page.endsWith('/') || page.endsWith('.txt') || page.endsWith('.md')) return null;
+    if (!routes.markdownSections.some((section) => page.startsWith(`/${section}/`))) return null;
     if (Object.prototype.hasOwnProperty.call(routes.pathRedirects, page)) return redirect(`${routes.pathRedirects[page]}${url.search}`, site);
     const response = await assets.fetch(withPath(request, page));
     // Found, unchanged, or sent on by the asset layer ("/history.html"): all but an error.
@@ -159,11 +161,13 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
   return async function handle(request: Request, assets: Assets, env: WorkerEnv = {}): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
-    const site = siteHeaders(url);
+    const isPage = markdownPage.test(pathname);
+    const negotiated = isPage || Object.hasOwn(routes.negotiated, pathname);
+    const site = negotiated ? { ...siteHeaders(url), Vary: 'Accept', 'Cache-Control': 'private, no-store' } : siteHeaders(url);
 
     // A language with a Worker of its own. Its routes in the zone send it nearly everything; what still comes here is what a route cannot name
     // ("/hi?from=x": a route without a wildcard matches no query, and "/hi*" would match /history), and the workers.dev address.
-    const language = routes.languageWorkers.find(({ prefix }) => pathname === prefix || pathname.startsWith(`${prefix}/`) || pathname.startsWith(`${prefix}.`));
+    const language = routes.languageWorkers.find(({ prefix }) => pathname === prefix || pathname.startsWith(`${prefix}/`) || pathname === `${prefix}.html` || pathname === `${prefix}.txt`);
     if (language) return fetcher(env, language.binding).fetch(request);
 
     // The agent endpoints: APIs, not pages, so never indexed; their own CORS and caching headers stand beside the site's.
@@ -198,12 +202,11 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
 
     const withoutExtension = pathname.endsWith('.md') ? pathname.slice(0, -'.md'.length) : null;
     const isMarkdownFile = withoutExtension !== null && markdownPage.test(withoutExtension);
-    const isPage = markdownPage.test(pathname);
     if (isMarkdownFile || (isPage && acceptsMarkdown(request))) {
       const page = isMarkdownFile ? withoutExtension : pathname;
       const response = await assets.fetch(isMarkdownFile ? request : withPath(request, `${pathname}.md`));
       // No rendition: an unknown record, or an unpublished debate; or an old page, which its rewritten request still has to be sent on from.
-      if (response.status === 404) return (await rewritten(request, url, page, assets, site)) ?? notFound(request, assets, { ...site, Vary: 'Accept' });
+      if (response.status === 404) return (isMarkdownFile && await rewritten(request, url, page, assets, site)) || notFound(request, assets, site);
       return withHeaders(response, {
         ...site,
         'Content-Type': MARKDOWN_TYPE,
