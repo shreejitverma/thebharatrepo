@@ -3,12 +3,11 @@
  * A plain module, so server components can import the values: a constant exported from a 'use client' file would arrive as a client reference.
  * The files and their encoding are described in kaalchakra-files.ts.
  *
- * Every other language shares the core and has its own files under /<code>/data/: the names of its translated entries,
- * their entry text, and the filter's text. They are under the language's prefix, like its pages, so that a language served
- * by a Worker of its own brings them along (`languageWorkers` in src/lib/hosting/switches.ts).
+ * Every other language shares the core and has its own files under /data/<code>/: the names of its translated entries,
+ * their entry text, and the filter's text. They stay on the site with the core and English fallback through rollbacks.
  */
 
-import { DEFAULT_LOCALE, localePath, type Locale } from '../../i18n/locales';
+import { DEFAULT_LOCALE, type Locale } from '../../i18n/locales';
 import { packOf } from '../hash';
 
 /** The Kaalchakra core: every entry with what the views draw from, fetched by the client instead of being inlined in the page. Shared by every language. */
@@ -20,9 +19,9 @@ export const KC_ITEMS_URL = '/data/kaalchakra.json';
  */
 export const KC_WHEEL_MARKS_URL = '/data/kaalchakra-wheel.svg';
 
-/** Directory of a language's files: /data for English, /<code>/data for every other language. */
+/** Directory of a language's files: /data for English, /data/<code> for every other language. */
 function dataDir(locale: Locale): string {
-  return localePath(locale, '/data');
+  return locale === DEFAULT_LOCALE ? '/data' : `/data/${locale}`;
 }
 
 /**

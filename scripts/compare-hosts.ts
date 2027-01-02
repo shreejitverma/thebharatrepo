@@ -286,9 +286,9 @@ function buildProbes(size: number): Probe[] {
   for (const f of listFiles(data)) add('open data', `/data/${f}`);
   for (const f of sample(listFiles(path.join(data, 'kaalchakra')), size, rand)) add('kaalchakra data', `/data/kaalchakra/${f}`);
   for (const locale of others) {
-    const own = path.join(ROOT, 'public', locale, 'data');
-    for (const f of listFiles(own)) add('kaalchakra data', `/${locale}/data/${f}`);
-    for (const f of sample(listFiles(path.join(own, 'kaalchakra')), size, rand)) add('kaalchakra data', `/${locale}/data/kaalchakra/${f}`);
+    const own = path.join(data, locale);
+    for (const f of listFiles(own)) add('kaalchakra data', `/data/${locale}/${f}`);
+    for (const f of sample(listFiles(path.join(own, 'kaalchakra')), size, rand)) add('kaalchakra data', `/data/${locale}/kaalchakra/${f}`);
   }
   for (const locale of LOCALE_CODES) {
     const url = pagefindDirectory(locale);

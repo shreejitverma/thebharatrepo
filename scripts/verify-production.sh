@@ -84,7 +84,6 @@ for p in /hi '/hi?from=check' /hi/kaalchakra /hi/archive /hi/archive/person/asho
 done
 missing /hi/no-such-page
 file /hi/pagefind/pagefind.js javascript
-file /hi/data/kaalchakra-names.json json
 fi
 
 if part site; then
@@ -102,6 +101,13 @@ file /data/manifest.json json
 file /data/archive.json json
 file /data/translations/hi/event.json json
 file /data/kaalchakra.json json
+for wheel in kaalchakra hi/kaalchakra-names hi/kaalchakra-search; do
+  get "/data/$wheel.json" -f -o "$TMP/${wheel##*/}.json" || bad "$wheel unavailable"
+done
+node -e '
+  const versions = process.argv.slice(1).map(file => require(file).version);
+  if (!versions[0] || new Set(versions).size !== 1) process.exit(1);
+' "$TMP"/kaalchakra*.json || bad "Kaalchakra core, names and filter versions must agree"
 file /pagefind/pagefind.js javascript
 file /robots.txt text/plain
 file /sitemap.xml xml

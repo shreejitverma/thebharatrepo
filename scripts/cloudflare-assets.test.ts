@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { KC_ITEMS_URL, kcNamesUrl, kcSearchUrl, kcEntryPackUrl } from '../src/lib/content/public-data';
 import { packOf } from '../src/lib/hash';
 import { RECORD_PACKS } from '../src/lib/mcp/archive';
 import { layOutAgentAssets, layOutLanguageAssets, walkAssets, writeAssetsIgnore } from './cloudflare-assets';
@@ -32,6 +33,18 @@ afterEach(() => {
 });
 
 describe('the files of each Worker', () => {
+  it('keeps the entire Hindi wheel and English fallback on the same Worker across rollbacks', () => {
+    const { out, build } = exported();
+    const paths = [KC_ITEMS_URL, kcNamesUrl('hi')!, kcSearchUrl('hi'), kcEntryPackUrl('x', 'hi'), kcEntryPackUrl('x')].map((url) => url.slice(1));
+    for (const file of paths) {
+      fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
+      fs.writeFileSync(path.join(out, file), 'generation');
+    }
+    const hindi = files(layOutLanguageAssets(out, build, 'hi'));
+    expect(files(out, ['hi'])).toEqual(expect.arrayContaining(paths));
+    expect(hindi.filter((file) => paths.includes(file))).toEqual([]);
+  });
+
   it('split by language are every file once, but for the scripts and the 404 page, which each Worker has', () => {
     const { out, build } = exported();
     const all = files(out);

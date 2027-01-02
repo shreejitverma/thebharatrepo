@@ -18,15 +18,15 @@
  * up, so that editing one record changes its pack and not every pack.
  *
  * Only text depends on the language, so every language shares the core, and a translation adds three kinds of file
- * under /<code>/data/ (URLs in public-data.ts):
+ * under /data/<code>/ (URLs in public-data.ts):
  *
- *   names    /<code>/data/kaalchakra-names.json   for each translated entry, the text the core carries in English: its
+ *   names    /data/<code>/kaalchakra-names.json   for each translated entry, the text the core carries in English: its
  *                                                 name and, where they differ, its place name and the labels of its
  *                                                 extents and routes. Loaded with the core and laid over it (applyNames).
- *   entry    /<code>/data/kaalchakra/<pack>.json  the text of the translated entries of a pack, in the same format as the English
+ *   entry    /data/<code>/kaalchakra/<pack>.json  the text of the translated entries of a pack, in the same format as the English
  *                                                 one. Only translated entries have one: an entry absent from the
  *                                                 names file reads the English pack, and its text is English.
- *   search   /<code>/data/kaalchakra-search.json  the filter's text for every entry in that language: the translated text
+ *   search   /data/<code>/kaalchakra-search.json  the filter's text for every entry in that language: the translated text
  *                                                 and the English name of a translated entry, English text for the rest.
  *
  * Client-safe: no zod, no Node modules.
@@ -131,8 +131,8 @@ export function encodeCore(items: readonly KcItem[], version: string): KcCoreFil
  * What an entry's text has to agree on with the core: its datings, to whose order the labels and notes refer. The page works it out
  * from the core it has and the build from the record.
  */
-export function datingsStamp(datings: readonly Pick<KcCoreDating, 'method' | 'grade' | 'earliest' | 'latest' | 'best'>[]): string {
-  return fnv1a(datings.map((d) => [d.method, d.grade, d.earliest, d.latest, d.best ?? ''].join()).join(';')).toString(36);
+export function datingsStamp(datings: readonly KcCoreDating[]): string {
+  return fnv1a(datings.map((d) => [d.method, d.grade, d.earliest, d.latest, d.best ?? '', d.precision, !!d.circa].join()).join(';')).toString(36);
 }
 
 /** The packs of a language's entry texts, by file name without its extension; an empty pack is written too, so that every pack exists. */

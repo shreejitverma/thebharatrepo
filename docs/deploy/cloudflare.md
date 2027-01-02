@@ -207,8 +207,8 @@ Another language is one more entry in that list.
 
 - **Who serves what.** Three routes send the language's addresses to its Worker: `/hi`, `/hi/*` and `/hi.txt*`. A route without a wildcard matches no query string, and `/hi*` would take `/history`, so `/hi?from=x` still reaches the site's Worker, which passes it on.
 - **Before the routes exist** the site's Worker passes all of `/hi` on, so the switch can be turned on first and the routes added after; each such view is a billed request until they are.
-- **What is under the language's prefix**: pages, payloads, its search index (`/hi/pagefind/`) and its Kaalchakra text (`/hi/data/`).
-- **What stays on the site**: scripts, styles and fonts, the sitemaps of every language, the open data. The build that makes them is one build, so `hreflang` and the sitemaps are checked across both, as before.
+- **What is under the language's prefix**: pages, payloads and its search index (`/hi/pagefind/`).
+- **What stays on the site**: scripts, styles and fonts, the sitemaps of every language, the open data and all Kaalchakra files so the core, names, filters and fallback packs roll back together. The build that makes them is one build, so `hreflang` and the sitemaps are checked across both, as before.
 - **Two versions at once.** A language's pages may be a build older or newer than the site, for the minutes of a deploy or after one was rolled back. Each Worker therefore carries the scripts and styles of its own build; when the site's Worker misses one, it asks the languages' Workers. The links between languages load the page in full when the two builds have different client code, as the router does after any deploy.
 - **404 pages** are the same page, from either Worker.
 
@@ -385,7 +385,7 @@ What the files are, by category, on 2027-01-01 (3,669 entities, 2,198 sources, e
 | 6,720 | Search fragments, `/pagefind/fragment` and `/hi/pagefind/fragment`, at most 4,000 a language | Search, for the results shown |
 | 5,985 | Markdown renditions, `.md` | Agents (`rel="alternate"` and requests for Markdown) |
 | 1,302 | Per-segment payloads, three per page that links prefetch: `__next._tree.txt`, the layout's `__next.$d$lang.txt` and the page's `__next.….__PAGE__.txt` | The router, to prefetch a link in view (after a `HEAD` of the page) |
-| 1,024 | Kaalchakra entry texts, 512 packs a language, `/data/kaalchakra` and `/hi/data/kaalchakra` | The Kaalchakra, when an entry is opened |
+| 1,024 | Kaalchakra entry texts, 512 packs a language, `/data/kaalchakra` and `/data/hi/kaalchakra` | The Kaalchakra, when an entry is opened |
 | 2,048 | Name index, 1,024 packs a language, `/pagefind/names` and `/hi/pagefind/names` | Search, one for a query |
 | 527 | What the agent endpoints read, `/agents` | The Worker |
 | 38 | The drawings of the epics' family trees, `/mahabharata/drawings` and `/ramayana/drawings`, in each language | A tree page, one each |

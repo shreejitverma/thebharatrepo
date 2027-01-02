@@ -32,6 +32,16 @@ describe('the Kaalchakra files', async () => {
   const graph = loadContentUncached();
   const items = buildKaalchakraIndex(graph);
 
+  it('rejects notes after a precision-only or circa-only change', () => {
+    const item = items.find((i) => i.datings.length)!;
+    const dating = { ...item.datings[0], precision: 'year' as const, circa: false };
+    const original = encodeEntryText({ ...item, datings: [dating] }).stamp;
+    for (const change of [{ precision: 'century' as const }, { circa: true }]) {
+      const core = decodeCore(encodeCore([{ ...item, datings: [{ ...dating, ...change }] }], 'new'));
+      expect(datingsStamp(core[0].datings)).not.toBe(original);
+    }
+  });
+
   it('decode the core to exactly what the full index gives the views, for every entry', () => {
     const file = JSON.parse(JSON.stringify(encodeCore(items, 'v1')));
     expect(isCoreFile(file)).toBe(true);

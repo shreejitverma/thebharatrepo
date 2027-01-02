@@ -5,7 +5,7 @@
  *   public/data/kaalchakra/<pack>.json   the text of the entries of one pack, read when the panel opens one of them
  *   public/data/kaalchakra-search.json   the text the filter matches besides names
  *   public/data/kaalchakra-wheel.svg     the marks of the home page's static wheel, drawn there with <use>
- * and, for each other language (src/i18n/locales.ts), under public/<code>/data/:
+ * and, for each other language (src/i18n/locales.ts), under public/data/<code>/:
  *   kaalchakra-names.json                the names of the translated entries, laid over the core
  *   kaalchakra/<pack>.json               the text of the translated entries of one pack
  *   kaalchakra-search.json               the filter's text for every entry in that language
@@ -53,8 +53,12 @@ function writeEntries(locale: Locale, entries: readonly KcItem[]): void {
   fs.renameSync(staging, entryDir);
 }
 
-// Until 2027-01-01 a language's files were in public/data/<code>/; a checkout built before then must not publish them again.
-for (const locale of LOCALE_CODES) fs.rmSync(path.join(pub, 'data', locale), { recursive: true, force: true });
+// Remove only the previous layout's generated wheel files.
+for (const locale of LOCALE_CODES) {
+  for (const name of ['kaalchakra', 'kaalchakra-names.json', 'kaalchakra-search.json']) {
+    fs.rmSync(path.join(pub, locale, 'data', name), { recursive: true, force: true });
+  }
+}
 
 // Every language's text first and the core last: a reader that sees the new core finds the files of the same version already in place.
 for (const locale of LOCALE_CODES) {

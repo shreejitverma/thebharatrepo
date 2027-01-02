@@ -121,12 +121,22 @@ function loadPack(url: string): Promise<unknown> {
   if (!p) {
     p = fetchJson(url);
     packs.set(url, p);
-    p.catch(() => packs.delete(url));
+
   }
   return p;
 }
 
-function readEntry(pack: unknown, id: string, lang?: string): EntryTextResult {
+async function readEntry(url: string, id: string, lang?: string): Promise<EntryTextResult> {
+  const pending = loadPack(url);
+  try {
+    return validatedEntry(await pending, id, lang);
+  } catch (error) {
+    if (packs.get(url) === pending) packs.delete(url);
+    throw error;
+  }
+}
+
+function validatedEntry(pack: unknown, id: string, lang?: string): EntryTextResult {
   const entry = typeof pack === 'object' && pack !== null && Object.hasOwn(pack, id) ? (pack as KcEntryPack)[id] : undefined;
   if (!entry) throw new Error('no text for this entry');
   const { stamp, ...text } = entry;
@@ -140,12 +150,12 @@ function readEntry(pack: unknown, id: string, lang?: string): EntryTextResult {
  */
 function requestEntry(id: string, locale: Locale): Tracked<EntryTextResult> {
   const translation = loadNames(locale);
-  if (!translation) return track(loadPack(kcEntryPackUrl(id)).then((pack) => readEntry(pack, id)));
+  if (!translation) return track(readEntry(kcEntryPackUrl(id), id));
   return track(
     translation.then((n) => {
       if (!n.ok) throw new Error(`names: ${n.error}`);
       const translated = Object.hasOwn(n.file.names, id);
-      return loadPack(kcEntryPackUrl(id, translated ? locale : DEFAULT_LOCALE)).then((pack) => readEntry(pack, id, translated ? n.file.lang : undefined));
+      return readEntry(kcEntryPackUrl(id, translated ? locale : DEFAULT_LOCALE), id, translated ? n.file.lang : undefined);
     }),
   );
 }

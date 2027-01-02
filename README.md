@@ -353,12 +353,12 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 - Until the search text arrives, the filter matches names only.
 - The core, the names and the search text carry the content version of the build that wrote them (a hash of the index), and an entry's text a stamp of its datings; text that does not fit the core is not shown beside it, and the panel asks for a reload instead.
   The stamp is the entry's own, so editing one record changes one pack.
-- Only text depends on the language, so every language shares the core, and a translation adds its own files under `public/<code>/data/` (below).
+- Only text depends on the language, so every language shares the core, and a translation adds its own files under `public/data/<code>/` (below).
 - Positional arrays and string dictionaries were measured on the core and saved 5 to 13% compressed (3 to 7% with brotli), not enough to give up a self-describing file.
 - The home page's wheel is static, so its marks are a file too: inline, every mark was in the HTML and again in the RSC payload, 2.0 MB raw and 208 KB gzip of a 2.0 MB page; the page is now 65 KB raw and 13 KB gzip (measured 2026-12-14).
   Its colours are CSS variables that the shapes inherit from the `<use>` element, so the marks follow the page's theme; a unit test holds the file to the shapes `WheelSvg` draws inline.
 
-Each other language (`src/i18n/locales.ts`) shares the core and adds three kinds of file under `public/<code>/data/`.
+Each other language (`src/i18n/locales.ts`) shares the core and adds three kinds of file under `public/data/<code>/`.
 Sizes for Hindi with 824 of 2,116 entries translated (measured 2026-12-09, compressed as above):
 
 | File | Holds | Loaded | Raw | Compressed |
