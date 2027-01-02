@@ -1,0 +1,81 @@
+id: person.kshemadhurti
+type: person
+kind: person
+names:
+  en: Kshemadhurti
+  iast: Kṣemadhūrti
+  native: क्षेमधूर्ति
+  qualifier: "name of Kaurava kings who fall on three different days"
+summary: >-
+  Kshemadhurti is a king on Duryodhana's side whose death the epic tells three times. Brihatkshatra beheads him
+  on the fourteenth day, Bhima kills him with a mace as king of the Kulutas on the sixteenth, and Satyaki shoots
+  him on the eighteenth. The text does not say how many men bore the name.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      On the twelfth day he and his brother Brihanta face a Satvata as two elephants face a lion. On the
+      fourteenth he follows three sons of Dhritarashtra against Bhima. The same day he cuts the bow of
+      Brihatkshatra of Kekaya and is beheaded by him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.45-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.70.35-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.82.1-7" }
+  - text: >-
+      In the first battle under Karna the king of the Kulutas challenges Bhima, elephant against elephant. They
+      fight with lances, then bows. He brings down Bhima's elephant; Bhima jumps clear, crushes his with a mace,
+      and kills him with the same mace as he comes on with his sword.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.8.25-45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.42" }
+  - text: >-
+      On the last day Satyaki sends a strong King Kshemadhurti to Yama with seven arrows. Before the war the
+      name stands in the list of kings born from the Krodhavasha demons and in Drupada's list of kings to be
+      asked for help.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.20.7-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.54-61" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.4.1-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.4.23-25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.59" }
+bonds:
+  - bond: slain-by
+    target: person.brihatkshatra-of-kekaya
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.82.5-7" }
+    note: >-
+      A Kshemadhurti is killed again on the sixteenth day and on the eighteenth.
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-16
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.8.42-45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.42" }
+    note: >-
+      As king of the Kulutas.
+  - bond: slain-by
+    target: person.satyaki
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-18
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.20.8" }
+tags:
+  - mahabharata
+  - king
+  - kaurava-ally
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

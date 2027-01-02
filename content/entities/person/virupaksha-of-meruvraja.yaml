@@ -1,0 +1,63 @@
+id: person.virupaksha-of-meruvraja
+type: person
+kind: person
+names:
+  en: Virupaksha (king of Meruvraja)
+  iast: Virūpākṣa (Meruvraja)
+  native: विरूपाक्ष
+  shared:
+    - Virupaksha
+  qualifier: "generous rakshasa king, friend of the crane Rajadharman"
+summary: >-
+  Virupaksha is a rakshasa king who rules the walled stone city of Meruvraja and feasts a thousand
+  brahmins at the full moon of Karttika. For his friend the crane Rajadharman's sake he makes the unworthy
+  Gautama rich. When the crane stops visiting he is the first to suspect murder, and he burns his friend's
+  body with full rites.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      In Bhishma's story he questions Gautama and learns that the man has nothing of a brahmin but his
+      birth: he does not study, and he lives among Shabaras with a Shudra wife who was married before.
+      Virupaksha considers what would be right, and decides to please the crane, whom he calls his
+      brother, his kinsman and the friend of his heart.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.165.2-9" }
+  - text: >-
+      He seats Gautama among the thousand learned brahmins of his feast, serves them on dishes of gold,
+      and tells them to take as many jewels as they can, and the dishes too. He holds back his rakshasas
+      and promises the guests safety for that one day.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.165.9-23" }
+  - text: >-
+      The crane never used to go home without seeing him, so after two days he sends his son to look. The son finds
+      the crane's skeleton at the banyan tree, and the rakshasas with him catch Gautama and bring him back with the
+      body, stripped of wings, bones and feet. Virupaksha weeps with his ministers and his priest and orders the man
+      killed. His rakshasas will not eat such flesh, so he has it given to robbers, and they will not touch it either.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.166.5-23" }
+  - text: >-
+      He builds a pyre with jewels, perfumes and cloth and performs the rites. The crane comes back to
+      life there and flies to him, and Indra comes to his city to tell him of the old curse behind the
+      death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.167.1-7" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.164.15" }
+relations:
+  - { kind: related-to, target: person.gautama-the-ungrateful, note: "He makes the man rich and later has him killed (12.165-166)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - rakshasa
+  - friendship
+  - gift-giving
+review:
+  status: draft
+  author: claude-opus-5-6

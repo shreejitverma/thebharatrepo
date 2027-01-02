@@ -5,12 +5,24 @@ names:
   en: Nahusha
   iast: Nahuṣa
   native: नहुष
-  qualifier: "Ikshvaku king, father of Yayati"
+  qualifier: "father of Yayati; of the Lunar or the Ikshvaku line"
 summary: >-
-  Nahusha is a king of the Ikshvaku line, the son of Ambarisha in both of Vasishtha's genealogies. Elsewhere
-  in the epic he is a model and a byword: Vasishtha tells Rama he will be consecrated as Nahusha consecrated
-  Yayati, the dead ascetic boy is bidden to go where Nahusha went, and Lakshmana recalls Yayati, son of
-  Nahusha, whom misfortune overtook even in Indra's world.
+  In the Mahabharata Nahusha, son of Ayu in the Lunar line, rules in Indra's place until Agastya curses him to become
+  a serpent; Yudhishthira frees him. In the Ramayana he is a king of the Ikshvaku line, the son of Ambarisha, and a
+  model and a byword: Vasishtha tells Rama he will be consecrated as Nahusha consecrated Yayati, the dead ascetic boy
+  is bidden to go where Nahusha went, and Lakshmana recalls Yayati, son of Nahusha, whom misfortune overtook even in
+  Indra's world.
+summaries:
+  kids: >-
+    Nahusha was a good king who became so mighty that he took the place of Indra, king of the gods. Then pride made
+    him blind. He made the great seers carry him, and his foot touched the seer Agastya. Agastya cursed him to
+    become a snake. As a huge snake he caught Bhima in the forest. Bhima's brother Yudhishthira talked with him so
+    well that the curse ended, and Nahusha went back to heaven.
+  teen: >-
+    In the Mahabharata's forest book Nahusha tells his own story. He rode through the sky and thought of no one but
+    himself, until Agastya, one of the seers he had forced to carry him, cursed him. As he fell he begged for
+    mercy, and Agastya promised that Yudhishthira would free him. Even a wise and brave man, he tells Yudhishthira,
+    can be led astray by success. The Ramayana has a King Nahusha too, in the line of Ikshvaku.
 datings:
   - method: traditional-puranic
     range:
@@ -49,6 +61,18 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.24-27" }
+  - text: >-
+      In the Aranyaka Parvan a huge serpent seizes Bhima in the forest and tells Yudhishthira that he is Nahusha.
+      Drunk with power, he had made a thousand seers carry his litter, and when his touch fell on Agastya the seer
+      cursed him to become a snake. Agastya promised that Yudhishthira would free him. After Yudhishthira has
+      answered his questions the curse ends, he lets Bhima go and returns to heaven.
+    grade: D
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.175.12-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.176.10-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.177.6-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.178.30-45" }
 corpus:
   - ramayana
 attested:
@@ -77,6 +101,7 @@ bonds:
     telling: mbh-ce
     speaker: person.nahusha
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.176.13-14" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.178.37-41" }
   - bond: cursed-by
     target: person.agastya
@@ -84,6 +109,14 @@ bonds:
     speaker: person.shalya
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.18.13" }
+  - bond: kin-of
+    target: person.svarbhanu
+    relation: grandparent
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23" }
+    note: >-
+      The verse names his mother only as Svarbhanavi, the daughter of Svarbhanu.
 tags:
   - ramayana
   - ikshvaku

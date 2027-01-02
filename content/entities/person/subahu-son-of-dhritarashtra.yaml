@@ -1,0 +1,84 @@
+id: person.subahu-son-of-dhritarashtra
+type: person
+kind: person
+names:
+  en: Subahu (son of Dhritarashtra)
+  iast: Subāhu Dhārtarāṣṭra
+  native: सुबाहु
+  shared:
+    - Subahu
+  qualifier: "one of the hundred sons, whose arms Yuyutsu cuts off"
+summary: >-
+  Subahu is one of the hundred sons of Dhritarashtra. Bhima strikes him down with six of his brothers on the
+  eighth day of the war; on the twelfth his brother Yuyutsu, who fights for the Pandavas, cuts off both his
+  arms; and on the seventeenth he is named once more among those who attack Bhima. The text does not explain it.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      On the eighth day Bhima shoots seven arrows at seven sons of Dhritarashtra, Subahu among them, and they
+      fall from their chariots. Sanjaya marvels that Bhima killed the brothers while Drona was trying to hold
+      him back.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.92.24-32" }
+  - text: >-
+      On the twelfth day he keeps his brother Yuyutsu from reaching Drona. As he shoots, Yuyutsu cuts off both
+      his arms, bow and arrow in hand, with two sharp arrows.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.13-14" }
+  - text: >-
+      Duryodhana still names a Subahu beside Duhshasana when he reassures Jayadratha, and again in the night
+      fighting. On the seventeenth day Subahu is among the brothers Duryodhana sends to save Karna from Bhima.
+      The verses that follow tell of the deaths of several of them but not of his.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.52.13-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.145.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.145.59-61" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.35.4-18" }
+origin:
+  mode: pot
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.18-24" }
+  note: >-
+    One of the hundred born from the embryos that Vyasa has kept in jars of ghee.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.3" }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.92.24-26" }
+  - bond: child-of
+    target: person.gandhari
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.1" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-08
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.92.24-32" }
+    note: >-
+      He is in the fighting again on the twelfth day and the seventeenth (7.24.13-14; 8.35.8).
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-6

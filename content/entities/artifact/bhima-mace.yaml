@@ -24,15 +24,17 @@ claims:
       Leaving the dice hall for exile, Bhima swears to kill Duryodhana with his mace.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.68.26-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.68.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.68.23-29" }
   - text: >-
-      In the last duel Bhima throws his mace at Duryodhana's thighs as he leaps, and breaks both of them.
+      In the last duel, as Duryodhana is about to leap again, Bhima throws his mace at his thighs and breaks both of
+      them.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.40-45" }
 relations:
   - { kind: related-to, target: person.bhima, note: "Its bearer." }
-  - { kind: related-to, target: person.duryodhana, note: "Bhima vows to kill him with his mace." }
+  - { kind: related-to, target: person.duryodhana, note: "Bhima vows to kill him with his mace, and fells him at Samantapanchaka (9.54.5-12; 9.57.45; 9.63.39)." }
   - { kind: related-to, target: event.maya-builds-the-hall, note: "Maya brings it for Bhima." }
   - { kind: related-to, target: person.maya-danava, note: "Brings it from the lake Bindusaras (2.3.5-6; 2.3.18)" }
 corpus:

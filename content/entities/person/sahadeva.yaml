@@ -33,7 +33,7 @@ claims:
       a learned man.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.11-14" }
   - text: >-
       On the last day of the war Shakuni attacks him with a lance; Sahadeva cuts the lance and Shakuni's arms with
       three arrows and then strikes off his head.
@@ -93,7 +93,7 @@ bonds:
     target: person.kripa
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.18-21" }
   - bond: pupil-of
     target: person.drona
     telling: mbh-ce
@@ -112,10 +112,15 @@ bonds:
     telling: mbh-ce
     speaker: person.kunti
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.116.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.70.3" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.70.8" }
-    note: Before entering the fire Madri asks Kunti to treat her two sons as her own. Kunti
-      later calls Sahadeva her son.
+    note: Before entering the fire Madri asks Kunti to treat her two sons as her own (1.116.28). Kunti later calls
+      Sahadeva her son.
+image:
+  commons: "File:Draupadi and Pandavas.jpg"
+  alt: Ravi Varma Press print of about 1910 showing Yudhishthira and Draupadi enthroned, Bhima and Arjuna seated below, and Nakula and Sahadeva standing behind
+  credit: Raja Ravi Varma, Ravi Varma Press
+  license: Public domain
 tags:
   - mahabharata
   - kuru

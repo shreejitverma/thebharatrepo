@@ -1,0 +1,82 @@
+id: person.pratikamin
+type: person
+kind: person
+names:
+  en: Pratikamin
+  iast: Prātikāmin
+  native: प्रातिकामिन्
+  qualifier: "Duryodhana's usher, sent to fetch Draupadi"
+summary: >-
+  Pratikamin is the suta whom Duryodhana sends from the dice hall to fetch Draupadi as a slave. He carries her
+  question back to the hall. Ordered once more to bring her, he fears her anger and asks what he should say, and
+  Duryodhana sends Duhshasana instead. The word may be the title of an usher and not his own name.
+summaries:
+  kids: >-
+    After Yudhishthira lost everything at dice, Duryodhana sent his servant Pratikamin to fetch Draupadi. She
+    sent him back with a question: had Yudhishthira lost himself first, or her? He asked it before the whole
+    hall, and Yudhishthira could not answer. Told again to bring her, Pratikamin was afraid and did not know
+    what to say.
+  teen: >-
+    Pratikamin is only a messenger, but Draupadi makes him the bearer of her question about what Yudhishthira
+    still had the right to stake. He tells her that he thinks the ruin of the Kauravas has come. Duryodhana says
+    that the man fears Bhima; the narrator says that he fears Draupadi's anger. Duhshasana is sent in his place.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Duryodhana tells him to bring Draupadi and not to fear the Pandavas. He tells her that Yudhishthira,
+      maddened by the dice, has lost her to Duryodhana, and that he is to take her to her tasks in
+      Dhritarashtra's house. She sends him back to ask Yudhishthira whether he lost himself first or her. Asked
+      in the hall, Yudhishthira gives him no answer.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.1-9" }
+  - text: >-
+      Sent again, he tells her as if in pain that the men of the hall are calling her, and that he thinks the
+      ruin of the Kauravas has come. When he is ordered yet again to bring her, he is afraid of her anger and
+      asks the hall what he should say to her. Duryodhana says that the man is afraid of Bhima, and sends
+      Duhshasana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.11-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.16-19" }
+  - text: >-
+      On Dhritarashtra's word he overtakes Yudhishthira, who is already far along the road, and calls him back
+      to play again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.67.1-2" }
+  - text: >-
+      In the forest Bhima says that the brothers are in danger because he did not kill this man in the hall.
+      Before his last fight with Duryodhana he counts him among the dead, and does not say who killed him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.296.2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.32.43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.55.33" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.1" }
+relations:
+  - { kind: related-to, target: event.draupadi-questions-assembly, note: "He carries her question to the hall (2.60.7-8)." }
+  - { kind: related-to, target: event.pandavas-lose-dice-game, note: "He calls Yudhishthira back to the second game (2.67.1-2)." }
+bonds:
+  - bond: servant-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.17" }
+  - bond: servant-of
+    target: person.duryodhana
+    telling: mbh-ce
+    speaker: person.duryodhana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.18" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -15,6 +15,17 @@ summary: >-
   lap the extra arms and eye fell away; when that happened in Krishna's lap, his mother won Krishna's promise to
   pardon a hundred of his offences. At Yudhishthira's Rajasuya he objects to the first honour given to Krishna and
   insults him, and Krishna cuts off his head with his discus.
+summaries:
+  kids: >-
+    Shishupala, king of Chedi, was Krishna's cousin. He was born with three eyes and four arms, and it was foretold
+    that he would be killed by the man in whose lap the extra eye and arms fell away. That happened in Krishna's
+    lap. His mother begged Krishna to forgive her son, and he promised to bear a hundred wrongs. At Yudhishthira's
+    great sacrifice Shishupala insulted him, and Krishna killed him.
+  teen: >-
+    At his royal sacrifice Yudhishthira gives Krishna the first honour, and Shishupala objects before all the
+    kings. He taunts Krishna with his wife Rukmini, who he says was promised to him first, and tells him to forgive
+    him or not, as he likes. Krishna cuts off his head with the discus, and the kings see a light rise from the
+    body and enter Krishna. The epic says that the daitya Hiranyakashipu had been born again as Shishupala.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -54,6 +65,14 @@ claims:
     sources:
       - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.42-52" }
       - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.66-73" }
+  - text: >-
+      At the Rajasuya Yudhishthira asks Bhishma who should receive the guest gift of honour. Bhishma names Krishna,
+      and Sahadeva brings it to him. Shishupala will not bear it: he reproaches Bhishma and Yudhishthira in the
+      assembly and says that Krishna, who is no king, does not deserve a king's honour among so many kings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.33.26-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.34.1-5" }
 corpus:
   - mahabharata
 attested:
@@ -75,25 +94,67 @@ bonds:
     event: event.shishupala-slain
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.21-25" }
-  - bond: kin-of
-    target: person.shura
-    relation: grandparent
-    telling: harivamsha-ce
-    sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19-20" }
-    note: His mother Shrutashrava is Shura's daughter.
   - bond: ally-of
     target: person.jarasandha
     telling: mbh-ce
     speaker: person.krishna
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.8-9" }
     note: Krishna says he had become the commander of Jarasandha's army.
   - bond: incarnation-of
     target: person.hiranyakashipu
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.5" }
+  - bond: child-of
+    target: person.damaghosha
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    speaker: person.yudhishthira
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.30" }
+  - bond: child-of
+    target: person.damaghosha
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.15.3" }
+  - bond: child-of
+    target: person.damaghosha
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.20-21" }
+  - bond: child-of
+    target: person.shrutashrava
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.20-21" }
+  - bond: child-of
+    target: person.shrutashrava
+    role: mother
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.16.2" }
+    note: >-
+      Krishna calls him Shrautashrava, the son of Shrutashrava.
+image:
+  commons: "File:Mola Ram - Shispul Arguing with Rukmini's Father, Bhishmaka, page from a Rukmini Manga - 1984.66 - Cleveland Museum of Art.tif"
+  alt: Painting of about 1800 from the Punjab Hills showing Shishupala arguing with King Bhishmaka, who sits in purple against a golden cushion
+  credit: Mola Ram (possibly), Cleveland Museum of Art
+  license: CC0
 tags:
   - mahabharata
   - chedi

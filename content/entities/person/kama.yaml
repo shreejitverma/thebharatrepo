@@ -53,6 +53,13 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.22.10" }
+bonds:
+  - bond: reborn-as
+    target: person.pradyumna
+    telling: harivamsha-ce-apparatus
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.30.325-328" }
 tags:
   - ramayana
   - deity

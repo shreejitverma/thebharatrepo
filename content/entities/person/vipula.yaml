@@ -1,0 +1,60 @@
+id: person.vipula
+type: person
+kind: person
+names:
+  en: Vipula
+  iast: Vipula
+  native: विपुल
+  qualifier: "pupil who guarded his teacher's wife and kept back how"
+summary: >-
+  Vipula, a man of Bhrigu's line, is the favourite pupil of the seer Devasharman. Told to guard his teacher's wife
+  Ruci from Indra, who can take any shape, he enters her body by yoga and sends the god away in shame. He does not
+  tell his teacher how he did it. When strangers in a lonely forest swear by his bad end in the next world, he works
+  out that this silence was his sin.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Devasharman warns him that Indra may come as prince or outcaste, old or young, lion, parrot, fly or wind.
+      No fence will serve, Vipula reasons, so he will live in her body as a traveller stays in an empty hall,
+      untouched as a drop of water on a lotus leaf. He joins his gaze to hers and enters, and she does not know
+      it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.21-59" }
+  - text: >-
+      Indra sees him inside her like a reflection in a mirror and trembles. Back in his own body, Vipula calls
+      the god a fool ruled by lust, reminds him of Gautama's curse and spares him only out of pity. Devasharman
+      comes home, hears of Indra's visit and praises his pupil, who does not mention how he kept guard.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.41.16-34" }
+  - text: >-
+      Carrying heavenly flowers to his teacher, he hears a quarrelling couple and then six dice players swear
+      that whoever cheats shall have Vipula's lot in the next world. They are day and night and the six seasons,
+      who see what is done in secret. Devasharman explains this, forgives him because he did no wrong to Ruci,
+      and goes with wife and pupil to heaven.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.42.12-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.43.1-16" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.2" }
+bonds:
+  - bond: pupil-of
+    target: person.devasharman
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.41.29-34" }
+tags:
+  - mahabharata
+  - seer
+  - sub-tale
+  - bhrigu-line
+review:
+  status: draft
+  author: claude-opus-5-6

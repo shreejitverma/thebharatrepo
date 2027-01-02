@@ -1,0 +1,86 @@
+id: person.svarbhanu
+type: person
+kind: person
+names:
+  en: Svarbhanu
+  iast: Svarbhānu
+  native: स्वर्भानु
+  alternates:
+    - Swarbhanu
+  qualifier: "danava son of Danu and enemy of the Sun; his name is also used of Rahu"
+summary: >-
+  Svarbhanu is a danava, one of the famous sons of Danu. The Mahabharata's list of births keeps him apart
+  from Rahu, who is the son of Simhika. Yet he too attacks the sun and the moon, and Sanjaya uses both names
+  for one planet.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births names him among the sons of Danu and gives Rahu to Simhika. The account of the
+      portions keeps them apart as well: the great asura Svarbhanu is born as King Ugrasena, and the planet
+      that crushes the moon and the sun as King Kratha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.21-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.38" }
+  - text: >-
+      Elsewhere the two run together. Bhishma repeats Vayu's tale of a battle in darkness in which Svarbhanu
+      pierced the moon and the sun with arrows, until the seer Atri gave the gods light. Sanjaya gives
+      Dhritarashtra the size of the planet Svarbhanu and then says that this Rahu covers the moon and the
+      sun.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.141.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.13.39-45" }
+  - text: >-
+      In the Harivamsha he is a son of Danu by Kashyapa and the father of Prabha, and King Raji of the Lunar
+      line is his daughter's son. In the war in which Vishnu kills Kalanemi he fights with his mouth, and
+      Vishnu says that only he and Virochana's son escaped.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.69-71" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.17-18" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 33.23" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 37.7" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 38.58-67" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.24" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.69" }
+relations:
+  - { kind: related-to, target: person.rahu, note: "The list of births counts them as two (1.59.24, 1.59.30); Sanjaya uses both names for one planet (6.13.39-45)." }
+bonds:
+  - bond: child-of
+    target: person.danu
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.21-24" }
+  - bond: child-of
+    target: person.danu
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.65-70" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.69-70" }
+tags:
+  - mahabharata
+  - asura
+  - danava
+  - eclipse
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -222,7 +222,7 @@ Wrangler's own line, "Read N files from the assets directory", counts directorie
 A `<Link>` in view prefetches its page unless it says `prefetch={false}`.
 Links to a record, a list, the archive, a source, the corrections log, an article category, the methodology and the open data page all say it, and so does every link in the header and the footer, which are on every page; links in a page's own content to an article, a learning path or a debate do not.
 Until 2027-01-01 the header prefetched its category links and the footer the methodology and the open data page: 14 of about 35 requests a page view.
-The links inside a family tree's drawing and list are plain anchors (`src/components/StaticMarkup.tsx`): they prefetch nothing, and a click loads the page in full.
+The links inside a family tree's drawing and list are plain anchors (`src/components/epics/TreeDrawing.tsx`, `src/components/StaticMarkup.tsx`): they prefetch nothing, and a click loads the page in full.
 In an export a prefetch is four requests: a `HEAD` of the page (a billed Worker request on an English content page), its route tree, its page segment, and a 307 before that one, because the asset layer redirects the `$` in the file name to `%24`.
 A record links to about 14 others, and the best connected to over 200.
 Measured in Chromium on 2026-12-23 on the Cloudflare build, scrolling once through `/archive/person/rama`:
@@ -469,8 +469,8 @@ Listing them only in the Cloudflare build was rejected for three reasons: the tw
 
 ### How the MCP server reads the archive
 
-Its page tools (`search_archive`, `read_page`, `browse_archive`, `get_overview`) read `/agents/index.json` and the Markdown renditions. Its record tools, the A2A agent and Search for Agents read the open data export, `/data/archive.json` (about 10 MB), from the static assets on the first request an isolate serves, parse it and build an in-memory index; every later request in that isolate is answered from memory, and a tool that returns a page's Markdown fetches that one `.md` file from the assets.
-The Hindi text is in `/data/translations/hi/` (about 12 MB in ten files of entities and articles; the server never reads the two of sources and learning paths).
+Its page tools (`search_archive`, `read_page`, `browse_archive`, `get_overview`) read `/agents/index.json` (2.7 MB) and the Markdown renditions. Its record tools, the A2A agent and Search for Agents read the open data export, `/data/archive.json` (about 12.5 MB), from the static assets on the first request an isolate serves, parse it and build an in-memory index; every later request in that isolate is answered from memory, and a tool that returns a page's Markdown fetches that one `.md` file from the assets.
+The Hindi text is in `/data/translations/hi/` (about 15 MB in thirteen files of entities, articles, tellings, houses and lineages; the server never reads the four of sources, learning paths, orders of battle and clusters).
 An isolate reads those files once, one after another, on the first request that needs them: one with `lang=hi`, or a search with a word that is not plain Latin letters, such as a Devanagari name or a year (`searchLang` in `src/lib/mcp/archive.ts`).
 The rule looks at the request alone, so a query has the same results whatever the isolate has read before; code that asks for Hindi text before it is read throws rather than answer in English.
 

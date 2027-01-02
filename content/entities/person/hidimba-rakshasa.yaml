@@ -15,13 +15,23 @@ summary: >-
   lac. He smells them from his sal tree and sends his sister, also named Hidimba, to kill them and bring him the
   flesh. When she falls in love with Bhima instead, he comes to kill her with the others, and Bhima wrestles him
   to death.
+summaries:
+  kids: >-
+    Hidimba was a man-eating rakshasa who lived in a forest. He smelled the Pandavas, who were sleeping under the
+    trees with their mother. He sent his sister, who was also called Hidimba, to kill them for a meal. She fell in
+    love with Bhima and did not do it. Her brother was furious and ran to kill her too. Bhima told him to fight a
+    man and not a woman. They wrestled, and Bhima killed him.
+  teen: >-
+    The rakshasa Hidimba tells his sister that the people asleep in his forest are no danger to her. When he finds her
+    in human form with flowers in her hair, he calls her a disgrace to their people and rushes at her. Bhima tells him
+    to fight a man instead, and says that love is to blame, not she. His death is not forgotten. In the great war the
+    rakshasa Alayudha comes to avenge him, together with Baka and Kirmira, who were also killed by Bhima.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
   - text: >-
       He tells his sister that it is long since he had such a meal, and promises that the two of them will eat
-      together once she has killed the sleepers. No one who sleeps in his territory, he says, is any danger to
-      her.
+      together once she has killed the sleepers. The people asleep in his territory, he says, are no danger to her.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.139.1-10" }
@@ -38,7 +48,13 @@ claims:
       Bhima, names Hidimba, Baka and Kirmira as the kinsmen Bhima has killed.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.3-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.1-8" }
+  - text: >-
+      Bhima crushes him on the ground, holds him fast with his arms and breaks him in the middle, and his cry fills
+      the whole forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.142.28-31" }
 corpus:
   - mahabharata
 attested:

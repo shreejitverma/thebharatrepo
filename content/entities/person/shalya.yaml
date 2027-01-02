@@ -72,6 +72,16 @@ bonds:
     event: event.kurukshetra-war-day-18
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.16.38-52" }
+  - bond: incarnation-of
+    target: person.samhrada
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.6" }
+image:
+  commons: "File:Duryodhana and Salya.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598 by Kamal showing Duryodhana and Shalya seated together on a golden throne
+  credit: Kamal, son of Khem, Victoria and Albert Museum
+  license: Public domain
 tags:
   - mahabharata
   - madra

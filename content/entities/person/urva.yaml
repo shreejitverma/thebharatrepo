@@ -1,0 +1,95 @@
+id: person.urva
+type: person
+kind: person
+names:
+  en: Urva
+  iast: Ūrva
+  native: ऊर्व
+  qualifier: "seer who brings forth a son of fire from his thigh"
+summary: >-
+  Urva is a celibate seer in the Harivamsha who is told by other seers that his line will die with him. He
+  will take no wife. He puts his thigh in the fire and rubs it with a blade of darbha grass, and a son
+  made of flame breaks out, hungry to burn the world. Brahma gives the child a home in the sea.
+summaries:
+  kids: >-
+    The seer Urva wanted to live alone and pray. The other seers said that he should have a child. So he
+    rubbed his leg with a blade of grass, as people rub sticks to make fire, and a boy made of flames
+    jumped out! The boy was so hungry that he wanted to eat the whole world. The god Brahma sent him to
+    live in the sea, where he could drink water instead.
+  teen: >-
+    Urva loses his temper when the seers tell him to marry. A forest ascetic, he says, can make a son from
+    his mind alone. The son he makes is pure fire, and his first words are that he is hungry and will burn
+    the earth. Brahma settles him in the mare's mouth under the ocean, to drink water until the end of the
+    age, when the two of them will consume all beings.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: "The Harivamsha's setting in a Krita Yuga (Krita of the current mahayuga)"
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.32" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.23-25" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      The Harivamsha puts Urva in the time of Hiranyakashipu, whose penance it sets in a Krita age of old.
+      The text does not say which cycle of ages it means; this range is the Krita (Satya) Yuga of the present,
+      28th mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story and is not a date
+      for the text.
+claims:
+  - text: >-
+      Varuna tells Indra the story during the war with the danavas, when Maya turns a magic fire on the
+      gods. Seers and gods had gathered round Urva, blazing like the sun with his austerity, and begged
+      him to give his family an heir. He answered that celibacy is the highest austerity and that he would
+      make a son without a wife.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.18-47" }
+  - text: >-
+      The fire called Aurva splits his thigh, tells his father that hunger torments him and that he will
+      burn the world, and grows with flames that climb to heaven. Brahma asks Urva to hold the blaze back
+      for the sake of the worlds and gives the boy a dwelling in the mare's mouth in the ocean, where
+      water will be his offering.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.48-62" }
+  - text: >-
+      Hiranyakashipu bows before Urva and offers himself as his servant. Urva is glad to be thought his
+      teacher and gives him the magic of fire that needs no fuel, made by his son, to protect his own side
+      and burn the other.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.64-71" }
+  - text: >-
+      The same passage twice calls him Aurva. The Mahabharata has another story of a seer Aurva, who
+      breaks from his mother's thigh and casts the fire of his anger into the sea. An inserted genealogy
+      in the edition's appendix names an Urva among the forebears of Jamadagni. No passage says how these
+      figures are related.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.23" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.64" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.170.3-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.171.20-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.6.6-20" }
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.48" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.6.6" }
+relations:
+  - { kind: related-to, target: person.aurva, note: "The Mahabharata's seer whose anger becomes the fire under the sea (1.169-171)." }
+  - { kind: related-to, target: person.varuna, note: "He tells Urva's story to Indra (HV 35.22-74)." }
+tags:
+  - mahabharata
+  - harivamsha
+  - rishi
+  - fire
+review:
+  status: draft
+  author: claude-opus-5-6

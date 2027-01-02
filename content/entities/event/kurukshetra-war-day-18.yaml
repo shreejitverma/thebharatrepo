@@ -49,8 +49,8 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.28.52" }
   - text: >-
       Krishna tells Arjuna that Bhima will not win by fair fighting and should keep his oath to break Duryodhana's
-      thighs; Arjuna slaps his own thigh, and Bhima, taking the sign, strikes there as Duryodhana leaps. Duryodhana
-      is left alive and dies near dawn, after Ashvatthaman brings him news of the raid.
+      thighs; Arjuna slaps his own thigh, and Bhima, taking the sign, strikes there as Duryodhana is about to leap.
+      Duryodhana is left alive and dies near dawn, after Ashvatthaman brings him news of the raid.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.3-8" }
@@ -113,6 +113,11 @@ relations:
   - { kind: related-to, target: person.susharman }
   - { kind: related-to, target: site.dvaipayana-lake, note: "Where Duryodhana hides (9.29.53-54)" }
   - { kind: related-to, target: site.samantapanchaka, note: "Where the mace duel is fought (9.54.5-7)" }
+image:
+  commons: 'File:"Bhima Defeates Duryodhana", Folio from a Razmnama MET sf55-121-32r.jpg'
+  alt: Folio of a Mughal Razmnama of 1616-17 showing Duryodhana lying beside his mace after Bhima has struck him down, with gods watching from above
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: CC0
 tags:
   - itihasa
   - mahabharata

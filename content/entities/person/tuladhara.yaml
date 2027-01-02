@@ -10,6 +10,18 @@ summary: >-
   Tuladhara, whose name means the holder of the scales, is a trader of Varanasi. In a story that Bhishma tells,
   he teaches the brahmin ascetic Jajali that the highest way of life is the one that harms living beings not at
   all, or as little as may be.
+summaries:
+  kids: >-
+    Tuladhara kept a shop in Varanasi, where he sold herbs, wood and perfumes. He never cheated anyone. His name
+    means "the one who holds the scales", and he said that his scales were the same for everybody. A proud holy man
+    named Jajali came to see him. Tuladhara taught him that the best way to live is to hurt living beings as little as
+    you can. He felt sorry even for the oxen at the plough.
+  teen: >-
+    A shopkeeper teaches an ascetic, and he does not flatter him. Tuladhara names what troubles him: cattle that
+    are pierced and overloaded, people kept as slaves, living creatures put up for sale, even the plough that kills
+    what lives in the soil. When Jajali calls him an unbeliever, he answers that he does not reject sacrifice, only
+    what greedy people have made of it. And one need not travel to holy places, he says, for the self is a place of
+    pilgrimage.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -34,7 +46,7 @@ claims:
       tells Jajali, is the place of pilgrimage: he need not go visiting countries.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.255.4-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.255.3-8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.255.39" }
 corpus:
   - mahabharata

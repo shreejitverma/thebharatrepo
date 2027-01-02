@@ -34,6 +34,7 @@ claims:
       wife.
     grade: D
     sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.1-3" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.31-32" }
   - text: >-
       Asking for Shanta and her husband to come to Ayodhya, Dasharatha calls himself childless and addresses
@@ -63,6 +64,7 @@ bonds:
     telling: valmiki-ce
     speaker: person.sumantra
     sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.1-3" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.31-32" }
   - bond: child-of
     target: person.lomapada

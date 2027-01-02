@@ -12,6 +12,18 @@ names:
 summary: >-
   Shachi, daughter of Puloman, is the wife of Indra and in the Valmiki Ramayana the model of a queen beside
   her king: Rama and Sita are compared to Indra and Shachi, and Indra is called her lord.
+summaries:
+  kids: >-
+    Shachi is the wife of Indra, king of the gods. In the Ramayana a happy couple is compared to her and Indra. In
+    the Mahabharata King Nahusha takes Indra's place and wants Shachi for himself. She does not want him. She runs
+    to Brihaspati, the teacher of the gods, and asks him to protect her. Even when the gods ask him to, Brihaspati
+    refuses to hand her over.
+  teen: >-
+    Poets use Shachi and Indra as the picture of a queen and her king, and the Ramayana compares Sita and Rama to
+    them. In the Mahabharata Shalya tells of a time when Indra is gone and Nahusha rules heaven. He demands Shachi,
+    and even the gods ask that she be given to him. She weeps and says that she does not want him. Brihaspati
+    answers that he will never give up someone who has come to him in fear, and advises her to ask Nahusha for
+    time.
 datings:
   - method: traditional-puranic
     range:
@@ -41,6 +53,15 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.113.36" }
+  - text: >-
+      In the Mahabharata Shalya tells how Nahusha, ruling heaven while Indra is gone, demands Shachi. She takes
+      refuge with Brihaspati and says that she does not want Nahusha. When the gods ask for her to be handed over,
+      Brihaspati refuses to give up one who has come to him in fear, and advises that she ask Nahusha for time.
+    grade: D
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.11.13-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.12.10-25" }
 corpus:
   - ramayana
 attested:

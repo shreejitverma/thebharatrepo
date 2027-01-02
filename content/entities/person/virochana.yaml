@@ -10,6 +10,17 @@ summary: >-
   Virochana is a son of the daitya king Prahlada and the father of Bali. In a story Vidura tells twice, he
   quarrels with the brahmin Sudhanvan over which of them is the better, stakes his life on the answer, and loses
   when his own father judges against him.
+summaries:
+  kids: >-
+    Virochana was a prince of the daityas, the rivals of the gods. He and the brahmin Sudhanvan quarrelled about
+    which of them was better, and they bet their lives on the answer. They asked Virochana's father, King Prahlada,
+    to decide. Prahlada told the truth, although it went against his own son: Virochana had lost. Then Sudhanvan
+    gave him back his life.
+  teen: >-
+    It begins with a question. The girl Keshini asks Virochana whether brahmins or the daityas are better, and he
+    answers that gods and brahmins are nothing beside his people. When he offers to stake gold and horses,
+    Sudhanvan makes the stake their lives. Prahlada, asked to judge, tells his own son that he is beaten. Sudhanvan
+    gives Virochana back because his father would not lie. Vidura tells the story twice.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -34,7 +45,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.48-49" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.1-7" }
 corpus:
   - mahabharata
 attested:

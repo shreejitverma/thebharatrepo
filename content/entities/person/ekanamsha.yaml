@@ -1,0 +1,102 @@
+id: person.ekanamsha
+type: person
+kind: person
+names:
+  en: Ekanamsha
+  iast: Ekānaṃśā
+  native: एकानंशा
+  alternates:
+    - Ekananga
+  qualifier: "girl born with Krishna and honoured as his sister"
+summary: >-
+  Ekanamsha is a divine girl of the Harivamsha, born at the same moment as Krishna to protect him and brought up
+  in the house of the Vrishnis, where the Yadavas worship her. Krishna and Balarama greet her in the assembly
+  and stand on either side of her as her brothers. The Harivamsha calls her Devaki's daughter; a southern
+  appendix to the Mahabharata calls her Yashoda's.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      When Krishna comes back to Dvaraka with the spoils of Naraka, he and Balarama greet Rohini and Devaki and
+      then come to Devaki's daughter. People call her Ekanamsha. She was born in the same instant as Krishna,
+      and for her sake he killed Kamsa. At Krishna's word she was raised among the Vrishnis as a son would be,
+      and the Yadavas honour her as a deity, because her divine form had kept Krishna safe.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.1-15" }
+  - text: >-
+      Krishna takes hold of her with his right hand as one friend does another. Balarama embraces her, breathes
+      in the scent of her head and holds her with his left. The company sees her between her two brothers like
+      Shri with a golden lotus in her hand, and the women shower her with grain and flowers.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.16-19" }
+  - text: >-
+      In the birth story the girl changed for Krishna is Yashoda's daughter, the goddess Nidra. Kamsa dashes her
+      against a stone, and she rises into the sky as a goddess and threatens him. Kamsa later says that
+      Yashoda's daughter is worshipped on the Vindhya. The name Ekanamsha is not used there, and the constituted
+      text does not explain how that girl can also have grown up in the Vrishni house.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.10-36" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 65.51-57" }
+  - text: >-
+      The southern manuscripts of the Sabha Parvan give Bhishma a version of the same scene. In it the girl who
+      comes forward, blazing with light, is Yashoda's daughter, and she is called Ekananga.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1426-1437" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.11" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1428" }
+bonds:
+  - bond: child-of
+    target: person.devaki
+    role: mother
+    parentage: unstated
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.11" }
+  - bond: kin-of
+    target: person.balarama
+    relation: sibling
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.18" }
+  - bond: child-of
+    target: person.yashoda
+    role: mother
+    parentage: unstated
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1426" }
+  - bond: kin-of
+    target: person.krishna
+    relation: sibling
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1434" }
+  - bond: kin-of
+    target: person.balarama
+    relation: sibling
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.1434" }
+tags:
+  - mahabharata
+  - harivamsha
+  - deity
+  - yadava
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

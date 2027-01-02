@@ -113,6 +113,7 @@ bonds:
     telling: valmiki-ce
     speaker: person.brahma
     sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.11" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.25" }
 tags:
   - ramayana

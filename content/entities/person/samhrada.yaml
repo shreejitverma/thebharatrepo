@@ -1,0 +1,68 @@
+id: person.samhrada
+type: person
+kind: person
+names:
+  en: Samhrada
+  iast: Saṃhrāda
+  native: संह्राद
+  alternates:
+    - Samhlada
+  qualifier: "son of Hiranyakashipu, born again as Shalya"
+summary: >-
+  Samhrada is a son of the daitya king Hiranyakashipu and the younger brother of Prahlada. The Mahabharata
+  says that he was born among men as Shalya. In the Harivamsha the Nivatakavachas, a mighty clan of demons,
+  spring from his family.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births puts him second among the five sons of Hiranyakashipu, next after Prahlada. The
+      account of the portions says that Prahlada's younger brother Samhrada was born as Shalya, the bull of
+      the Bahlikas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.17-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.6" }
+  - text: >-
+      Narada names a Samhrada among the daityas and danavas who attend Varuna in his hall.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.9.12-17" }
+  - text: >-
+      The Harivamsha counts him fourth among four sons of Hiranyakashipu and says that the Nivatakavachas,
+      made strong by great penance, were born in his family.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.59-60" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.80" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.18" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.60" }
+relations:
+  - { kind: related-to, target: person.nivatakavacha, note: "Born in his family (HV 3.80)." }
+bonds:
+  - bond: child-of
+    target: person.hiranyakashipu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.17-18" }
+  - bond: child-of
+    target: person.hiranyakashipu
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.59-60" }
+tags:
+  - mahabharata
+  - asura
+  - daitya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

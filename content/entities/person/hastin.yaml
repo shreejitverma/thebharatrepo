@@ -1,0 +1,67 @@
+id: person.hastin
+type: person
+kind: person
+names:
+  en: Hastin
+  iast: Hastin
+  native: हस्तिन्
+  qualifier: "king who built Hastinapura"
+summary: >-
+  Hastin is the king of the Puru line who built Hastinapura, the city of the Kurus, which has its name from him.
+  The prose genealogy of the Mahabharata gives him a place between Suhotra and Ajamidha. The verse genealogy
+  leaves him out, and no story is told of him.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He is the son of Suhotra and the Ikshvaku princess Suvarna. He had this city of Hastinapura laid out, and
+      that, says Vaishampayana, is why it is called so. By Yashodhara, a princess of the Trigartas, he has a son
+      Vikunthana, the father of Ajamidha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.36-38" }
+  - text: >-
+      The constituted Harivamsha does not name him. Passages added in many of its manuscripts say that Suhotra's
+      heir Hastin built the city of the elephant, and give him three sons, whom one of them names as Ajamidha,
+      Dvimidha and Purumidha.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.14*284" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.52*366" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.36" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.14*284" }
+bonds:
+  - bond: child-of
+    target: person.suhotra-son-of-bhumanyu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.36" }
+  - bond: child-of
+    target: person.suhotra-son-of-bhumanyu
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.14*284" }
+  - bond: child-of
+    target: person.suhotra-son-of-bhumanyu
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.52*366" }
+tags:
+  - mahabharata
+  - lunar-line
+  - king
+  - hastinapura
+review:
+  status: draft
+  author: claude-opus-5-6

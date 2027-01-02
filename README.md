@@ -45,7 +45,7 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 | `content/lineages/<slug>.yaml` | One recitation of a house's line, or one catalogue of names a passage lists together, with name-only nodes; id `lineage.<slug>` |
 | `content/clusters.yaml` | Registry of the Kaalchakra's wheel clusters: a corpus's traditionally dated entries drawn as one mark |
 | `_content/<category>/<slug>.md` | Articles, with inline citations `[@src.id, locator]` |
-| `content/i18n/<locale>/...` | Translations, one file per record and language: text only, never facts (`docs/i18n.md`) |
+| `content/i18n/<locale>/...` | Translations, one file per record and language, and one per registry for its labels: text only, never facts (`docs/i18n.md`) |
 
 ## Commands
 
@@ -132,17 +132,18 @@ Performance budgets (`lighthouserc.js`, median of three runs, Moto G Power class
 | Lighthouse performance / accessibility score | 0.9 / 0.95 |
 
 Page weight is a second budget, over every page of the export rather than a few measured ones: 100 KB of HTML compressed as Cloudflare sends it (zstd level 3), 1.5 MB unpacked and 6,000 elements (`src/lib/hosting/page-weight.ts`, run by `scripts/build-cloudflare.ts` before it stamps the build as deployable; `npx tsx scripts/check-page-weight.ts` runs it again on a finished `out/`).
-The pages that were over it when it was set, all of them pages of the epics, are listed there with ceilings of their own, which may only fall.
+Every page is within it; the pages of the epics that were over it when it was set have been made lighter.
 
 Three deliberate departures from the product brief, all measured:
 the brief's 100 KB JavaScript budget for article pages is below the roughly 128 KB that React 19 and the Next.js 16 App Router runtime ship on every page, so the gate is 150 KB;
 `/search` also carries Pagefind's runtime and the search interface, 161.4 KB in all (158.4 KB before the language switcher and the per-language links, which add about 2 KB to every page), so it is held to 164 KB;
 and a hard load of search results (`/search?q=...`) paints its first result only after hydration and the index downloads, so it is held to a 3.4 s LCP ratchet (measured 2.8 s, 3.6 to 3.8 s before the latin-ext fonts were subset, `public/fonts/README.md`) until search results are rendered on the server.
-Lighthouse runs against one page of each type, including the index pages (`/archive`, `/sources`, `/corrections`), the epic hubs, the Ramayana's family tree and the Mahabharata's war view; the list, and which pages are measured filled only on the end-to-end build, is the header comment of `lighthouserc.js`.
+Lighthouse runs against one page of each type, including the index pages (`/archive`, `/sources`, `/corrections`), the epic hubs, the combined family tree of each epic and the Mahabharata's war view; the list is the header comment of `lighthouserc.js`.
 The Hindi site is held to the same budgets on its home page, the archive's index, Kaalchakra, a translated entity, a translated article and search.
 English pages fetch no Devanagari font for untagged Devanagari text or for the language switcher (`src/i18n/fonts.test.ts`, `e2e/i18n.spec.ts`): the 50 KB Noto Serif Devanagari file, fetched for names quoted in search excerpts, pushed `/search?q=Harappa` from 3.6 to 3.8 s to 3.9 to 4.1 s in CI, over its 4.0 s ratchet of the time.
 `package.json` overrides Lighthouse to 13.7.0, which `@lhci/cli` 0.16.1 pins at 13.6.0.
 Lighthouse 13.6.0 estimated a text LCP painted in the first frame from the small FCP graph only when Chrome's two trace timestamps matched exactly, and Chrome writes the FCP one 1 µs early in some runs (crbug.com/583885865), so the same page measured 0.9 s or 1.8 to 4.1 s at random (`/learn/how-we-date-ashoka`); 13.7.0 accepts timestamps within 10 µs as the same frame.
+Its other override lifts `ws`, which miniflare (under Wrangler) pins at 8.23.1, to a release without the open security alert.
 
 Kaalchakra as measured on 2026-12-06 (`npm run build` at 2,116 entities, with 12 extents and 4 routes, then `npx lhci autorun`, median of three runs on the profile above, on a heavily loaded laptop):
 
@@ -188,7 +189,7 @@ Content-hashed chunks (`/pagefind/{index,filter,fragment}/`) are served as immut
 Pages declare what is indexed with `data-pagefind-body` and `data-pagefind-ignore`, and their filters (kind, article category, evidence grade, lens) through `src/components/SearchIndexMeta.tsx`.
 Pagefind files a word under its letters without their marks, so "asoka" finds "Aśoka"; in an Indic script the vowel signs are marks too, so "कर्ण", "कारण" and "किरण" are one entry.
 A query in an Indic script therefore asks only for the words of that entry spelled as it is typed (`prepareQuery` in `src/lib/search/pagefind.ts`), and the index keeps the virama its indexer would drop (`SPELLING_MARKS` in `src/lib/search/normalise.ts`); a nukta may be left out.
-"गंगा" and "गङ्गा" are two correct spellings of one word, so `prepareQuery` searches for each word of a query in the spelling of its nasals that most pages of the index have, and exact names compare the two as equal (`foldWord`).
+"गंगा" and "गङ्गा" are two correct spellings of one word, so `prepareQuery` searches for each word of a query in the spelling of its nasals, with its nuktas or without, that most pages of the index have, and exact names compare the two as equal (`foldWord`).
 A word whose two spellings are two words (`NAMESAKES`, such as कुम्भ the rakshasa and कुंभ the fair) is searched as typed when the index has it, and as an exact name each spelling finds only its own records.
 When nothing at all is spelled as such a query is, the page falls back to the whole entry (`similarSpellings`) and says so in its live status line, so a wrong vowel length still finds the word; the `search_archive` WebMCP tool adds a `note`.
 For a word it does not hold, Pagefind returns the pages of the longest shorter word; `isGenuineResult` tells that fallback from a match on a stem, and the page then says there are no results.
@@ -301,10 +302,10 @@ Every entity page draws its relations as a tree, merging both declarations of on
 `npm run build` regenerates it and then runs `npm run data:verify-export`, so no build ships a bundle that fails the round trip.
 `npm run dev` regenerates it first as well.
 
-- `archive.json` includes schema version 7, tellings, lineages, wheel clusters, story corpora, houses, dating profiles, orders of battle, the kinship `bonds` of each entity, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translationFiles` where the translations are.
+- `archive.json` includes schema version 8, tellings, lineages, wheel clusters, story corpora, houses, dating profiles, orders of battle, the kinship `bonds` of each entity, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translationFiles` where the translations are.
   A debate with `published: false` is never exported: the archive schema rejects it, so neither the export nor a re-import can carry a draft.
   `npm run content:review-queue` still lists every unpublished debate, marked as awaiting owner approval.
-- `translations/<locale>/<type>.json` holds every usable translation of one type of record: an entity type (`event`, `person` and so on), `source`, `learning-path` or `article`.
+- `translations/<locale>/<type>.json` holds every usable translation of one type of record: an entity type (`event`, `person` and so on), `source`, `learning-path`, `article`, `order-of-battle`, `lineage`, `house`, `telling` or `cluster`.
   Entities, source notes and learning paths are in full; articles are title and summary, without the body, as for English.
   A language and type with no translation has no file.
   `translationFiles` gives each file's path, record count, size and SHA-256, so a reader that checks the digest cannot mix two versions of the export.
@@ -312,6 +313,7 @@ Every entity page draws its relations as a tree, merging both declarations of on
   Version 7 moved `translations` out of `archive.json`, which was at 90% of the 25 MiB Cloudflare allows a file, into the files above; `manifest.json` lists them and gained `bytes`, the size of every file.
   To read version 7 as version 6: `translations.<locale>.entities` is the `translations` of every entity type's file together, sorted by `id`, and `sources`, `learningPaths` and `articles` are those of `source.json`, `learning-path.json` and `article.json`.
   Every other field of version 6 is unchanged.
+  Version 8 added the record types `order-of-battle`, `lineage`, `house`, `telling` and `cluster` to the translation files, and `formations` to an entity's translation, and changed nothing else.
 - `entities.csv` covers core entity fields plus `primaryDate`, the entity's primary dating as the site writes it.
 - `datings.csv` has one row per entity dating, with a 1-based ordinal, a `primary` flag set by the shared ranking rule (`primaryDating` in `src/lib/content/lens.ts`), and a JSON-encoded sources field.
 - `schema.json` is generated from the archive's Zod schemas and describes the exported JSON structure, with that of a translation file under `$defs.translationFile`.
@@ -430,7 +432,7 @@ The design, cost, secrets and owner steps are in [`docs/deploy/cloudflare.md`](d
 
 | Path | What |
 |---|---|
-| `/mcp` | A read-only MCP server on the official SDK (`@modelcontextprotocol/server`), stateless Streamable HTTP, loaded only when `/mcp` is asked for (`src/lib/agents/mcp.ts`): `search_archive`, `read_page`, `browse_archive`, `get_overview`, `get_entity`, `get_article`, `get_source`, `list_debates`, `get_debate`, `timeline`, `cite`, `get_family`, `get_lineage`. The page tools read `/agents/index.json` (`src/lib/agents/agent-index.ts`, one compact record per Markdown page) and the Markdown renditions; the record tools (`src/lib/mcp/tools.ts`) read `/data/archive.json`, once per Worker isolate, and the Hindi translation files the first time a request needs them. |
+| `/mcp` | A read-only MCP server on the official SDK (`@modelcontextprotocol/server`), stateless Streamable HTTP, loaded only when `/mcp` is asked for (`src/lib/agents/mcp.ts`): `search_archive`, `read_page`, `browse_archive`, `get_overview`, `get_entity`, `get_article`, `get_source`, `list_debates`, `get_debate`, `timeline`, `cite`, `get_family`, `get_lineage`. The page tools read `/agents/index.json` (`src/lib/agents/agent-index.ts`, one compact record per Markdown page, then one per figure only a lineage names, which gives the lineage for `get_lineage`) and the Markdown renditions; the record tools (`src/lib/mcp/tools.ts`) read `/data/archive.json`, once per Worker isolate, and the Hindi translation files the first time a request needs them. |
 | `/a2a` | A deterministic A2A agent, JSON-RPC (`src/lib/a2a/`): search, entries with citations, citing, timelines, families and recited lineages; no language model. |
 | `/.well-known/search?q=` | Search for Agents: the best matches as Markdown. |
 | `/.well-known/oauth-authorization-server`, `/.well-known/oauth-protected-resource`, `/oauth/*`, `/agent/identity`, `/.well-known/jwks.json` | An OAuth 2.1 provider (`src/lib/oauth/`) with dynamic registration, PKCE and auth.md anonymous registration. Tokens unlock nothing: they identify an agent for a higher rate limit. Answers 503 until the `OAUTH_SIGNING_KEY` secret is set. |

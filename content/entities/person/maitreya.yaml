@@ -26,7 +26,7 @@ claims:
       reasons for seeing no fault in it.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.13-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.3-15" }
   - text: >-
       Bhishma tells how Vyasa, travelling unrecognised, was given a fine meal by a Maitreya at Varanasi. Their
       talk weighs learning, austerity and giving, and Vyasa tells his host to hold to a householder's duties.
@@ -35,7 +35,7 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.121.2-6" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.122.1-6" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.123.10-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.123.1-19" }
 corpus:
   - mahabharata
 attested:

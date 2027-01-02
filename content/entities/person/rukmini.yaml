@@ -94,7 +94,12 @@ bonds:
     telling: mbh-ce
     speaker: person.krishna
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.144.40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.144.40-43" }
+image:
+  commons: "File:Princess Rukmini Sends a Message to Krishna, Folio from a Rukmini-Harana (Abduction of Rukmini) LACMA M.85.283.8.jpg"
+  alt: Kangra painting of the late 18th century showing Rukmini on her terrace, giving a messenger her word for Krishna
+  credit: Unknown artist, Los Angeles County Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - yadava

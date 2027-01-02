@@ -1,0 +1,87 @@
+id: person.chitralekha
+type: person
+kind: person
+names:
+  en: Chitralekha
+  iast: Citralekhā
+  native: चित्रलेखा
+  qualifier: "apsaras and friend of Usha, who brings her Aniruddha"
+summary: >-
+  Chitralekha is an apsaras and the friend of Usha, daughter of the asura Bana, in the Harivamsha. She paints
+  the leading gods, asuras and men so that Usha can find the man of her dream, then flies to Dvaraka and
+  carries Aniruddha to her. The Mahabharata names an apsaras Chitralekha among the dancers in Indra's hall.
+summaries:
+  kids: >-
+    Chitralekha is a heavenly dancer and a gifted painter. Her friend Princess Usha has fallen in love with a
+    man she saw in a dream, but does not know who he is. So Chitralekha paints the gods, demons and heroes of
+    the world for seven days. Usha points to one face: it is Krishna's grandson Aniruddha. Chitralekha flies
+    to his city and brings him to her.
+  teen: >-
+    In the Harivamsha Usha knows the face of the man she loves but not his name, and Chitralekha solves it as
+    an artist would: she paints everyone who matters in every world and lets Usha look. Bringing Aniruddha is
+    harder. Chitralekha warns that Dvaraka is closely guarded and that the plan endangers them both and Usha's
+    father too. She goes only when Usha says that she will die without him.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      When Usha wakes weeping from her dream, Chitralekha tells her that Bana's daughter has nothing to fear.
+      Asked to find the man, she paints the foremost gods, danavas, serpents, yakshas and men in seven nights
+      and shows Usha the cloth. Usha knows the thief of her dream, and Chitralekha tells her that he is
+      Krishna's grandson, the son of Pradyumna.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.22-26" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.58-77" }
+  - text: >-
+      She warns that Dvaraka is even better guarded than Bana's city and begs Usha to think of them both and
+      of her father. When Usha threatens to die, she goes. She finds Aniruddha drinking among women, hides him
+      with a spell of darkness and carries him through the sky to Shonitapura.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.78-87" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 108.1-9" }
+  - text: >-
+      The Mahabharata lists Chitralekha with Urvashi, Menaka and the others who dance in Indra's hall, and
+      does not mention Usha. In the Harivamsha's appendix it is Narada who gives her the spell of darkness,
+      because he longs to see a battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.44.29-31" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.33.32-43" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.44.30" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.22" }
+relations:
+  - { kind: related-to, target: person.aniruddha, note: "She carries him through the sky to Usha (HV 108.1-9)." }
+bonds:
+  - bond: friend-of
+    target: person.usha-daughter-of-bana
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.22" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.58" }
+  - bond: boon-from
+    target: person.narada
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.33.38-39" }
+    note: >-
+      The spell of darkness.
+image:
+  commons: "File:Chitralekha, by Raja Ravi Varma.jpg"
+  alt: Ravi Varma Press print after Raja Ravi Varma showing Chitralekha seated on the floor with the portraits she has drawn, before Usha on a couch
+  credit: Raja Ravi Varma, Ravi Varma Press
+  license: Public domain
+tags:
+  - mahabharata
+  - apsaras
+  - harivamsha
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

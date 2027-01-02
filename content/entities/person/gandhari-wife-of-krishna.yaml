@@ -1,0 +1,60 @@
+id: person.gandhari-wife-of-krishna
+type: person
+kind: person
+names:
+  en: Gandhari (wife of Krishna)
+  iast: Gāndhārī Kṛṣṇapatnī
+  native: गान्धारी
+  shared:
+    - Gandhari
+  qualifier: "Gandhara princess whom Krishna carries off, queen at Dvaraka"
+summary: >-
+  This Gandhari is a queen of Krishna, the daughter of a king of Gandhara whom the texts do not name. Krishna
+  wins her by beating a crowd of kings from his chariot, and lodges her at Dvaraka in the palace called Meru.
+  After his death she enters the fire with Rukmini. She is not the Gandhari who married Dhritarashtra.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      When Arjuna has settled the survivors of Dvaraka at Indraprastha and elsewhere, she enters the fire with
+      Rukmini, Shaibya, Haimavati and Jambavati, while Satyabhama and other queens go to the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.66-72" }
+  - text: >-
+      In the Harivamsha Narada says that Krishna brought her home as his queen after killing a hundred and one
+      kings in battle, and a later list of his deeds says that he beat the kings by chariot and took the
+      Gandhara king's daughter. Her palace at Dvaraka shines like the rising sun and is called Meru. She is not
+      among the eight chief wives of HV 98.3-4.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.16" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 105.15" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 93.42-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.71" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 93.44" }
+bonds:
+  - bond: spouse-of
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.71-72" }
+  - bond: spouse-of
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.16" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - gandhara
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

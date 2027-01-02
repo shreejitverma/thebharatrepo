@@ -9,9 +9,19 @@ names:
     - Pralambasura
   qualifier: "danava killed by Balarama in the cowherd boys' game"
 summary: >-
-  Pralamba is a danava who joins the cowherd boys at play, disguised as one of them, and runs off with
-  Balarama on his shoulder. Reminded by Krishna who he is, Balarama kills the danava with one blow of his
-  fist.
+  In the Harivamsha Pralamba is a danava who joins the cowherd boys at play, disguised as one of them, and runs off
+  with Balarama on his shoulder. Reminded by Krishna who he is, Balarama kills the danava with one blow of his fist.
+summaries:
+  kids: >-
+    In the Harivamsha Pralamba was a danava, a demon. He dressed up as a cowherd boy and joined the other boys in
+    their game. They raced in pairs, and the losers had to carry the winners. Pralamba lost to Krishna's brother
+    Balarama, lifted him up and ran away with him, growing as big as a tree. Krishna reminded Balarama who he really
+    was, and Balarama struck the demon down with one blow of his fist.
+  teen: >-
+    In the Harivamsha a children's game is the perfect disguise, since the loser has to carry the winner. Pralamba
+    thinks that Krishna is too strong and picks Balarama. High on the demon's shoulder, Balarama for a moment does not
+    know what to do. Krishna answers with a smile and tells him who he is: Shesha, the eternal serpent, one being with
+    Krishna in two bodies. After the single blow the gods explain his name Baladeva by his strength, bala.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -37,7 +47,7 @@ claims:
       slayer of Pralamba, while Dhritarashtra counts the asura among those whom Krishna killed.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.3-15" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.5" }
 corpus:
   - mahabharata
@@ -61,7 +71,7 @@ bonds:
     telling: mbh-ce
     speaker: person.krishna
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.3-15" }
   - bond: slain-by
     target: person.krishna
     telling: mbh-ce

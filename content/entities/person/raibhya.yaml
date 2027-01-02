@@ -41,7 +41,7 @@ bonds:
     telling: mbh-ce
     speaker: person.lomasha
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.138.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.138.9-15" }
   - bond: slain-by
     target: person.paravasu
     telling: mbh-ce

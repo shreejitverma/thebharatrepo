@@ -23,7 +23,7 @@ function countOf(meta: string, word: RegExp): number | undefined {
 
 async function characterAndEpisodeCounts(page: Page, path: string) {
   await page.goto(path);
-  return { characters: await page.locator('.hub__house .relations > li').count(), episodes: await page.locator('.hub__episodes > li').count() };
+  return { characters: await page.locator('.hub__house .hub__people > li').count(), episodes: await page.locator('.hub__episodes > li').count() };
 }
 
 test.describe('epic hubs', () => {

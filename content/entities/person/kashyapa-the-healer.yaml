@@ -1,0 +1,77 @@
+id: person.kashyapa-the-healer
+type: person
+kind: person
+names:
+  en: Kashyapa (the healer)
+  iast: Kāśyapa Brahmarṣi
+  native: काश्यप
+  shared:
+    - Kashyapa
+  qualifier: "healer of snakebite whom Takshaka pays to turn back"
+summary: >-
+  This Kashyapa is a learned brahmin who can cure the bite of any snake. He hurries to save King Parikshit
+  from Takshaka's poison. On the road the serpent burns a banyan tree with a bite, and Kashyapa brings it
+  back to life from its ashes. Takshaka then offers him more wealth than he hopes for from the king, and
+  Kashyapa takes it and goes home.
+summaries:
+  kids: >-
+    Kashyapa knew how to cure snakebite, so he set out to save the king. On the way he met the snake
+    Takshaka, dressed up as an old man. "Can you heal this?" said Takshaka, and he bit a big tree, which
+    burned to ashes. Kashyapa made it grow again, leaf by leaf. Then the snake offered him a great deal of
+    money to go home, and he took it. So nobody saved the king.
+  teen: >-
+    Kashyapa can bring a tree back from ash, so he could have saved the king. Takshaka does not defeat
+    him; he asks what he hopes to earn, and points out that a cursed man at the end of his life may be a
+    hard case and a failure would cost him his fame. Kashyapa sees that the king's time has run out, and
+    takes the money. Later the king's son calls this a great crime of the serpent's: he paid a healer not
+    to heal.
+datings:
+  - { profile: mbh-war, phase: parikshit-reign }
+claims:
+  - text: >-
+      On the seventh day Kashyapa is on his way to Hastinapura, thinking that the cure will bring him both
+      merit and money. Takshaka, in the form of an aged brahmin, asks where he is going, says who he is
+      and tells him to turn back, since no one can cure his bite. Kashyapa trusts in the power of his
+      knowledge.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.31-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.20" }
+  - text: >-
+      Takshaka bites a banyan and it burns to ash. Kashyapa gathers the ash and makes the tree sprout,
+      with first two leaves, then branches. Asked what he wants from the king, he says that he goes for
+      money. He sees by his higher knowledge that the king's life is spent, takes as much as he wishes
+      from the serpent and turns home.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.1-19" }
+  - text: >-
+      The ministers can tell Janamejaya about it because a man gathering firewood was up in that tree: he
+      was burnt with it and brought back to life with it. Janamejaya says that his father would have lived
+      if Takshaka had not stopped Kashyapa, and resolves to punish the serpent.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.46.26-41" }
+  - text: >-
+      His name marks him as a man of Kashyapa's family. An earlier verse says that Brahma gave the art of
+      destroying poison to a Kashyapa, when the snakes had grown too many; it does not say that he is the
+      man on the road.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.18.10-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.31" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.189" }
+relations:
+  - { kind: related-to, target: person.takshaka, note: "He tests the healer and pays him to go home (1.38.34-1.39.19)." }
+  - { kind: related-to, target: event.parikshit-killed-by-takshaka, note: "The king dies after the healer has turned back (1.39.20 and following)." }
+tags:
+  - mahabharata
+  - frame-story
+  - healing
+  - serpent
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -45,11 +45,12 @@ claims:
       graces Vishnu.
     grade: D
     sources:
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.17-20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.13-20" }
   - text: >-
       In his hymn to Rama after the fire ordeal, Brahma says that Sita is Lakshmi and Rama is Vishnu.
     grade: D
     sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.11" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.25" }
   - text: >-
       When Rama sets out on his last journey toward the Sarayu, the lotus-bearing Shri walks at his left side, Hri
@@ -68,6 +69,7 @@ bonds:
     telling: valmiki-ce
     speaker: person.anasuya
     sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.13" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.19" }
     note: >-
       Said in a simile: Shri adorning Vishnu.

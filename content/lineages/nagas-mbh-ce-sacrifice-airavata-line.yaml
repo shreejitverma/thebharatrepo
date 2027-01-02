@@ -12,33 +12,33 @@ context: >-
 source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.10-11" }
 members:
   - node: paravata-naga
-    name: { en: "Paravata", iast: "Pārāvata" }
+    name: { en: "Paravata", iast: "Pārāvata", native: "पारावत" }
     locator: "1.52.10"
   - node: pariyatra-naga
-    name: { en: "Pariyatra", iast: "Pāriyātra" }
+    name: { en: "Pariyatra", iast: "Pāriyātra", native: "पारियात्र" }
     locator: "1.52.10"
   - node: pandara-naga
-    name: { en: "Pandara", iast: "Pāṇḍara" }
+    name: { en: "Pandara", iast: "Pāṇḍara", native: "पांडर" }
     locator: "1.52.10"
   - node: harina-naga
-    name: { en: "Harina", iast: "Hariṇa" }
+    name: { en: "Harina", iast: "Hariṇa", native: "हरिण" }
     locator: "1.52.10"
   - node: krisha-naga
-    name: { en: "Krisha", iast: "Kṛśa" }
+    name: { en: "Krisha", iast: "Kṛśa", native: "कृश" }
     locator: "1.52.10"
   - node: vihanga-naga
-    name: { en: "Vihanga", iast: "Vihaṃga" }
+    name: { en: "Vihanga", iast: "Vihaṃga", native: "विहंग" }
     locator: "1.52.10"
   - node: sharabha-naga
-    name: { en: "Sharabha", iast: "Śarabha" }
+    name: { en: "Sharabha", iast: "Śarabha", native: "शरभ" }
     locator: "1.52.10"
   - node: moda-naga
-    name: { en: "Moda", iast: "Moda" }
+    name: { en: "Moda", iast: "Moda", native: "मोद" }
     locator: "1.52.10"
   - node: pramoda-naga
-    name: { en: "Pramoda", iast: "Pramoda" }
+    name: { en: "Pramoda", iast: "Pramoda", native: "प्रमोद" }
     locator: "1.52.10"
   - node: samhatangada-naga
-    name: { en: "Samhatangada", iast: "Saṃhatāṅgada" }
+    name: { en: "Samhatangada", iast: "Saṃhatāṅgada", native: "संहतांगद" }
     locator: "1.52.10"
 review: { status: draft, author: claude-opus-5-5 }

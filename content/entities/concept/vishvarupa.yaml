@@ -18,13 +18,13 @@ summary: >-
 summaries:
   kids: >-
     Arjuna asks to see who Krishna really is. Krishna gives him special eyes, and Arjuna sees the whole
-    universe inside him, shining like a thousand suns. It is so huge and frightening that he asks to see his
-    friend's kind face again.
+    universe inside him, shining like a thousand suns. It is so huge and frightening that he asks to see his friend
+    the way he looked before.
   teen: >-
     The eleventh chapter of the Gita turns argument into vision. Arjuna sees all beings, and the coming deaths
-    of the warriors, inside a single form that names itself Time. He is amazed and afraid, and asks for the
-    human Krishna back. The Mahabharata has Krishna show such a form more than once, including in the court of
-    the Kurus.
+    of the warriors, inside a single form that names itself Time. He is amazed and afraid, and asks Krishna to take
+    again his four-armed form with crown, mace and discus. The Mahabharata has Krishna show such a form more than
+    once, including in the court of the Kurus.
 region: "Pan-Indian (narrative setting at Kurukshetra)"
 datings:
   - { profile: mbh-war, phase: war }
@@ -37,11 +37,12 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.33.1-17" }
   - text: >-
-      The form declares itself to be Time, grown great to destroy the worlds: the warriors facing Arjuna
-      will not live even without him, having been slain already, and he is to be only the instrument.
+      Arjuna sees warriors of both sides rush into the mouths of the form, and it declares itself to be Time, grown
+      great to destroy the worlds: the warriors facing Arjuna will not live even without him, having been slain
+      already, and he is to be only the instrument.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.33.32-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.33.26-34" }
   - text: >-
       Arjuna, thrilled and terrified, begs for the familiar form with crown, mace and discus, and Krishna
       returns to his gentle human shape. He says that no one else has seen this form, and that neither the
@@ -85,5 +86,6 @@ relations:
   - { kind: related-to, target: text.bhagavad-gita, note: "Chapter 11 of the Gita" }
   - { kind: related-to, target: person.arjuna, note: "Sees the form by the divine eye Krishna gives him" }
   - { kind: related-to, target: event.krishna-peace-mission, note: "The vision in the Kuru court (5.129)" }
+  - { kind: related-to, target: text.narayaniya, note: "Narayana shows himself to Narada in the universal form (12.326.1-9)" }
 tags: [mahabharata, bhagavad-gita, krishna, theophany, bhakti]
 review: { status: draft, author: claude-opus-5-6 }

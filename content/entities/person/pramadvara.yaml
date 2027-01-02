@@ -11,6 +11,17 @@ summary: >-
   riverbank near the hermitage of the seer Sthulakesha. He raises her and names her Pramadvara, "best of women".
   Betrothed to Ruru, she is bitten by a sleeping snake she steps on and dies, and rises again with half of Ruru's
   life.
+summaries:
+  kids: >-
+    Pramadvara's mother, an apsaras or nymph of heaven, left her by a river as a newborn baby. The kind seer
+    Sthulakesha found her and brought her up. She was going to marry Ruru. A few days before the wedding, as she
+    was playing with her friends, she stepped on a sleeping snake. It bit her and she died. Then Ruru gave her half
+    of his own life, and she came back to life.
+  teen: >-
+    Her name means "best of women", and a seer who is not her father gives it to her when he takes her in.
+    Pramadvara dies by accident, just before her wedding: she does not see the snake asleep across her path. She
+    lives again only because Ruru gives up half of his years for her. The story says that his life was indeed
+    shortened by half, and that the two were happily married on the chosen day.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -21,6 +32,13 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.14-17" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.9.10-15" }
+  - text: >-
+      Her mother leaves her on the bank of a river near the hermitage of Sthulakesha. The seer finds the child
+      alone, takes her up out of pity and raises her. He names her Pramadvara because she surpasses all women, and
+      later promises her to Ruru.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.5-13" }
 corpus:
   - mahabharata
 attested:

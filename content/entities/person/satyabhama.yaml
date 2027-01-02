@@ -12,6 +12,18 @@ summary: >-
   death she goes to the forest as an ascetic. In the Harivamsha, once Krishna is cleared of
   suspicion over the Syamantaka jewel, her father gives her and two sisters to Krishna, and when
   Shatadhanvan kills him she rides to Krishna at Varanavata to tell him.
+summaries:
+  kids: >-
+    Satyabhama was a wife whom Krishna loved dearly. Once she visited Draupadi in the forest and asked her secret:
+    how did she keep five husbands so fond of her? By a spell or a herb? Draupadi said that magic only makes a
+    husband afraid. She worked hard, was modest and careful, got up first and went to bed last. In the Harivamsha
+    Satyabhama drives to Krishna to tell him of her father's murder.
+  teen: >-
+    Two queens sit together in the forest, one of them in exile, and talk about marriage. Satyabhama hopes for a
+    charm that will bind Krishna to her. Draupadi answers sharply that a wise wife of Krishna should not ask such a
+    thing: a man who finds out fears his wife like a snake in the house. Her own method is work, modesty and care.
+    It is the epic's picture of a good wife, spoken by Draupadi. In the Harivamsha Satyabhama brings Krishna the
+    news of her father's murder.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -30,6 +42,15 @@ claims:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.32-34" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.3-7" }
+  - text: >-
+      She asks whether it is by vows, charms or herbs that Draupadi keeps her husbands, so that Krishna may always
+      be devoted to her too. Draupadi answers that a husband who learns of such things fears his wife like a snake
+      in the house, and that her own way is care, modesty and work: she wakes first and goes to rest last.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.222.4-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.222.18-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.222.56-57" }
 corpus:
   - mahabharata
 attested:
@@ -65,6 +86,11 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.34" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.42" }
+image:
+  commons: "File:Krishna enters Pragjaothishyapura.jpg"
+  alt: Painting of about 1840 from the Punjab plains showing Satyabhama in orange beside Krishna as they enter the city of Pragjyotisha
+  credit: Unknown artist
+  license: Public domain
 tags:
   - mahabharata
   - yadava

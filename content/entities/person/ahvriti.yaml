@@ -1,0 +1,76 @@
+id: person.ahvriti
+type: person
+kind: person
+names:
+  en: Ahvriti
+  iast: Āhvṛti
+  native: आह्वृति
+  alternates:
+    - Ahuti
+  qualifier: "king beaten by Krishna at Jaruthi"
+summary: >-
+  Ahvriti is a king of the party of Kamsa and Jarasandha. He is beaten by Krishna at Jaruthi. In the Harivamsha he
+  marches on Mathura, and he jeers at Balarama when he loses at dice to Rukmin. The Mahabharata names him once, as
+  Ahuti, in a speech of Arjuna's.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      In the Harivamsha Narada says that Kamsa, once he had put his father in chains, leaned on Jarasandha and
+      likewise on Ahvriti and Bhishmaka, and Ahvriti marches with Jarasandha to avenge Kamsa. Narada there, and Arjuna
+      in the Mahabharata, name him first among the kings whom Krishna overcame at Jaruthi.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.22-25; HV 96.52" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.1-10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.27" }
+  - text: >-
+      At Aniruddha's wedding Balarama has lost stake after stake to Rukmin. Ahvriti shouts in delight that it is
+      won, laughs at him and calls him ignorant and weak. Two verses later the taunt that angers Balarama is
+      said to be Rukmin's, so the verse may not be in order.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.27-33" }
+  - text: >-
+      In the appendix he takes the side of the demon Nikumbha and stands beside Rukmin with a bow as tall as a
+      palm. Pradyumna binds him with Shiva's nooses, along with Shishupala, Bhagadatta and the rest, and shuts
+      them in a cave of illusion.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.121-127" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.169-173; HV App.I.29B.224-228" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.306-310" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.27" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.10" }
+bonds:
+  - bond: ally-of
+    target: person.jarasandha
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.8-10" }
+  - bond: ally-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.22-25; HV 96.52" }
+  - bond: ally-of
+    target: person.nikumbha-of-shatpura
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.121-127" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.160-173" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.224-228" }
+tags:
+  - mahabharata
+  - harivamsha
+  - king
+review:
+  status: draft
+  author: claude-opus-5-6

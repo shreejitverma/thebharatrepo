@@ -12,6 +12,17 @@ summary: >-
   Ashtavakra is the seer whose body is bent in eight places because his father cursed him in the womb for finding
   fault with his recitation. At twelve he goes with his uncle Shvetaketu to Janaka's sacrifice, defeats the court
   debater Bandin, and wins back his drowned father.
+summaries:
+  kids: >-
+    Ashtavakra was born with his body bent in eight places. Before his birth he had told his father that his
+    recitation was not right, and his father cursed him. At twelve he learned that his father had lost a debate at
+    King Janaka's sacrifice and had been sunk in the water. Ashtavakra went there, beat the same debater, Bandin,
+    in a contest of words, and got his father back.
+  teen: >-
+    Stopped at the gate because he is a child, Ashtavakra argues that age is not the same as learning. In the hall
+    he and the undefeated Bandin make verses on the numbers, counting up from one. Bandin stops in the middle of
+    thirteen, and Ashtavakra finishes the verse. His father Kahoda, who had cursed him in the womb, comes back from
+    the water and says that his son has done what he himself could not.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -34,6 +45,13 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.133.5-12" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.134.6-22" }
+  - text: >-
+      When he has won, he demands that Bandin be sunk in the water as the defeated brahmins were. Bandin says that
+      he is Varuna's son and that the brahmins were sent to his father's sacrifice. They rise from the water, and
+      Kahoda tells Janaka that his son has done what he could not do himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.134.23-38" }
 corpus:
   - mahabharata
 attested:
@@ -71,6 +89,14 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.10" }
     note: >-
       The two are of the same age.
+  - bond: kin-of
+    target: person.vadanya
+    relation: parent-in-law
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.22.17-19" }
 tags:
   - mahabharata
   - sub-tale

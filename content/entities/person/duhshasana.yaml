@@ -87,7 +87,7 @@ bonds:
     target: person.kripa
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.18-21" }
   - bond: pupil-of
     target: person.drona
     telling: mbh-ce
@@ -99,6 +99,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.55.16" }
     note: Among the counsellors with whom Duryodhana plots the house of lac.
+image:
+  commons: "File:The Pandava brothers' nephew Abhimanyu battles the Kaurava brother Duhshasana, from a manuscript of the Mahabharata.jpg"
+  alt: Kangra painting of about 1803 showing Abhimanyu and Duhshasana shooting at each other from their chariots, with armies massed around them
+  credit: Unknown artist, Asian Art Museum, San Francisco
+  license: Public domain
 tags:
   - mahabharata
   - kuru

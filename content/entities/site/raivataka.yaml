@@ -11,6 +11,17 @@ summary: >-
   In the Mahabharata and the Harivamsha, the hill near Dvaraka where the Yadavas hold their festival and from
   which Arjuna carries off Subhadra. It is usually identified with Girnar near Junagadh, though other hills have
   been proposed.
+summaries:
+  kids: >-
+    Raivataka is a hill near Dvaraka, the city of Krishna. Once his people held a great festival there, with lamps,
+    music and gifts. Arjuna came as a guest and saw Krishna's sister Subhadra. Later she honoured the hill and
+    walked around it. As she set out for home, Arjuna lifted her into his chariot and drove away. Krishna had told
+    him to do it. The hill is usually said to be Girnar in Gujarat.
+  teen: >-
+    A hill can be both a place of worship and a place for a party. The Yadavas celebrate on Raivataka with lamps
+    and music, and Subhadra walks round it in reverence just before Arjuna carries her off. In the Harivamsha
+    Krishna notices the hill when he is looking for a site for his new city. It is usually identified with Girnar
+    near Junagadh, but some scholars have thought of a neighbouring hill or of the Barada hills.
 region: "Near Dvaraka, in epic geography"
 location: { name: "Girnar, Gujarat (Dey's identification)", lat: 21.527, lon: 70.5231 }
 datings:
@@ -42,6 +53,13 @@ claims:
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Raivata" }
       - { id: src.law-1954-historical-geography, locator: "p. 294" }
+  - text: >-
+      Walking about at the festival with Krishna, Arjuna sees Subhadra among her friends. Krishna notices it, says
+      that she is his sister, and advises him to carry her off, since nobody can know whom she would choose at a
+      svayamvara.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.211.13-23" }
 relations:
   - { kind: related-to, target: site.dvaraka, note: "The hill stands near the city." }
   - { kind: related-to, target: person.subhadra, note: "Carried off from the hill." }
@@ -51,5 +69,10 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.210.8" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 84.27" }
+image:
+  commons: "File:View of the Girnar Hills, outside Junagadh.jpg"
+  alt: Photograph of the 1890s by F. Nelson of Mount Girnar near Junagadh in Gujarat, the hill usually taken for Raivataka
+  credit: F. Nelson, British Library
+  license: Public domain
 tags: [mahabharata, harivamsha, mountain]
 review: { status: draft, author: claude-opus-5-6 }

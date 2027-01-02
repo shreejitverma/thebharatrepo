@@ -9,6 +9,17 @@ summary: >-
   In the Harivamsha, the forest on the Yamuna to which the cowherds move from their first settlement when wolves
   attack it, and where Krishna and Balarama grow up. Tradition places it at Vrindavan in Mathura district, an
   identification N. L. Dey doubts, and the archive records no point.
+summaries:
+  kids: >-
+    Vrindavana is the forest on the river Yamuna where Krishna and his brother Balarama grew up. In the Harivamsha
+    the cowherds first lived somewhere else. Krishna wanted to move to this green place without thorns, full of
+    kadamba trees. So he made wolves come out of his own body, and they frightened everyone until the elders packed
+    up and left. Today people look for it at the town of Vrindavan.
+  teen: >-
+    In the Harivamsha the move to Vrindavana is Krishna's own doing. He describes the forest to his brother, with
+    Mount Govardhana near it and a great banyan tree in its midst. Then he sends out wolves that eat calves and
+    carry off children by night, until the cowherds decide to go. Tradition places it at Vrindavan near Mathura.
+    The geographer N. L. Dey doubted this, because the old texts put the forest across the river and give it hills.
 region: "On the Yamuna, in the geography of the Harivamsha"
 datings:
   - { profile: mbh-war, phase: pandava-generation }
@@ -19,7 +30,7 @@ claims:
       settlement moved there.
     grade: D
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.20-28" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.8; HV 52.20-28" }
     telling: harivamsha-ce
   - text: >-
       He sends wolves out of his own body; they eat the calves and carry off children by night until
@@ -27,7 +38,7 @@ claims:
     grade: D
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.29-36" }
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 53.1-10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 53.1-12" }
     telling: harivamsha-ce
   - text: >-
       N. L. Dey describes Brindaban in Mathura district, the place now so called, but judges its identity
@@ -37,8 +48,8 @@ claims:
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Brindavana" }
 relations:
-  - { kind: related-to, target: person.krishna, note: "Grows up there." }
-  - { kind: related-to, target: person.nandagopa, note: "Leads the cowherds there." }
+  - { kind: related-to, target: person.krishna, note: "Is seven years old at the first settlement (HV 52.1), and after the move herds calves in Vrindavana with his brother (HV 54.1)." }
+  - { kind: related-to, target: person.nandagopa, note: "Gives the order on which the cowherds move there (HV 53.8-20)." }
   - { kind: related-to, target: site.yamuna, note: "The forest is on its bank." }
 corpus:
   - mahabharata

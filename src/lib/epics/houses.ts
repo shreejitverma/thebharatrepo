@@ -120,71 +120,67 @@ export function hubHears(g: { tellings: ReadonlyMap<string, { corpus?: string; t
  * Generation of each person by birth depth: 0 for a person with no parent in the set, else one more than their
  * deepest parent, spouses levelled to the deeper of the two. Parents who are roots sit just above their highest child.
  * Uses household parents first and every other parent where it creates no loop. Shared with the tree layout.
+ *
+ * Two tellings, or two characters, can contradict each other: a parent who is also a descendant, a spouse who stands
+ * above or below by birth. What would close a loop is left out of the count, the links `doubtful` names first (what a
+ * character says, beside what a narrator does), so the depth is always the least that the rest allows.
  */
-export function generations(persons: readonly string[], parentsOf: (id: string) => readonly string[], spousesOf: (id: string) => readonly string[]): Map<string, number> {
-  const inSet = new Set(persons);
-  const gen = new Map<string, number>();
-  const visiting = new Set<string>();
-  const depth = (id: string): number => {
-    const known = gen.get(id);
-    if (known !== undefined) return known;
-    if (visiting.has(id)) return 0;
-    visiting.add(id);
-    let d = 0;
-    for (const p of parentsOf(id)) if (inSet.has(p) && p !== id) d = Math.max(d, depth(p) + 1);
-    visiting.delete(id);
-    gen.set(id, d);
-    return d;
-  };
-  for (const id of [...persons].sort(compare)) depth(id);
-  // Spouses share a generation: lift the shallower to the deeper, then carry the change down to descendants.
-  const children = new Map<string, string[]>();
-  for (const id of persons) for (const p of parentsOf(id)) if (inSet.has(p)) children.set(p, [...(children.get(p) ?? []), id]);
-  const push = (id: string, to: number, seen: Set<string>) => {
-    if ((gen.get(id) ?? 0) >= to || seen.has(id)) return;
-    seen.add(id);
-    gen.set(id, to);
-    for (const c of children.get(id) ?? []) push(c, to + 1, seen);
-  };
-  for (let pass = 0; pass < persons.length; pass++) {
-    let changed = false;
-    for (const id of [...persons].sort(compare)) {
-      for (const s of spousesOf(id)) {
-        if (!inSet.has(s)) continue;
-        const a = gen.get(id)!;
-        const b = gen.get(s)!;
-        if (a === b) continue;
-        // A marriage between generations of one line (a spouse who is also an ancestor) cannot be levelled; leave it.
-        if (isAncestor(s, id, parentsOf) || isAncestor(id, s, parentsOf)) continue;
-        push(a < b ? id : s, Math.max(a, b), new Set());
-        changed = true;
+export function generations(persons: readonly string[], parentsOf: (id: string) => readonly string[], spousesOf: (id: string) => readonly string[], doubtful: (child: string, parent: string) => boolean = () => false): Map<string, number> {
+  const ids = [...new Set(persons)].sort(compare);
+  const inSet = new Set(ids);
+  // Persons who share a generation are one class, named by one of them; `above` has the classes of a class's parents.
+  const classOf = new Map(ids.map((id) => [id, id]));
+  const above = new Map(ids.map((id) => [id, new Set<string>()]));
+  const members = new Map(ids.map((id) => [id, [id]]));
+  const reaches = (from: string, to: string): boolean => {
+    const seen = new Set([from]);
+    const stack = [from];
+    while (stack.length) {
+      const x = stack.pop()!;
+      if (x === to) return true;
+      for (const p of above.get(x)!) {
+        if (seen.has(p)) continue;
+        seen.add(p);
+        stack.push(p);
       }
     }
-    if (!changed) break;
+    return false;
+  };
+  const links = ids.flatMap((child) => parentsOf(child).filter((p) => inSet.has(p) && p !== child).map((parent) => ({ child, parent, doubtful: doubtful(child, parent) })));
+  const children = new Map<string, string[]>();
+  for (const { child, parent } of [...links.filter((l) => !l.doubtful), ...links.filter((l) => l.doubtful)]) {
+    children.set(parent, [...(children.get(parent) ?? []), child]);
+    if (!reaches(parent, child)) above.get(child)!.add(parent);
   }
+  // Spouses share a generation, unless one stands above the other by birth or by other marriages: those stay apart.
+  for (const id of ids) {
+    for (const s of [...spousesOf(id)].sort(compare)) {
+      if (!inSet.has(s)) continue;
+      const [a, b] = [classOf.get(id)!, classOf.get(s)!];
+      if (a === b || reaches(a, b) || reaches(b, a)) continue;
+      for (const m of members.get(b)!) classOf.set(m, a);
+      members.get(a)!.push(...members.get(b)!);
+      for (const p of above.get(b)!) above.get(a)!.add(p);
+      for (const ps of above.values()) if (ps.delete(b)) ps.add(a);
+      above.delete(b);
+    }
+  }
+  const depths = new Map<string, number>();
+  const depth = (c: string): number => {
+    const known = depths.get(c);
+    if (known !== undefined) return known;
+    const d = Math.max(-1, ...[...above.get(c)!].map(depth)) + 1;
+    depths.set(c, d);
+    return d;
+  };
+  const gen = new Map(ids.map((id) => [id, depth(classOf.get(id)!)]));
   // A root parent (no parents of their own, married to nobody in the set) sits just above their highest child.
-  for (const id of [...persons].sort(compare)) {
+  for (const id of ids) {
     if (parentsOf(id).some((p) => inSet.has(p)) || spousesOf(id).some((s) => inSet.has(s))) continue;
     const kids = children.get(id) ?? [];
     if (kids.length) gen.set(id, Math.max(0, Math.min(...kids.map((c) => gen.get(c)!)) - 1));
   }
-  // Renumber from 0.
-  const min = Math.min(0, ...gen.values());
-  if (min !== 0) for (const [id, d] of gen) gen.set(id, d - min);
   return gen;
-}
-
-function isAncestor(a: string, b: string, parentsOf: (id: string) => readonly string[]): boolean {
-  const seen = new Set<string>();
-  const stack = [...parentsOf(b)];
-  while (stack.length) {
-    const x = stack.pop()!;
-    if (x === a) return true;
-    if (seen.has(x)) continue;
-    seen.add(x);
-    stack.push(...parentsOf(x));
-  }
-  return false;
 }
 
 /** The houses of a hub (see the module comment). */

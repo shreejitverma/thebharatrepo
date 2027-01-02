@@ -33,7 +33,9 @@ claims:
       boy turns to austerity and tells his mother he will appear whenever she thinks of him in a time of need. He is called Dvaipayana because he was left on an island.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.56" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.69-71" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.99.7-8" }
   - text: >-
       The text says he is called Vyasa because he divided (vi-as) the Vedas, and that he taught them, with the
       Mahabharata as a fifth, to Sumantu, Jaimini, Paila, his son Shuka and Vaishampayana.
@@ -100,8 +102,13 @@ bonds:
     speaker: person.bhishma
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.310.26-29" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.311.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.311.1-9" }
     note: A son as pure as the elements, who is Shuka.
+image:
+  commons: "File:The sage Vyasa with disciples observes his son Sukya approaching them like a ball of fire.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598 by Banwari showing Vyasa with three disciples, watching his son Shuka come through the air like a ball of fire
+  credit: Banwari, Victoria and Albert Museum
+  license: Public domain
 tags:
   - mahabharata
   - kuru

@@ -9,7 +9,7 @@ import { kinshipOf } from '../content/kinship';
 import { lineagesByHouse } from '../content/lineages';
 import { corpusTellings, inCorpus, primaryTelling } from './corpus';
 import { hubHouses, hubLineages, hubHears, type House } from './houses';
-import { COMPARE_SEGMENT, slugOf, type Hub } from './hubs';
+import { ALL_HOUSES, COMPARE_SEGMENT, slugOf, type Hub } from './hubs';
 import { buildTree, type TreeModel } from './tree';
 import { corpusWars, warHasContent, type War } from './war';
 
@@ -104,6 +104,7 @@ export function hubData(g: Graph, hub: Hub): HubData {
   const combined = buildTree({ persons, kinship, tellingOrder: tellings, houseOf, houseOrder, hears });
   const named = houses.filter((h) => h.named);
   const trees = new Map(named.map((h) => [h.id, buildTree({ persons: h.drawn, kinship, tellingOrder: tellings, houseOf, houseOrder, hears })]));
+  for (const h of named) if (slugOf(h.id) === ALL_HOUSES) throw new Error(`${h.id}: the slug "${ALL_HOUSES}" is the name of the combined tree's drawing under ${hub.path}/drawings; choose another`);
   const lineages = hubLineages(g, hub) as LineageDoc[];
   for (const l of lineages) if (slugOf(l.id) === COMPARE_SEGMENT) throw new Error(`${l.id}: the slug "${COMPARE_SEGMENT}" is the path of the comparison views under ${hub.path}/lineages; choose another`);
   const byHouse = lineagesByHouse(lineages, tellings);

@@ -1,0 +1,87 @@
+id: person.sthuna
+type: person
+kind: person
+names:
+  en: Sthuna
+  iast: Sthūṇa
+  native: स्थूण
+  alternates:
+    - Sthunakarna
+  qualifier: "yaksha who exchanges sex with Shikhandi"
+summary: >-
+  Sthuna, also called Sthunakarna, is a yaksha and a follower of Kubera who guards a lonely forest. He lends
+  Shikhandi his manhood for a time and bears Shikhandi's womanhood in exchange. Kubera finds him hiding in shame
+  and curses him to stay a woman until Shikhandi is killed in battle. Bhishma tells the story to Duryodhana.
+summaries:
+  kids: >-
+    Sthuna was a yaksha, a spirit who guarded a forest. Shikhandi, a princess brought up as a prince, came there
+    in despair because her family was in danger. Sthuna agreed to trade places for a while: she became a man and
+    he became a woman. His master Kubera was angry and made him stay that way. Sthuna did not blame Shikhandi.
+  teen: >-
+    Sthuna offers a stranger even what should not be given, and pays for it. He asks only that Shikhandi come
+    back when the time is up. Shikhandi keeps the promise, but by then Kubera has made the exchange last for the
+    rest of Shikhandi's life. Pleased to see the promise honestly kept, Sthuna sends Shikhandi home as a man.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The list of births says that Shikhandi was born to Drupada as a girl and became a son, made a man by the
+      yaksha Sthuna, who wished to do a kindness.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.104" }
+  - text: >-
+      In Bhishma's account people keep away from the forest for fear of Sthuna. Shikhandi goes there to die and
+      fasts for many days. The yaksha appears and offers to grant even what should not be given. Shikhandi asks
+      to be a man before the king of the Dasharnas comes against Drupada's city.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.192.17-30" }
+  - text: >-
+      Sthuna, pressed by fate as Bhishma puts it, agrees to give his male sex for a limited time and to bear the
+      woman's, on the promise that Shikhandi will come back. They make the pact and exchange.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.193.1-8" }
+  - text: >-
+      Kubera stops at Sthuna's house and learns that he stays inside for shame at being a woman. He curses him
+      to remain one. When the yakshas plead for an end to the curse, he says that Sthuna will have his own form
+      again once Shikhandi is killed in battle. Shikhandi comes back as agreed, and Sthuna, pleased, tells him
+      of the curse and lets him go.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.193.30-53" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.104" }
+bonds:
+  - bond: servant-of
+    target: person.kubera
+    telling: mbh-ce
+    speaker: person.sthuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.192.25" }
+  - bond: cursed-by
+    target: person.kubera
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.193.41-46" }
+    note: >-
+      To stay a woman until Shikhandi is killed in battle.
+  - bond: cursed-by
+    target: person.kubera
+    telling: mbh-ce
+    speaker: person.sthuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.193.51" }
+    note: >-
+      He tells Shikhandi that it came on Shikhandi's account.
+tags:
+  - mahabharata
+  - yaksha
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-6

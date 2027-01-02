@@ -1,0 +1,106 @@
+id: person.mushtika
+type: person
+kind: person
+names:
+  en: Mushtika
+  iast: Muṣṭika
+  native: मुष्टिक
+  qualifier: "Kamsa's wrestler, killed by Balarama in the arena at Mathura"
+summary: >-
+  In the Harivamsha Mushtika is one of the two famous wrestlers whom Kamsa orders to kill Krishna and Balarama in the
+  arena at Mathura. Balarama seizes him when his partner Chanura is dead, and Mushtika is counted among the fallen
+  when the ring is empty. The constituted text of the Mahabharata does not name him.
+summaries:
+  kids: >-
+    In the Harivamsha Mushtika was one of the two best wrestlers of the cruel king Kamsa. The king had treated him and
+    Chanura very well. Now he wanted something in return: they were to kill the two brothers Krishna and Balarama in
+    the ring. Krishna fought Chanura and won. Then Balarama took hold of Mushtika. They fought for a long time, until
+    one blow of Balarama's fist ended it.
+  teen: >-
+    Mushtika is paid with honours and is asked for a killing. Kamsa reminds him of all that he has given his
+    wrestlers, and they promise him the boys' deaths. In the Harivamsha Krishna beats the partner, Chanura, first,
+    and then Balarama seizes Mushtika. The verses that follow speak of a wrestler from Andhra and leave it a little
+    unclear whether he is Mushtika or another man. The critical text of the Mahabharata does not name Mushtika at
+    all.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Kamsa sends for Chanura and Mushtika, reminds them of the honours he has shown them, and asks them to
+      kill the two cowherd boys in the ring and not to slight them for their youth. The wrestlers answer that
+      the boys are dead once they stand before them.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 72.13-25" }
+  - text: >-
+      When Chanura falls, Balarama seizes Mushtika and Krishna takes on Tosalaka. After a long bout Balarama
+      kills the wrestler from Andhra with one blow of his fist on the head. The verse that empties the ring
+      says that the Andhra and Mushtika have fallen, and leaves open whether these are one man or two. Narada,
+      telling it again, names only Chanura and the Andhra.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.1-9" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.63" }
+  - text: >-
+      In the Harivamsha Narada tells Vishnu that the danavas Varaha and Kishora have been born as Chanura and
+      Mushtika. In passages that the edition of the Mahabharata prints in its apparatus, Bhishma says that Balarama
+      killed Mushtika, and Dhritarashtra that Krishna did.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.849" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.2*82" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.73" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.849" }
+relations:
+  - { kind: related-to, target: event.kamsa-slain, note: "He falls in the arena just before Kamsa." }
+  - { kind: related-to, target: person.chanura, note: "His partner in Kamsa's service and in the arena (HV 72.13-25)." }
+bonds:
+  - bond: servant-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 72.13-25" }
+  - bond: slain-by
+    target: person.balarama
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.1-9" }
+    note: >-
+      Balarama seizes Mushtika, but the man he kills is called the wrestler from Andhra (76.5-8).
+  - bond: slain-by
+    target: person.balarama
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.849" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce-apparatus
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.2*82" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    speaker: person.jarasandha
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.20.153-155" }
+image:
+  commons: "File:MET DP152283.jpg"
+  alt: Malwa painting of about 1650 showing Krishna and Balarama each grappling with one of Kamsa's wrestlers, Chanura and Mushtika
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: CC0
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - mathura
+review:
+  status: draft
+  author: claude-opus-5-6

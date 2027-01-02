@@ -124,6 +124,22 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.1-2" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.5-7" }
+  - bond: pupil-of
+    target: person.sandipani
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 79.3-6" }
+  - bond: pupil-of
+    target: person.sandipani
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.857-869" }
+image:
+  commons: "File:Balarama diverts the course of the Jamuna river (6124587339).jpg"
+  alt: Painting of about 1755 by Laharu of Chamba showing Balarama drawing the river Yamuna towards him with his plough
+  credit: Laharu, San Diego Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - yadava

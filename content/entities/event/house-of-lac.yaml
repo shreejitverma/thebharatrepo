@@ -17,8 +17,9 @@ summary: >-
 summaries:
   kids: >-
     King Dhritarashtra sent the Pandavas and their mother to stay in another town. There Duryodhana had a house built
-    for them from wax and other things that burn easily, planning to set it on fire. Their uncle Vidura secretly warned them and sent a man to dig a tunnel.
-    The Pandavas lit the fire themselves and escaped through the tunnel.
+    for them with lac, resin and other things that burn easily, planning to set it on fire. Their uncle Vidura
+    secretly warned them and sent a man to dig a tunnel. The Pandavas lit the fire themselves and escaped through the
+    tunnel.
   teen: >-
     The lac house is a secret plan to kill all five brothers and their mother at once, after earlier attempts on
     Bhima. Vidura warns Yudhishthira in a language others cannot follow, and the brothers live on guard for a
@@ -33,7 +34,7 @@ claims:
       Pandavas, sent there by Dhritarashtra for a festival, can be burnt in it without suspicion.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.132.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.132.1-17" }
   - text: >-
       As the Pandavas leave, Vidura warns Yudhishthira in riddling words about a weapon not made of iron and a
       creature that escapes the forest fire through its burrow; later a digger sent by Vidura tells them that
@@ -68,6 +69,11 @@ relations:
   - { kind: related-to, target: person.sahadeva }
   - { kind: related-to, target: person.kunti }
   - { kind: related-to, target: person.dhritarashtra }
+image:
+  commons: "File:Myths of the Hindus & Buddhists - The House of Lac.jpg"
+  alt: Plate by Nandalal Bose in a book of 1914 showing the Pandavas inside the house of lac, one of them testing its wall
+  credit: Nandalal Bose
+  license: Public domain
 tags:
   - mahabharata
   - kuru

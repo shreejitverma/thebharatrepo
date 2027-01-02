@@ -82,5 +82,10 @@ relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: polity.kuru-kingdom }
   - { kind: related-to, target: event.parikshit-enthroned }
+image:
+  commons: "File:Snake sacrifice of jamanjeya.jpg"
+  alt: Page of a Mughal Razmnama of 1605 showing snakes falling from the sky into the priests' fire while King Janamejaya looks on from his throne
+  credit: Unknown artist, Birla Academy of Art and Culture, Kolkata
+  license: Public domain
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

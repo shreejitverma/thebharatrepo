@@ -1,0 +1,53 @@
+id: person.devavridha
+type: person
+kind: person
+names:
+  en: Devavridha
+  iast: Devāvṛdha
+  native: देवावृध
+  qualifier: "Yadava king, son of Satvata, chosen by the river Parnasha"
+summary: >-
+  Devavridha is a Yadava king, son of Satvata and Kausalya, who performs long austerities at the river Parnasha
+  to have a perfect son. The river becomes a girl and bears him Babhru. The Mahabharata remembers him among the
+  kings of old, and says that he went to heaven with his kingdom for the gift of a golden parasol.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He touches the river's water day after day with his mind fixed on his wish. Parnasha thinks it over, finds
+      no woman fit to bear such a son and resolves to do it herself. A verse sung of the family calls Babhru the
+      best of men and Devavridha the equal of the gods.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.1-2" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.6-15" }
+  - text: >-
+      Vyasa tells his son Shuka that Devavridha gave away a divine parasol of gold with polished ribs and rose
+      to heaven with his realm. Sanjaya's list of great kings who are dead and gone has his name too. Neither
+      verse names his family, so the king is joined to the Yadava by name only.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.226.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.174" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.174" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.1" }
+bonds:
+  - bond: spouse-of
+    target: person.parnasha
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.10" }
+    note: >-
+      She chooses him, and he wants her.
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - king
+review:
+  status: draft
+  author: claude-opus-5-6

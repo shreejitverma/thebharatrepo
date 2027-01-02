@@ -21,6 +21,16 @@ export function orderRows(o: OrderOfBattle): (Named & { where: string })[] {
   ];
 }
 
+/**
+ * The key of each row's note in a translation of the order of battle (translations.ts): the person's id, or the English
+ * name of one without a record. A telling's second row on the same list adds its telling. Keyed and not by position, so
+ * that a row moved or entered never puts one leader's note beside another's name.
+ */
+export function noteKeys(rows: readonly (Named & { telling: string })[]): string[] {
+  const who = rows.map((r) => r.person ?? r.name!.en);
+  return who.map((key, i) => (who.indexOf(key) === who.lastIndexOf(key) ? key : `${key}, ${rows[i].telling}`));
+}
+
 /** Every statement of an order of battle: its place in the file, its telling and its citations. */
 export function orderStatements(o: OrderOfBattle): { where: string; telling: string; sources: LocatedCitation[] }[] {
   return [

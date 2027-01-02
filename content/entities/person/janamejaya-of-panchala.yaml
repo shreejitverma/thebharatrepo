@@ -1,0 +1,64 @@
+id: person.janamejaya-of-panchala
+type: person
+kind: person
+names:
+  en: Janamejaya (of Panchala)
+  iast: Janamejaya Pāñcāla
+  native: जनमेजय
+  shared:
+    - Janamejaya
+  qualifier: "Panchala warrior of the Pandava side"
+summary: >-
+  Janamejaya is a Panchala warrior who fights for the Pandavas against Drona and Karna. He is not the later king
+  who listens to the Mahabharata. On the seventeenth day Karna defeats him and four other Panchalas together,
+  and Draupadi's sons bring them away on their chariots.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Describing the horses of those who turn against Drona, Sanjaya calls him a tiger among the men of
+      Panchala, the famous Janamejaya, with horses the colour of mustard flowers. Kripa names a Janamejaya,
+      Durmukha's son or descendant, among the kinsmen who fight for Yudhishthira.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.22.44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.133.36-40" }
+  - text: >-
+      In the night fighting Sahadeva, beaten and mocked by Karna, climbs onto the chariot of the Panchala
+      Janamejaya. After Ghatotkacha's death Yudhishthira tells Dhrishtadyumna to attack Drona, and wants
+      Janamejaya and Shikhandi among those who go with him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.142.13-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.159.1-4" }
+  - text: >-
+      On the seventeenth day Karna kills his driver and horses. He, Shikhandi, Uttamaujas, Yudhamanyu and
+      Dhrishtadyumna attack Karna together and are beaten. Draupadi's sons pull them out as ships pull merchants
+      from a wreck, and the verse calls the five their mother's brothers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.60.2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.60.15-22" }
+  - text: >-
+      He is not the only one of his name in the war. Sanjaya's list of the Pandava dead has a Janamejaya from
+      the mountains, a fighter with the mace, killed by Dhritarashtra's son Durmukha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.70" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.22.44" }
+bonds:
+  - bond: ally-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    speaker: person.kripa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.133.36-40" }
+tags:
+  - mahabharata
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-6

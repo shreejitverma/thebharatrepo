@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { i18n } from '@/i18n/server';
 import { kinshipOf } from '@/lib/content/kinship';
-import { localizeGraph } from '@/lib/content/translations';
+import { basisOf, emptyTranslations, localizeGraph, orderText, type EntityTranslation, type OrderOfBattleTranslation } from '@/lib/content/translations';
 import { MAIN, VARIANT, epicGraph, f } from '@/lib/content/__fixtures__/fixture-epic';
 import { corpusWars, warriors, type War, type WarDeath } from '@/lib/epics/war';
 import WarView from './WarView';
@@ -28,7 +28,7 @@ function warWith(extra: WarDeath[]): War[] {
 }
 
 function render(wars: War[], locale: 'en' | 'hi' = 'en', primary = MAIN): string {
-  return renderToStaticMarkup(createElement(WarView, { wars, g: localizeGraph(epicGraph(), locale), i18n: i18n(locale), primary }));
+  return renderToStaticMarkup(createElement(WarView, { wars, g: localizeGraph(epicGraph(), locale), i18n: i18n(locale), primary, path: '/mahabharata/war' }));
 }
 const text = (s: string) => s.replace(/<details class="cite[\s\S]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -130,5 +130,45 @@ describe('the order of battle', () => {
     expect(html).toContain('class="war-order"');
     expect(text(html)).toContain('The days of this war are not entered yet.');
     expect(html).not.toContain('war-fates');
+  });
+});
+
+describe('the notes on a page in Hindi', () => {
+  const graph = epicGraph();
+  const order = graph.ordersOfBattle.get('event.fixture-war')!;
+  const data = {
+    id: order.war,
+    basis: basisOf(orderText(order)),
+    unit: 'एक अक्षौहिणी सौ रथ है।',
+    sides: { 'fixture-lunar': { strength: { [VARIANT]: 'वन की सेना भी गिनी गई है।' }, leaders: { 'Fixture Sumar': 'संख्या नहीं दी गई।' } } },
+    apart: { [f('hesh')]: 'वे नदी को जाते हैं।' },
+  } as unknown as OrderOfBattleTranslation;
+  const page = (stale: boolean | undefined) => {
+    const g = localizeGraph(stale === undefined ? graph : { ...graph, translations: new Map([['hi', { ...emptyTranslations(), ordersOfBattle: new Map([[order.war, { file: 'x', data, stale }]]) }]]) }, 'hi');
+    return renderToStaticMarkup(createElement(WarView, { wars: corpusWars(g, kinshipOf(g), 'mahabharata'), g, i18n: i18n('hi'), primary: MAIN, path: '/mahabharata/war' }));
+  };
+  const notes = (html: string) => [...html.matchAll(/<p class="war-leader__note"( lang="en")?>([^<]*)<\/p>/g)].map((m) => [m[2], m[1] !== undefined]);
+
+  it('are the translated ones of the order of battle, in the language of the page', () => {
+    const html = page(false);
+    expect(notes(html)).toEqual([['वन की सेना भी गिनी गई है।', false], ['संख्या नहीं दी गई।', false], ['वे नदी को जाते हैं।', false]]);
+    expect(html).toContain('<span>एक अक्षौहिणी सौ रथ है।</span>');
+    expect(html).not.toContain('translation-notice');
+  });
+
+  it('of a day are the translated ones too', () => {
+    const day = graph.entities.get('event.fixture-war-day-01')!;
+    const note = 'पहले आक्रमण से पहले दोनों सेनापतियों के नाम लिए जाते हैं।';
+    const entities = new Map([[day.id, { file: 'x', data: { id: day.id, name: 'पहला दिन', summary: day.summary, battleNote: note } as EntityTranslation, stale: false }]]);
+    const g = localizeGraph({ ...graph, translations: new Map([['hi', { ...emptyTranslations(), entities }]]) }, 'hi');
+    const html = renderToStaticMarkup(createElement(WarView, { wars: corpusWars(g, kinshipOf(g), 'mahabharata'), g, i18n: i18n('hi'), primary: MAIN, path: '/mahabharata/war' }));
+    expect(html).toContain(`<p class="war-day__note">${note}</p>`);
+  });
+
+  it('are said to be out of date when the English has changed since, and stay English and marked so without a translation', () => {
+    expect(page(true)).toMatch(/<p class="translation-notice" data-translation="stale"[^>]*>[^<]*<a href="\/mahabharata\/war"/);
+    const html = page(undefined);
+    expect(notes(html).every(([, english]) => english)).toBe(true);
+    expect(html).toContain(`<span lang="en">${order.unit!.note}</span>`);
   });
 });

@@ -32,7 +32,7 @@ members:
     mother: { entity: person.devayani }
     locator: "7.119.6"
   - node: devamidha
-    name: { en: "Devamidha", iast: "Devamīḍha" }
+    name: { en: "Devamidha", iast: "Devamīḍha", native: "देवमीढ" }
     link: descendant
     parent: person.yadu
     alignKey: devamidhusha

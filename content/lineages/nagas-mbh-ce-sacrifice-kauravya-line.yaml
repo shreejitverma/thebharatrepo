@@ -12,33 +12,33 @@ context: >-
 source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.11-12" }
 members:
   - node: aindila-naga
-    name: { en: "Aindila", iast: "Aiṇḍila" }
+    name: { en: "Aindila", iast: "Aiṇḍila", native: "ऐंडिल" }
     locator: "1.52.12"
   - node: kundala-naga
-    name: { en: "Kundala", iast: "Kuṇḍala" }
+    name: { en: "Kundala", iast: "Kuṇḍala", native: "कुंडल" }
     locator: "1.52.12"
   - node: munda-naga
-    name: { en: "Munda", iast: "Muṇḍa" }
+    name: { en: "Munda", iast: "Muṇḍa", native: "मुंड" }
     locator: "1.52.12"
   - node: veniskandha-naga
-    name: { en: "Veniskandha", iast: "Veṇiskandha" }
+    name: { en: "Veniskandha", iast: "Veṇiskandha", native: "वेणिस्कंध" }
     locator: "1.52.12"
   - node: kumaraka-naga
-    name: { en: "Kumaraka", iast: "Kumāraka" }
+    name: { en: "Kumaraka", iast: "Kumāraka", native: "कुमारक" }
     locator: "1.52.12"
   - node: bahuka-naga
-    name: { en: "Bahuka", iast: "Bāhuka" }
+    name: { en: "Bahuka", iast: "Bāhuka", native: "बाहुक" }
     locator: "1.52.12"
   - node: shringavega-naga
-    name: { en: "Shringavega", iast: "Śṛṅgavega" }
+    name: { en: "Shringavega", iast: "Śṛṅgavega", native: "शृंगवेग" }
     locator: "1.52.12"
   - node: dhurtaka-naga
-    name: { en: "Dhurtaka", iast: "Dhūrtaka" }
+    name: { en: "Dhurtaka", iast: "Dhūrtaka", native: "धूर्तक" }
     locator: "1.52.12"
   - node: pata-naga
-    name: { en: "Pata", iast: "Pāta" }
+    name: { en: "Pata", iast: "Pāta", native: "पात" }
     locator: "1.52.12"
   - node: patara-naga
-    name: { en: "Patara", iast: "Pātara" }
+    name: { en: "Patara", iast: "Pātara", native: "पातर" }
     locator: "1.52.12"
 review: { status: draft, author: claude-opus-5-5 }

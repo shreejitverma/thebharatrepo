@@ -1,0 +1,51 @@
+id: person.avikshit
+type: person
+kind: person
+names:
+  en: Avikshit
+  iast: Avikṣit
+  native: अविक्षित्
+  qualifier: "son of Karandhama and father of Marutta"
+summary: >-
+  Avikshit, son of Karandhama, is a king at the opening of the Treta age. Vyasa describes him to
+  Yudhishthira as brave as Indra, patient as the earth and dear to his people. He offers a hundred horse
+  sacrifices with the seer Angiras himself officiating, and is the father of the great sacrificer Marutta.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Vyasa says that all kings were under Avikshit's sway and that he was their emperor by conduct and
+      strength. He won the hearts of his people in deed, thought and speech, and the learned Angiras
+      himself conducted his hundred horse sacrifices.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.17-22" }
+  - text: >-
+      His father took the name Karandhama, Vyasa explains, when he was hard pressed by his neighbours,
+      blew upon his hand and an army appeared. Avikshit's son Marutta surpassed even his father in
+      virtue.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.12-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.178" }
+bonds:
+  - bond: child-of
+    target: person.karandhama
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.16-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.5.8-11" }
+tags:
+  - mahabharata
+  - royal-seer
+  - sacrifice
+review:
+  status: draft
+  author: claude-opus-5-6

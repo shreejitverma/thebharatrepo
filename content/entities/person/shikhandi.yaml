@@ -85,8 +85,31 @@ bonds:
     target: person.yudhishthira
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.161.5-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.161.1-7" }
     note: Set to face Bhishma in the order of battle.
+  - bond: boon-from
+    target: person.sthuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.104" }
+  - bond: boon-from
+    target: person.sthuna
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.193.1-9" }
+  - bond: kin-of
+    target: person.hiranyavarman
+    relation: parent-in-law
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.190.8-10" }
+image:
+  commons: "File:Battle Scene Between Kripa and Shikhandi from a Mahabharata.jpg"
+  alt: Folio of a Mahabharata of about 1670, probably from Seringapatam, showing Kripa and Shikhandi shooting at each other from their chariots
+  credit: Unknown artist, Freer Gallery of Art
+  license: Public domain
 tags:
   - mahabharata
   - panchala

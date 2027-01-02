@@ -1,0 +1,52 @@
+id: person.senabindu
+type: person
+kind: person
+names:
+  en: Senabindu
+  iast: Senābindu
+  native: सेनाबिन्दु
+  qualifier: "king once driven out by Arjuna, later on the Pandava side"
+summary: >-
+  Senabindu is a northern king whom Arjuna drives from his kingdom during the conquests before the Rajasuya, and
+  who later fights for the Pandavas. Bhishma's count of the Pandava chariot fighters praises him, if the verse
+  means him, as the equal of Krishna and Bhima. Karna kills a Senabindu among the
+  Panchalas; the text does not say whether he is this king.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Arjuna, marching with the Kulutas, soon throws him out of his kingdom and subdues several of his
+      neighbours. He then makes his camp at Divahprastha, Senabindu's great city. A few southern manuscripts add
+      that he set him up again there.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.24.9-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.24.15*278" }
+  - text: >-
+      Drupada wants him sent for when the Pandavas look for allies. Bhishma names Senabindu and Krodhahantri
+      together and then speaks of one man, the equal of Krishna and Bhima and a fighter to be ranked with
+      himself, Drona and Kripa. On the twelfth day Drona defeats him with many others.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.4.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.19-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.20.50-51" }
+  - text: >-
+      The account of the portions says that the asura Tuhunda was born as a king named Senabindu. A Senabindu is
+      also among Draupadi's suitors, and Karna kills one among the Panchalas. Only the name links them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.32.37" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.20" }
+tags:
+  - mahabharata
+  - king
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

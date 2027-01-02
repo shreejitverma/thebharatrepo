@@ -1,0 +1,77 @@
+id: person.vishakha
+type: person
+kind: person
+names:
+  en: Vishakha
+  iast: Viśākha
+  native: विशाख
+  qualifier: "form or brother of Skanda"
+summary: >-
+  Vishakha is a youth in golden armour who springs from Skanda's side when Indra strikes it with the
+  thunderbolt. In other places the epic makes him one of four forms into which the child Skanda divides himself,
+  or one of three born after him. The accounts are not reconciled.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Markandeya tells that the bolt split Skanda's right side and out came another man, with a spear and
+      heavenly earrings, whose name comes from the bolt's entering. Indra was so frightened that he asked Skanda
+      for mercy. Fierce boys and girls were born of the same blow, and the boys took Vishakha for their father.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.216.12-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.217.1-3" }
+  - text: >-
+      When the child Skanda comes forward, Shiva, Uma, Ganga and Agni each wonder whom he will greet first. He
+      becomes four equal forms at once: Skanda goes to Shiva, Vishakha to Uma, Shakha to Agni and Naigamesha to
+      Ganga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.43.33-42" }
+  - text: >-
+      The list of births names Shakha, Vishakha and Naigamesha as born after Skanda. Of the two bells of Indra's
+      elephant Airavata, one was Vishakha's and the other Skanda's, and each had a red banner.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.220.18-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.23" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.36" }
+bonds:
+  - bond: kin-of
+    target: person.kartikeya
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.23" }
+  - bond: child-of
+    target: person.kartikeya
+    role: father
+    parentage: emanation
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.216.12-13" }
+  - bond: incarnation-of
+    target: person.kartikeya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.43.36-39" }
+    note: >-
+      One of the four forms that Skanda takes at the same time.
+  - bond: kin-of
+    target: person.kartikeya
+    relation: sibling
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.36" }
+tags:
+  - mahabharata
+  - deity
+  - skanda
+review:
+  status: draft
+  author: claude-opus-5-6

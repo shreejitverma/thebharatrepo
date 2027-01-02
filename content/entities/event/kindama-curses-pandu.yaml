@@ -7,8 +7,9 @@ names:
   native: किंदमशाप
 summary: >-
   In the Adi Parvan of the Mahabharata, King Pandu, hunting in a great forest, shoots a stag and a doe as they mate.
-  The stag is the seer Kindama, who had taken a deer's form to make love unseen; dying, he curses Pandu to die in the
-  same way, in the embrace of a woman he loves, and foretells that she will follow him in death.
+  The stag is the seer Kindama, who, out of shame before people, had taken a deer's form to make love; dying, he
+  curses Pandu to die in the same way, in the embrace of a woman he loves, and foretells that she will follow him in
+  death.
 summaries:
   kids: >-
     While hunting, King Pandu shot a deer that was really a sage named Kindama in disguise. Before he died, the sage
@@ -44,6 +45,11 @@ relations:
   - { kind: related-to, target: person.pandu }
   - { kind: related-to, target: person.kindama }
   - { kind: preceded, target: event.pandu-dies }
+image:
+  commons: "File:Pandu Shoots the Ascetic Kindama.jpg"
+  alt: Kangra painting of about 1800 to 1815 showing Pandu standing by his horse in the forest before the wounded ascetic Kindama
+  credit: Unknown artist, Philadelphia Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - kuru

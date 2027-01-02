@@ -1,0 +1,95 @@
+id: person.sons-of-jamadagni
+type: person
+kind: person
+names:
+  en: Elder sons of Jamadagni
+  iast: Jāmadagnyāḥ
+  native: जामदग्न्याः
+  alternates:
+    - Rumanvat
+  shared:
+    - Sushena
+    - Vasu
+    - Vishvavasu
+  qualifier: "Rumanvat, Sushena, Vasu and Vishvavasu, brothers of Parashurama"
+summary: >-
+  Rumanvat, Sushena, Vasu and Vishvavasu are the four elder sons of the seer Jamadagni and Renuka. Their
+  father, angry with their mother, orders each of them in turn to kill her. They stand dazed and say
+  nothing, and he curses them to lose their minds. When the youngest, Rama, has obeyed, he asks as one of
+  his wishes that his brothers be restored.
+summaries:
+  teen: >-
+    Four sons are told to kill their mother, and none of them does it. The text does not say that they
+    refuse: they are bewildered and cannot speak, and their silence is punished like disobedience. Their
+    brother Rama does obey, and then uses the reward to undo everything. He asks for his mother's life,
+    for her to forget it, and for his brothers to be themselves again.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Akritavrana tells Yudhishthira that Rumanvat, the eldest, came home first and then the other three,
+      and that their father told them one by one to kill their mother. Cursed for their silence, they lost
+      their wits at once and became dull, like deer and birds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.10-12" }
+  - text: >-
+      Rama, who came last, took off his mother's head with his axe. His father's anger left him, and he
+      offered his son whatever he wished. Rama asked for his mother to rise and not remember it, for no
+      stain of the deed, for his brothers' right minds, for victory in battle and for long life.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.13-18" }
+  - text: >-
+      The list of births counts only four sons of Jamadagni in all, with Rama the youngest, and names no
+      other. A passage in the edition's appendix lists all five by name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.46-47" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.6.21-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.10" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.6.22" }
+bonds:
+  - bond: child-of
+    target: person.jamadagni
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.3-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.10" }
+  - bond: child-of
+    target: person.renuka
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.3-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.10-11" }
+  - bond: child-of
+    target: person.jamadagni
+    role: father
+    parentage: birth
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.6.21-23" }
+  - bond: cursed-by
+    target: person.jamadagni
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.11-12" }
+    note: >-
+      To lose their minds. Rama's wish restores them (3.116.17-18).
+tags:
+  - mahabharata
+  - sub-tale
+  - bhrigu-line
+review:
+  status: draft
+  author: claude-opus-5-6

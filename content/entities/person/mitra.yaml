@@ -1,0 +1,100 @@
+id: person.mitra
+type: person
+kind: person
+names:
+  en: Mitra
+  iast: Mitra
+  native: मित्र
+  qualifier: "one of the twelve Adityas, often paired with Varuna"
+summary: >-
+  Mitra is one of the twelve Adityas, the sons of Aditi and Kashyapa, and is often named together with
+  Varuna. Bhishma calls the seer Agastya the son of the two. At the burning of the Khandava forest Mitra
+  stands ready against Krishna and Arjuna with a discus edged like a razor.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births counts him among the twelve sons of Aditi. He is with the Adityas who stand in the
+      sky at Arjuna's birth and add to the child's greatness.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.55-56" }
+  - text: >-
+      When the gods take up arms against Krishna and Arjuna at the Khandava forest, he stands there with a
+      razor-edged discus. At Skanda's consecration he gives the young god two attendants, Suvrata and
+      Satyasandha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.218.30-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.44.37" }
+  - text: >-
+      In the Harivamsha Manu makes an offering in the share of Mitra and Varuna, and Ida is born. She goes
+      to the two gods and asks what she should do for them. Pleased with her, they say that she will be
+      known as their daughter and will herself be Manu's son Sudyumna.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.3-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.15" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.51" }
+relations:
+  - { kind: related-to, target: event.mitanni-treaty, note: "The treaty names a Mitra among the gods it calls on." }
+bonds:
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-16" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.11-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.9" }
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.48-51" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.48-51" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.201.15-16" }
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: emanation
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 8.35*158" }
+    note: >-
+      In this star passage the twelve Adityas come from the redness that fell from the face of the Sun.
+tags:
+  - mahabharata
+  - deity
+  - aditya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

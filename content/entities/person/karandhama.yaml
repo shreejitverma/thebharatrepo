@@ -1,0 +1,69 @@
+id: person.karandhama
+type: person
+kind: person
+names:
+  en: Karandhama
+  iast: Karaṃdhama
+  native: करन्धम
+  shared:
+    - Suvarchas
+  qualifier: "king who blows on his hand and raises an army"
+summary: >-
+  Karandhama, born Suvarchas, is a just king with an empty treasury. When his neighbours press in on him
+  he blows on his hand, an army appears, and he conquers them all; from this he has his name, "the
+  hand-blower". He is the father of Avikshit and the grandfather of the great sacrificer Marutta.
+summaries:
+  kids: >-
+    King Suvarchas was good and honest, and his people loved him. But he had no money left and nothing to ride, and
+    the kings around him attacked his city. When things were at their worst, he blew on his hand. An army appeared! He
+    won, and from then on everyone called him Karandhama, the one who blows on his hand.
+  teen: >-
+    The people have just thrown out a cruel king and crowned his son. The son rules well, and his goodness
+    does not fill the treasury: mounts and money melt away and the neighbours close in. Vyasa says that they still
+    could not destroy him, because he lived rightly. Then, at the last moment, he blows on his hand.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Vyasa tells Yudhishthira that Khaninetra won a kingdom but could not keep it, since his subjects did
+      not love him. They removed him and crowned his son Suvarchas, who had seen his father's fall and
+      lived only for their good.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.8-11" }
+  - text: >-
+      Ringed by enemies, with no treasure and no mounts, he blew on his hand and a force came into being
+      with which he beat every king on his borders. In a second account his mounts, warriors and goods
+      arise by his thought from the breath of his mouth. There he is the sacrificial patron of Angiras,
+      and goes to heaven in his own body.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.12-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.5.8-10" }
+  - text: >-
+      The Harivamsha has another Karandhama, a son of Trishanu in the line of Turvasu, whose son Marutta
+      it expressly tells apart from Marutta the son of Avikshit, this king's grandson. When Vyasa elsewhere calls a
+      Marutta the son of Karandhama, he does not say which Karandhama he means.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.123-124" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.4.17-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.226.28" }
+  - text: >-
+      The Markandeya Purana tells the story of Balashva, son of Khaninetra by Indra's favour. Besieged by
+      rebel kings, he sighs into his hands before his face, and warriors, chariots, elephants and horses
+      come out from between them; so he too is called Karandhama.
+    grade: D
+    sources:
+      - { id: src.pargiter-1904-markandeya-purana, locator: "Canto 121" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.15" }
+tags:
+  - mahabharata
+  - royal-seer
+  - kingship
+review:
+  status: draft
+  author: claude-opus-5-6

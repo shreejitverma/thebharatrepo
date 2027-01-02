@@ -110,6 +110,13 @@ bonds:
     sources:
       - { id: src.kale-1969-abhijnanasakuntalam, locator: "4.1" }
     note: "The man she is thinking of will not remember her; the sight of a token of recognition will end it."
+  - bond: kin-of
+    target: person.rathantari
+    relation: parent-in-law
+    telling: mbh-ce-apparatus
+    speaker: person.dushyanta
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.43*684" }
 image:
   commons: "File:Miniature painting showing Dushyant and Shakuntala( based on the epic Mahabharata), circa 1840, Nalagarh, Himachal Pradesh National Museum, Delhi.jpg"
   alt: Nalagarh miniature of about 1840 showing Dushyanta and Shakuntala, in the National Museum, New Delhi

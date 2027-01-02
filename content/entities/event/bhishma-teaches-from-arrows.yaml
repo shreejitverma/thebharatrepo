@@ -39,5 +39,10 @@ relations:
   - { kind: related-to, target: person.bhishma }
   - { kind: related-to, target: person.yudhishthira }
   - { kind: related-to, target: person.krishna }
+image:
+  commons: "File:Bhishma instructs Yudhishthira.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598 by Ahmad Kashmiri, who shows Bhishma teaching Yudhishthira on a carpet and not on the bed of arrows
+  credit: Ahmad Kashmiri, Ashmolean Museum
+  license: Public domain
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

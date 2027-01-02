@@ -1,0 +1,68 @@
+id: person.yaja-and-upayaja
+type: person
+kind: person
+names:
+  en: Yaja and Upayaja
+  iast: Yāja-Upayāja
+  native: याजोपयाज
+  alternates:
+    - Yaja
+    - Upayaja
+  qualifier: "brother priests of Drupada's rite for a son"
+summary: >-
+  Yaja and Upayaja are two brahmin seers, brothers, whom Drupada asks for a rite that will give him a son to
+  kill Drona. Upayaja, the younger, refuses, and after a year sends him to Yaja, whose scruples he doubts. At
+  the end of Yaja's offering a son rises from the fire and a daughter from the altar.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Drupada finds the two in a settlement of brahmins near the Ganga and serves Upayaja, offering him a vast
+      number of cows. Upayaja says no. A year later he tells the king that his elder brother once picked up a
+      fruit without knowing whether the ground was clean, and ate other people's leavings when he lived with his
+      teacher; such a man, he says, will perform the sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.5-19" }
+  - text: >-
+      Drupada thinks poorly of Yaja, but goes to him and offers eighty thousand cows. Yaja agrees, presses
+      Upayaja to help against his will, and promises the destruction of Drona. Upayaja explains to the king the rite
+      that brings a son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.20-32" }
+  - text: >-
+      At the end of the offering Yaja calls the queen. She asks him to wait, as she is not ready. He answers
+      that an offering cooked by Yaja and blessed by Upayaja cannot fail, whether she comes or stays. He offers
+      it, and Dhrishtadyumna rises from the fire and Draupadi from the middle of the altar. He also grants the
+      queen that the two shall know no other mother.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.34-48" }
+  - text: >-
+      After the dice game Drona tells the Kauravas that Drupada won his son from the fire, and Draupadi from the
+      altar, by the austerity of Yaja and Upayaja.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.71.33-39" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.7" }
+relations:
+  - { kind: related-to, target: person.drupada, note: "They perform the rite that gives him two children (1.155.20-50)." }
+  - { kind: related-to, target: person.dhrishtadyumna, note: "He rises from the fire of Yaja's offering (1.155.37)." }
+  - { kind: related-to, target: person.draupadi, note: "She rises from the altar at Yaja's offering (1.155.41)." }
+  - { kind: related-to, target: person.prishati, note: "Yaja calls her to receive the offering (1.155.34-36)." }
+image:
+  commons: "File:Bilal Habshi - Yaja and Upayaja perform a sacrifice for the emergence of Dhrishtadyumna fr - 2013.305 - Cleveland Museum of Art.tif"
+  alt: Leaf from a Mughal Razmnama of 1598 by Bilal Habshi showing Dhrishtadyumna rising from the fire while Yaja, Upayaja and other brahmins perform the rite
+  credit: Bilal Habshi, Cleveland Museum of Art
+  license: CC0
+tags:
+  - mahabharata
+  - rishi
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-6

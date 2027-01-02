@@ -144,7 +144,7 @@ async function main() {
     `build-agent-files: robots.txt, llms.txt, sitemap.xml indexing ${children} sitemaps (${Object.entries(perChild).map(([name, n]) => `${name.slice(name.indexOf('/') + 1)} ${n}`).join(', ')}; ` +
       `${listed.length} of ${pages.length} pages, ${urls} URLs in ${LOCALES.length} languages, ${undated} without a last-modified date; ` +
       `${indexableSources} of ${sources.length} source pages indexable in English, cited at least ${MIN_SOURCE_CITATIONS} times, the other ${sources.length - indexableSources} and every source page in another language noindex), ` +
-      `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB), MCP index of ${agentIndex.records.length} pages, ${atom.length} Atom feeds, in ${((performance.now() - started) / 1000).toFixed(1)} s`,
+      `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB), MCP index of ${agentIndex.records.filter((r) => !r.lineage).length} pages and ${agentIndex.records.filter((r) => r.lineage).length} names in lineages, ${atom.length} Atom feeds, in ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
   if (note) console.log(`warning: ${note} Pages whose files did not change within that history have no last-modified date in the sitemap.`);
 }

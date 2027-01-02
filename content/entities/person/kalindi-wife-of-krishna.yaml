@@ -1,0 +1,55 @@
+id: person.kalindi-wife-of-krishna
+type: person
+kind: person
+names:
+  en: Kalindi (wife of Krishna)
+  iast: Kālindī Kṛṣṇapatnī
+  native: कालिन्दी
+  shared:
+    - Kalindi
+  qualifier: "one of Krishna's eight chief queens"
+summary: >-
+  Kalindi is one of the eight chief queens of Krishna in the Harivamsha, which lists her twice and names her son
+  Ashruta. The constituted texts do not tell how Krishna married her. The story that she is the daughter of the
+  sun and was found doing penance by the Yamuna comes from the Bhagavata Purana.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      She is the first named of the seven good and well-born queens whom Krishna married after Rukmini, and one
+      of the eight who bore him children. Krishna gave her son Ashruta to a wife named Shrutasena and told her that he
+      would be heir to both women for ever.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.40-43" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2-4" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.13-14" }
+  - text: >-
+      In the Bhagavata Purana, Krishna and Arjuna see her by the Yamuna while hunting. She tells Arjuna that she
+      is the daughter of the sun god, lives in a house her father built in the river, and is doing penance to
+      have Vishnu and no other for her husband. Krishna takes her into his chariot and later marries her at
+      Dvaraka.
+    grade: D
+    telling: bhagavata-purana
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.58.13-29" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.41" }
+bonds:
+  - bond: spouse-of
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.40-41" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2-4" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

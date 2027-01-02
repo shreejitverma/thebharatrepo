@@ -1,0 +1,68 @@
+id: person.ugrayudha-paurava
+type: person
+kind: person
+names:
+  en: Ugrayudha (king of the blazing discus)
+  iast: Ugrāyudha Paurava
+  native: उग्रायुध
+  shared:
+    - Ugrayudha
+  qualifier: "Paurava king who demanded Satyavati and was killed by Bhishma"
+summary: >-
+  Ugrayudha is a proud Paurava king with a blazing discus who destroys the Nipas of Kampilya. While Bhishma is
+  in mourning for his father, he sends a messenger to demand Bhishma's stepmother Satyavati as a wife. Bhishma
+  waits until the days of mourning are over and then kills him after a battle of three days. Bhishma tells the
+  story in the Harivamsha.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      His envoy finds Bhishma lying on the ground among his ministers and offers him lands and troops for the
+      jewel among women, or ruin. Bhishma calls out the army, but priests and ministers hold him back: a man in
+      mourning may not fight, and war is never the first course. They try conciliation, gifts and division
+      first.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.36-53" }
+  - text: >-
+      None of it moves him. His discus had already stopped turning because he coveted another man's wife, though
+      Bhishma did not know it. When the mourning is done Bhishma fights him for three days and burns him up with his
+      missiles. Drupada's father Prishata then regains his father's kingdom of Ahicchatra with Bhishma's consent.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.54-62" }
+  - text: >-
+      In the Mahabharata, Yudhishthira, grieving for Bhishma, recalls that he had burned Ugrayudha, a king and
+      emperor hard to face, with the heat of his weapons. The epic says no more of him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.27.10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.27.10" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.28" }
+bonds:
+  - bond: slain-by
+    target: person.bhishma
+    telling: mbh-ce
+    speaker: person.yudhishthira
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.27.10" }
+  - bond: slain-by
+    target: person.bhishma
+    telling: harivamsha-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.29" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.59-60" }
+tags:
+  - mahabharata
+  - harivamsha
+  - king
+  - paurava
+review:
+  status: draft
+  author: claude-opus-5-6

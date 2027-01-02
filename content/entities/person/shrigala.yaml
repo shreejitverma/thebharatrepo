@@ -1,0 +1,90 @@
+id: person.shrigala
+type: person
+kind: person
+names:
+  en: Shrigala
+  iast: Śṛgāla
+  native: शृगाल
+  alternates:
+    - Shrigala Vasudeva
+  qualifier: "king of Karavirapura who bears the name Vasudeva"
+summary: >-
+  Shrigala, in the Harivamsha's appendix, is the king of Karavirapura who bears the name Vasudeva, as Krishna
+  does. He challenges Krishna to single combat, saying that only one Vasudeva shall be left, and the discus
+  kills him. Krishna then has Shrigala's young son made king.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Parashurama advises Krishna and Balarama not to stay at Karavirapura. Its king, called Vasudeva and
+      known as Shrigala, is always in a rage; he has killed all the kinsmen who could claim his throne, and he
+      is harsh even to his sons and wives.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.352-361" }
+  - text: >-
+      When the brothers come back from Gomanta, he drives out against them in a chariot that the sun god gave
+      him at the end of an observance. He tells Krishna that whichever of them survives will be the one
+      Vasudeva in the world. Krishna bids him strike first, stands like a rock under his weapons, and throws
+      the discus, which splits Shrigala's chest and returns to his hand.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.966-1025" }
+  - text: >-
+      His queen Padmavati brings their son Shakradeva to Krishna for protection. Krishna says that his anger
+      died with the king and that the boy is his own son too, and has him consecrated on his father's throne
+      the same day.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1044-1070" }
+  - text: >-
+      A passage that the edition of the Mahabharata reports from a single manuscript says that the danava
+      Nikumbha was born as Shrigala Vasudeva and was felled by Vasudeva.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.5.23*28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.355" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.5.23*28" }
+bonds:
+  - bond: boon-from
+    target: person.surya
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.976" }
+    note: >-
+      His chariot; the verse calls the god Savitri.
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1019-1025" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    speaker: person.krishna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.117" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.5.23*28" }
+image:
+  commons: "File:Krishna doodt de demon Sri Gala (scene uit de Harivamsa), RP-T-1986-62.jpg"
+  alt: Folio of a Mughal Harivamsha of about 1585 to 1595 showing Krishna's battle with Shrigala, whose severed head falls below a walled city
+  credit: Unknown artist, Rijksmuseum
+  license: CC0
+tags:
+  - mahabharata
+  - king
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

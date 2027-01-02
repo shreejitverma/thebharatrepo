@@ -11,6 +11,17 @@ summary: >-
   In the Mahabharata, the forest near the Yamuna that Indra guards for the serpent Takshaka and that Agni consumes
   with the help of Krishna and Arjuna. Later sources place it in different parts of the upper Doab, and the
   archive records no point for it.
+summaries:
+  kids: >-
+    The Khandava was a great forest near the river Yamuna. The serpent Takshaka lived there with his people, and
+    Indra, king of the gods, was his friend. So Indra always protected the forest. One hot day Agni, the god of
+    fire, came to Krishna and Arjuna dressed as a brahmin. He asked them for help, and with their help he burned
+    the forest down.
+  teen: >-
+    Two gods are at odds over this forest. Agni wants to burn it, and Indra guards it for the sake of his friend,
+    the serpent Takshaka. Agni gets his way only when Krishna and Arjuna help him. Where the Khandava lay is not
+    settled. An old Vedic text makes it the southern border of Kurukshetra, one geographer looks for it around
+    Muzaffarnagar and Meerut, and a Purana sets it on the Yamuna with Indraprastha as a part of it.
 region: "Near the Yamuna, in epic geography"
 datings:
   - { profile: mbh-war, phase: pandava-generation }
@@ -36,8 +47,17 @@ claims:
     grade: C
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Khandava-vana" }
+  - text: >-
+      Armed with the weapons that Varuna and Agni have given them, Krishna and Arjuna tell Agni to blaze up, and he
+      surrounds the forest on every side and burns it. Six beings escape: the serpent Ashvasena, the asura Maya and
+      the four sharngaka birds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.216.3-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.216.21-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.219.40" }
 relations:
-  - { kind: related-to, target: event.burning-of-khandava, note: "The burning of the forest." }
+  - { kind: related-to, target: event.burning-of-khandava, note: "Agni burns the forest together with Krishna and Arjuna (1.225.5)." }
   - { kind: related-to, target: site.indraprastha, note: "The Pandavas settle at Khandavaprastha, which shares its name." }
   - { kind: related-to, target: person.takshaka, note: "Lives in the forest." }
 corpus:

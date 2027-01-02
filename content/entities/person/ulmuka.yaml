@@ -1,0 +1,66 @@
+id: person.ulmuka
+type: person
+kind: person
+names:
+  en: Ulmuka
+  iast: Ulmuka
+  native: उल्मुक
+  qualifier: "son of Balarama and Revati, brother of Nishatha"
+summary: >-
+  Ulmuka is a son of Balarama and Revati in the Harivamsha and the brother of Nishatha. The Mahabharata names
+  him among the Vrishnis at Yudhishthira's Rajasuya, in the company that comes with Balarama to the Pandava
+  camp before the war, and at Hastinapura after it.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He comes to Yudhishthira's Rajasuya with Nishatha. He is one of the Vrishnis around Balarama when
+      Balarama enters Yudhishthira's quarters on the eve of the war, and he goes to Hastinapura with Krishna
+      for the horse sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.31.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.15-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.65.1-4" }
+  - text: >-
+      Satyaki calls on him with Gada and others to show their family's skill by killing Dhritarashtra's sons.
+      During the war Dhritarashtra fears that he and the other Vrishni heroes may yet stand with the Pandavas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.120.18-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.28-29" }
+  - text: >-
+      The Harivamsha says that Revati bore Balarama the brothers Nishatha and Ulmuka, like gods to look at.
+      When Krishna comes home from his war with Bana, Indra embraces Ulmuka among the Yadavas.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 113.62-65" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.31.16" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.20" }
+bonds:
+  - bond: child-of
+    target: person.balarama
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.20" }
+  - bond: child-of
+    target: person.revati
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.20" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

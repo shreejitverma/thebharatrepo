@@ -76,6 +76,44 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.18-19" }
     note: Before his court he says he does not remember any union with her.
+  - bond: child-of
+    target: person.ilina
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.14-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.29" }
+  - bond: child-of
+    target: person.rathantari
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.14-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.29" }
+  - bond: child-of
+    target: person.ilina
+    role: father
+    parentage: unstated
+    telling: mbh-ce-apparatus
+    speaker: person.dushyanta
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.65.7*589" }
+    note: >-
+      He calls his father Ilila.
+  - bond: child-of
+    target: person.rathantari
+    role: mother
+    parentage: unstated
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.43*684" }
+image:
+  commons: "File:King Dushyanta Attending the Sacrificial Rites by the Sages.jpg"
+  alt: Watercolour of the mid 19th century from Nalagarh showing King Dushyanta seated with the sages at their sacrificial fire in the hermitage
+  credit: Unknown artist, National Museum, New Delhi
+  license: Public domain
 tags:
   - mahabharata
   - lunar-line

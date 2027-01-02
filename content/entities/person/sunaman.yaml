@@ -1,0 +1,97 @@
+id: person.sunaman
+type: person
+kind: person
+names:
+  en: Sunaman
+  iast: Sunāman
+  native: सुनामन्
+  qualifier: "brother of Kamsa, killed with him"
+summary: >-
+  Sunaman is a brother of Kamsa who dies with him. In the Mahabharata Krishna says that he and Balarama killed
+  the two of them, and Dhritarashtra calls Sunaman lord of the Shurasenas, with a whole army of his own. In
+  the Harivamsha Balarama crushes him with his bare arms.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Krishna tells Yudhishthira that he and Balarama killed Kamsa and Sunaman to serve their kinsmen.
+      Dhritarashtra describes a battle: Sunaman, Kamsa's brother and master of a full akshauhini, was burnt up
+      with his army by Krishna, with Balarama at his side.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.7-8" }
+  - text: >-
+      The Harivamsha makes him one of Ugrasena's nine sons. He falls in the arena at Mathura to Balarama, who
+      crushes him with his arms when Krishna has killed Kamsa. The Yadavas burn the two brothers by the Yamuna
+      and offer water for both.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.28" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.45" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 78.42-46" }
+  - text: >-
+      Among the deeds of Krishna's youth Narada tells that a Sunaman came with his whole army to seize him,
+      and that Krishna drove him off with wolves. The verse does not say that this is Kamsa's brother.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.22-25" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.40" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.33" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.28" }
+relations:
+  - { kind: related-to, target: event.kamsa-slain, note: "He dies with Kamsa (HV 76.45)." }
+bonds:
+  - bond: child-of
+    target: person.ugrasena-son-of-ahuka
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.28" }
+  - bond: kin-of
+    target: person.kamsa
+    relation: sibling
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.7" }
+  - bond: slain-by
+    target: person.balarama
+    event: event.kamsa-slain
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.45" }
+  - bond: slain-by
+    target: person.krishna
+    event: event.kamsa-slain
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.33" }
+  - bond: slain-by
+    target: person.balarama
+    event: event.kamsa-slain
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.33" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.7-8" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+  - mathura
+review:
+  status: draft
+  author: claude-opus-5-6

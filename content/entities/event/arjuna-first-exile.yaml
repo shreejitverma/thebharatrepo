@@ -73,7 +73,7 @@ claims:
       years.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.206.13-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.206.6-34" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.207.13-23" }
   - text: >-
       At five tirthas of the southern sea that hermits avoid he drags out the crocodiles that seize bathers,
@@ -111,5 +111,10 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.205.30" }
 sequence: { corpus: mahabharata, book: 1, order: 205 }
+image:
+  commons: "File:Subhadra, the half sister of Krishna, drives a chariot away from Dwarka with Arjuna and Krishna inside.jpg"
+  alt: Calcutta lithograph of about 1895 showing Subhadra driving the chariot that carries her away from Dvaraka with Arjuna and Krishna
+  credit: Chore Bagan Art Studio, British Museum
+  license: Public domain
 tags: [mahabharata, adi, exile, journey]
 review: { status: draft, author: claude-opus-5-6 }

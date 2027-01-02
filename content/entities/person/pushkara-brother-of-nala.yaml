@@ -16,9 +16,9 @@ datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
   - text: >-
-      Kali promises Pushkara victory and draws near him in the shape of the winning bull of the dice. Pushkara calls
-      on Nala to play again and again, and after months of play he has the kingdom. He then has it proclaimed that
-      anyone who treats Nala well will be put to death.
+      Kali promises Pushkara victory and draws near him in the shape of a bull of the herd. Pushkara calls on Nala to
+      play again and again, and after months of play he has the kingdom. He then has it proclaimed that anyone who
+      treats Nala well will be put to death.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.56.4-9" }
@@ -44,6 +44,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.56.7" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.77.23" }
+image:
+  commons: "File:Nala gambles with Pushkara (6124586233).jpg"
+  alt: Painting of about 1765 from a Nala and Damayanti series showing Nala and Pushkara at their gambling match in a pavilion
+  credit: Unknown artist, San Diego Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - sub-tale

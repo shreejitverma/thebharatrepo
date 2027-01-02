@@ -41,11 +41,17 @@ bonds:
     telling: mbh-ce
     speaker: person.brihadashva-seer
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.60.15-16" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.70.31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.60.14-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.70.28" }
     note: >-
       She curses the unknown being who has done this to Nala to suffer worse than he does, without knowing that it
       is Kali.
+  - bond: cursed-by
+    target: person.damayanti
+    telling: mbh-ce
+    speaker: person.kali-who-enters-nala
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.70.31" }
 tags:
   - mahabharata
   - sub-tale

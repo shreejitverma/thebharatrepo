@@ -15,6 +15,17 @@ summary: >-
   Madhu and Kaitabha are two danavas who come upon Brahma on his lotus while Vishnu sleeps on the waters. In
   one account they frighten him, in another they steal the Vedas from him. Vishnu kills them both, and Bhishma
   explains Vishnu's name Madhusudana by the death of Madhu.
+summaries:
+  kids: >-
+    Madhu and Kaitabha were two mighty danavas, enemies of the gods, when the world was still covered by water.
+    They frightened the god Brahma on his lotus until Vishnu woke up. When he offered them a wish, they laughed and
+    offered him one. He wished to be able to kill them. They agreed, if it was done where nothing was covered. He
+    found no such place but his own thighs, and killed them there.
+  teen: >-
+    Several storytellers in the epic explain these two, and each does it differently. Markandeya makes them proud
+    but honest: they grant Vishnu his wish and keep their word. In the Narayaniya they are born of two drops of
+    water, one of darkness and one of passion, and steal the Vedas from Brahma. Vishnu, with the head of a horse,
+    brings them back. Because he killed Madhu, one of Vishnu's names is Madhusudana, slayer of Madhu.
 datings:
   - method: traditional-puranic
     range:
@@ -58,7 +69,7 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.14-33" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.13-33" }
   - text: >-
       Bhishma, telling Yudhishthira of the creation, names Madhu alone: he is the asura born of darkness whom
       the god kills to honour Brahma, and gods, danavas and men have called the god Madhusudana since.
@@ -88,7 +99,8 @@ bonds:
     telling: harivamsha-ce
     speaker: person.bhumi
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.30" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.13" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.27-30" }
   - bond: boon-from
     target: person.vishnu
     telling: mbh-ce

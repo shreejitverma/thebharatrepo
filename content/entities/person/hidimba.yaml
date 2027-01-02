@@ -15,6 +15,17 @@ summary: >-
   Pandavas after their escape from the house of lac. She falls in love with Bhima instead; after Bhima kills her
   brother, Yudhishthira allows her to be with Bhima by day if she brings him back each night. She bears
   Ghatotkacha, and when their time of living together is over she goes her own way.
+summaries:
+  kids: >-
+    Hidimba was a rakshasi, one of the fierce people of the forest. Her brother sent her to kill the sleeping
+    Pandavas and bring him their flesh. But when she saw Bhima, she fell in love with him and did not do it. Bhima
+    fought her brother and killed him. Then Yudhishthira let her spend her days with Bhima, if she brought him back
+    every night. She had a son, Ghatotkacha, and later went her own way.
+  teen: >-
+    Hidimba turns against her own brother's orders for love of a stranger. Her marriage to Bhima begins with an
+    agreement: the days are theirs, but each night she must bring him back to his family. She takes a beautiful
+    form and roams with him over mountains, forests and lakes. When the agreed time is over she leaves. Their son
+    Ghatotkacha promises to come whenever his fathers need him, and in the war he does.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -30,6 +41,13 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.36-37" }
+  - text: >-
+      Sent by her brother to the sleepers, she sees Bhima on watch and wants him for her husband. Love for a
+      husband, she says to herself, is stronger than love for a brother. She takes a human form, warns Bhima of her
+      brother and offers to save him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.139.11-26" }
 corpus:
   - mahabharata
 attested:
@@ -42,6 +60,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.16-36" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.88" }
+image:
+  commons: "File:Bhima and Hedemba.jpeg"
+  alt: Early 20th-century print of the Ravi Varma Press showing Hidimba standing before Bhima, who sits on a rock with his mace
+  credit: Ravi Varma Press
+  license: Public domain
 tags:
   - mahabharata
   - kuru

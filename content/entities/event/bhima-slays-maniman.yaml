@@ -10,9 +10,20 @@ names:
     - Yaksha battle of Bhima
 summary: >-
   In the Vana Parvan of the Mahabharata, Draupadi asks Bhima to clear the summit of Gandhamadana so that his friends
-  may see it. He climbs it alone and kills many of Kubera's guards and their chief Maniman. Yudhishthira rebukes him,
-  but Kubera comes in peace: the deaths fulfil a curse that Agastya once laid on Maniman and himself, and Bhima has
-  set him free of it.
+  may see it. He climbs it alone and kills many of Kubera's guards and their chief Maniman. Yudhishthira rebukes him.
+  Kubera sets out in anger but is pleased when he sees the Pandavas: the deaths fulfil a curse that Agastya once laid
+  on Maniman and himself, and Bhima has set him free of it.
+summaries:
+  kids: >-
+    The Pandavas were living on a high mountain where the guards of Kubera, the god of riches, kept people from the
+    top. Draupadi wanted all to see it without fear. Bhima climbed up alone and killed many of the guards and
+    their chief Maniman. Yudhishthira scolded him. Kubera came in anger, but the sight of the Pandavas pleased him.
+    Long ago a sage had cursed him and Maniman. Now that curse was over.
+  teen: >-
+    Bhima's climb looks like a reckless attack on a god's own home, and Yudhishthira tells him never to do such a
+    thing again. Then Kubera himself explains. Maniman once spat on the seer Agastya from the sky. Agastya cursed him
+    to die with Kubera's troops at a man's hand, and Kubera to grieve until he saw that man. So Bhima has set Kubera
+    free. All the same, the god advises Yudhishthira to keep his fearless brother in check.
 datings:
   - { profile: mbh-war, phase: exile }
 claims:
@@ -21,7 +32,7 @@ claims:
       and asks him to drive the rakshasas from the mountain so that their companions can see its top without fear.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.157.14-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.157.11-24" }
   - text: >-
       Pierced in the right arm by Maniman's spear, Bhima breaks his lance and brings him down with the mace; the
       survivors flee to Kubera, and Yudhishthira tells Bhima that this rash act displeases the gods and must not be
@@ -32,8 +43,8 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.158.9-16" }
   - text: >-
       Kubera tells Yudhishthira not to be angry: Maniman once spat on Agastya's head from the sky, and the seer cursed
-      him to die with his troops at a man's hand and Kubera to grieve until he saw that man. He advises that Bhima,
-      fearless but untaught in dharma, be kept in check.
+      him to die with Kubera's troops at a man's hand and Kubera to grieve until he saw that man. He advises that
+      Bhima, fearless but untaught in dharma, be kept in check.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.158.40-59" }

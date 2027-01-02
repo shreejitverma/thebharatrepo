@@ -1,0 +1,142 @@
+id: person.putana
+type: person
+kind: person
+names:
+  en: Putana
+  iast: Pūtanā
+  native: पूतना
+  qualifier: "nurse of Kamsa who comes as a bird to the infant Krishna"
+summary: >-
+  Putana, in the Harivamsha, is Kamsa's nurse. At midnight she comes to the cowherd settlement as a bird and
+  gives the infant Krishna her breast, and he drinks her life with her milk. In the constituted text of the
+  Mahabharata only Shishupala and Vidura speak of her death.
+summaries:
+  kids: >-
+    In the Harivamsha, Putana is the nurse of the cruel king Kamsa. One night, while everyone sleeps, she
+    comes to baby Krishna as a bird with a voice as deep as a tiger's. She feeds him her milk, but he drinks
+    up her life along with it. The noise wakes the cowherds, and they find the bird lying dead on the ground.
+  teen: >-
+    Many people know Putana as a demoness disguised as a lovely woman. The Bhagavata Purana tells it that way.
+    In the Harivamsha she is a bird that hides by a cart and nurses the baby while the camp sleeps; later in
+    the book Narada calls her a rakshasi in the guise of a bird, with poison on her breast. In the Mahabharata
+    Shishupala mocks Bhishma for praising Krishna's deeds, hers first of all.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Known as the nurse of Kamsa of the Bhojas, she appears at midnight as a bird with a voice deep as a
+      tiger's. She hides at the axle of a cart, streaming with milk, and gives Krishna her breast while people
+      sleep. He drinks it together with her life and cries out. Nandagopa, the cowherds and Yashoda wake and
+      find the bird dead on the ground.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 50.20-24" }
+  - text: >-
+      Narada tells the Yadavas that she was a huge rakshasi in the guise of a bird, who held out a breast
+      smeared with poison and was killed by the infant lying in the cart. Vishnu, speaking to Narada before
+      his birth as Krishna, calls her Bali's daughter.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.30-32" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 45.6" }
+  - text: >-
+      At the Rajasuya Shishupala complains that Bhishma has praised Krishna's deeds beginning with the killing
+      of Putana, and asks what wonder it is if he killed a bird as a child. Vidura warns Duryodhana that
+      Krishna killed Putana while still an infant. Markandeya's list of the spirits that seize children also
+      has a rakshasi Putana, whom he does not connect with Krishna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.38.4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.38.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.219.26" }
+  - text: >-
+      The Bhagavata Purana has her take the form of a woman before she comes to the child. The constituted
+      text of the Harivamsha says nothing of this.
+    grade: D
+    telling: bhagavata-purana
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.6.4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.38.4" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 45.6" }
+  - { telling: bhagavata-purana, source: src.gretil-bhagavata-purana-10, locator: "10.6.2" }
+relations:
+  - { kind: related-to, target: event.putana-defeated, note: "Her coming to Krishna and her death (HV 50.20-24)." }
+  - { kind: related-to, target: person.nandagopa, note: "He wakes at the noise and finds her dead (HV 50.23-24)." }
+bonds:
+  - bond: child-of
+    target: person.mahabali
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce
+    speaker: person.vishnu
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 45.6" }
+  - bond: servant-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 50.20" }
+    note: >-
+      She is called Kamsa's nurse.
+  - bond: servant-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.25-28" }
+  - bond: slain-by
+    target: person.krishna
+    event: event.putana-defeated
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 50.22-24" }
+  - bond: slain-by
+    target: person.krishna
+    event: event.putana-defeated
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.30-31" }
+  - bond: slain-by
+    target: person.krishna
+    event: event.putana-defeated
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 65.26" }
+  - bond: slain-by
+    target: person.krishna
+    event: event.putana-defeated
+    telling: mbh-ce
+    speaker: person.shishupala
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.38.4" }
+  - bond: slain-by
+    target: person.krishna
+    event: event.putana-defeated
+    telling: mbh-ce
+    speaker: person.vidura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.45" }
+  - bond: child-of
+    target: person.danu
+    role: mother
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    speaker: person.ghantakarna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.736-739" }
+tags:
+  - mahabharata
+  - rakshasa
+  - harivamsha
+  - krishna
+review:
+  status: draft
+  author: claude-opus-5-6

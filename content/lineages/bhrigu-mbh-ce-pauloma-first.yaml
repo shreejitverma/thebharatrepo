@@ -22,7 +22,7 @@ members:
     mother: { entity: person.ghritachi }
     locator: "1.5.7"
   - node: shunaka-son-of-ruru
-    name: { en: Shunaka, iast: Śunaka }
+    name: { en: Shunaka, iast: Śunaka, native: "शुनक" }
     link: child
     mother: { entity: person.pramadvara }
     locator: "1.5.8"

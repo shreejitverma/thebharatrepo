@@ -1,0 +1,69 @@
+id: person.gautama-elephant-rearer
+type: person
+kind: person
+names:
+  en: Gautama (who reared an elephant)
+  iast: Gautama Muni
+  native: गौतम
+  shared:
+    - Gautama
+  qualifier: "gentle seer who will not give up the elephant he reared"
+summary: >-
+  Gautama is a gentle brahmin who finds a motherless elephant calf in the forest and brings it up like a
+  son. Indra, in the shape of King Dhritarashtra, seizes it when it is grown. Gautama refuses every price
+  and says that he will claim his elephant in one world after another, up to Brahma's, until Indra gives
+  it back.
+summaries:
+  kids: >-
+    Gautama found a baby elephant who had lost his mother. He looked after him, and the elephant grew huge
+    and helped him fetch wood and water. Then a king came to take the elephant away. He offered a thousand
+    cows and much gold, but Gautama said no: this elephant was his child. The king was really the god
+    Indra. He was so pleased that he took them both to heaven.
+  teen: >-
+    "What use has a brahmin for an elephant?" asks the king. "What use has a brahmin for money?" Gautama
+    answers. As he names one world after another where he will win his elephant back, the king says what
+    kind of people go there and that he himself will go higher. At the last step Gautama sees who can know
+    all the worlds so well: the king is Indra.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells the story when Yudhishthira asks whether all who do good reach the same world. Gautama
+      rears the calf until it is a mighty tusker in rut. When the king leads it off he cries that this is
+      his son, raised with much trouble, who brings him firewood and water, guards the empty hermitage and
+      is gentle, obedient and grateful.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.105.1-10" }
+  - text: >-
+      Offered a thousand cows, a hundred servant women, five hundred pieces of gold and more, he wants
+      none of it. He names the halls of Yama, Kubera's river, the forest on Meru, Nandana, the land of the
+      northern Kurus and the worlds of Soma, the Sun, Varuna, Indra, Prajapati, the cows and Brahma. The
+      king tells him who goes to each of them, and says again and again that Dhritarashtra will not be
+      found there.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.105.11-54" }
+  - text: >-
+      Gautama recognises Indra and hopes that he has not offended him. Indra bows and offers to do
+      whatever he says. He asks only for the white elephant, his companion in the forest, taken from him
+      at ten years old. The elephant gazes at him and smells his feet, and Indra leads the seer and his
+      son the elephant up to heaven.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.105.55-62" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.105.3" }
+relations:
+  - { kind: related-to, target: person.indra, note: "He takes the elephant in the form of King Dhritarashtra and gives it back (13.105.6, 13.105.55-62)." }
+  - { kind: related-to, target: text.danadharma-parvan, note: "The story is told there (13.105)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+  - animal
+review:
+  status: draft
+  author: claude-opus-5-6

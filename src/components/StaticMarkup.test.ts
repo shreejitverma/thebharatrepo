@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { createElement as h, Fragment, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import PrintedMarkup from './PrintedMarkup';
 import StaticMarkup, { staticMarkup } from './StaticMarkup';
 
 const Named = ({ name, children }: { name: string; children?: ReactNode }) => h('b', { className: 'n' }, name, children);
@@ -27,7 +28,18 @@ describe('static markup', () => {
 
   it('gives an element the same markup as if React rendered its content', () => {
     const items = [h('li', { key: 1 }, 'a & b'), h('li', { key: 2 }, h(Named, { name: 'c' }))];
-    expect(renderToStaticMarkup(h(StaticMarkup, { as: 'ul', className: 'l', children: items }))).toBe(renderToStaticMarkup(h('ul', { className: 'l' }, items)));
+    const html = renderToStaticMarkup(h(StaticMarkup, { as: 'ul', className: 'l', children: items }));
+    expect(html.replace(/ data-printed="[0-9a-f]{16}"/, '')).toBe(renderToStaticMarkup(h('ul', { className: 'l' }, items)));
+  });
+
+  it('hands the browser a key and not the content, which the page already has', () => {
+    const element = StaticMarkup({ as: 'ul', className: 'l', children: h('li', null, 'only once') }) as { props: object };
+    expect(JSON.stringify(element.props)).not.toContain('only once');
+    expect(element.props).toEqual({ as: 'ul', of: expect.stringMatching(/^[0-9a-f]{16}$/), attributes: { className: 'l' } });
+  });
+
+  it('fails the build where the content it names was never printed', () => {
+    expect(() => renderToStaticMarkup(h(PrintedMarkup, { as: 'ul', of: '0', attributes: {} }))).toThrow(/nothing was printed/);
   });
 
   it('refuses what would need React in the browser', () => {

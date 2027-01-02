@@ -1,0 +1,52 @@
+id: person.dharmadhvaja-janaka
+type: person
+kind: person
+names:
+  en: Dharmadhvaja (Janaka of Mithila)
+  iast: Dharmadhvaja Janaka
+  native: धर्मध्वज जनक
+  shared:
+    - Janaka
+  qualifier: "king who claimed to be released and was answered by Sulabha"
+summary: >-
+  Dharmadhvaja is a Janaka, a king of Mithila, who is said to have reached release while ruling. The wandering
+  nun Sulabha comes to test him and enters his mind by yoga. He tells her proudly that he was taught by
+  Panchashikha and attacks her conduct as a woman. Her long reply leaves him without an answer.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Yudhishthira asks who ever gained release without leaving the householder's life. Bhishma tells of this
+      king, learned in the Veda, in the teaching of release and in his own science of rule. He welcomes the
+      unknown woman, feeds her and, smiling, receives her being into his own, and the two debate inside one
+      body.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.1-19" }
+  - text: >-
+      He says that Panchashikha stayed with him through four months of rain and taught him a threefold release,
+      and that he was never asked to give up the throne. At the end Sulabha tells him that she will spend this
+      one night in him as a mendicant does in an empty house and go in the morning. He has nothing more to say.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.20-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.187-191" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.4" }
+bonds:
+  - bond: pupil-of
+    target: person.panchashikha
+    telling: mbh-ce
+    speaker: person.dharmadhvaja-janaka
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.24-27" }
+tags:
+  - mahabharata
+  - king
+  - mithila
+  - philosophy
+review:
+  status: draft
+  author: claude-opus-5-6

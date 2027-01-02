@@ -45,9 +45,9 @@ async function call(name: string, args: Record<string, unknown>) {
 }
 
 describe('kinship in the open data export', () => {
-  it('is schema version 7 and carries tellings, lineages, clusters and the bonds of each entity', () => {
-    expect(DATA_SCHEMA_VERSION).toBe(7);
-    expect(exported.schemaVersion).toBe(7);
+  it('is schema version 8 and carries tellings, lineages, clusters and the bonds of each entity', () => {
+    expect(DATA_SCHEMA_VERSION).toBe(8);
+    expect(exported.schemaVersion).toBe(8);
     expect(exported.tellings.map((t) => t.id)).toEqual([FIRST_TELLING, SECOND_TELLING]);
     expect(exported.tellings[0]).toEqual({ default: true, editions: [FIRST_SOURCE], family: 'folk', id: FIRST_TELLING, label: 'Test fixture: first telling' });
     expect(exported.lineages.map((l) => l.id)).toEqual(['lineage.e2e-fixture-first-recitation', 'lineage.e2e-fixture-second-recitation']);
@@ -293,7 +293,7 @@ describe('an archive without kinship', () => {
       expect(await family.handler(checkArguments(family.inputSchema, { focus: 'person.someone' }), empty)).toMatchObject({ total: 0, people: [], tellings: [] });
       const lineage = TOOLS.find((t) => t.name === 'get_lineage')!;
       expect(await lineage.handler(checkArguments(lineage.inputSchema, {}), empty)).toEqual({ total: 0, lineages: [] });
-      expect(() => new Archive({ ...data, schemaVersion: 2 })).toThrow('archive.json schema version 2; this server reads version 7');
+      expect(() => new Archive({ ...data, schemaVersion: 2 })).toThrow('archive.json schema version 2; this server reads version 8');
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

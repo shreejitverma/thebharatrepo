@@ -14,52 +14,51 @@ members:
   - entity: person.yadu
     locator: "HV 23.134"
   - node: sahasrada
-    name: { en: "Sahasrada", iast: "Sahasrada" }
+    name: { en: "Sahasrada", iast: "Sahasrada", native: "सहस्रद" }
     link: child
     parent: person.yadu
     locator: "HV 23.134"
   - node: payoda
-    name: { en: "Payoda", iast: "Payoda" }
+    name: { en: "Payoda", iast: "Payoda", native: "पयोद" }
     link: child
     parent: person.yadu
     locator: "HV 23.134"
   - node: kroshtu
-    name: { en: "Kroshtu", iast: "Kroṣṭu" }
+    name: { en: "Kroshtu", iast: "Kroṣṭu", native: "क्रोष्टु" }
     link: child
     parent: person.yadu
     locator: "HV 23.134"
   - node: nila-son-of-yadu
-    name: { en: "Nila", iast: "Nīla" }
+    name: { en: "Nila", iast: "Nīla", native: "नील" }
     link: child
     parent: person.yadu
     locator: "HV 23.134"
   - node: anjika
-    name: { en: "Anjika", iast: "Añjika" }
+    name: { en: "Anjika", iast: "Añjika", native: "अंजिक" }
     link: child
     parent: person.yadu
     locator: "HV 23.134"
-  - node: hehaya
-    name: { en: "Hehaya", iast: "Hehaya" }
+  - entity: person.hehaya
     link: child
     parent: sahasrada
     locator: "HV 23.135"
   - node: haya-son-of-sahasrada
-    name: { en: "Haya", iast: "Haya" }
+    name: { en: "Haya", iast: "Haya", native: "हय" }
     link: child
     parent: sahasrada
     locator: "HV 23.135"
   - node: venuhaya
-    name: { en: "Venuhaya", iast: "Veṇuhaya" }
+    name: { en: "Venuhaya", iast: "Veṇuhaya", native: "वेणुहय" }
     link: child
     parent: sahasrada
     locator: "HV 23.135"
   - node: dharmanetra
-    name: { en: "Dharmanetra", iast: "Dharmanetra" }
+    name: { en: "Dharmanetra", iast: "Dharmanetra", native: "धर्मनेत्र" }
     link: child
-    parent: hehaya
+    parent: person.hehaya
     locator: "HV 23.136"
   - node: kanta-son-of-dharmanetra
-    name: { en: "Kanta", iast: "Kānta" }
+    name: { en: "Kanta", iast: "Kānta", native: "कांत" }
     link: child
     parent: dharmanetra
     locator: "HV 23.136"
@@ -68,17 +67,17 @@ members:
     parent: kanta-son-of-dharmanetra
     locator: "HV 23.137"
   - node: kritaujas
-    name: { en: "Kritaujas", iast: "Kṛtaujas" }
+    name: { en: "Kritaujas", iast: "Kṛtaujas", native: "कृतौजा" }
     link: child
     parent: kanta-son-of-dharmanetra
     locator: "HV 23.137"
   - node: kritadhanvan
-    name: { en: "Kritadhanvan", iast: "Kṛtadhanvan" }
+    name: { en: "Kritadhanvan", iast: "Kṛtadhanvan", native: "कृतधन्वा" }
     link: child
     parent: kanta-son-of-dharmanetra
     locator: "HV 23.137"
   - node: kritagni
-    name: { en: "Kritagni", iast: "Kṛtāgni" }
+    name: { en: "Kritagni", iast: "Kṛtāgni", native: "कृताग्नि" }
     link: child
     parent: kanta-son-of-dharmanetra
     locator: "HV 23.137"
@@ -87,32 +86,32 @@ members:
     parent: person.kritavirya
     locator: "HV 23.137"
   - node: shurasena-son-of-kartavirya
-    name: { en: "Shurasena", iast: "Śūrasena" }
+    name: { en: "Shurasena", iast: "Śūrasena", native: "शूरसेन" }
     link: child
     parent: person.kartavirya-arjuna
     locator: "HV 23.157"
   - node: shura-son-of-kartavirya
-    name: { en: "Shura", iast: "Śūra" }
+    name: { en: "Shura", iast: "Śūra", native: "शूर" }
     link: child
     parent: person.kartavirya-arjuna
     locator: "HV 23.157"
   - node: dhrishtokta
-    name: { en: "Dhrishtokta", iast: "Dhṛṣṭokta" }
+    name: { en: "Dhrishtokta", iast: "Dhṛṣṭokta", native: "धृष्टोक्त" }
     link: child
     parent: person.kartavirya-arjuna
     locator: "HV 23.157"
   - node: krishna-son-of-kartavirya
-    name: { en: "Krishna", iast: "Kṛṣṇa" }
+    name: { en: "Krishna", iast: "Kṛṣṇa", native: "कृष्ण" }
     link: child
     parent: person.kartavirya-arjuna
     locator: "HV 23.157"
   - node: jayadhvaja
-    name: { en: "Jayadhvaja", iast: "Jayadhvaja" }
+    name: { en: "Jayadhvaja", iast: "Jayadhvaja", native: "जयध्वज" }
     link: child
     parent: person.kartavirya-arjuna
     locator: "HV 23.157"
   - node: talajangha
-    name: { en: "Talajangha", iast: "Tālajaṅgha" }
+    name: { en: "Talajangha", iast: "Tālajaṅgha", native: "तालजंघ" }
     link: child
     parent: jayadhvaja
     locator: "HV 23.158"

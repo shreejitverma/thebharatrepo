@@ -25,13 +25,11 @@
  *
  * Page types measured: the index pages (/archive, /sources, /corrections) and a full list, home, Kaalchakra (wheel
  * and Map view), entity, article, search and search results, a source record, the learning index and a learning path,
- * a debate (the longest, the Mahabharata war), the open data page, the epic hubs and the Ramayana's family tree
- * (/ramayana, /ramayana/tree, /mahabharata), and the Mahabharata's war view (/mahabharata/war). A deployment build
- * draws the Ramayana's tree from its bonds but has no battle days yet, so only its war view is the empty state; the
- * filled war view is measured on the end-to-end build (`npm run build:cloudflare:e2e`, then `E2E_TARGET=cloudflare
- * npm run test:lighthouse`), whose fixture epic fills it. The Hindi site (/hi, docs/i18n.md) is held to the same
- * budgets on its home page, Kaalchakra, a translated entity, a translated article, search and the archive's index: it
- * preloads other font subsets and renders Devanagari, so it is measured, not assumed.
+ * a debate (the longest, the Mahabharata war), the open data page, the epic hubs and their combined family trees
+ * (/ramayana, /ramayana/tree, /mahabharata, /mahabharata/tree), and the Mahabharata's war view (/mahabharata/war).
+ * The archive's own records fill every one of them. The Hindi site (/hi, docs/i18n.md) is held to the same budgets on
+ * its home page, Kaalchakra, a translated entity, a translated article, search and the archive's index: it preloads
+ * other font subsets and renders Devanagari, so it is measured, not assumed.
  *
  * Lighthouse is 13.7.0 (an override in package.json; @lhci/cli 0.16.1 pins 13.6.0). 13.6.0 took a text LCP painted in the
  * first frame for a later one whenever Chrome wrote the FCP trace timestamp 1 us early, which it does in some runs
@@ -81,6 +79,7 @@ const pages = {
   hub: `${base}/ramayana`,
   tree: `${base}/ramayana/tree`,
   mahabharata: `${base}/mahabharata`,
+  mahabharataTree: `${base}/mahabharata/tree`,
   war: `${base}/mahabharata/war`,
   hindiHome: `${base}/hi`,
   hindiArchive: `${base}/hi/archive`,

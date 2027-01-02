@@ -97,7 +97,7 @@ bonds:
     telling: mbh-ce
     speaker: person.karkotaka
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.63.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.63.3-7" }
     note: >-
       Karkotaka promises to be his friend if Nala carries him out of the fire.
   - bond: friend-of
@@ -140,6 +140,11 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.54.31" }
     note: >-
       Water wherever he wishes.
+image:
+  commons: "File:Nala gambles with Pushkara (6124586233).jpg"
+  alt: Painting of about 1765 from a Nala and Damayanti series showing Nala and Pushkara at their gambling match in a pavilion
+  credit: Unknown artist, San Diego Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - sub-tale

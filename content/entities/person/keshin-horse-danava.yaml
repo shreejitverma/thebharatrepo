@@ -14,6 +14,17 @@ summary: >-
   Keshin is a danava in the shape of a horse whom Kamsa sets on the cowherds of Vrindavana. Krishna thrusts his
   arm into the horse's mouth and splits him in two. The Mahabharata recalls him mostly in names of Krishna that
   mean slayer of Keshin.
+summaries:
+  kids: >-
+    Keshin was a danava, a demon, in the shape of a wild horse. The cruel king Kamsa sent him to kill young
+    Krishna. Keshin attacked the cows and the cowherds until nobody dared to walk in the forest. Then he rushed at
+    Krishna and bit his arm. Krishna pushed the arm deep into the horse's mouth, and Keshin fell down dead, split
+    in two. In the Harivamsha this is why Krishna is called Keshava.
+  teen: >-
+    In the Harivamsha Krishna's arm becomes the weapon. Keshin sinks his teeth into it, and it is the teeth that
+    break. The seer Narada, who has been watching unseen, gives Krishna the name Keshava for this deed. The
+    Mahabharata mostly remembers Keshin in the names of Krishna that mean "slayer of Keshin". When Krishna brings
+    the stillborn Parikshit to life, he swears by the truth that he killed Kamsa and Keshin in keeping with dharma.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -73,6 +84,11 @@ bonds:
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.68.23" }
+image:
+  commons: "File:MET DT5237.jpg"
+  alt: Terracotta relief of the 5th century from Uttar Pradesh showing Krishna thrusting his elbow into the mouth of the rearing horse Keshin
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: CC0
 tags:
   - mahabharata
   - asura

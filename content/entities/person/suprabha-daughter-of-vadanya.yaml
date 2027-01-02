@@ -1,0 +1,58 @@
+id: person.suprabha-daughter-of-vadanya
+type: person
+kind: person
+names:
+  en: Suprabha (daughter of Vadanya)
+  iast: Suprabhā Vadānyakanyā
+  native: सुप्रभा
+  shared:
+    - Suprabha
+  qualifier: "daughter of the seer Vadanya and wife of Ashtavakra"
+summary: >-
+  Suprabha is the daughter of the seer Vadanya, without an equal in beauty and good in her conduct.
+  Ashtavakra loses his heart to her at first sight. Her father makes him earn her by a journey to the far
+  north, and when he returns unshaken he marries her and lives with her content in his hermitage.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma says that the sight of her took Ashtavakra's heart as a row of trees in flower does in
+      spring, and that he asked her father for her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.11-14" }
+  - text: >-
+      The North, who has tested Ashtavakra, tells him that he will win the girl and that she will bear
+      sons. Her father gives her to him, and he lives with her in his hermitage, free of his longing.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.22.4-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.22.17-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.12" }
+bonds:
+  - bond: child-of
+    target: person.vadanya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.19.11-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.22.17" }
+  - bond: spouse-of
+    target: person.ashtavakra
+    telling: mbh-ce
+    speaker: person.bhishma
+    marriage: given to him by her father after his journey to the north
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.22.17-19" }
+tags:
+  - mahabharata
+  - sub-tale
+  - marriage
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,50 @@
+id: person.suhotra-son-of-bhumanyu
+type: person
+kind: person
+names:
+  en: Suhotra (son of Bhumanyu)
+  iast: Suhotra Bhaumanyava
+  native: सुहोत्र
+  shared:
+    - Suhotra
+  qualifier: "Paurava king under whom the earth groaned with plenty"
+summary: >-
+  Suhotra, eldest son of Bhumanyu, is a king of the Puru line who rules the whole earth to the shore of the sea.
+  So many people, horses, elephants and chariots crowd his realm that the earth seems to sink under the load. He
+  is the father of Ajamidha in the verse genealogy and of Hastin in the prose one.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He wins sovereignty over the kings and offers royal and horse sacrifices and many others. While he rules
+      by dharma the land is marked by shrines and sacrificial posts in the hundred thousands, and people and
+      crops increase. His Ikshvaku queen bears him Ajamidha, Sumidha and Purumidha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.21-26" }
+  - text: >-
+      The prose genealogy calls his mother Jaya, where the verses have Pushkarini, and his wife Suvarna, a
+      daughter of the Ikshvakus. Their son is Hastin, and Ajamidha comes two generations later.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.35-38" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.21" }
+bonds:
+  - bond: child-of
+    target: person.bhumanyu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.35" }
+tags:
+  - mahabharata
+  - lunar-line
+  - king
+review:
+  status: draft
+  author: claude-opus-5-6

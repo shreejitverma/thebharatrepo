@@ -14,238 +14,238 @@ context: >-
 source: { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.10-33" }
 members:
   - node: daksha-recited
-    name: { en: Daksha, iast: Dakṣa }
+    name: { en: Daksha, iast: Dakṣa, native: "दक्ष" }
     alignKey: person.daksha
   - node: aditi-recited
-    name: { en: Aditi, iast: Aditi }
+    name: { en: Aditi, iast: Aditi, native: "अदिति" }
     link: child
     alignKey: person.aditi
     locator: "3.13.11"
   - node: diti-recited
-    name: { en: Diti, iast: Diti }
+    name: { en: Diti, iast: Diti, native: "दिति" }
     link: child
     parent: daksha-recited
     alignKey: person.diti
     locator: "3.13.11"
   - node: danu-recited
-    name: { en: Danu, iast: Danu }
+    name: { en: Danu, iast: Danu, native: "दनु" }
     link: child
     parent: daksha-recited
     alignKey: person.danu
     locator: "3.13.11"
   - node: kalaka-daughter-of-daksha
-    name: { en: Kalaka, iast: Kālakā }
+    name: { en: Kalaka, iast: Kālakā, native: "कालका" }
     link: child
     parent: daksha-recited
     locator: "3.13.11"
   - node: tamra
-    name: { en: Tamra, iast: Tāmrā }
+    name: { en: Tamra, iast: Tāmrā, native: "ताम्रा" }
     link: child
     parent: daksha-recited
     locator: "3.13.12"
   - node: krodhavasha
-    name: { en: Krodhavasha, iast: Krodhavaśā }
+    name: { en: Krodhavasha, iast: Krodhavaśā, native: "क्रोधवशा" }
     link: child
     parent: daksha-recited
     locator: "3.13.12"
   - node: manu-daughter-of-daksha
-    name: { en: Manu, iast: Manu }
+    name: { en: Manu, iast: Manu, native: "मनु" }
     link: child
     parent: daksha-recited
     locator: "3.13.12"
   - node: anala-mother-of-trees
-    name: { en: Anala, iast: Analā }
+    name: { en: Anala, iast: Analā, native: "अनला" }
     link: child
     parent: daksha-recited
     locator: "3.13.12"
   - node: adityas
-    name: { en: Adityas, iast: Ādityāḥ }
+    name: { en: Adityas, iast: Ādityāḥ, native: "आदित्य" }
     link: child
     parent: aditi-recited
     begetter: { entity: person.kashyapa }
     locator: "3.13.14-15"
   - node: vasus
-    name: { en: Vasus, iast: Vasavaḥ }
+    name: { en: Vasus, iast: Vasavaḥ, native: "वसु" }
     link: child
     parent: aditi-recited
     begetter: { entity: person.kashyapa }
     locator: "3.13.15"
   - node: rudras
-    name: { en: Rudras, iast: Rudrāḥ }
+    name: { en: Rudras, iast: Rudrāḥ, native: "रुद्र" }
     link: child
     parent: aditi-recited
     begetter: { entity: person.kashyapa }
     locator: "3.13.15"
   - node: ashvins-recited
-    name: { en: Ashvins, iast: Aśvinau }
+    name: { en: Ashvins, iast: Aśvinau, native: "अश्विनीकुमार" }
     link: child
     parent: aditi-recited
     begetter: { entity: person.kashyapa }
     alignKey: person.ashvins
     locator: "3.13.15"
   - node: daityas
-    name: { en: Daityas, iast: Daityāḥ }
+    name: { en: Daityas, iast: Daityāḥ, native: "दैत्य" }
     link: child
     parent: diti-recited
     begetter: { entity: person.kashyapa }
     locator: "3.13.15"
   - node: ashvagriva
-    name: { en: Ashvagriva, iast: Aśvagrīva }
+    name: { en: Ashvagriva, iast: Aśvagrīva, native: "अश्वग्रीव" }
     link: child
     parent: danu-recited
     begetter: { entity: person.kashyapa }
     locator: "3.13.16"
   - node: naraka
-    name: { en: Naraka, iast: Naraka }
+    name: { en: Naraka, iast: Naraka, native: "नरक" }
     link: child
     parent: kalaka-daughter-of-daksha
     begetter: { entity: person.kashyapa }
     locator: "3.13.17"
   - node: kalaka-son
-    name: { en: Kalaka, iast: Kālaka }
+    name: { en: Kalaka, iast: Kālaka, native: "कालक" }
     link: child
     parent: kalaka-daughter-of-daksha
     begetter: { entity: person.kashyapa }
     locator: "3.13.17"
   - node: kraunchi
-    name: { en: Kraunchi, iast: Krauñcī }
+    name: { en: Kraunchi, iast: Krauñcī, native: "क्रौंची" }
     link: child
     parent: tamra
     begetter: { entity: person.kashyapa }
     locator: "3.13.17"
   - node: bhasi
-    name: { en: Bhasi, iast: Bhāsī }
+    name: { en: Bhasi, iast: Bhāsī, native: "भासी" }
     link: child
     parent: tamra
     begetter: { entity: person.kashyapa }
     locator: "3.13.17"
   - node: shyeni
-    name: { en: Shyeni, iast: Śyenī }
+    name: { en: Shyeni, iast: Śyenī, native: "श्येनी" }
     link: child
     parent: tamra
     begetter: { entity: person.kashyapa }
     locator: "3.13.17"
   - node: dhritarashtri
-    name: { en: Dhritarashtri, iast: Dhṛtarāṣṭrī }
+    name: { en: Dhritarashtri, iast: Dhṛtarāṣṭrī, native: "धृतराष्ट्री" }
     link: child
     parent: tamra
     begetter: { entity: person.kashyapa }
     locator: "3.13.17"
   - node: shuki
-    name: { en: Shuki, iast: Śukī }
+    name: { en: Shuki, iast: Śukī, native: "शुकी" }
     link: child
     parent: tamra
     begetter: { entity: person.kashyapa }
     locator: "3.13.17"
   - node: nata
-    name: { en: Nata, iast: Natā }
+    name: { en: Nata, iast: Natā, native: "नता" }
     link: child
     parent: shuki
     locator: "3.13.20"
   - node: vinata-recited
-    name: { en: Vinata, iast: Vinatā }
+    name: { en: Vinata, iast: Vinatā, native: "विनता" }
     link: child
     parent: nata
     alignKey: person.vinata
     locator: "3.13.20"
   - node: mrigi
-    name: { en: Mrigi, iast: Mṛgī }
+    name: { en: Mrigi, iast: Mṛgī, native: "मृगी" }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     locator: "3.13.21"
   - node: mrigamanda
-    name: { en: Mrigamanda, iast: Mṛgamandā }
+    name: { en: Mrigamanda, iast: Mṛgamandā, native: "मृगमंदा" }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     locator: "3.13.21"
   - node: hari
-    name: { en: Hari, iast: Harī }
+    name: { en: Hari, iast: Harī, native: "हरी" }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     locator: "3.13.21"
   - node: bhadramada
-    name: { en: Bhadramada, iast: Bhadramadā }
+    name: { en: Bhadramada, iast: Bhadramadā, native: "भद्रमदा" }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     locator: "3.13.21"
   - node: matangi
-    name: { en: Matangi, iast: Mātaṅgī }
+    name: { en: Matangi, iast: Mātaṅgī, native: "मातंगी" }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     locator: "3.13.22"
   - node: sharduli
-    name: { en: Sharduli, iast: Śārdūlī }
+    name: { en: Sharduli, iast: Śārdūlī, native: "शार्दूली" }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     locator: "3.13.22"
   - node: shveta
-    name: { en: Shveta, iast: Śvetā }
+    name: { en: Shveta, iast: Śvetā, native: "श्वेता" }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     locator: "3.13.22"
   - node: surabhi-recited
-    name: { en: Surabhi, iast: Surabhī }
+    name: { en: Surabhi, iast: Surabhī, native: "सुरभी" }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     alignKey: person.surabhi
     locator: "3.13.22"
   - node: surasa-recited
-    name: { en: Surasa, iast: Surasā }
+    name: { en: Surasa, iast: Surasā, native: "सुरसा" }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     alignKey: person.surasa
     locator: "3.13.22"
   - node: kadru-recited
-    name: { en: Kadru, iast: Kadrū }
+    name: { en: Kadru, iast: Kadrū, native: "कद्रू" }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     alignKey: person.kadru
     locator: "3.13.22"
   - node: iravati
-    name: { en: Iravati, iast: Irāvatī }
+    name: { en: Iravati, iast: Irāvatī, native: "इरावती" }
     link: child
     parent: bhadramada
     locator: "3.13.24"
   - node: airavata-recited
-    name: { en: Airavata, iast: Airāvata }
+    name: { en: Airavata, iast: Airāvata, native: "ऐरावत" }
     link: child
     parent: iravati
     alignKey: person.airavata
     locator: "3.13.24"
   - node: rohini-daughter-of-surabhi
-    name: { en: Rohini, iast: Rohiṇī }
+    name: { en: Rohini, iast: Rohiṇī, native: "रोहिणी" }
     link: child
     parent: surabhi-recited
     locator: "3.13.27"
   - node: gandharvi
-    name: { en: Gandharvi, iast: Gandharvī }
+    name: { en: Gandharvi, iast: Gandharvī, native: "गन्धर्वी" }
     link: child
     parent: surabhi-recited
     locator: "3.13.27"
   - node: garuda-recited
-    name: { en: Garuda, iast: Garuḍa }
+    name: { en: Garuda, iast: Garuḍa, native: "गरुड़" }
     link: child
     parent: vinata-recited
     alignKey: person.garuda
     locator: "3.13.32"
   - node: aruna-recited
-    name: { en: Aruna, iast: Aruṇa }
+    name: { en: Aruna, iast: Aruṇa, native: "अरुण" }
     link: child
     parent: vinata-recited
     alignKey: person.aruna
     locator: "3.13.32"
   - node: sampati-recited
-    name: { en: Sampati, iast: Saṃpāti }
+    name: { en: Sampati, iast: Saṃpāti, native: "सम्पाति" }
     link: child
     parent: aruna-recited
     alignKey: person.sampati
@@ -253,10 +253,10 @@ members:
   # Jatayu calls himself the son of Shyeni (śyenīputra) without saying she is Tamra's daughter of 3.13.17, so his
   # mother is named, not joined to that node. The verse gives no mother for his elder brother.
   - node: jatayu-recited
-    name: { en: Jatayu, iast: Jaṭāyu }
+    name: { en: Jatayu, iast: Jaṭāyu, native: "जटायु" }
     link: child
     parent: aruna-recited
-    mother: { name: { en: Shyeni, iast: Śyenī } }
+    mother: { name: { en: Shyeni, iast: Śyenī, native: "श्येनी" } }
     alignKey: person.jatayu
     locator: "3.13.33"
 review: { status: draft, author: claude-opus-5-5 }

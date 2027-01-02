@@ -39,12 +39,35 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.264.3-11" }
+  - text: >-
+      Shiva, naming goddesses who are devoted to their husbands, begins with Savitri, the faithful wife of
+      Brahma. Bhishma names her beside Brahma in a list of gods to be remembered.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.134.3-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.151.4" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.10" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29.68" }
 relations:
   - { kind: related-to, target: person.savitri, note: "The princess is named after her (3.277.24)." }
+bonds:
+  - bond: spouse-of
+    target: person.brahma
+    telling: mbh-ce
+    speaker: person.shiva
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.134.3-5" }
+  - bond: spouse-of
+    target: person.brahma
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.151.4" }
+    note: >-
+      He calls her the faithful one of Brahma.
 tags:
   - mahabharata
   - deity

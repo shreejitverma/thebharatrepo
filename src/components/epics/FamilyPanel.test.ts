@@ -18,7 +18,7 @@ import { hubHears } from '@/lib/epics/houses';
 import { hubData } from '@/lib/epics/hub-data';
 import { HUBS } from '@/lib/epics/hubs';
 import { spokenKin } from '@/lib/epics/spoken';
-import { localizeGraph, type EntityTranslation } from '@/lib/content/translations';
+import { emptyTranslations, localizeGraph, type EntityTranslation } from '@/lib/content/translations';
 import { MAIN, epicGraph, f } from '@/lib/content/__fixtures__/fixture-epic';
 import FamilyPanel from './FamilyPanel';
 
@@ -68,6 +68,23 @@ describe('the family panel', () => {
       const figure = /<figure class="family-mini">[\s\S]*?<\/figure>/.exec(render(epicGraph(), who, 'en'))![0];
       expect(figure.includes('Lines with a quotation mark'), who).toBe(figure.includes('spoken-mark'));
     }
+  });
+
+  it('shows a qualifier under a name in the drawing, in full in its title and in that of the link beside it', () => {
+    // Fixture Elin's son Fixture Ivar is "son of Fixture Elin and the sky god" (fixture-ivar.yaml).
+    const html = render(epicGraph(), 'ivar', 'en');
+    const figure = /<figure class="family-mini">[\s\S]*?<\/figure>/.exec(html)![0];
+    const boxes = [...figure.matchAll(/<g class="family-mini__box family-mini__box--focus"><title>([^<]*)<\/title>[\s\S]*?<\/text>/g)];
+    expect(boxes.map((m) => m[1])).toEqual(['Fixture Ivar, son of Fixture Elin and the sky god', 'Fixture Ivar, son of Fixture Elin and the sky god']);
+    for (const [box] of boxes) expect([...box.matchAll(/family-mini__qualifier[^>]*>([^<]*)</g)].map((m) => m[1]).join(' ')).toMatch(/^son of Fixture Elin/);
+    // A drawing whose persons have none keeps its lower boxes.
+    const heights = (of: string) => new Set([...of.matchAll(/<rect [^>]*height="(\d+)"/g)].map((m) => m[1]));
+    expect(heights(figure)).toEqual(new Set(['56']));
+    const graph = epicGraph();
+    const ivar = graph.entities.get(f('ivar'))!;
+    const plain = { ...graph, entities: new Map([...graph.entities, [ivar.id, { ...ivar, names: { ...ivar.names, qualifier: undefined } }]]) };
+    expect(heights(/<figure class="family-mini">[\s\S]*?<\/figure>/.exec(render(plain, 'ivar', 'en'))![0])).toEqual(new Set(['40']));
+    expect(render(epicGraph(), 'garen', 'en')).toMatch(/<a [^>]*title="son of Fixture Elin and the sky god"[^>]*>Fixture Ivar<\/a>/);
   });
 
   it('draws a family for a person known only from what a character says', () => {
@@ -128,7 +145,7 @@ describe('the family panel', () => {
     } as unknown as EntityTranslation;
     const graph: ContentGraph = {
       ...base,
-      translations: new Map([['hi', { entities: new Map([[calen.id, { file: 'test', data, stale: false }]]), sources: new Map(), learningPaths: new Map(), articles: new Map() }]]),
+      translations: new Map([['hi', { ...emptyTranslations(), entities: new Map([[calen.id, { file: 'test', data, stale: false }]]) }]]),
     };
     const span = (html: string, text: string) => html.match(new RegExp(`<span class="kin__term"( lang="[^"]*")?>${text}</span>`));
     const translated = span(render(graph, 'calen', 'hi'), HINDI);

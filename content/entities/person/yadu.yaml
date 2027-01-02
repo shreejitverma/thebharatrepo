@@ -55,6 +55,24 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.79.7" }
     note: His descendants are to have no share in the kingship.
+  - bond: child-of
+    target: person.haryashva-father-of-yadu
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    speaker: person.vikadru
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.86-91" }
+    note: >-
+      Vikadru says he heard this from Vyasa; the genealogies make Yadu the son of Yayati.
+  - bond: child-of
+    target: person.madhumati
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    speaker: person.vikadru
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.86-87" }
 tags:
   - mahabharata
   - lunar-line

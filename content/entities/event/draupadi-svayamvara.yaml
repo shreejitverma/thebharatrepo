@@ -13,7 +13,8 @@ summary: >-
   In the Adi Parvan of the Mahabharata, Drupada of Panchala offers his daughter Draupadi to whoever can string a
   great bow and shoot a target through an opening. The assembled kings fail one after another; Arjuna, living in
   disguise as a brahmin, strings the bow in an instant and brings down the target, and Draupadi comes to him, smiling,
-  with the wedding garland. Whether Karna tried the bow, and how he fared, is told differently in the constituted text and in the manuscripts.
+  with the wedding garland. How Karna fared with the bow is told differently in the constituted text and in the
+  manuscripts.
 summaries:
   kids: >-
     King Drupada set a contest for his daughter Draupadi: string a huge bow and hit a high target. King after king
@@ -40,6 +41,7 @@ claims:
       a white garland and follows him from the arena.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.179.1" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.179.14-23" }
   - text: >-
       Passages that several northern manuscripts insert at this point, Nilakantha's version among them, have Karna
@@ -65,6 +67,11 @@ relations:
   - { kind: related-to, target: person.yudhishthira }
   - { kind: related-to, target: person.bhima }
   - { kind: related-to, target: person.krishna }
+image:
+  commons: "File:Arjuna wins Draupadi.jpg"
+  alt: Kalighat painting of about 1885 showing Arjuna drawing his bow at the fish above the wheel while Draupadi stands beside him
+  credit: Unknown artist, Victoria and Albert Museum
+  license: Public domain
 tags:
   - mahabharata
   - panchala

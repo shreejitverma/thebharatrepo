@@ -1,0 +1,84 @@
+id: person.ekata-and-dvita
+type: person
+kind: person
+names:
+  en: Ekata and Dvita
+  iast: Ekata-Dvita
+  native: एकतद्वित
+  alternates:
+    - Ekata
+    - Dvita
+  qualifier: "brothers of Trita who leave him in the well"
+summary: >-
+  Ekata and Dvita are the brothers of the seer Trita. Out of greed for a herd of cattle they leave him in a
+  well, and he curses them to roam as fanged beasts. In the Narayaniya the three are mind-born sons of
+  Brahma, who tell how they went to the White Island to see Narayana and could not.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Vaishampayana tells how the three brothers had collected cattle from their patrons for a
+      sacrifice. Driving the herd behind Trita, the two agreed to keep it for themselves. When a wolf
+      frightened him and he fell into a well, they heard him cry out and went on, from fear of the wolf
+      and from greed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.14-27" }
+  - text: >-
+      Trita, rescued, cursed them to go about in the shape of fanged beasts and to have langurs, bears
+      and monkeys for their young, and at once they were seen so. Narayana tells Narada that Ekata and
+      Dvita will become monkeys for their offence against Trita, and that their descendants will help
+      him, as Rama, to kill Ravana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.48-51" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.78-81" }
+  - text: >-
+      With Trita they sit as priests at the sacrifice of King Vasu and calm Brihaspati, who is angry
+      that the god took his share unseen. They had done penance for thousands of years and reached the
+      White Island, they say, but its light took away their sight, and a voice told them that no one
+      without devotion can see the god.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.323.5-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.323.16-53" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.7" }
+relations:
+  - { kind: related-to, target: text.narayaniya, note: "Their account of the White Island is told there (12.323)." }
+  - { kind: related-to, target: person.uparichara-vasu, note: "They are priests at his horse sacrifice (12.323.5-6)." }
+bonds:
+  - bond: kin-of
+    target: person.trita
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.14" }
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: emanation
+    telling: mbh-ce
+    speaker: person.ekata-and-dvita
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.323.19" }
+    note: >-
+      In the Shalya Parvan Gautama is the father of the three brothers (9.35.9).
+  - bond: cursed-by
+    target: person.trita
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.48-51" }
+    note: >-
+      To roam in the shape of fanged beasts.
+tags:
+  - mahabharata
+  - rishi
+  - sarasvati
+  - narayaniya
+review:
+  status: draft
+  author: claude-opus-5-6

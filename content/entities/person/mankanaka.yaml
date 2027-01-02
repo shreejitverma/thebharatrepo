@@ -1,0 +1,102 @@
+id: person.mankanaka
+type: person
+kind: person
+names:
+  en: Mankanaka
+  iast: Maṅkaṇaka
+  native: मङ्कणक
+  qualifier: "seer whose joy sets the whole world dancing"
+summary: >-
+  Mankanaka is a perfected seer at the holy place Saptasarasvata. When plant sap runs from a cut in his
+  hand he dances for joy, and everything that moves or stands still dances with him. At the gods' request
+  Shiva stops him by striking his own thumb, from which ash comes out, white as snow.
+summaries:
+  kids: >-
+    The seer Mankanaka cut his hand on a blade of grass, and green plant juice came out. He was so
+    delighted that he began to dance, and the trees, the hills and all the animals danced with him. The
+    gods were worried. So Shiva tapped his own thumb, and ash as white as snow came out. Then Mankanaka
+    felt ashamed of his dance, and he bowed to Shiva.
+  teen: >-
+    What runs from Mankanaka's cut hand is plant sap, and he takes it for a wonder. He dances until the
+    whole world dances too. Shiva does not scold him. He laughs, says that he himself sees nothing to
+    wonder at, and shows that his own thumb holds only ash. The seer is ashamed, and asks for one thing:
+    that his outburst may not cost him what his discipline has earned.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Vaishampayana, and Pulastya before him in the book of the forest, tell how a tip of kusha grass cuts
+      his hand, and how all that moves and all that stands still, dazed by his power, dances with him. The
+      gods led by Brahma, and the seers, ask Shiva to see to it that he dances no more.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.81.98-101" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.37.34-36" }
+  - text: >-
+      Shiva laughs and says that he is not amazed, and strikes his thumb with a fingertip. At the sight of
+      the ash the seer falls at his feet in shame, praises him as the maker of all the worlds and asks
+      that his austerity may not drain away. Shiva makes it grow a thousandfold and says that he will live
+      there with him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.81.105-115" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.37.40-49" }
+  - text: >-
+      When Balarama reaches the place on his pilgrimage, Janamejaya asks who the seer was. He is told that
+      Mankanaka was celibate from boyhood, and that his seed fell into the Sarasvati when he saw a woman
+      bathing there. He gathered it in a jar, and from it came seven seers, Vayuvega and the others, from
+      whom the Maruts were to be born.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.36.63" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.37.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.37.29-32" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.81.97" }
+relations:
+  - { kind: related-to, target: event.balarama-sarasvati-pilgrimage, note: "Balarama stops at his holy place, where his story is told (9.36.63-9.38.1)." }
+bonds:
+  - bond: child-of
+    target: person.vayu
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.37.50" }
+    note: >-
+      Born of the Wind, here called Matarishvan, in Sajanya.
+  - bond: devotee-of
+    target: person.shiva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.37.43-47" }
+  - bond: devotee-of
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.pulastya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.81.108-111" }
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.37.47-49" }
+    note: >-
+      His austerity grows a thousandfold, and Shiva will live in his hermitage.
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.pulastya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.81.112-115" }
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+  - sarasvati
+  - shiva
+review:
+  status: draft
+  author: claude-opus-5-6

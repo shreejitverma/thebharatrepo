@@ -1,0 +1,52 @@
+id: person.vasuhoma
+type: person
+kind: person
+names:
+  en: Vasuhoma
+  iast: Vasuhoma
+  native: वसुहोम
+  qualifier: "king of the Angas who explains the origin of punishment"
+summary: >-
+  Vasuhoma is a king of the Angas who goes with his wife to live in austerity on Munjaprishtha, a peak of
+  the Himalaya. There King Mandhata comes to him as a pupil and asks how the rod of punishment came into
+  being. Bhishma repeats his answer to Yudhishthira.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Mandhata, a friend of Indra, approaches with courtesy and is received as a guest. Since Vasuhoma
+      knows the teachings of Brihaspati and Ushanas in full, he asks him to explain the rod, and offers
+      the fee due to a teacher.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.122.1-13" }
+  - text: >-
+      Vasuhoma answers that when Brahma was absorbed in a joyful sacrifice the rod vanished, and the
+      strong preyed on the weak like dogs over meat. At Brahma's request Shiva created the rod out of
+      himself. It passed through gods and seers to Kshupa and then to Manu, son of the Sun, who gave it
+      to his sons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.122.15-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.122.36-39" }
+  - text: >-
+      It is to be used with judgement and by dharma, he adds, never at will. Maiming and death are not
+      for small causes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.122.40-41" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.122.1" }
+relations:
+  - { kind: related-to, target: text.rajadharma-parvan, note: "His teaching is told there (12.122)." }
+  - { kind: related-to, target: polity.anga, note: "The epic makes him a king of the Angas (12.122.1)." }
+tags:
+  - mahabharata
+  - anga
+  - rajadharma
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

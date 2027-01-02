@@ -21,7 +21,8 @@ claims:
       telling him to burn the enemy of the gods to ashes and rule heaven in peace.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98.22-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98.20-24" }
   - text: >-
       Hearing that Indra has killed his son, who was self-controlled and had done no wrong, he sips water, makes an
       offering in the fire and produces Vritra, whom he commands to grow by the power of his austerity and to kill
@@ -34,6 +35,36 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98.22" }
+bonds:
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-16" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.11-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.9" }
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.48-51" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.48-51" }
 tags:
   - mahabharata
   - sub-tale

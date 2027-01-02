@@ -1,0 +1,116 @@
+id: person.andhaka-asura
+type: person
+kind: person
+names:
+  en: Andhaka (the asura)
+  iast: Andhaka (asura)
+  native: अन्धक
+  alternates:
+    - Andhakasura
+  shared:
+    - Andhaka
+  qualifier: "asura killed by Shiva, son of Diti and Kashyapa"
+summary: >-
+  Andhaka is an asura whom Shiva kills. The constituted text of the Mahabharata knows the deed only from
+  comparisons and from titles of Shiva. The Harivamsha's appendix tells the story: a son granted to Diti whom
+  no god but Rudra can kill robs the worlds, until he invades Shiva's grove on Mount Mandara.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Krishna and Arjuna hail Shiva as the slayer of Andhaka when they ask him for a weapon, and Vyasa gives
+      him the same title. Sanjaya says that Ashvatthaman struck down Anjanaparvan as Maheshvara did Andhaka.
+      Ashvatthaman invites the Pandya king to fight him alone, as Andhaka fought the three-eyed god.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.57.48-59" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.65" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.53" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.15.11-18" }
+  - text: >-
+      Diti, whose sons Vishnu has killed, pleases her husband Kashyapa, who grants her a son whom the gods
+      cannot kill but says that he has no power over Rudra. The son has a thousand heads and arms and two
+      thousand eyes. He is called Andhaka because he walks like a blind man though he is not blind, and he
+      seizes treasures, apsarases and other men's wives.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29C.5-30" }
+  - text: >-
+      At the seers' request Narada goes to him wearing mandara flowers and describes the grove on Mount
+      Mandara that Shiva keeps for himself. Andhaka orders the mountain to show him the grove and breaks off
+      its peaks when it vanishes. Shiva comes on his bull, and the trident he throws falls on Andhaka's chest
+      and burns him to ashes.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29C.61-109" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29C.124-190" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.57.50" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29.428" }
+relations:
+  - { kind: related-to, target: site.mandara, note: "He attacks the mountain to reach Shiva's grove." }
+bonds:
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29C.9-18" }
+  - bond: child-of
+    target: person.diti
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29C.17-18" }
+  - bond: boon-from
+    target: person.kashyapa
+    telling: harivamsha-ce-apparatus
+    speaker: person.kashyapa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29C.13-16" }
+    note: >-
+      No god but Rudra can kill him.
+  - bond: slain-by
+    target: person.shiva
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29C.188-190" }
+  - bond: slain-by
+    target: person.shiva
+    telling: harivamsha-ce-apparatus
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29.396-397; HV App.I.29.428-430" }
+  - bond: slain-by
+    target: person.shiva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.53" }
+  - bond: slain-by
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.57.48-50" }
+    note: >-
+      Krishna and Arjuna say it together, in the hymn in which they ask for a weapon.
+  - bond: slain-by
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.65" }
+tags:
+  - mahabharata
+  - asura
+  - daitya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

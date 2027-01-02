@@ -1,0 +1,95 @@
+id: person.vajranabha
+type: person
+kind: person
+names:
+  en: Vajranabha
+  iast: Vajranābha
+  native: वज्रनाभ
+  qualifier: "asura of the city Vajrapura, killed by Pradyumna"
+summary: >-
+  Vajranabha is an asura whom the constituted text of the Harivamsha only names among the sons of Danu. Its
+  appendix tells at length how he demands the rule of the three worlds from Indra, how Pradyumna, Gada and
+  Samba enter his closed city as actors, and how Pradyumna, secretly married to his daughter Prabhavati, kills
+  him.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      By penance on Mount Meru he wins from Brahma safety from the gods and the jewelled city of Vajrapura,
+      which even the wind cannot enter against his will. He tells Indra to yield the three worlds to him or
+      fight. Indra puts him off until the sacrifice of their father Kashyapa is over, and Krishna promises to
+      bring Vajranabha down.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.9-44" }
+  - text: >-
+      Since a god cannot kill him, Krishna sends Pradyumna with Samba, Gada and others in the dress of a
+      troupe of actors. They perform the story of Rama and delight the asuras. Pradyumna marries Prabhavati in
+      secret, and Gada and Samba marry two daughters of his brother Sunabha. When the watchmen report the sons
+      born to them, he orders the intruders seized.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.100-103" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.222-305" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.374-379" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.419-421" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.452-455" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.649-662" }
+  - text: >-
+      Pradyumna attacks him from Garuda's back and stuns him with a mace. Vajranabha praises his enemy, claims
+      his turn and fells Pradyumna in the same way. Krishna's conch revives his son, a discus comes into
+      Pradyumna's hand by Krishna's will, and it cuts off Vajranabha's head. Indra and Krishna divide the
+      kingdom into four.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.763-789" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.796-808" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.68" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.10" }
+bonds:
+  - bond: child-of
+    target: person.danu
+    role: mother
+    parentage: unstated
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.65-70" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.68-70" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.35-38" }
+  - bond: boon-from
+    target: person.brahma
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.9-19" }
+    note: >-
+      The gods cannot kill him, and nobody enters his city against his will.
+  - bond: slain-by
+    target: person.pradyumna
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.784-789" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

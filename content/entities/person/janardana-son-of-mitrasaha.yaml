@@ -1,0 +1,91 @@
+id: person.janardana-son-of-mitrasaha
+type: person
+kind: person
+names:
+  en: Janardana (son of Mitrasaha)
+  iast: Janārdana (Mitrasahaputra)
+  native: जनार्दन
+  shared:
+    - Janardana
+  qualifier: "brahmin friend and envoy of Hamsa and Dibhaka"
+summary: >-
+  Janardana, in a long passage of the Harivamsha's appendix, is the brahmin friend of the princes Hamsa and
+  Dibhaka. They send him to demand tribute from Krishna, and he rides to Dvaraka overjoyed at the chance to
+  see the god he worships. Hamsa dismisses him when he comes back full of Krishna's praise.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      His father Mitrasaha is a childless brahmin, a friend of King Brahmadatta of the Shalvas. While the king
+      worships Shiva for sons, Mitrasaha worships Vishnu for five years, and the god gives him a son like
+      himself. The boy studies the Vedas and archery with Hamsa and Dibhaka, and the three become friends.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2123-2160" }
+  - text: >-
+      When the brothers insult Durvasas, Janardana tells them that their lives are over and that he would
+      sooner leave them or die than hear such words. He tries to hold Hamsa back from the ascetic. Durvasas
+      blesses him with devotion to Krishna and an early meeting with him.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2310-2351" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2365-2390" }
+  - text: >-
+      He warns Hamsa that Krishna and the Yadavas are too strong for him, but goes as envoy for friendship's
+      sake. When he repeats the demand for tribute and salt, the Yadavas burst out laughing and he hangs his
+      head in shame. Back with Hamsa he can speak only of the sight of Krishna and calls the demand hopeless.
+      Hamsa says that only friendship makes him bear this, and orders him to go.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2627-2697" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2812-2841" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2887-2965" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2159" }
+bonds:
+  - bond: friend-of
+    target: person.hamsa-and-dibhaka
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2155-2160" }
+  - bond: devotee-of
+    target: person.vishnu
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2210-2211" }
+  - bond: devotee-of
+    target: person.krishna
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2667-2675" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2771-2772" }
+  - bond: boon-from
+    target: person.durvasas
+    telling: harivamsha-ce-apparatus
+    speaker: person.durvasas
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2386-2390" }
+    note: >-
+      Devotion to Krishna and an early meeting with him.
+  - bond: child-of
+    target: person.mitrasaha-father-of-janardana
+    role: father
+    parentage: birth
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2144-2159" }
+    note: >-
+      Given to him by Vishnu in answer to his worship.
+tags:
+  - mahabharata
+  - harivamsha
+  - shalva
+  - krishna
+review:
+  status: draft
+  author: claude-opus-5-6

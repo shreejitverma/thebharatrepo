@@ -17,34 +17,34 @@ context: >-
 source: { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.9-43" }
 members:
   - node: kroshtu
-    name: { en: "Kroshtu", iast: "Kroṣṭu" }
+    name: { en: "Kroshtu", iast: "Kroṣṭu", native: "क्रोष्टु" }
     locator: "HV 28.9"
   - node: sumitra-son-of-kroshtu
-    name: { en: "Sumitra", iast: "Sumitra" }
+    name: { en: "Sumitra", iast: "Sumitra", native: "सुमित्र" }
     link: child
     parent: kroshtu
-    mother: { name: { en: "Gandhari" } }
+    mother: { name: { en: "Gandhari", native: "गांधारी" } }
     locator: "HV 28.9"
   - node: yudhajit-son-of-kroshtu
-    name: { en: "Yudhajit", iast: "Yudhājit" }
+    name: { en: "Yudhajit", iast: "Yudhājit", native: "युधाजित" }
     link: child
     parent: kroshtu
-    mother: { name: { en: "Madri" } }
+    mother: { name: { en: "Madri", native: "माद्री" } }
     locator: "HV 28.10"
   - node: devamidhusha
-    name: { en: "Devamidhusha", iast: "Devamīḍhuṣa" }
+    name: { en: "Devamidhusha", iast: "Devamīḍhuṣa", native: "देवमीढुष" }
     link: child
     parent: kroshtu
-    mother: { name: { en: "Madri" } }
+    mother: { name: { en: "Madri", native: "माद्री" } }
     locator: "HV 28.10"
   - node: anamitra-son-of-kroshtu
-    name: { en: "Anamitra", iast: "Anamitra" }
+    name: { en: "Anamitra", iast: "Anamitra", native: "अनमित्र" }
     link: child
     parent: kroshtu
-    mother: { name: { en: "Madri" } }
+    mother: { name: { en: "Madri", native: "माद्री" } }
     locator: "HV 28.10"
   - node: nighna
-    name: { en: "Nighna", iast: "Nighna" }
+    name: { en: "Nighna", iast: "Nighna", native: "निघ्न" }
     link: child
     parent: anamitra-son-of-kroshtu
     locator: "HV 28.11"
@@ -57,17 +57,17 @@ members:
     parent: nighna
     locator: "HV 28.11"
   - node: bhangakara
-    name: { en: "Bhangakara", iast: "Bhaṅgakāra" }
+    name: { en: "Bhangakara", iast: "Bhaṅgakāra", native: "भंगकार" }
     link: child
     parent: person.satrajit
     locator: "HV 28.32"
   - node: vatapati
-    name: { en: "Vatapati", iast: "Vātapati" }
+    name: { en: "Vatapati", iast: "Vātapati", native: "वातपति" }
     link: child
     parent: person.satrajit
     locator: "HV 28.33"
   - node: upasvavat
-    name: { en: "Upasvavat", iast: "Upasvāvat" }
+    name: { en: "Upasvavat", iast: "Upasvāvat", native: "उपस्वावान" }
     link: child
     parent: person.satrajit
     locator: "HV 28.33"
@@ -76,162 +76,160 @@ members:
     parent: person.satrajit
     locator: "HV 28.34"
   - node: vratini
-    name: { en: "Vratini", iast: "Vratinī" }
+    name: { en: "Vratini", iast: "Vratinī", native: "व्रतिनी" }
     link: child
     parent: person.satrajit
     locator: "HV 28.34"
   - node: padmavati-daughter-of-satrajit
-    name: { en: "Padmavati", iast: "Padmāvatī" }
+    name: { en: "Padmavati", iast: "Padmāvatī", native: "पद्मावती" }
     link: child
     parent: person.satrajit
     locator: "HV 28.34"
   - node: sabhaksha
-    name: { en: "Sabhaksha", iast: "Sabhākṣa" }
+    name: { en: "Sabhaksha", iast: "Sabhākṣa", native: "सभाक्ष" }
     link: child
     parent: bhangakara
     locator: "HV 28.35"
   - node: nareya
-    name: { en: "Nareya", iast: "Nāreya" }
+    name: { en: "Nareya", iast: "Nāreya", native: "नारेय" }
     link: child
     parent: bhangakara
     locator: "HV 28.35"
   - node: prishni
-    name: { en: "Prishni", iast: "Pṛśni" }
+    name: { en: "Prishni", iast: "Pṛśni", native: "पृश्नि" }
     link: child
     parent: yudhajit-son-of-kroshtu
     locator: "HV 28.36"
-  - node: shvaphalka
-    name: { en: "Shvaphalka", iast: "Śvaphalka" }
+  - entity: person.shvaphalka
     link: child
     parent: prishni
     locator: "HV 28.36"
   - node: chitraka
-    name: { en: "Chitraka", iast: "Citraka" }
+    name: { en: "Chitraka", iast: "Citraka", native: "चित्रक" }
     link: child
     parent: prishni
     locator: "HV 28.36"
   - entity: person.akrura
     link: child
-    parent: shvaphalka
-    mother: { name: { en: "Gandi" } }
+    parent: person.shvaphalka
+    mother: { name: { en: "Gandi", native: "गांदी" } }
     locator: "HV 28.37-38"
   - node: upasanga
-    name: { en: "Upasanga", iast: "Upāsaṅga" }
+    name: { en: "Upasanga", iast: "Upāsaṅga", native: "उपासंग" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: madgu
-    name: { en: "Madgu", iast: "Madgu" }
+    name: { en: "Madgu", iast: "Madgu", native: "मद्गु" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: mridura
-    name: { en: "Mridura", iast: "Mṛdura" }
+    name: { en: "Mridura", iast: "Mṛdura", native: "मृदुर" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     alignKey: mridara
     locator: "HV 28.39-40"
   - node: arimardana-son-of-shvaphalka
-    name: { en: "Arimardana", iast: "Arimardana" }
+    name: { en: "Arimardana", iast: "Arimardana", native: "अरिमर्दन" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: girikshipa
-    name: { en: "Girikshipa", iast: "Girikṣipa" }
+    name: { en: "Girikshipa", iast: "Girikṣipa", native: "गिरिक्षिप" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     alignKey: arikshepa
     locator: "HV 28.39-40"
   - node: upeksha
-    name: { en: "Upeksha", iast: "Upekṣa" }
+    name: { en: "Upeksha", iast: "Upekṣa", native: "उपेक्ष" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: shatruha
-    name: { en: "Shatruha", iast: "Śatruhan" }
+    name: { en: "Shatruha", iast: "Śatruhan", native: "शत्रुहा" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     alignKey: shatrughna-son-of-shvaphalka
     locator: "HV 28.39-40"
   - node: arimejaya-son-of-shvaphalka
-    name: { en: "Arimejaya", iast: "Arimejaya" }
+    name: { en: "Arimejaya", iast: "Arimejaya", native: "अरिमेजय" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: charmabhrit
-    name: { en: "Charmabhrit", iast: "Carmabhṛt" }
+    name: { en: "Charmabhrit", iast: "Carmabhṛt", native: "चर्मभृत" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: arivarman
-    name: { en: "Arivarman", iast: "Arivarman" }
+    name: { en: "Arivarman", iast: "Arivarman", native: "अरिवर्मा" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: gridhramojas
-    name: { en: "Gridhramojas", iast: "Gṛdhramojas" }
+    name: { en: "Gridhramojas", iast: "Gṛdhramojas", native: "गृध्रमोजा" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: nara-son-of-shvaphalka
-    name: { en: "Nara", iast: "Nara" }
+    name: { en: "Nara", iast: "Nara", native: "नर" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: avaha
-    name: { en: "Avaha", iast: "Āvāha" }
+    name: { en: "Avaha", iast: "Āvāha", native: "आवाह" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: prativaha-son-of-shvaphalka
-    name: { en: "Prativaha", iast: "Prativāha" }
+    name: { en: "Prativaha", iast: "Prativāha", native: "प्रतिवाह" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: sundara-daughter-of-shvaphalka
-    name: { en: "Sundara", iast: "Sundarā" }
+    name: { en: "Sundara", iast: "Sundarā", native: "सुंदरा" }
     link: child
-    parent: shvaphalka
+    parent: person.shvaphalka
     locator: "HV 28.39-40"
   - node: sudeva-son-of-akrura
-    name: { en: "Sudeva", iast: "Sudeva" }
+    name: { en: "Sudeva", iast: "Sudeva", native: "सुदेव" }
     link: child
     parent: person.akrura
-    mother: { name: { en: "Sugatri" } }
+    mother: { name: { en: "Sugatri", native: "सुगात्री" } }
     locator: "HV 28.42"
   - node: upadeva-son-of-akrura
-    name: { en: "Upadeva", iast: "Upadeva" }
+    name: { en: "Upadeva", iast: "Upadeva", native: "उपदेव" }
     link: child
     parent: person.akrura
-    mother: { name: { en: "Sugatri" } }
+    mother: { name: { en: "Sugatri", native: "सुगात्री" } }
     locator: "HV 28.42"
   - node: prithu-son-of-chitraka
-    name: { en: "Prithu", iast: "Pṛthu" }
+    name: { en: "Prithu", iast: "Pṛthu", native: "पृथु" }
     link: child
     parent: chitraka
     locator: "HV 28.43"
-  - node: viprithu
-    name: { en: "Viprithu", iast: "Vipṛthu" }
+  - entity: person.viprithu
     link: child
     parent: chitraka
     locator: "HV 28.43"
   - node: ashvasena-son-of-chitraka
-    name: { en: "Ashvasena", iast: "Aśvasena" }
+    name: { en: "Ashvasena", iast: "Aśvasena", native: "अश्वसेन" }
     link: child
     parent: chitraka
     locator: "HV 28.43"
   - node: ashvabahu
-    name: { en: "Ashvabahu", iast: "Aśvabāhu" }
+    name: { en: "Ashvabahu", iast: "Aśvabāhu", native: "अश्वबाहु" }
     link: child
     parent: chitraka
     locator: "HV 28.43"
   - node: suparshvaka
-    name: { en: "Suparshvaka", iast: "Supārśvaka" }
+    name: { en: "Suparshvaka", iast: "Supārśvaka", native: "सुपार्श्वक" }
     link: child
     parent: chitraka
     locator: "HV 28.43"
   - node: gaveshana
-    name: { en: "Gaveshana", iast: "Gaveṣaṇa" }
+    name: { en: "Gaveshana", iast: "Gaveṣaṇa", native: "गवेषण" }
     link: child
     parent: chitraka
     locator: "HV 28.43"

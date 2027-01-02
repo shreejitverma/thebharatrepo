@@ -154,7 +154,7 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.6" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
           note: >-
             He comes with Virata.
-        - name: { en: "Madirashva", iast: "Madirāśva", native: "मदिराश्व" }
+        - person: person.madirashva
           realm: { en: "Matsya", iast: "Matsya", native: "मत्स्य" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.6" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
@@ -167,7 +167,7 @@
         - name: { en: "Shrenimat", iast: "Śreṇimat", native: "श्रेणिमान" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.58" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.25" }]
-        - name: { en: "Vasudana", iast: "Vasudāna", native: "वसुदान" }
+        - person: person.vasudana
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.58" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.25" }]
         - name: { en: "Purujit Kuntibhoja", iast: "Purujit Kuntibhoja", native: "पुरुजित कुंतिभोज" }
@@ -189,13 +189,13 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.4" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.22-23" }]
           note: >-
             Called a young son of Drupada.
-        - name: { en: "Kshatradharman", iast: "Kṣatradharman", native: "क्षत्रधर्मा" }
+        - person: person.kshatradharman
           realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.7" }]
           note: >-
             Called a son of Dhrishtadyumna.
-        - name: { en: "Kshatradeva", iast: "Kṣatradeva", native: "क्षत्रदेव" }
+        - person: person.kshatradeva
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.32" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.10" }]
         - name: { en: "Jayanta", iast: "Jayanta", native: "जयंत" }
@@ -220,7 +220,7 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
           note: >-
             A Nila of Mahishmati comes to Duryodhana (5.19.23); the verse does not say whether this is another king.
-        - name: { en: "Vardhakshemi", iast: "Vārdhakṣemi", native: "वार्धक्षेमि" }
+        - person: person.vardhakshemi
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.16" }]
         - name: { en: "Chitrayudha", iast: "Citrāyudha", native: "चित्रायुध" }
@@ -235,7 +235,7 @@
         - name: { en: "Chandrasena", iast: "Candrasena", native: "चंद्रसेन" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.18" }]
-        - name: { en: "Senabindu", iast: "Senābindu", native: "सेनाबिंदु" }
+        - person: person.senabindu
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.19" }]
         - name: { en: "Rochamana", iast: "Rocamāna", native: "रोचमान" }
@@ -333,7 +333,7 @@
           realm: { en: "Kalinga", iast: "Kaliṅga", native: "कलिंग" }
           telling: mbh-ce
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
-        - name: { en: "Jayatsena, on the side of Duryodhana", iast: "Jayatsena", native: "जयत्सेन" }
+        - name: { en: "Jayatsena, on the side of Duryodhana", iast: "Jayatsena", native: "जयत्सेन (दुर्योधन के पक्ष में)" }
           telling: mbh-ce
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
           note: >-
@@ -359,7 +359,7 @@
         - person: person.nila-of-mahishmati
           realm: { en: "Mahishmati", iast: "Māhiṣmatī", native: "माहिष्मती" }
           telling: mbh-ce
-          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.23" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.4-5" }]
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.21-24" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.4-5" }]
           note: >-
             His host is named and not counted.
         - person: person.duryodhana
@@ -385,12 +385,14 @@
         - name: { en: "Dandadhara", iast: "Daṇḍadhāra", native: "दंडधार" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.17" }]
-        - name: { en: "Paurava", iast: "Paurava", native: "पौरव" }
+        - person: person.paurava-ally-of-duryodhana
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.19-20" }]
-        - name: { en: "Satyavrata", iast: "Satyavrata", native: "सत्यव्रत" }
+        - person: person.satyavrata-kaurava
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.21-22" }]
+          note: >-
+            Bhishma calls him a prince and does not say whose son he is.
         - person: person.vrishasena
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.23" }]

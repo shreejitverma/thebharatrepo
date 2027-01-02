@@ -37,9 +37,9 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.63.6-7" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.64.1-20" }
   - text: >-
-      The priests kill the horse by rule, place Draupadi beside it as the rite requires, and cook its omentum;
-      Yudhishthira and his brothers breathe in the smoke, which is said to remove every sin, and sixteen priests
-      offer the remaining limbs in the fire.
+      The priests kill the horse by rule, have Draupadi lie down beside it as the rite requires, and cook its omentum;
+      Yudhishthira and his brothers breathe in the smoke, which is said to remove every sin, and sixteen priests offer
+      the remaining limbs in the fire.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.91.1-6" }
@@ -72,6 +72,11 @@ relations:
   - { kind: related-to, target: person.marutta, note: "The gold is what the brahmins left after his sacrifice (14.3.20)." }
   - { kind: related-to, target: polity.kuru-kingdom }
   - { kind: related-to, target: event.yudhishthira-wishes-to-renounce }
+image:
+  commons: "File:Krishna Advising on the Horse Sacrifice.jpg"
+  alt: Deccan painting of the 19th century showing heroes bringing the decorated sacrificial horse before the four-armed Krishna
+  credit: Unknown artist, Philadelphia Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - kuru

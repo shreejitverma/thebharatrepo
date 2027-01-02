@@ -1,0 +1,90 @@
+id: person.shatanika-brother-of-virata
+type: person
+kind: person
+names:
+  en: Shatanika (brother of Virata)
+  iast: Śatānīka Mātsya
+  native: शतानीक
+  shared:
+    - Shatanika
+  qualifier: "younger brother of Virata, king of the Matsyas"
+summary: >-
+  Shatanika is the younger brother of Virata, king of the Matsyas. He arms for the fight with the Trigarta
+  cattle raiders and has chariots given to the disguised Pandavas. Sanjaya's account of the great war tells of
+  his death three times, at the hands of Bhishma, of Drona and of Shalya.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Virata's dear brother, he puts on a golden mail lined with adamant and iron. On the king's order he has
+      chariots given to Yudhishthira, Bhima, Nakula and Sahadeva, who are serving at court in disguise. In the
+      battle he kills a hundred men and drives with Vishalaksha into the great host of the Trigartas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.19-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.31.15" }
+  - text: >-
+      On the tenth day of the war Bhishma kills Virata's dear brother Shatanika. On the twelfth the younger
+      brother of the Matsya king, Shatanika, wounds Drona with six arrows and roars, and Drona cuts off his
+      head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.113.24-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.20.20-22" }
+  - text: >-
+      In the night fighting after the fourteenth day Kripa still names a Shatanika among Virata's brothers. When
+      Shalya has killed Virata's horses, Shatanika drives up to help his brother, and Shalya kills him. The text
+      does not explain the three deaths.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.133.39-40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.142.24-28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.10" }
+relations:
+  - { kind: related-to, target: event.trigartas-raid-matsya-cattle, note: "He fights the raiders beside Virata (4.30.10, 4.31.15)." }
+bonds:
+  - bond: kin-of
+    target: person.virata
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.20.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.142.26" }
+  - bond: slain-by
+    target: person.bhishma
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-10
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.113.24-25" }
+    note: >-
+      The first of three accounts of his death.
+  - bond: slain-by
+    target: person.drona
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-12
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.20.20-22" }
+    note: >-
+      The second of three accounts of his death.
+  - bond: slain-by
+    target: person.shalya
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.142.26-28" }
+    note: >-
+      The third of three accounts of his death, in the night fighting.
+tags:
+  - mahabharata
+  - matsya
+review:
+  status: draft
+  author: claude-opus-5-6

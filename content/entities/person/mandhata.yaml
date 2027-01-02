@@ -13,6 +13,17 @@ summary: >-
   Mandhata, son of Yuvanashva, is a king of Ayodhya in the Ikshvaku line. In Chyavana's account in the Uttara
   Kanda he conquers the earth, sets out to win Indra's realm, and is burnt with his army by the trident of the
   rakshasa Lavana.
+summaries:
+  kids: >-
+    King Yuvanashva was thirsty one night and drank some holy water. It had been prepared so that his queen would
+    have a son. Because he drank it himself, the baby was born from his own side. Indra, king of the gods, put a
+    finger into the child's mouth and said, "Me he shall suck," and from those words the boy was named Mandhata. In
+    the Ramayana he grows up to conquer the whole earth.
+  teen: >-
+    The Mahabharata tells of Mandhata's strange birth and only recalls his end, which the Ramayana tells. Born from his father's side and
+    fed from Indra's finger, he grows strong, and the seer Utathya teaches him what a king owes his people. In the
+    Ramayana he rules the whole earth and wants the world of the gods as well. He never gets there: the rakshasa
+    Lavana throws his trident, and it burns Mandhata to ashes with his whole army.
 datings:
   - method: traditional-puranic
     range:
@@ -51,6 +62,13 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.5-29" }
     telling: mbh-ce
+  - text: >-
+      Bhishma repeats to Yudhishthira what the seer Utathya taught Mandhata: a king exists for dharma and not to do
+      as he pleases, and he is the protector of the world.
+    grade: D
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.91.1-4" }
 corpus:
   - ramayana
 attested:
@@ -60,7 +78,7 @@ origin:
   mode: other
   telling: mbh-ce
   sources:
-    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.14-26" }
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.10-26" }
   note: >-
     Born from his father's left side a hundred years after the king drank water consecrated to give his queen a son.
 bonds:
@@ -86,6 +104,22 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.91.1-2" }
     note: >-
       Utathya teaches him the duties of a king.
+  - bond: pupil-of
+    target: person.vasuhoma
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.122.10-14" }
+    note: >-
+      Vasuhoma teaches him how the rod of punishment came into being.
+  - bond: kin-of
+    target: person.shashabindu-son-of-chitraratha
+    relation: parent-in-law
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.84-85" }
+    note: >-
+      The father of his wife Bindumati.
 tags:
   - ramayana
   - ikshvaku

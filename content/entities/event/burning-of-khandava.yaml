@@ -11,8 +11,8 @@ summary: >-
   In the Adi Parvan of the Mahabharata, Agni comes to Krishna and Arjuna as a brahmin and asks for the Khandava forest
   as food; Indra guards it for his friend the serpent Takshaka and quenches every fire with rain. Armed with the bow
   Gandiva, obtained from Varuna at Agni's request, and the discus given by Agni, the two circle the burning forest in
-  their chariots and strike down the creatures that flee and the gods who come to its defence. The fire burns for six
-  days; six beings are spared, among them the asura Maya.
+  their chariots, strike down the creatures that flee and drive back the gods who come to its defence. The fire burns
+  for six days; six beings are spared, among them the asura Maya.
 summaries:
   kids: >-
     The fire god Agni was hungry and wanted to burn the Khandava forest, but Indra kept putting the fire out with rain.
@@ -63,6 +63,11 @@ relations:
   - { kind: related-to, target: person.takshaka }
   - { kind: preceded, target: event.maya-builds-the-hall }
   - { kind: related-to, target: person.maya-danava, note: "Spared when Arjuna promises him safety (1.219.35-39)" }
+image:
+  commons: "File:DHANU pandavas burn khandava forest but srnagaraka birds survive.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 by Dhanu showing the Khandava forest on fire and the Sharngaka birds unharmed in a green patch within it
+  credit: Dhanu, Free Library of Philadelphia
+  license: CC BY-SA 4.0
 tags:
   - mahabharata
   - khandava

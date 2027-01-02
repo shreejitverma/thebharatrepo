@@ -20,7 +20,7 @@ describe('page weight', () => {
     expect(overWeight({ compressed: 100_001, bytes: 10, elements: 6_001 }, PAGE_BUDGET)).toBe('100.0 KB compressed (limit 100.0 KB compressed), 6001 elements (limit 6000 elements)');
   });
 
-  it('holds only pages of the epics to a ceiling of their own', () => {
-    expect(Object.keys(PAGE_CEILINGS)).toEqual(['/mahabharata/tree', '/mahabharata/lineages/compare/yadava', '/ramayana/tree']);
+  it('holds every page to the one budget', () => {
+    expect(PAGE_CEILINGS).toEqual({});
   });
 });

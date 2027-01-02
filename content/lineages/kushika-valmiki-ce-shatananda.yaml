@@ -9,22 +9,22 @@ context: >-
 source: { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.18-19" }
 members:
   - node: brahma-recited
-    name: { en: Prajapati, iast: Prajāpati }
+    name: { en: Prajapati, iast: Prajāpati, native: "प्रजापति" }
     alignKey: person.brahma
   - node: kusha-recited
-    name: { en: Kusha, iast: Kuśa }
+    name: { en: Kusha, iast: Kuśa, native: "कुश" }
     link: child
     alignKey: person.kusha-son-of-brahma
   - node: kushanabha-recited
-    name: { en: Kushanabha, iast: Kuśanābha }
+    name: { en: Kushanabha, iast: Kuśanābha, native: "कुशनाभ" }
     link: child
     alignKey: person.kushanabha
   - node: gadhi-recited
-    name: { en: Gadhi, iast: Gādhi }
+    name: { en: Gadhi, iast: Gādhi, native: "गाधि" }
     link: child
     alignKey: person.gadhi
   - node: vishvamitra-recited
-    name: { en: Vishvamitra, iast: Viśvāmitra }
+    name: { en: Vishvamitra, iast: Viśvāmitra, native: "विश्वामित्र" }
     link: child
     alignKey: person.vishvamitra
 review: { status: draft, author: claude-opus-5-5 }

@@ -1,0 +1,81 @@
+id: person.kuvalayapida
+type: person
+kind: person
+names:
+  en: Kuvalayapida
+  iast: Kuvalayāpīḍa
+  native: कुवलयापीड
+  alternates:
+    - Utpalapida
+  qualifier: "Kamsa's elephant, killed by Krishna at the gate of the arena"
+summary: >-
+  Kuvalayapida is Kamsa's elephant, posted in rut at the gate of the arena in Mathura to kill Krishna and
+  Balarama. Krishna plays with him as with a child, tears out a tusk and kills him with it. The constituted
+  text of the Mahabharata does not mention him.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Kamsa tells the keeper of his elephants to post Kuvalayapida, strong, restless and savage to men, at the
+      gate and to drive him at the two boys. Once they are dead, he says, their father Vasudeva will perish
+      with his wife, and the Yadavas who rely on Krishna will perish too.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 73.1-6" }
+  - text: >-
+      Krishna slips between the tusks and the feet until the baffled elephant sinks to his knees. He sets a
+      foot on his face, wrenches out a tusk and beats him with it, while Balarama drags at his tail. Krishna
+      kills the elephant and then the rider with the tusk, and enters the arena carrying it.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 74.21-39" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 75.4-5" }
+  - text: >-
+      Narada tells Vishnu that the daitya Rishta, son of Diti, has become an elephant and carries Kamsa. Later
+      he tells the Yadavas that both brothers together killed Kuvalayapida and his rider.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.70" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.62" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 73.1" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.852" }
+relations:
+  - { kind: related-to, target: event.kamsa-slain, note: "He dies at the gate before the contest in which Kamsa is killed." }
+bonds:
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 74.33-38" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.62" }
+  - bond: slain-by
+    target: person.balarama
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.62" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce-apparatus
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.852" }
+tags:
+  - mahabharata
+  - animal
+  - harivamsha
+  - mathura
+review:
+  status: draft
+  author: claude-opus-5-6

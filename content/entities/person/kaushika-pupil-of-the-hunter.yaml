@@ -35,6 +35,11 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.56" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.200.25-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.200.53-54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.202.2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.203.1-2" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.205.7-18" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.206.28-30" }
 corpus:

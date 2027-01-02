@@ -1,0 +1,115 @@
+id: person.nachiketa
+type: person
+kind: person
+names:
+  en: Nachiketa
+  iast: Nāciketa
+  native: नाचिकेत
+  alternates:
+    - Naciketa
+    - Nachiketas
+    - Naciketas
+  qualifier: "boy whom his father's angry word sends to Yama"
+summary: >-
+  Nachiketa is a boy whose father, the seer Uddalaki, tells him in a moment of anger to go and see Yama.
+  He falls lifeless, is received by Yama as a guest and shown the worlds of those who have done good, and comes back
+  to life in the night. The Katha Upanishad has its own story of a boy of this name, who asks Death what lies beyond
+  death.
+summaries:
+  kids: >-
+    A seer left his things by the river and sent his son Nachiketa to fetch them. The water had carried
+    them away. Tired and hungry, the father snapped, "Go and see Yama!" Yama is the god of death, and the
+    boy fell down as if dead. Yama was kind to him and showed him wonderful worlds. In the night, as his
+    father wept over him, he woke and told everyone what he had seen.
+  teen: >-
+    One angry word sends Nachiketa to the god of death. Yama treats him as a guest, tells him that he is
+    not really dead and shows him where generous people go. His father weeps over him through the night
+    and gets him back, and the boy calls the curse a kindness. The Katha Upanishad tells another story
+    under the same name: there the boy asks Death whether anything of us remains when we die.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells how Uddalaki sends the boy to the riverbank for the firewood, sacred grass, flowers
+      and water pot he has left there. The river has swept them away. Hungry, thirsty and tired, the
+      father says "See Yama!", and his son falls lifeless to the ground even as he begs him to be
+      gracious.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.70.2-7" }
+  - text: >-
+      Yama honours him and says that he is not dead: his father only told him to see Yama, and that word
+      could not be made false. Offered a wish, he asks to see the worlds of those who have done good. He sees rivers
+      of milk and ghee. These are for givers of milk and what is made from it, says Yama, and other worlds without
+      sorrow are for givers of cows. He teaches him how cows are given and what a person without cows can give
+      instead.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.70.14-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.70.26-40" }
+  - text: >-
+      His father holds him through the rest of that day and a terrible night, and under the falling tears
+      he stirs like a crop under rain. He tells what he has seen in the midst of the great seers, and says
+      that the curse was a favour, since through it he saw Yama and learned what giving brings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.70.8-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.70.42-43" }
+  - text: >-
+      He is named among the seers in Yudhishthira's hall and in a list of seers that Bhishma recites.
+      Upamanyu tells Krishna that Yama taught him the hymn of Shiva's thousand names and that he passed it
+      on to Markandeya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.17.168" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.151.39" }
+  - text: >-
+      The Katha Upanishad tells it otherwise. While his father is giving away all he owns, the boy asks
+      three times to whom he himself will be given, and is told: to Death. He waits three nights unfed in
+      Death's house and is offered three wishes. He asks for his father's goodwill, for the fire rite that
+      leads to heaven, and to know whether a dead man still is or is not. None of these wishes is in
+      Bhishma's tale.
+    grade: D
+    sources:
+      - { id: src.muller-1884-upanishads-part-2, locator: "Katha Upanishad 1.1.1-20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.15" }
+relations:
+  - { kind: related-to, target: text.katha-upanishad, note: "Tells its own story of a boy of this name and his three wishes." }
+  - { kind: related-to, target: text.danadharma-parvan, note: "Bhishma's tale is told there, on the gift of cows (13.70)." }
+bonds:
+  - bond: pupil-of
+    target: person.yama
+    telling: mbh-ce
+    speaker: person.nachiketa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.70.28-41" }
+    note: >-
+      Yama teaches him the gift of cows.
+  - bond: boon-from
+    target: person.yama
+    telling: mbh-ce
+    speaker: person.nachiketa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.70.18-20" }
+    note: >-
+      To see the worlds of those who have done good.
+  - bond: pupil-of
+    target: person.yama
+    telling: mbh-ce
+    speaker: person.upamanyu-devotee-of-shiva
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.17.168" }
+    note: >-
+      Yama told him the hymn of Shiva's thousand names.
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+  - gift-giving
+review:
+  status: draft
+  author: claude-opus-5-6

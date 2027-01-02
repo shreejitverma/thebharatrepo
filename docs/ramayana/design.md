@@ -44,7 +44,7 @@ These are final.
 11. The GRETIL electronic text of the Baroda critical text (Tokunaga) is a finding aid and the basis of a mechanical locator check.
     Citations always name the Baroda edition's source records.
 12. STYLE.md and CONTRIBUTING.md carry sections for bonds and kinship, lineages and name-only nodes, tellings and attestation, locator schemes, original prose only, deity typing, and the Ramayana corpus rules (Valmiki first, named tellings, hard episodes).
-13. Bond notes are translatable in the i18n sidecars; relation notes stay English.
+13. Bond notes are translatable in the i18n sidecars, and so are the labels of houses, tellings and clusters and the contexts of lineages; relation notes stay English.
 14. One pull request ships per phase or house through `no-mistakes`, and is merged when its checks are green.
 15. Added 2026-12-15 from the ledger sweeps: a `kin-of` bond records kinship the critical text states that the parent links cannot produce.
     Dadhimukha is Sugriva's maternal uncle (mātula, 5.59.9) while Sugriva's mother is unnamed, and Mainaka calls himself Hanuman's paternal uncle (pitṛvya, 5.56.13).
@@ -147,10 +147,10 @@ Scholarly dated items (texts, the Ramlila, the Ayodhya dispute, retelling events
 ## Surfaces
 
 - Family panel on person pages, server-rendered: parents, spouses, siblings and children with telling badges, a three-generation mini SVG, and a link into the tree.
-- Tree: a build-time layout (generations by birth depth, marriage junction nodes, barycentric ordering) emitted as static SVG and JSON per house, and a combined view.
+- Tree: a build-time layout (generations by birth depth, marriage junction nodes, barycentric ordering) emitted as a static SVG file per house, and a combined view.
   A client island of at most 15 KB gzipped handles pan and zoom (pointer, wheel, pinch), collapse (precomputed subtree classes), the telling filter (CSS attribute selectors on `data-tellings`), and a tap on an edge for a source and locator popover.
-  The drawing and its list are written as finished HTML (`src/components/StaticMarkup.tsx`), so React does not walk their elements when the page loads.
-  In Firefox on slow cores that halved the time until the drawing answers, on the combined tree of 217 persons from 1.5 s to 0.75 s (2026-12-23).
+  The list is written as finished HTML (`src/components/StaticMarkup.tsx`), so React does not walk its elements when the page loads.
+  In Firefox on slow cores that halved the time until the drawing answers, on the combined tree of 217 persons from 1.5 s to 0.75 s (2026-12-23, when the drawing was in the page too).
   Strokes are distinct for birth, adoption or fostering, and divine or boon parentage, and a variant (non-default telling) edge is dashed.
   A nested `<ul>` fallback is always server-rendered: it is the accessible form and the reduced-motion view.
   The tree must work at 360, 768 and 1440 pixels wide, in light and dark.
@@ -198,7 +198,7 @@ Where the code lives:
 | Loading and cross-reference checks | `src/lib/content/load.ts` |
 | Synthetic group item of the Kaalchakra index | `src/lib/content/kaalchakra.ts`, `src/lib/content/kaalchakra-files.ts` |
 | Bond notes in translations | `src/lib/content/translations.ts` |
-| Open data export, schema version 7 (version 3 when this phase shipped) | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Open data export, schema version 8 (version 3 when this phase shipped) | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
 | Corpora, houses, dating profiles and names (added by the single model) | `src/lib/content/corpus-rules.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
 | MCP tools and A2A skills | `src/lib/mcp/tools.ts`, `src/lib/mcp/archive.ts`, `src/lib/a2a/server.ts` |
@@ -245,10 +245,13 @@ The Mahabharata adds a row and a directory.
 | Houses and families | `src/lib/epics/houses.ts` |
 | Layered layout | `src/lib/epics/layout.ts` |
 | Drawn tree: edges, styles, collapse | `src/lib/epics/tree.ts` |
+| Where the lines run | `src/lib/epics/routing.ts` |
+| Quotation marks and badges: their size and their places | `src/lib/epics/marks.ts` |
 | What only characters tell, as the drawings pick it | `src/lib/epics/spoken.ts` |
 | Per-hub data, derived once per graph | `src/lib/epics/hub-data.ts` |
 | Family panel, three-generation drawing, citations, telling filter | `src/components/epics/FamilyPanel.tsx`, `FamilyMini.tsx`, `Cite.tsx`, `TellingFilter.tsx` |
-| Tree drawing, list and island | `src/components/epics/TreeView.tsx`, `TreeIsland.tsx` |
+| Tree page: frame, key, list, sources, island | `src/components/epics/TreeView.tsx`, `TreeIsland.tsx` |
+| The drawing's file, its route and its own style | `src/components/epics/TreeDrawing.tsx`, `drawingRoute` in `routes.tsx`, `src/lib/epics/drawing-style.ts` |
 | Hub, tree and lineage pages | `src/components/epics/routes.tsx`, `src/app/[lang]/ramayana/` |
 | Styles | `src/styles/epics.css` |
 | Strings | `src/i18n/messages/<locale>/epic.json` |
@@ -272,13 +275,21 @@ Choices made while building:
   `elkjs` was not needed.
 - Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): the main line (birth, legal, unstated) solid, adoption or fostering a double line, a begetter a long dash, divine, boon or emanation dots in the accent colour, a rite's child dash and dot in gold; an edge no bond of the first telling states is dashed and grey, with a badge numbering its tellings in the key.
   The Mahabharata desk added the begetter and ritual styles and the badges (docs/mahabharata/design.md, "Phase 2 as built").
-  Main-line and adoptive edges of the first telling are drawn square on bus lines; secondary and variant edges are curves.
+  Main-line and adoptive edges of the first telling are drawn square on bus lines; secondary and variant edges are curves, which run clear of every box too (`src/lib/epics/routing.ts`).
   One descent line from a married couple's junction carries both parents' bonds.
   A person may have several parents of one role (a birth father and a divine father, or two birth fathers in two tellings); each is its own edge.
+- The zoom and Fit buttons have a row above the frame at every width: a tree fills its frame to the corners, so buttons over the frame would cover somebody.
 - The telling filter is CSS only: radio buttons read with `:has()`, and every item carries the tellings it is in (`data-t`).
-- The island is about 2.4 KB gzipped.
-  It moves the SVG's `viewBox` (drag, wheel, pinch, keys), hides collapsed branches with one generated rule per person (`data-h`), opens a line's citation by cloning it from the list, and follows `#focus=<id>`.
-  Without script the whole drawing is fitted in its frame, and the list below is complete.
+- The drawing is a static file of its own, `/<hub>/drawings/<house>.svg` (`all.svg` for the combined tree), in each language.
+  In the page it was most of the weight and said nothing the list does not: with 452 persons the Mahabharata's tree page was 288 KB compressed and 27,500 elements.
+  The list alone has every person and every bond, linked and cited, so the page is whole for a reader without script and for a search engine.
+  Without script the frame shows the file, which carries its own style, light and dark, taken from the site's style sheets when the site is built.
+- The list is written once into the page (`src/components/StaticMarkup.tsx`, `PrintedMarkup.tsx`): React sends the browser a second copy of what a server component renders, and here that copy is a key.
+  A reader who comes by a link inside the site has no page to take the list from, so it is then read from the page's address.
+- A citation in the list is lines of text in a `<details>`, each with the number of its source, and the page gives each source in full once, below the list.
+  The island adds the numbered sources to a citation when it is opened.
+- The island reads the drawing into the frame, moves its `viewBox` (drag, wheel, pinch, keys), hides collapsed branches with one generated rule per person (`data-h`), opens a line's citation from the list, and follows `#focus=<id>`.
+  It fetches nothing while the frame is hidden, and says so, with a button to try again, when the drawing cannot be read.
 - Under reduced motion the list is the view and the drawing is a choice away.
 - Routes use optional catch-all segments (`/ramayana/tree/[[...house]]`, `/ramayana/lineages/[[...path]]`), so a static export never meets an empty `generateStaticParams` before the houses are entered.
   A tree or lineage index with nothing to show is `noindex` and left out of `publicPages`.

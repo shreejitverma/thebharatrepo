@@ -44,5 +44,10 @@ claims:
 relations:
   - { kind: related-to, target: text.mahabharata }
 wikidata: null
+image:
+  commons: "File:Arjuna riding his chariot, which is driven by the charioteer Matali and drawn by a horse, has shot an arrow into the mouth of the demon Niwatakawaca, who stands in the chariot. It is driven by a serva, Or. 3390 297.tif"
+  alt: Balinese drawing of the 19th century showing Arjuna shooting an arrow into the mouth of Niwatakawaca, the climax of the Arjunawiwaha
+  credit: Artist no. 5, Leiden University Library
+  license: Public domain
 tags: [java, kakawin, arjunawiwaha, airlangga, mahabharata]
 review: { status: draft, author: "gemini-4-hydrogen" }

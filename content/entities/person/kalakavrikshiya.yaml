@@ -1,0 +1,65 @@
+id: person.kalakavrikshiya
+type: person
+kind: person
+names:
+  en: Kalakavrikshiya
+  iast: Kālakavṛkṣīya
+  native: कालकवृक्षीय
+  qualifier: "seer who exposes corrupt ministers with a caged crow"
+summary: >-
+  Kalakavrikshiya is a seer who walks through Kosala with a crow in a cage, saying that it tells him what
+  was, is and will be. In this way he uncovers who is robbing the king. He had been a friend of King
+  Kshemadarshin's father, and in a second story he reconciles the fallen Kshemadarshin with his conqueror.
+summaries:
+  kids: >-
+    A wise seer walked through a kingdom with a crow in a cage. He said that the crow told him who was
+    stealing the king's money, and he was right every time. The thieves killed his crow in the night. The
+    seer told the king the truth all the same, and with his help the king ruled well.
+  teen: >-
+    Kalakavrikshiya investigates a court with a trick: he credits a talking crow with the thefts he has
+    found out for himself. When the officials kill the bird they only prove their guilt. His advice to the
+    king is patient: do not accuse them all at once, or they will join together and crush you.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells how the seer toured the land asking about the misdeeds of the king's officers, then
+      came to court and told them one by one what the crow said they had stolen. None of his words was
+      found false. They killed the crow in its cage by night, while he slept.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.83.7-16" }
+  - text: >-
+      He tells the king of the dead bird, and says that the king is like a river full of crocodiles,
+      which he has crossed with the crow's help. His advice is to say nothing yet of the crime, to
+      weaken the guilty one at a time, and only then to strike, since many together can crush even
+      thorns.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.83.36-41" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.83.58-59" }
+  - text: >-
+      To the prince who has lost Kosala he first offers detachment and then a list of treacheries. When
+      the prince refuses to live by them he approves, calls the king of Videha and vouches for the young
+      man as spotless as a mirror, and the two rulers part in trust.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.105.11-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.106.1-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.107.1-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.107.25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.7.16" }
+relations:
+  - { kind: related-to, target: text.rajadharma-parvan, note: "Both stories are told there (12.83, 12.105-107)." }
+tags:
+  - mahabharata
+  - rishi
+  - kosala
+  - rajadharma
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

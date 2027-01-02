@@ -9,6 +9,17 @@ names:
 summary: >-
   In the Mahabharata, the town where Vyasa lodges the Pandavas and Kunti in a brahmin's house after their escape
   from the house of lac, and which Bhima frees from the rakshasa Baka. Its site is disputed.
+summaries:
+  kids: >-
+    Ekachakra was the town where the Pandavas hid after someone had tried to burn them in their house. They dressed
+    as holy men and lived in a brahmin's home with their mother Kunti. Every day the brothers went out to beg for
+    food, and Bhima ate half of all that they brought. A man-eating rakshasa named Baka ruled over the town. Bhima
+    killed him and set the people free.
+  teen: >-
+    For a while the princes live like the poor: in borrowed rooms, in disguise, on what they can beg. The sage
+    Vyasa has brought them here and tells them to wait for his return. Here they learn that the town pays a
+    rakshasa with food and human lives, and Bhima ends it. Nobody knows for certain where Ekachakra was. One
+    scholar proposed Arrah in Bihar; another rejects that and prefers Chakranagar near Etawah.
 region: "Between the Matsya and Panchala countries, in epic geography"
 datings:
   - { profile: mbh-war, phase: pandava-generation }
@@ -31,10 +42,20 @@ claims:
     grade: C
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Ekachakra" }
+  - text: >-
+      In the brahmin's house Kunti learns that the town must send the rakshasa Baka food and a person, house by
+      house. Bhima goes in the family's place, kills him and leaves the body at the town gate, where the people
+      find it in the morning.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.148.1-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.149.1-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.151.1-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.152.6-8" }
 relations:
   - { kind: related-to, target: event.house-of-lac, note: "The Pandavas come there after escaping the fire." }
   - { kind: related-to, target: person.vyasa, note: "Lodges them there." }
-  - { kind: related-to, target: person.bhima, note: "Frees the town from Baka (1.55.20-21)." }
+  - { kind: related-to, target: person.bhima, note: "Frees the town from Baka (1.151.1-24; 1.152.1-7)." }
   - { kind: related-to, target: person.baka, note: "The rakshasa who takes his meals from the town (1.148.3-7)" }
 corpus:
   - mahabharata

@@ -11,6 +11,17 @@ names:
 summary: >-
   Narayana is the seer who practises austerity with Nara at Badari in the Himalaya. The epic holds this seer
   to be the god Narayana himself, born as a son of Dharma, and says that he was born among men as Krishna.
+summaries:
+  kids: >-
+    Narayana was a sage who lived with his companion Nara at Badari in the Himalaya and did very hard penance
+    there. The Mahabharata says that he was the god Narayana himself, born as a son of Dharma. Once a burning lance
+    thrown by the god Rudra struck him on the chest and left a mark. The epic also says that he was born again
+    among people as Krishna, and Nara as Arjuna.
+  teen: >-
+    Why would a god live as a hermit? Narada wonders too whom such beings can be worshipping. Vyasa says that
+    Narayana stood with raised arms for tens of thousands of years until he saw Shiva, who granted that no weapon
+    would overcome him. Krishna tells of a fight between the two that ended in peace, with each keeping the other's
+    mark. Before the war Bhishma warns Duryodhana that Krishna is this Narayana and Arjuna is Nara.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -28,7 +39,7 @@ claims:
       granted that no being and no weapon would overcome him.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.51-78" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.44-78" }
   - text: >-
       Krishna tells Arjuna that the lance Rudra threw at Daksha's sacrifice flew on to Badari and struck
       Narayana on the breast. Rudra attacked, and Narayana seized him by the throat, which has been dark since.
@@ -42,7 +53,7 @@ claims:
       this Nara.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.2-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.1-13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.18-20" }
 corpus:
   - mahabharata
@@ -60,7 +71,16 @@ bonds:
     speaker: person.bhishma
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.8-9" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.17" }
+  - bond: child-of
+    target: person.dharma
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.14-20" }
+    note: >-
+      Narada thinks it as he comes to the hermitage of Nara and Narayana.
   - bond: child-of
     target: person.dharma
     role: father

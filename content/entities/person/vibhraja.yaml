@@ -1,0 +1,47 @@
+id: person.vibhraja
+type: person
+kind: person
+names:
+  en: Vibhraja
+  iast: Vibhrāja
+  native: विभ्राज
+  qualifier: "king of the Nipas, reborn as his own great-grandson"
+summary: >-
+  Vibhraja is a king of the Nipas in the Harivamsha, father of Anuha. Walking in a wood with his women he comes
+  on seven birds that practise yoga. One bird envies his splendour and is reborn as his grandson; he envies the
+  birds their yoga, fasts beside their lake and is reborn as that grandson's son.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The seven birds are ascetics reborn together through life after life. As the king passes with his
+      household, the bird Svatantra, worn out by fasting, wishes that he might be such a man. Vibhraja for his
+      part understands that they are yogis, and he goes home sick of the world.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 16.27-37" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 18.2-3" }
+  - text: >-
+      He makes Anuha king and lives on air beside the lake, resolved to become the son of one of them and share
+      their yoga. Wood and lake are called Vaibhraja after him. Bhishma and Markandeya both say that he came
+      back as Vishvaksena, the son of Brahmadatta.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 18.8-15" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.25" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 19.1" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 15.22" }
+tags:
+  - mahabharata
+  - harivamsha
+  - king
+  - panchala
+  - yoga
+review:
+  status: draft
+  author: claude-opus-5-6

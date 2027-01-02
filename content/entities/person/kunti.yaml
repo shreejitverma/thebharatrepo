@@ -47,7 +47,7 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.30-42" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.1-27" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.14-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.9-16" }
   - text: >-
       Before the war she asks Karna to join his brothers; he refuses but promises not to kill any of her sons but
       Arjuna. After the war, at the water rites for the dead, she tells the Pandavas that Karna was their eldest
@@ -105,6 +105,11 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.22" }
+image:
+  commons: "File:Raja Pandu and Matakunti LACMA M.69.13.6.jpg"
+  alt: Painting of about 1690 from Mankot showing King Pandu and Kunti facing each other, both named in the red border
+  credit: Unknown artist, Los Angeles County Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - kuru

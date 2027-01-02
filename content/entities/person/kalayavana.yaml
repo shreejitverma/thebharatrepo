@@ -7,9 +7,21 @@ names:
   native: कालयवन
   qualifier: "king of the Yavanas burned by the glance of Muchukunda"
 summary: >-
-  Kalayavana is a king of the Yavanas born to be stronger than the Vrishnis and Andhakas. When he marches on
-  Mathura, Krishna moves his people to Dvaraka. He then lets the king chase him into a cave where Muchukunda
-  sleeps, and the sleeper's waking glance burns Kalayavana up.
+  In the Harivamsha Kalayavana is a king of the Yavanas born to be stronger than the Vrishnis and Andhakas. When he
+  marches on Mathura, Krishna moves his people to Dvaraka. He then lets the king chase him into a cave where
+  Muchukunda sleeps, and the sleeper's waking glance burns Kalayavana up. The Mahabharata names him only once, where
+  Narayana foretells his death.
+summaries:
+  kids: >-
+    In the Harivamsha Kalayavana was a mighty king who attacked Krishna's city, Mathura. Shiva's gift protected him,
+    so Krishna used his wits. First he led his people to safety in Dvaraka. Then he came back on foot, and the king
+    ran after him into a cave. Someone was asleep there. Kalayavana thought that it was Krishna and kicked him. It was
+    Muchukunda, whose angry look burned him to ashes.
+  teen: >-
+    The Harivamsha makes this a contest of wits. Krishna sends the king a black snake in a jar to frighten him.
+    Kalayavana fills the jar with ants, which eat the snake, and sends it back with a boast about his numbers.
+    Krishna gives up Mathura. But he also knows of Muchukunda, who sleeps in a cave and whose first look will burn
+    whoever wakes him. He lets his enemy chase him there.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -60,6 +72,27 @@ bonds:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.50-52" }
     note: >-
       Burnt by Muchukunda's angry glance on waking, in the cave to which Krishna had led Kalayavana.
+  - bond: child-of
+    target: person.gargya-father-of-kalayavana
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.10-11" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.14-15" }
+  - bond: child-of
+    target: person.gopali
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.10-11" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.14-15" }
+image:
+  commons: 'File:"King Sal Visits Kala Yavana", Folio from a Harivamsa (Legend of Hari (Krishna)).jpg'
+  alt: Folio of a Mughal Harivamsha of about 1590 to 1595 showing King Shalva and Kalayavana meeting outside a town, with a pavilion floating in the clouds above
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - king

@@ -181,13 +181,14 @@ Work in this order, because each step is checked against the one before it.
 
    The validator names the record and the rule for each problem.
    The common ones are a locator that does not fit the source's scheme, a bond authored on both records, a second birth father or mother in one telling, a `related-to` relation left on a bonded pair, a lineage `child` or `son` link with no matching `child-of` bond in that telling, a node key that is the slug of an existing entity, an unregistered corpus or house, a traditional dating written by hand where the corpus has a dating profile, and a name that two entities both pin.
-7. To translate a bond note or marriage text, a qualifier, or the note of an origin or a battle, run `npm run i18n:scaffold -- <locale> <entity id>`; the scaffold lists one entry per bond ([`docs/i18n.md`](docs/i18n.md)).
+7. To translate a bond note or marriage text, a qualifier, the note of an origin or a battle, or the names of a battle's formations, run `npm run i18n:scaffold -- <locale> <entity id>`; the scaffold lists one entry per bond.
+   Lineages, orders of battle and the labels of houses, tellings and clusters have translation files of their own ([`docs/i18n.md`](docs/i18n.md#3-translating-content)).
 
 An entity of a corpus that has a dating profile takes its traditional datings from it: write `- { profile: <id>, phase: <id> }` among its `datings`, and never the datings themselves (section 24).
 
 A staging batch may carry the same records.
 `npm run content:merge` copies `lineages/<slug>.yaml` and `locator-shapes/<id>.json` like entities, and refuses a file that already exists.
-It appends the rows of a batch's `corpora.yaml`, `tellings.yaml`, `houses.yaml`, `dating-profiles.yaml`, `clusters.yaml` and `mahabharata/order-of-battle.yaml` to the published files, keeping their comments; a row whose id, or war, is already published fails validation before anything is written.
+It appends the rows of a batch's `corpora.yaml`, `tellings.yaml`, `houses.yaml`, `dating-profiles.yaml`, `clusters.yaml` and `mahabharata/order-of-battle.yaml` to the published files, and those of its translated labels (`i18n/<locale>/houses.yaml`, `tellings.yaml`, `clusters.yaml`) to theirs, keeping their comments; a row whose id, or war, is already published fails validation before anything is written.
 
 Write every summary, claim and note in your own words.
 Never copy or closely paraphrase a translation, and never state a verse number you have not read in the cited edition.

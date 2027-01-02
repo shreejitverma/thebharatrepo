@@ -71,6 +71,11 @@ relations:
   - { kind: related-to, target: event.bhishma-teaches-from-arrows }
   - { kind: related-to, target: event.bhishma-vow }
   - { kind: located-at, target: site.kurukshetra, note: "Where Yudhishthira finds him lying (13.153.12)" }
+image:
+  commons: "File:Kṛṣṇa and the Pandavas visiting the dying Bhishma from the epic Razmnameh.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598 by Ram Das showing Bhishma lying on the arrows with Krishna and the Pandavas gathered around him
+  credit: Ram Das, British Museum
+  license: Public domain
 tags:
   - mahabharata
   - kuru

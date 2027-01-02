@@ -1,0 +1,105 @@
+id: person.sharngaka-brothers
+type: person
+kind: person
+names:
+  en: The Sharngaka brothers
+  iast: Śārṅgakāḥ
+  native: शार्ङ्गकाः
+  alternates:
+    - Sharngakas
+    - Jaritari
+    - Sarisrikva
+    - Stambamitra
+  shared:
+    - Drona
+  qualifier: "Jaritari, Sarisrikva, Stambamitra and Drona, birds spared at Khandava"
+summary: >-
+  Jaritari, Sarisrikva, Stambamitra and Drona are the four sons of the seer Mandapala and the bird Jarita.
+  Nestlings when the Khandava forest burns, they send their mother away and praise the fire in turn. Agni, who
+  has promised their father to spare them, passes them by. This Drona is not the teacher of the Kuru princes.
+summaries:
+  kids: >-
+    Four little birds named Jaritari, Sarisrikva, Stambamitra and Drona were too young to fly when their forest
+    caught fire. They told their mother to save herself. Then, one after another, they praised Agni, the god of
+    fire. Agni was pleased, and he had promised their father to keep them safe. The fire passed them by.
+  teen: >-
+    Four nestlings weigh calmly which death is better, and then meet the fire with hymns. Agni gives two reasons
+    for sparing them, their father's request and the words of Drona, who speaks last. Drona is offered a wish
+    and uses it against their enemies: he asks that the cats who keep frightening them be burnt with all their
+    kin.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Jarita recalls what their father said of them before he left. The family was to rest on Jaritari as the
+      eldest, Sarisrikva was to have children and carry on the line, Stambamitra was to practise austerity, and
+      Drona was to be the greatest knower of brahman.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.221.8-9" }
+  - text: >-
+      They will not hide in the mouse's hole. Death in the hole, they reason, is certain, while the wind may
+      still turn the fire back. And to be eaten by a mouse is a shameful end, while the wise approve of giving
+      up the body to the fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.221.18-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.222.2-4" }
+  - text: >-
+      Each in turn speaks to Agni, Jaritari first. After Drona's praise Agni calls him a seer and says that
+      Mandapala had already asked him to spare his sons. Told to name a wish, Drona asks Agni to take between
+      his teeth the cats that keep frightening them, and their kin. Agni does so, takes leave of the birds and
+      burns the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.223.1-25" }
+  - text: >-
+      The traditional index of the Rigveda's seers assigns hymn 10.142, addressed to Agni, to four Sharngas with
+      these names, two verses to each: Jaritri, Drona, Sarisrikva and Stambamitra.
+    grade: B
+    sources:
+      - { id: src.macdonell-1886-katyayana-sarvanukramani, locator: "Rigveda 10.142" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.219.40" }
+relations:
+  - { kind: related-to, target: event.burning-of-khandava, note: "Four of the six creatures the fire spares (1.219.40)." }
+bonds:
+  - bond: child-of
+    target: person.mandapala
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.220.16-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.222.17" }
+  - bond: child-of
+    target: person.jarita
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.220.16-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.221.2" }
+  - bond: boon-from
+    target: person.agni
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.223.20-25" }
+    note: >-
+      Drona asks for it: that the cats which trouble them be burnt with their kin.
+image:
+  commons: "File:DHANU pandavas burn khandava forest but srnagaraka birds survive.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 by Dhanu showing the Khandava forest on fire and the Sharngaka birds unharmed in a green patch within it
+  credit: Dhanu, Free Library of Philadelphia
+  license: CC BY-SA 4.0
+tags:
+  - mahabharata
+  - bird
+  - khandava
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,60 @@
+id: person.satya-nagnajiti
+type: person
+kind: person
+names:
+  en: Satya Nagnajiti
+  iast: Satyā Nāgnajitī
+  native: सत्या नाग्नजिती
+  alternates:
+    - Nagnajiti
+  shared:
+    - Satya
+  qualifier: "daughter of Nagnajit, one of Krishna's eight chief queens"
+summary: >-
+  Satya, called Nagnajiti after her father Nagnajit, is one of Krishna's eight chief queens in the Harivamsha
+  and the mother of Bhadrakara, Bhadravinda and Bhadravati. The constituted texts do not tell of her wedding.
+  The Bhagavata Purana tells that Krishna won her by binding seven fierce bulls at once.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      She is named after Kalindi and Mitravinda among the queens whom Krishna married after Rukmini. Of his
+      eight queens with children she is the mother of two sons, Bhadrakara and Bhadravinda, and a daughter,
+      Bhadravati.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.40-43" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2-3" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.9" }
+  - text: >-
+      In the Bhagavata Purana her father is the king of Kosala, who will give her only to a man who can master
+      his seven sharp-horned bulls. Krishna makes himself seven, ropes them as a child drags wooden toys, and
+      marries her. In an appendix of the Harivamsha a like feat with seven bulls wins Nila, the daughter of a
+      cowherd of Mithila.
+    grade: D
+    telling: bhagavata-purana
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.58.32-55" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.1-9" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.76-82" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.12.186-202" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.41" }
+bonds:
+  - bond: spouse-of
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.40-41" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2-3" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -44,6 +44,12 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.52" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.95.2" }
+  - bond: slain-by
+    target: person.chitrangada-gandharva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.95.7-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.53" }
 tags:
   - mahabharata
   - kuru

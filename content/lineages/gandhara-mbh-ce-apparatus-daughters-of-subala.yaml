@@ -1,6 +1,7 @@
 # A star passage some manuscripts insert after 1.103.17: Subala, asked by Bhishma, gives Dhritarashtra ten more
-# daughters, Gandhari's full sisters, all married on one day. The passage says ten but names nine. It stands in the
-# critical edition's apparatus, not its constituted text.
+# daughters, Gandhari's full sisters, all married on one day. The passage counts ten, so its eighth word, śubhām, is
+# read as the name Shubha and not as an adjective of Nikriti. It stands in the critical edition's apparatus, not its
+# constituted text.
 id: lineage.gandhara-mbh-ce-apparatus-daughters-of-subala
 kind: catalogue
 house: house.gandhara
@@ -14,21 +15,23 @@ sharedBonds:
   - { bond: spouse-of, target: person.dhritarashtra }
 members:
   - node: satyavrata-daughter-of-subala
-    name: { en: "Satyavrata", iast: "Satyavratā" }
+    name: { en: "Satyavrata", iast: "Satyavratā", native: "सत्यव्रता" }
   - node: satyasena-daughter-of-subala
-    name: { en: "Satyasena", iast: "Satyasenā" }
+    name: { en: "Satyasena", iast: "Satyasenā", native: "सत्यसेना" }
   - node: sudeshna-daughter-of-subala
-    name: { en: "Sudeshna", iast: "Sudeṣṇā" }
+    name: { en: "Sudeshna", iast: "Sudeṣṇā", native: "सुदेष्णा" }
   - node: susamhita-daughter-of-subala
-    name: { en: "Susamhita", iast: "Susaṃhitā" }
+    name: { en: "Susamhita", iast: "Susaṃhitā", native: "सुसंहिता" }
   - node: tejahshrava-daughter-of-subala
-    name: { en: "Tejahshrava", iast: "Tejaḥśravā" }
+    name: { en: "Tejahshrava", iast: "Tejaḥśravā", native: "तेजःश्रवा" }
   - node: sushrava-daughter-of-subala
-    name: { en: "Sushrava", iast: "Suśravā" }
+    name: { en: "Sushrava", iast: "Suśravā", native: "सुश्रवा" }
   - node: nikriti-daughter-of-subala
-    name: { en: "Nikriti", iast: "Nikṛti" }
+    name: { en: "Nikriti", iast: "Nikṛti", native: "निकृति" }
+  - node: shubha-daughter-of-subala
+    name: { en: "Shubha", iast: "Śubhā", native: "शुभा" }
   - node: shambhuva-daughter-of-subala
-    name: { en: "Shambhuva", iast: "Śaṃbhuvā" }
+    name: { en: "Shambhuva", iast: "Śaṃbhuvā", native: "शंभुवा" }
   - node: dasharna-daughter-of-subala
-    name: { en: "Dasharna", iast: "Daśārṇā" }
+    name: { en: "Dasharna", iast: "Daśārṇā", native: "दशार्णा" }
 review: { status: draft, author: claude-opus-5-5 }

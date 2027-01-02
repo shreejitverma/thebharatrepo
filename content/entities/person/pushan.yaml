@@ -1,0 +1,111 @@
+id: person.pushan
+type: person
+kind: person
+names:
+  en: Pushan
+  iast: Pūṣan
+  native: पूषन्
+  qualifier: "one of the twelve Adityas, whose teeth Shiva knocked out"
+summary: >-
+  Pushan is one of the twelve Adityas. Shiva, angry at a sacrifice, knocks out his teeth while he is eating
+  the sacrificial cake. In the tale of the origin of gold he gathers up dust wet with the seed of Brahma and
+  throws it into the fire.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Vyasa tells Arjuna that Shiva, as if laughing, ran at Pushan as he ate the sacrificial cake and
+      knocked out his teeth. Krishna tells it twice to Yudhishthira: once of the sacrifice of Daksha, and
+      once of a sacrifice of the gods after which Shiva gives the teeth back.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.173.42-48" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.145.11-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.18.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.18.16-22" }
+  - text: >-
+      Vasishtha tells Rama, son of Jamadagni, of a sacrifice of Shiva, who had taken the form of Varuna.
+      Brahma's seed fell on the ground at the sight of the goddesses, and Pushan gathered the wet dust in
+      his hands and threw it into the fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.85.1-9" }
+  - text: >-
+      The list of births counts him among the twelve sons of Aditi. At Skanda's consecration he gives the
+      young god two attendants skilled in magic, Palitaka and Kalika.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.44.39" }
+  - text: >-
+      In the war under Bali, told in the Harivamsha's appendix, he fights the asura Hayagriva, who cuts down
+      his banner and bow, kills his horses and throws his driver from the chariot. Beaten, he withdraws.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.60-65" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.1156-1201" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.15" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.50" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.42B.1156" }
+relations:
+  - { kind: related-to, target: event.daksha-sacrifice-disrupted, note: "Krishna sets the loss of his teeth there (13.145.18)." }
+  - { kind: related-to, target: person.shiva, note: "Shiva knocks out his teeth (7.173.48; 10.18.16; 13.145.18)." }
+bonds:
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-16" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.11-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.9" }
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.48-51" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.48-51" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.201.15-16" }
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: emanation
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 8.35*158" }
+    note: >-
+      In this star passage the twelve Adityas come from the redness that fell from the face of the Sun.
+tags:
+  - mahabharata
+  - deity
+  - aditya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

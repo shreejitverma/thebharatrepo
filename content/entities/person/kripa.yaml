@@ -47,7 +47,7 @@ claims:
       name his mother, father and family before he may fight Arjuna.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.18-21" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.126.30-33" }
   - text: >-
       When Ashvatthaman resolves to attack the sleeping Panchalas, Kripa urges him to rest and fight at dawn and
@@ -97,6 +97,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.26-28" }
     note: Made leader of one of the armies of Duryodhana's host.
+image:
+  commons: "File:Battle Scene Between Kripa and Shikhandi from a Mahabharata.jpg"
+  alt: Folio of a Mahabharata of about 1670, probably from Seringapatam, showing Kripa and Shikhandi shooting at each other from their chariots
+  credit: Unknown artist, Freer Gallery of Art
+  license: Public domain
 tags:
   - mahabharata
   - teacher

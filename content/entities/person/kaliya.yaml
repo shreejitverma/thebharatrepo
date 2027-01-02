@@ -1,0 +1,128 @@
+id: person.kaliya
+type: person
+kind: person
+names:
+  en: Kaliya
+  iast: Kāliya
+  native: कालिय
+  alternates:
+    - Kaliya Naga
+  qualifier: "serpent king whom Krishna drives from the Yamuna"
+summary: >-
+  Kaliya is a five-headed king of serpents who lives in a pool of the Yamuna and has fouled the river. In the
+  Harivamsha the boy Krishna jumps in, dances on his middle head and sends him back to the sea with his
+  family. The constituted text of the Mahabharata only lists his name among the serpents.
+summaries:
+  kids: >-
+    Kaliya is a serpent king with five heads who lives in a pool of the Yamuna river. His poison makes the
+    water so dangerous that nobody goes near. In the Harivamsha the boy Krishna jumps in and dances on his
+    head until he gives up. Krishna does not kill him. He tells him to take his family and go and live in the
+    sea.
+  teen: >-
+    Krishna's fight with Kaliya ends in mercy. The serpent says that he acted in anger because he did not know
+    who Krishna was, and asks for his life. Krishna sends him to the sea with his family and gives him a
+    safeguard: Garuda, the enemy of serpents, will not strike him when he sees Krishna's footprints on his
+    head. The Harivamsha tells this; the constituted Mahabharata has only his name.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Beside the pool Krishna reflects that Kaliya, a lord of serpents dark as a heap of collyrium, left his
+      home in the sea for fear of Garuda, and that he has fouled the whole Yamuna, so that nobody uses the
+      place. He decides to climb a kadamba tree, leap in and tame him, and make the water fit for the
+      cowherds.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 55.47-57" }
+  - text: >-
+      Kaliya rises with five heads breathing fire, and he and his kin wrap Krishna in their coils and bite him
+      while the cowherds weep on the bank. Balarama calls on Krishna to tame the serpent. Krishna breaks free,
+      bends down the great middle head, climbs it and dances on it until Kaliya, bleeding from his mouths,
+      says that he is beaten and asks for his life.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 56.4-34" }
+  - text: >-
+      Krishna answers without anger that there is no place for him in the Yamuna: he must go to the sea with
+      his sons and kin, and any of his people seen there again will be killed. Garuda will not strike him when
+      he sees Krishna's footprints on his head. Kaliya takes Krishna's feet on his head and leaves the pool as
+      the cowherds watch.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 56.35-40" }
+  - text: >-
+      In the Mahabharata the bard names Kaliya among the chief serpents, and Narada names him among the
+      serpents of Bhogavati, whom he calls Kashyapa's sons. Neither speaks of Krishna. The pool of the Yamuna
+      comes in only in passages that the edition prints in its apparatus.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.4-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.87*844" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.6" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 45.7" }
+relations:
+  - { kind: related-to, target: event.kaliya-subdued, note: "His defeat in the pool (HV 55-56)." }
+  - { kind: related-to, target: site.yamuna, note: "He lives in a pool of the river until Krishna sends him away." }
+bonds:
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.17" }
+  - bond: child-of
+    target: person.surasa
+    role: mother
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.101.4-9" }
+  - bond: child-of
+    target: person.kadru
+    role: mother
+    parentage: unstated
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.1-6" }
+    note: >-
+      Shaunaka asks for the names of the serpents whom their mother cursed, and the bard's answer includes
+      Kaliya.
+  - bond: servant-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.25-28" }
+  - bond: boon-from
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 56.39" }
+    note: >-
+      Garuda will not strike him when he sees Krishna's footprints on his head.
+image:
+  commons: "File:MET DT236736.jpg"
+  alt: Painting of about 1785 from the Punjab Hills showing Krishna standing on the serpent Kaliya in the river while the serpent's wives plead with him
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: CC0
+tags:
+  - mahabharata
+  - naga
+  - harivamsha
+  - krishna
+review:
+  status: draft
+  author: claude-opus-5-6

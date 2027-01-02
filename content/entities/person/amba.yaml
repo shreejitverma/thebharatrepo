@@ -19,8 +19,8 @@ summaries:
     the power to defeat him in a future life.
   teen: >-
     Amba's story, told by Bhishma himself, is one of the epic's darkest: seized, released and rejected, she is
-    left with no place in the world. Her austerities win Shiva's promise that she will cause Bhishma's death as a
-    man reborn in Drupada's family, which explains why Bhishma will not fight Shikhandi.
+    left with no place in the world. Her austerities win Shiva's promise that she will be born in Drupada's family,
+    later become a man and kill Bhishma, which explains why Bhishma will not fight Shikhandi.
 datings:
   - { profile: mbh-war, phase: lunar-line }
 claims:
@@ -65,6 +65,29 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.188.12-18" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.193.60" }
     note: In Bhishma's account, after entering the fire she is born in Drupada's family as Shikhandi.
+  - bond: kin-of
+    target: person.hotravahana
+    relation: grandparent
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.174.17" }
+  - bond: kin-of
+    target: person.hotravahana
+    relation: grandparent
+    telling: mbh-ce
+    speaker: person.hotravahana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.174.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.175.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.176.22" }
+  - bond: kin-of
+    target: person.hotravahana
+    relation: grandparent
+    telling: mbh-ce
+    speaker: person.amba
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.175.28" }
 tags:
   - mahabharata
   - kuru

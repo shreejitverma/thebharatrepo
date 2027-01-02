@@ -2,7 +2,7 @@
 
 This directory records how other works tell the epic, for the comparison layer of phase 7 of [`../design.md`](../design.md).
 It follows the Ramayana desk's method ([`../../ramayana/ledger.md`](../../ramayana/ledger.md), "Telling sweeps").
-It was written on 2026-12-23.
+It was written on 2026-12-23; the links to the archive were brought up to the records of 2027-01-01.
 A telling is never described as a deviation from the epic: a sweep says only where the two state the same, something different, or where the critical text is silent.
 
 ## Sweeps
@@ -12,9 +12,9 @@ A telling is never described as a deviation from the epic: a sweep says only whe
 | [`bhasa-plays`](bhasa-plays.md) | Devadhar, 1962 | 73 | 60 | 27 | 24 | 0 | 3 |
 | [`venisamhara`](venisamhara.md) | Kale, 1936 | 76 | 61 | 17 | 16 | 0 | 1 |
 | [`kiratarjuniya`](kiratarjuniya.md) | Cappeller, 1912 | 35 | 25 | 6 | 6 | 0 | 0 |
-| [`shishupalavadha`](shishupalavadha.md) | Durgaprasad and Sivadatta, 1905 | 47 | 36 | 8 | 6 | 0 | 2 |
+| [`shishupalavadha`](shishupalavadha.md) | Durgaprasad and Sivadatta, 1905 | 47 | 41 | 8 | 6 | 0 | 2 |
 | [`abhijnanashakuntala`](abhijnanashakuntala.md) | Kale, 1969 | 39 | 19 | 10 | 9 | 0 | 1 |
-| [`ghata-jataka`](ghata-jataka.md) | Fausboll, volume IV | 44 | 14 | 25 | 3 | 5 | 17 |
+| [`ghata-jataka`](ghata-jataka.md) | Fausboll, volume IV | 44 | 15 | 25 | 3 | 5 | 17 |
 | [`jinasena-harivamshapurana`](jinasena-harivamshapurana.md) | Pannalal Jain, 1962 (partial) | 71 | 53 | 31 | 10 | 16 | 5 |
 
 ## Columns
@@ -23,6 +23,7 @@ A telling is never described as a deviation from the epic: a sweep says only whe
 `<telling>-kinship.csv`: `stmt, subject_row, subject, bond, role, parentage, target_row, target, locator, speaker, ce_stmt, relation_to_ce, notes`.
 
 - `ledger_row` is empty: the sweeps were made before [the ledger](../ledger.md) was committed, and have not been mapped to its keys.
+  Where `entity_or_node` is a record, the ledger's own `entity_id` leads to the key.
 - `ce_stmt` therefore holds the critical text's own locators for the same bond, as the archive's records cite them, and not a statement number.
 - `entity_or_node` is an archive id, or `node:<slug>` for a figure, place or episode without a record.
 - `speaker` is a person id, or a name where the character has no record.

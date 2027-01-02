@@ -35,7 +35,7 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.161.33-34" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.161.51" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.162.1-3" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.92-93" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.79-93" }
   - text: >-
       Krishna says Drona cannot be beaten in fair fight and will stop only if he thinks his son dead. Arjuna does
       not agree; Yudhishthira agrees with difficulty. Bhima kills an elephant named Ashvatthaman and tells Drona
@@ -93,6 +93,11 @@ relations:
   - { kind: related-to, target: person.drupada }
   - { kind: related-to, target: person.virata }
   - { kind: related-to, target: person.ashvatthaman }
+image:
+  commons: 'File:"Asvatthama Fires the Narayana Weapon (Cosmic Fire) at the Pandavas", Folio from a Razmnama MET DP372510.jpg'
+  alt: Folio of a Mughal Razmnama of 1616-17, the Persian Mahabharata, showing Ashvatthaman loosing the fire of the Narayana weapon at the Pandavas
+  credit: Unknown artist, Metropolitan Museum of Art
+  license: CC0
 tags:
   - itihasa
   - mahabharata

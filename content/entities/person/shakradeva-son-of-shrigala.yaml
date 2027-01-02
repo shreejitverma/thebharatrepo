@@ -1,0 +1,54 @@
+id: person.shakradeva-son-of-shrigala
+type: person
+kind: person
+names:
+  en: Shakradeva (son of Shrigala)
+  iast: Śakradeva
+  native: शक्रदेव
+  shared:
+    - Shakradeva
+  qualifier: "child whom Krishna makes king of Karavirapura"
+summary: >-
+  Shakradeva is the young son of Shrigala, king of Karavirapura, in the appendix of the Harivamsha. His mother
+  brings him weeping to Krishna, who has just killed his father. Krishna promises him safety and has him
+  consecrated on the throne of his forefathers before leaving for Mathura that day.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The widows set him beside his father's body and lament for a boy who has learned nothing yet. Krishna
+      calls for the priest, the ministers and the people to anoint him, and the rite is done at Karavirapura
+      with both brothers present.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1044-1051" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1063-1074" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1045" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 83.12*952" }
+bonds:
+  - bond: child-of
+    target: person.shrigala
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1044-1045" }
+  - bond: child-of
+    target: person.padmavati-wife-of-shrigala
+    role: mother
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    speaker: person.krishna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.18.1060-1066" }
+tags:
+  - mahabharata
+  - harivamsha
+  - king
+review:
+  status: draft
+  author: claude-opus-5-6

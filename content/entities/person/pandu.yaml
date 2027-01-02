@@ -43,7 +43,7 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.5-31" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.110.1-6" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.110.36-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.110.22-45" }
   - text: >-
       In spring, overcome by desire, he takes Madri against her protests and dies in her embrace, as the curse had
       foretold.
@@ -99,6 +99,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.25-30" }
     note: To die in the embrace of a beloved wife, as Kindama died.
+image:
+  commons: "File:Raja Pandu and Matakunti LACMA M.69.13.6.jpg"
+  alt: Painting of about 1690 from Mankot showing King Pandu and Kunti facing each other, both named in the red border
+  credit: Unknown artist, Los Angeles County Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - kuru

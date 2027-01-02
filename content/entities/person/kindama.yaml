@@ -7,9 +7,9 @@ names:
   native: किंदम
   qualifier: seer in deer form who cursed Pandu
 summary: >-
-  Kindama is a seer of matchless austerity who, ashamed to mate in human form, takes the form of a deer to lie
-  with his wife. Pandu, out hunting, shoots them both; dying, Kindama curses Pandu to die in the same way, in the
-  embrace of a wife he desires.
+  Kindama is a seer of matchless austerity who, out of shame before people, takes the form of a deer to lie with his
+  wife. Pandu, out hunting, shoots them both; dying, Kindama curses Pandu to die in the same way, in the embrace of a
+  wife he desires.
 datings:
   - { profile: mbh-war, phase: lunar-line }
 claims:
@@ -33,6 +33,11 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.64-65" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.5-6" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.31" }
+image:
+  commons: "File:Pandu Shoots the Ascetic Kindama.jpg"
+  alt: Kangra painting of about 1800 to 1815 showing Pandu standing by his horse in the forest before the wounded ascetic Kindama
+  credit: Unknown artist, Philadelphia Museum of Art
+  license: Public domain
 tags:
   - mahabharata
   - kuru

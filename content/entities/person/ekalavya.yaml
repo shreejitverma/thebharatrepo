@@ -53,7 +53,7 @@ claims:
       himself killed Ekalavya at the forefront of battle for Arjuna's good.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.155.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.155.21-29" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.156.17-21" }
   - text: >-
       In the Harivamsha, Ekalavya is the son of Shrutadeva, one of the daughters of the Yadava Shura, and is raised by
@@ -94,6 +94,7 @@ bonds:
     telling: mbh-ce
     speaker: person.arjuna
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.2-3" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.71" }
   - bond: kin-of
     target: person.shura
@@ -110,6 +111,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.10" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.24" }
+image:
+  commons: "File:Myths of the Hindus & Buddhists - Ekalavya.jpg"
+  alt: Plate by Nandalal Bose in a book of 1914 showing Ekalavya kneeling with his bow before the image he has made of Drona
+  credit: Nandalal Bose
+  license: Public domain
 tags:
   - mahabharata
   - nishada

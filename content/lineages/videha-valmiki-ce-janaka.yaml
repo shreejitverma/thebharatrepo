@@ -12,90 +12,90 @@ context: >-
 source: { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.3-22" }
 members:
   - node: nimi
-    name: { en: Nimi, iast: Nimi }
+    name: { en: Nimi, iast: Nimi, native: "निमि" }
   - node: mithi
-    name: { en: Mithi, iast: Mithi }
+    name: { en: Mithi, iast: Mithi, native: "मिथि" }
     link: child
     locator: "1.70.4"
   - node: janaka-son-of-mithi
-    name: { en: Janaka, iast: Janaka }
+    name: { en: Janaka, iast: Janaka, native: "जनक" }
     link: child
     locator: "1.70.4"
   - node: udavasu
-    name: { en: Udavasu, iast: Udāvasu }
+    name: { en: Udavasu, iast: Udāvasu, native: "उदावसु" }
     link: child
     locator: "1.70.4"
   - node: nandivardhana-videha
-    name: { en: Nandivardhana, iast: Nandivardhana }
+    name: { en: Nandivardhana, iast: Nandivardhana, native: "नंदिवर्धन" }
     link: child
     locator: "1.70.5"
   - node: suketu-videha
-    name: { en: Suketu, iast: Suketu }
+    name: { en: Suketu, iast: Suketu, native: "सुकेतु" }
     link: child
     locator: "1.70.5"
   - node: devarata-recited
-    name: { en: Devarata, iast: Devarāta }
+    name: { en: Devarata, iast: Devarāta, native: "देवरात" }
     link: child
     alignKey: person.devarata
     locator: "1.70.6"
   - node: brihadratha-videha
-    name: { en: Brihadratha, iast: Bṛhadratha }
+    name: { en: Brihadratha, iast: Bṛhadratha, native: "बृहद्रथ" }
     link: child
     locator: "1.70.6"
   - node: mahavira-videha
-    name: { en: Mahavira, iast: Mahāvīra }
+    name: { en: Mahavira, iast: Mahāvīra, native: "महावीर" }
     link: child
     locator: "1.70.7"
   - node: sudhriti
-    name: { en: Sudhriti, iast: Sudhṛti }
+    name: { en: Sudhriti, iast: Sudhṛti, native: "सुधृति" }
     link: child
     locator: "1.70.7"
   - node: dhrishtaketu-videha
-    name: { en: Dhrishtaketu, iast: Dhṛṣṭaketu }
+    name: { en: Dhrishtaketu, iast: Dhṛṣṭaketu, native: "धृष्टकेतु" }
     link: child
     locator: "1.70.8"
   - node: haryashva-videha
-    name: { en: Haryashva, iast: Haryaśva }
+    name: { en: Haryashva, iast: Haryaśva, native: "हर्यश्व" }
     link: child
     locator: "1.70.8"
   - node: maru-videha
-    name: { en: Maru, iast: Maru }
+    name: { en: Maru, iast: Maru, native: "मरु" }
     link: child
     locator: "1.70.9"
   - node: pratindhaka
-    name: { en: Pratindhaka, iast: Pratīndhaka }
+    name: { en: Pratindhaka, iast: Pratīndhaka, native: "प्रतींधक" }
     link: child
     locator: "1.70.9"
   - node: kirtiratha
-    name: { en: Kirtiratha, iast: Kīrtiratha }
+    name: { en: Kirtiratha, iast: Kīrtiratha, native: "कीर्तिरथ" }
     link: child
     locator: "1.70.9"
   - node: devamidha
-    name: { en: Devamidha, iast: Devamīḍha }
+    name: { en: Devamidha, iast: Devamīḍha, native: "देवमीढ" }
     link: child
     locator: "1.70.10"
   - node: vibudha
-    name: { en: Vibudha, iast: Vibudha }
+    name: { en: Vibudha, iast: Vibudha, native: "विबुध" }
     link: child
     locator: "1.70.10"
   - node: mahidhraka
-    name: { en: Mahidhraka, iast: Mahīdhraka }
+    name: { en: Mahidhraka, iast: Mahīdhraka, native: "महीध्रक" }
     link: child
     locator: "1.70.10"
   - node: kirtirata
-    name: { en: Kirtirata, iast: Kīrtirāta }
+    name: { en: Kirtirata, iast: Kīrtirāta, native: "कीर्तिरात" }
     link: child
     locator: "1.70.11"
   - node: maharoman
-    name: { en: Maharoman, iast: Mahāroman }
+    name: { en: Maharoman, iast: Mahāroman, native: "महारोमा" }
     link: child
     locator: "1.70.11"
   - node: svarnaroman
-    name: { en: Svarnaroman, iast: Svarṇaroman }
+    name: { en: Svarnaroman, iast: Svarṇaroman, native: "स्वर्णरोमा" }
     link: child
     locator: "1.70.12"
   - node: hrasvaroman-recited
-    name: { en: Hrasvaroman, iast: Hrasvaroman }
+    name: { en: Hrasvaroman, iast: Hrasvaroman, native: "ह्रस्वरोमा" }
     link: child
     alignKey: person.hrasvaroman
     locator: "1.70.12"
@@ -111,7 +111,7 @@ members:
     parent: person.janaka
     locator: "1.70.21"
   - node: urmila-recited
-    name: { en: Urmila, iast: Ūrmilā }
+    name: { en: Urmila, iast: Ūrmilā, native: "ऊर्मिला" }
     link: child
     parent: person.janaka
     alignKey: person.urmila

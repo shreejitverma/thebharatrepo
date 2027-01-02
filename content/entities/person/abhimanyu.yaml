@@ -123,7 +123,7 @@ bonds:
     telling: mbh-ce
     speaker: person.krishna
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.180.27-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.180.23-29" }
   - bond: slain-by
     target: person.son-of-duhshasana
     telling: mbh-ce
@@ -135,6 +135,17 @@ bonds:
       Karna had cut his bow, Kritavarma killed his horses and Kripa his drivers, six great warriors had together
       showered him with arrows once he had no chariot, and Drona and Karna had then cut away his sword and
       shield; the narrator says that one was killed by many.
+  - bond: incarnation-of
+    target: person.varchas
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.86" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.5.16-17" }
+image:
+  commons: "File:Avimanyu's farewell to Uttara.jpg"
+  alt: Oleograph of 1900 after Bamapada Banerjee showing Abhimanyu, armed for battle, taking leave of his wife Uttara
+  credit: Bamapada Banerjee, Museum of Art and Photography, Bengaluru
+  license: Public domain
 tags:
   - mahabharata
   - kuru

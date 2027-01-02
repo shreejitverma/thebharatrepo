@@ -1,0 +1,75 @@
+id: person.sandipani
+type: person
+kind: person
+names:
+  en: Sandipani
+  iast: Sāṃdīpani
+  native: सांदीपनि
+  alternates:
+    - Samdipani
+  qualifier: "teacher of Krishna and Balarama at Avantipura"
+summary: >-
+  Sandipani of Avantipura is the teacher of Krishna and Balarama. In the Harivamsha he teaches them the Veda
+  with its limbs and the science of arms, and for his fee asks for his only son, lost in the sea at Prabhasa.
+  Krishna brings the boy back from the house of Yama. The constituted text of the Mahabharata does not name
+  him.
+summaries:
+  kids: >-
+    Sandipani is the teacher of Krishna and his brother Balarama. They serve him humbly and learn the Veda in
+    just sixty-four days and nights. When Krishna asks what gift he would like, the teacher says that he wants
+    his lost son back. Krishna dives into the sea, fights a demon, and goes all the way to the home of Yama,
+    god of death, to bring the boy home.
+  teen: >-
+    A pupil in the epics owes his teacher a parting gift. Sandipani asks for the impossible: his only son,
+    carried off in the sea during a pilgrimage. Krishna kills the daitya who swallowed the boy and takes from
+    him the conch Panchajanya, but the boy is not there. He has to overcome Yama himself to bring him back.
+    The teacher has his son again, looking just as he did when he was lost.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Krishna and Balarama come to him to learn archery. Obedient and without pride, they learn the Veda with
+      its limbs in sixty-four days and nights, and soon after the science of arms in its four parts. He thinks
+      that the Moon and the Sun have come to him.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 79.3-7" }
+  - text: >-
+      Asked what fee he wants, he says that a great fish carried off his only son on a pilgrimage to Prabhasa.
+      Krishna enters the sea, hears from the Ocean that the daitya Panchajana swallowed the boy in the shape
+      of a fish, and kills Panchajana, winning the conch Panchajanya but not finding the boy. He overcomes
+      Yama and gives the teacher his son alive, with jewels.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 79.9-24" }
+  - text: >-
+      When Krishna comes home to Dvaraka in triumph he goes first to Sandipani and then bows to King Ahuka. In
+      the Mahabharata the story of the teacher's son is told only in an appendix to the Sabha Parvan, where
+      Bhishma is the speaker.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 95.5-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.857-881" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 79.3" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2 App.I.21.857" }
+relations:
+  - { kind: related-to, target: artifact.panchajanya, note: "Krishna wins the conch while searching for his son (HV 79.15-16)." }
+  - { kind: related-to, target: site.prabhasa, note: "His son is lost in the sea there (HV 79.11)." }
+image:
+  commons: "File:Krishna and Balarama Studying with the Brahman Sandipani (1525-1550 CE).jpg"
+  alt: Painting of about 1525 to 1550 showing the white-bearded Sandipani teaching Krishna, Balarama and two other pupils, with names written above
+  credit: Unknown artist, University of Michigan
+  license: Public domain
+tags:
+  - mahabharata
+  - rishi
+  - teacher
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

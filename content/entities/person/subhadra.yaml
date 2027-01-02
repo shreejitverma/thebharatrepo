@@ -13,6 +13,17 @@ summary: >-
   her at the festival on Mount Raivataka, Krishna advises him to carry her off, and he later takes her in his
   chariot as she sets out for Dvaraka after worshipping the hill. In Indraprastha she greets Draupadi humbly as her
   servant, and she bears Arjuna's son Abhimanyu.
+summaries:
+  kids: >-
+    Subhadra was Krishna's sister. Arjuna saw her at a festival on a mountain and fell in love with her. Krishna
+    told him to carry her away in his chariot, and he did. When she came to the Pandavas' city, she wore the
+    clothes of a cowherd woman. She bowed to Draupadi, Arjuna's first wife, and said, "I am your servant." Draupadi
+    hugged her. Subhadra became the mother of the brave Abhimanyu.
+  teen: >-
+    Krishna himself advises Arjuna to carry off his sister. At a svayamvara, he says, nobody can know whom the
+    bride will choose, and for a warrior taking a bride by force is an approved way. Arjuna lifts Subhadra into his
+    chariot as she comes back from honouring the mountain. In Indraprastha she has to face Draupadi, who is hurt.
+    Dressed as a cowherd woman, she greets Draupadi as her servant and is embraced.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -66,6 +77,11 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.1-3" }
     note: Named Chitra, also known as Subhadra.
+image:
+  commons: "File:Subhadra, the half sister of Krishna, drives a chariot away from Dwarka with Arjuna and Krishna inside.jpg"
+  alt: Calcutta lithograph of about 1895 showing Subhadra driving the chariot that carries her away from Dvaraka with Arjuna and Krishna
+  credit: Chore Bagan Art Studio, British Museum
+  license: Public domain
 tags:
   - mahabharata
   - kuru

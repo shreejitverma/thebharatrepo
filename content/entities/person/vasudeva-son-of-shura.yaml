@@ -11,10 +11,10 @@ names:
     - Shauri
   qualifier: son of Shura, father of Krishna, Balarama and Subhadra
 summary: >-
-  Vasudeva, son of the Yadava chief Shura and brother of Kunti, is the father of Krishna by Devaki and of Balarama
-  and Subhadra by Rohini. The Mahabharata tells how his kinsman Shini won Devaki for him at her svayamvara; the
-  Harivamsha adds that the gods' drums sounded at his birth, which is why he is called Anakadundubhi. He outlives
-  the destruction of the Yadavas, hands Dvaraka's women and children to Arjuna, and dies the next day.
+  Vasudeva, son of the Yadava chief Shura and brother of Kunti, is the father of Krishna by Devaki, of Balarama by
+  Rohini and of Subhadra. The Mahabharata tells how his kinsman Shini won Devaki for him at her svayamvara; the
+  Harivamsha adds that drums sounded in heaven at his birth, which is why he is called Anakadundubhi. He outlives the
+  destruction of the Yadavas, hands Dvaraka's women and children to Arjuna, and dies the next day.
 summaries:
   kids: >-
     Vasudeva was the father of Krishna and Balarama. The Harivamsha says that when he was born, drums sounded in
@@ -41,7 +41,7 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.14-16" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.14-18" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.28" }
   - text: >-
       In the Harivamsha, when Kamsa hears that Devaki's eighth child will kill him, he has her sons killed at
@@ -91,6 +91,11 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 45.31-35" }
     note: Brahma says that the portion of Kashyapa by which the cows were taken is born on earth as Vasudeva, a cowherd near Mathura.
+image:
+  commons: "File:Clevelandart 2018.85.jpg"
+  alt: Painting of about 1700 to 1725 from the Punjab Hills showing Krishna and Balarama before their parents Vasudeva and Devaki after the death of Kamsa
+  credit: Unknown artist, Cleveland Museum of Art
+  license: CC0
 tags:
   - mahabharata
   - yadava

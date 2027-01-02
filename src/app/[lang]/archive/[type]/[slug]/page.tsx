@@ -191,7 +191,7 @@ export default async function EntityPage({ params }: { params: Params }) {
             <img src={img.thumb} alt={e.image.alt} lang={lang} width={img.width} height={img.height} loading="lazy" decoding="async" crossOrigin="anonymous" />
             <figcaption>
               <a href={img.pageUrl} rel="noopener noreferrer" target="_blank">Wikimedia Commons</a>, {img.license}
-              {img.artist ? `, ${img.artist}` : ''}
+              , {e.image.credit}
             </figcaption>
           </figure>
         ) : null}

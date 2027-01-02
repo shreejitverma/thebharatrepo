@@ -16,6 +16,17 @@ summary: >-
   Shuka is the son and pupil of Vyasa, born from his father's seed on a fire-stick after Vyasa has won from Shiva
   a son as pure as the elements. Sent to King Janaka to learn about release, he is told that he already has the
   knowledge. He leaves his father, rises through the sky by yoga and becomes one with all things.
+summaries:
+  kids: >-
+    Shuka was the son of Vyasa, and his father was also his teacher. He wanted to be free of all ties. He left
+    home, rose into the sky and became one with everything in the world. His father followed and called his name.
+    Shuka answered from every side with a single sound: "Bho!" Since then, the Mahabharata says, mountain caves
+    send back the sounds we call into them.
+  teen: >-
+    Vyasa did penance for a hundred years to have this son, and then he has to let him go. He sends Shuka on foot
+    to King Janaka, who tells the young man that he already knows more than he thinks and lacks only resolve. Shuka
+    leaves his father, passes through a mountain that splits before him and becomes one with all things. When Vyasa
+    follows and calls his name, the answer comes from every side at once, a single syllable: bho.
 datings:
   - { profile: mbh-war, phase: lunar-line }
 claims:
@@ -89,6 +100,11 @@ bonds:
     speaker: person.bhishma
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.311.23-25" }
+image:
+  commons: "File:The sage Vyasa with disciples observes his son Sukya approaching them like a ball of fire.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598 by Banwari showing Vyasa with three disciples, watching his son Shuka come through the air like a ball of fire
+  credit: Banwari, Victoria and Albert Museum
+  license: Public domain
 tags:
   - mahabharata
   - rishi

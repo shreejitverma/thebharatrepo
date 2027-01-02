@@ -10,6 +10,17 @@ summary: >-
   Bhagadatta is the old king of Pragjyotisha, a friend of Indra and of Pandu, who leads Kiratas, Chinas and men of
   the sea coast. He fights Arjuna for eight days before agreeing to pay tribute for Yudhishthira's sacrifice. In the
   war he fights for Duryodhana from a huge elephant and is killed by Arjuna on the twelfth day.
+summaries:
+  kids: >-
+    Bhagadatta was the old king of Pragjyotisha, and he fought from the back of a huge elephant. Once he battled
+    Arjuna for eight days. Then he laughed and asked Arjuna what he could do for him. In the great war he fought on
+    Duryodhana's side. He threw a divine weapon at Arjuna, but Krishna caught it on his own chest. Then Arjuna
+    killed the elephant and the old king.
+  teen: >-
+    Bhagadatta and Arjuna are enemies who respect each other. The old king is a friend of the god Indra, Arjuna's
+    divine father, and of Pandu, his father on earth. When Arjuna comes for tribute they fight for eight days and
+    part as friends. In the war Krishna, who has promised not to fight, takes the king's deadliest weapon on his
+    own chest. After killing him Arjuna passes round Bhagadatta to the right, as one honours a friend of Indra.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -70,6 +81,11 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.8*296" }
     note: >-
       In one Grantha manuscript only, outside the constituted text.
+image:
+  commons: "File:Fazl - Ghatotkacha and three demons in his company chase Bhagadatta, from Bhishma- - 2013.321 - Cleveland Museum of Art.tif"
+  alt: Folio of a Mughal Razmnama of 1616-17 by Fazl showing Ghatotkacha and three other rakshasas on elephants closing in on the elephant of Bhagadatta
+  credit: Fazl, Cleveland Museum of Art
+  license: CC0
 tags:
   - mahabharata
   - pragjyotisha

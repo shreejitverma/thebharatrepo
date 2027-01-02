@@ -1,0 +1,14 @@
+# Hindi of the labels and summaries of content/clusters.yaml: docs/i18n.md, "Registry labels".
+- id: mahabharata
+  basis: d6ec58e0c765e789
+  label: महाभारत
+  summary: महाभारत के पात्र और प्रसंग, जो केवल पारंपरिक कालगणना में बताए गए हैं। कालचक्र इन्हें एक ही चिह्न से
+    दिखाता है; हर एक का अपना पृष्ठ है।
+  review: { status: draft, author: claude-opus-5-6 }
+- id: ramayana
+  basis: 54b669c798ddbbe6
+  label: रामायण
+  summary: रामायण के पात्र और प्रसंग, जिन्हें महाकाव्य और पुराणों की परंपरा त्रेता युग में रखती है। इनकी तिथियाँ
+    पारंपरिक कालगणना की हैं, इसलिए कालचक्र इन्हें एक ही चिह्न से दिखाता है; जिन ग्रंथों, त्योहारों और पुनर्कथनों
+    की तिथि विद्वत्ता निर्धारित करती है, उनके अपने चिह्न हैं।
+  review: { status: draft, author: claude-opus-5-6 }

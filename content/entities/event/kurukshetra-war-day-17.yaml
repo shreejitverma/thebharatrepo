@@ -88,6 +88,11 @@ relations:
   - { kind: related-to, target: person.bhima }
   - { kind: related-to, target: person.vrishasena }
   - { kind: related-to, target: person.ashvatthaman }
+image:
+  commons: "File:Arjuna Slays Karna, page from a copy of the Razmnama, Mughal period.jpg"
+  alt: Page of a Mughal Razmnama of 1616-17 attributed to Fazl showing Arjuna in his chariot, at the left, and Karna struck down beside the wheel of his own
+  credit: Fazl (attributed), Art Institute of Chicago
+  license: Public domain
 tags:
   - itihasa
   - mahabharata

@@ -13,6 +13,17 @@ summary: >-
   Vikarna, a son of Dhritarashtra and Gandhari and one of the four the prose genealogy calls the chief sons, is
   the only one of the brothers who speaks for Draupadi in the assembly: he argues that she was not lawfully
   won, and Karna shouts him down. In the war he fights on his brothers' side and is killed by Bhima.
+summaries:
+  kids: >-
+    Vikarna was one of the hundred Kaurava brothers. Queen Draupadi asked the assembly whether she had really been
+    lost in the dice game, and the elders said nothing. Vikarna was the only one of the brothers who spoke for her.
+    He said that she had not been won. Karna answered him angrily. In the war Vikarna still fought on his brothers'
+    side, and Bhima killed him.
+  teen: >-
+    Vikarna asks the kings again and again to answer Draupadi, and when they will not, he answers himself.
+    Yudhishthira staked her in the grip of the game, after he had already lost himself. She is the wife of all five
+    brothers, not of one. And it was Shakuni who named her as the stake. So, he says, she was not won. Many in the
+    hall cheer him, until Karna speaks. Yet when the war comes he fights for Duryodhana.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -27,7 +38,7 @@ claims:
       In the war Bhima kills him together with six other sons of Dhritarashtra before Karna's eyes.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.112.28-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.112.25-31" }
 origin:
   mode: pot
   telling: mbh-ce
@@ -59,12 +70,12 @@ bonds:
     telling: mbh-ce
     event: event.kurukshetra-war-day-14
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.112.28-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.112.25-31" }
   - bond: pupil-of
     target: person.kripa
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.18-21" }
   - bond: pupil-of
     target: person.drona
     telling: mbh-ce

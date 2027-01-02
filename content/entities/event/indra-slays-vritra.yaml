@@ -28,7 +28,7 @@ claims:
       asura is dead.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98.3-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98.1-24" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.99.1-16" }
   - text: >-
       Shalya to Yudhishthira: Tvashtri makes Vritra to avenge his son. Vritra swallows Indra, who escapes when he
@@ -37,6 +37,7 @@ claims:
       by untruth and by the guilt of killing Vishvarupa.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.1-4" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.40-52" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.10.1-46" }
   - text: >-
@@ -47,7 +48,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.272.1-10" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.272.30-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.272.29-38" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.273.1-57" }
   - text: >-
       In Shalya's account the guilt is shared among trees, rivers, mountains, earth and women after a horse sacrifice

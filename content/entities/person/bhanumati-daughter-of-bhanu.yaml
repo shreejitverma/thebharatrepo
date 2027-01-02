@@ -1,0 +1,59 @@
+id: person.bhanumati-daughter-of-bhanu
+type: person
+kind: person
+names:
+  en: Bhanumati (daughter of Bhanu)
+  iast: Bhānumatī Bhānutanayā
+  native: भानुमती
+  shared:
+    - Bhanumati
+  qualifier: "Yadava girl carried off by Nikumbha, wife of Sahadeva"
+summary: >-
+  Bhanumati is the daughter of the Yadava Bhanu in the appendix of the Harivamsha. The demon Nikumbha carries
+  her off while the Yadavas are at play, and Pradyumna takes her back while Krishna and Arjuna fight him. On
+  Narada's advice her father marries her to Sahadeva, the youngest Pandava. She is not the wife whom later
+  tradition gives to Duryodhana under the same name.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Nikumbha takes her unseen from the girls' quarters while her father is away. Holding her with his left
+      hand, he fights off Krishna, Arjuna and Pradyumna, who dare not strike hard for fear of hurting her. He
+      falls with her on a river bank near Gokarna, which nobody may fly across; there Pradyumna seizes her, and
+      he brings her home to Dvaraka.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.1-61" }
+  - text: >-
+      Narada tells Bhanu that her play had once angered Durvasas in the garden at Raivata. He cursed her to fall
+      into an enemy's hand, and then, begged by the seers, promised that she would stay unsullied and find a
+      husband, many children and wealth. Narada advises that she be given to Sahadeva, and Bhanu does so.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.134-156" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.3" }
+bonds:
+  - bond: cursed-by
+    target: person.durvasas
+    telling: harivamsha-ce-apparatus
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.136-138" }
+  - bond: spouse-of
+    target: person.sahadeva
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.153-156" }
+tags:
+  - mahabharata
+  - harivamsha
+  - yadava
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

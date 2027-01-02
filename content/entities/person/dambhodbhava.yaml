@@ -1,0 +1,74 @@
+id: person.dambhodbhava
+type: person
+kind: person
+names:
+  en: Dambhodbhava
+  iast: Dambhodbhava
+  native: दम्भोद्भव
+  qualifier: "boastful king humbled by Nara with a handful of reeds"
+summary: >-
+  Dambhodbhava rules the whole earth and asks every morning whether anyone is his equal in battle. Told of
+  two ascetics, Nara and Narayana, he marches against them with his army. Nara defeats him with a handful
+  of reeds, and he goes home to rule more humbly. Parashurama tells the story to the Kuru court to stop
+  the war.
+summaries:
+  kids: >-
+    King Dambhodbhava asked every morning, "Is anyone as strong as me?" He was told of two thin, quiet
+    holy men living on a mountain, and he took his whole army to fight them. They said, "We do not fight
+    here." He would not listen. So one of them, Nara, picked up a handful of reeds and threw them, and the
+    army was helpless. The king said sorry and stopped boasting.
+  teen: >-
+    Dambhodbhava's name can be heard as "born of arrogance", and he lives up to it, looking for a war
+    because he has no enemies left. The two ascetics he finds are worn by hunger, cold and heat, and offer
+    him fruit and a seat. He asks for battle as his guest-gift. The answer is reeds, and then some advice:
+    do not insult anyone, whether less than you or greater.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Brahmins try to restrain him and he goes on asking. At last, angry, they tell him that he will never
+      equal two men, Nara and Narayana, who are practising austerity on Gandhamadana. He sets out with his
+      army and finds them so thin that their veins show. They receive him with roots, fruit, water and a
+      seat.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.94.5-19" }
+  - text: >-
+      They tell him that there is no war in their hermitage, but he keeps challenging them and pours
+      arrows on Nara. Nara answers with reeds that pierce the eyes, ears and noses of the soldiers. Seeing
+      the sky white with reeds, the king falls at his feet. Nara tells him to be righteous, to insult no
+      one, and to go home and protect his people, and he does.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.94.20-35" }
+  - text: >-
+      Parashurama draws the lesson for the court: Nara and Narayana are now Arjuna and Krishna, so let
+      there be peace with the Pandavas before Arjuna sets an arrow to his bow.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.94.3-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.94.37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.94.42-45" }
+  - text: >-
+      Elsewhere he is only a name. Krishna warns Jarasandha with him, as one of the kings who despised
+      their betters and perished with their armies, and Astika tells Janamejaya that he is Dambhodbhava's
+      equal in strength.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.20.21-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.50.16" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.174" }
+relations:
+  - { kind: related-to, target: person.nara-seer, note: "Nara defeats him with reeds (5.94.23-31)." }
+  - { kind: related-to, target: event.krishna-peace-mission, note: "Parashurama tells his story in the assembly that hears Krishna's offer (5.94)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - royal-seer
+  - pride
+review:
+  status: draft
+  author: claude-opus-5-6

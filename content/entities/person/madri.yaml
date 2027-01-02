@@ -33,7 +33,8 @@ claims:
       refuses to let her use the mantra again because one call brought her two sons.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.14-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.34-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.9-17" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.22-24" }
   - text: >-
       After Pandu dies with her, she claims the right to follow him since he died desiring her, asks Kunti to
@@ -51,7 +52,7 @@ bonds:
     relation: sibling
     telling: mbh-ce-apparatus
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.61.38-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.61.16-39" }
 tags:
   - mahabharata
   - kuru

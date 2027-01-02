@@ -1,0 +1,61 @@
+id: person.jayatsena-son-of-dhritarashtra
+type: person
+kind: person
+names:
+  en: Jayatsena (son of Dhritarashtra)
+  iast: Jayatsena Dhārtarāṣṭra
+  native: जयत्सेन
+  shared:
+    - Jayatsena
+  qualifier: "Kaurava prince killed by Bhima on the last day"
+summary: >-
+  Jayatsena is a son of Dhritarashtra who fights from the sixth day of the war to the last. He duels two sons of
+  Draupadi, carries a wounded ally off the field on the tenth day, and dies under Bhima's arrow on the
+  eighteenth. The list of the hundred sons in the constituted text does not have his name; an added line does.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      On the sixth day he stands among the brothers whom Bhima finds when he breaks into the army alone. Later
+      he laughs as he cuts the bow of Shrutakirti, and Shatanika comes to help his brother and hits Jayatsena
+      hard in the heart.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.5-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.75.38-42" }
+  - text: >-
+      On the tenth day, when Paurava and Dhrishtaketu have felled each other with their swords, he lifts Paurava
+      into his own chariot and drives him to safety. On the last day Bhima, as if laughing, knocks him from his
+      chariot with an iron arrow and he dies at once.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.112.22-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.10*1153" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.6" }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.75.38-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.112.25" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-18
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.25.9" }
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+  - war
+review:
+  status: draft
+  author: claude-opus-5-6

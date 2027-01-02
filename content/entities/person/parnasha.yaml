@@ -1,0 +1,46 @@
+id: person.parnasha
+type: person
+kind: person
+names:
+  en: Parnasha
+  iast: Parṇāśā
+  native: पर्णाशा
+  qualifier: "river goddess, mother of Shrutayudha and of Babhru"
+summary: >-
+  Parnasha is a river who is twice a mother. In the Mahabharata she bears Shrutayudha to Varuna and begs the god
+  to make her son safe from every enemy. In the Harivamsha she takes the form of a girl, chooses King Devavridha
+  and bears him Babhru, because no mortal woman seemed worthy of such a son.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Sanjaya recalls her prayer when Shrutayudha attacks Arjuna. Varuna told her that no man can be deathless,
+      but gave the boy a mace that would make him hard to beat, unless he threw it at someone who was not
+      fighting. He throws it at Krishna, it turns back and kills him, and the river's dear son falls like a tree
+      broken by the wind.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.67.41-57" }
+  - text: >-
+      The king's daily touch of her water wins her favour. Deep in thought, she concludes that she must herself
+      become his companion, takes on a girl's form of great beauty and asks for him. In the tenth month the best
+      of rivers gives birth to Babhru.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.7-11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.9.20*103" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.67.44" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.7" }
+tags:
+  - mahabharata
+  - river
+  - deity
+  - women
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

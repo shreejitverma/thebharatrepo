@@ -1,0 +1,91 @@
+id: person.svayambhuva-manu
+type: person
+kind: person
+names:
+  en: Svayambhuva Manu
+  iast: Svāyaṃbhuva Manu
+  native: स्वायम्भुव मनु
+  alternates:
+    - Swayambhuva Manu
+    - Manu Svayambhuva
+  shared:
+    - Manu
+  qualifier: "first of the Manus, teacher of dharma; not Vaivasvata Manu"
+summary: >-
+  Svayambhuva Manu, the Manu born of the Self-born, is the first of the Manus. In the Mahabharata he is
+  above all a teacher whom others quote on dharma: on marriage, sons, war and the eating of meat. The Harivamsha makes
+  him the husband of Shatarupa.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "1971219102 BCE"
+      latest: "1664499102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: "Age of Svayambhuva Manu, the first manvantara"
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 7.4-10" }
+      - { id: src.gretil-bhagavata-purana-8, locator: "Bhagavata Purana 8.1.4" }
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      The Harivamsha puts him at the head of the Manus and calls his interval the first. The range maps that
+      full manvantara using the Surya Siddhanta's lengths and the Kali epoch. It is a traditional placement
+      in cosmic time.
+claims:
+  - text: >-
+      Speakers quote him as an authority. Dushyanta cites him to Shakuntala on the eight forms of marriage,
+      and Pandu cites him to Kunti on sons. Bhishma gives as his teaching that men should fight by dharma,
+      and that one who neither eats meat nor kills nor has others kill is the friend of all beings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.8-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.111.31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.96.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.116.12" }
+  - text: >-
+      Vyasa tells Yudhishthira how the Siddhas came to Manu at the beginning of time and asked him about
+      food, gifts, study, penance and right action, and how he answered. Bhishma tells how the ascetic
+      Suvarna met him on Mount Meru and asked why the gods are worshipped with flowers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.37.3-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.101.2-10" }
+  - text: >-
+      The Harivamsha says that Viraj brought forth the Purusha, who is to be known as Manu, and that
+      Shatarupa, who was not born of a womb, became his wife and bore him Vira. Where it goes through the
+      Manus one by one it gives him ten sons, and Vira is not among them.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 1.38" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 2.1-5" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 7.9-10" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.9" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 2.4" }
+relations:
+  - { kind: related-to, target: cosmology.manvantara, note: "His age is the first of the fourteen." }
+  - { kind: related-to, target: person.vaivasvata-manu, note: "The Manu of the present age, another being of the same title." }
+  - { kind: related-to, target: person.kratu, note: "One of the seven seers of his age (HV 7.7-8)." }
+  - { kind: related-to, target: person.narayana-seer, note: "Born as Dharma's son in his age (12.321.8-9)." }
+bonds:
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.101.8" }
+    note: >-
+      From the name Svayambhuva, of the Self-born.
+tags:
+  - mahabharata
+  - manu
+  - manvantara
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

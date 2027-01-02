@@ -13,8 +13,8 @@ Every chunk is drafted and reviewed.
 <!-- figures:files -->
 | File | What it holds | Rows | Size |
 |---|---|---|---|
-| `ledger.csv` | One row per named being, group, place, object, tale or event. | 16,240 | 3.17 MB |
-| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 18,564 | 2.33 MB |
+| `ledger.csv` | One row per named being, group, place, object, tale or event. | 16,230 | 3.18 MB |
+| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 18,555 | 2.33 MB |
 | `lineages.csv` | One row per recited genealogy or list, with its members in order. | 2,967 | 0.63 MB |
 <!-- /figures:files -->
 
@@ -32,12 +32,15 @@ One script writes all four and the figures on this page; none of them is edited 
   A statement of `kinship.csv` may refer to the being at an earlier place, by a patronymic, as one of a group or in a range.
   It may be a range, several places separated by `; `, or a whole chapter or passage (`6.42-43`, `1 App.I.28`).
 - `role`: what the being does, from the first chunk that gives it more than a mention, cut to about 160 characters.
+  It is empty for an event or a tale whose `name_en` already says what happens.
 - `kinship`: how many statements of `kinship.csv` have the being as subject, or as either party where the bond reads the same both ways.
-- `tellings`: every telling that names the being or makes a statement about it: `mbh-ce` (the constituted text), `mbh-ce-apparatus` (its star passages and Appendix I), `harivamsha-ce` and `harivamsha-ce-apparatus` in the same way.
-- `tier`: 1 for the principals (so far the persons the archive tells at three reading levels), 2 for every other being with a role, 3 for a being that is only listed or mentioned in passing.
-- `entity_id`, `status`: the archive's record of the being, and how sure the match is: `exists` (a verse or a bond in common, or read by a person), `by name` (only the name agrees, or another being has a better claim to the record) or `none`.
-  Events, tales and objects are matched by name only, and the ledger often names an event otherwise than the archive does, so `none` on such a row does not mean that the archive lacks it.
-  A person or place that shares its name with others gets a record only when a cited verse or a bond fits, when the record states the kinship the key adds (`kausalya~rama-mother`), or when a reader matched them; look the name up before you take `none` as a gap.
+- `tellings`: every telling that names the being, recites it in a genealogy or list, makes a statement about it or has it speak: `mbh-ce` (the constituted text), `mbh-ce-apparatus` (its star passages and Appendix I), `harivamsha-ce` and `harivamsha-ce-apparatus` in the same way.
+- `tier`: 1 for the 57 principals on the desk's list, 2 for every other being with a role, 3 for a being that is only listed or mentioned in passing.
+- `entity_id`, `status`: the archive's record of the being, and how sure the match is: `exists` (a verse or a bond in common, or read by hand), `by name` (only the name agrees, or another being has a better claim to the record) or `none`.
+  Several keys have one record where it tells of a pair or a group, or where it says that men of one name may be one.
+  A being that a record only mentions, such as a namesake, has `none`.
+  Each event, text and object of the archive's Mahabharata records was matched by hand to the key that stands for it; the smaller events a record tells on the way, such as the single fights of a day of the war, have `none`.
+  A person or place that shares its name with others gets a record only when a cited verse or a bond fits, when the record states the kinship the key adds (`kausalya~rama-mother`), or when it was matched by hand; look the name up before you take `none` as a gap.
 - `origin_mode`, `origin_locator`: a birth that is not an ordinary one, and where the text tells it.
 - `mentions`: at how many different places the chunks name the being; not a count of its occurrences in the text.
 - `chunks`, `review`: the chunks that name the being, and whether all (`reviewed`), some (`partly reviewed`) or none (`unreviewed`) of them were reviewed.
@@ -52,7 +55,8 @@ A statement is distinct by all of the columns from `subject` to `telling`, so wh
 
 - `stmt`: the id of the statement, which is the id of its first row in the chunks (`m050-K0002`).
 - `subject`, `bond`, `target`, `role`, `parentage`, `patronymic`, `portion`, `kin_relation`, `status`, `telling`: who is what to whom, in the vocabulary of STYLE.md section 18.
-  One bond is the ledger's own: `descended-from`, for descent that the text states without naming the parent.
+  One bond is the ledger's own: `descended-from`, for a people, a house or a land and the forefather whose line it is.
+  That one person descends from another, with the parents between left out, is no row here: it stands in `lineages.csv` as a member with `~`.
   `patronymic` is `true` when only a patronymic says so, and `status` separates what is stated from what is denied, contested, conditional or foretold.
 - `event`: the event or tale in which it happens, mostly for `slain-by`, also for curses, boons and births; several are separated by `;`.
 - `stated_at`: every place that makes the statement, separated by `; `.
@@ -73,8 +77,10 @@ Two recitations of one line are never merged, even where they agree.
 - `locators`: its first and last place in the order of the text.
 - `members`: `position=key` in the order recited.
   A key alone is the first member or a child, `~` before it marks a descendant and `+` the next in a list or a succession.
-  `<` and a number give the position of the parent where the chunk records it, and `mother:` and `begetter:` name them where the recitation does, several joined by `+` when it gives them together.
+  `<` and a number give the position of the parent, and `mother:` and `begetter:` name them where the recitation does, several joined by `+` when it gives them together.
+  A child with `mother:` and no number has no father among the members: the verse names none, or names one from outside the line as `begetter:`.
   After `~`, `<` and a number give the forebear the member descends from, with the generations between left out, who is a parent only where `kinship.csv` has a `child-of` statement for the two.
+  A `~` without a number has no single forebear among the members, such as the houses that spring from all the sons of a line together.
   After `+`, `<` and a number give the member this one follows or belongs to, which is a parent only where `kinship.csv` has a `child-of` or `descended-from` statement whose subject is this member and whose target is that one.
 - `review`: as in `ledger.csv`.
 
@@ -96,7 +102,9 @@ The chunks' notes quote words of the electronic texts, so they stay in the desk'
 3. A model other than the drafter then reviewed the chunk against the Sanskrit and corrected it.
    Most reviews were made by a newer model of the drafter's own vendor; the table under [Reviewers](#reviewers) counts them.
    Each review records what it read in full, what it sampled and what it changed.
-4. The desk's `sweep/assemble.py` merged the chunks into the files above.
+4. After the reviews a Claude model corrected single rows where a later reader had found a slip, each at its verses; on 2027-01-01 these were 111 rows of 21 chunks, most of them parents missing in a genealogy.
+   No second model has read these corrections.
+5. The desk's `sweep/assemble.py` merged the chunks into the files above.
    It rewrites merged keys through `aliases.csv`, gives a statement one row with all its places, and matches the beings to the archive's records.
    It refuses to write the files while a chunk is not reviewed by another model, or while a key is defined nowhere.
 
@@ -111,9 +119,9 @@ The chunks' notes quote words of the electronic texts, so they stay in the desk'
 <!-- /figures:progress -->
 
 <!-- figures:summary -->
-The 201 drafted chunks name 16,240 beings, places, things and stories, of which 8,994 are persons, deities or groups.
-They hold 34,665 kinship rows, which make 18,564 distinct statements; a character makes at least one of the rows in 10,180 of them.
-16,240 rows of `ledger.csv` rest on reviewed chunks only, 0 on some, and 0 on none.
+The 201 drafted chunks name 16,230 beings, places, things and stories, of which 8,986 are persons, deities or groups.
+They hold 34,661 kinship rows, which make 18,555 distinct statements; a character makes at least one of the rows in 10,173 of them.
+16,230 rows of `ledger.csv` rest on reviewed chunks only, 0 on some, and 0 on none.
 <!-- /figures:summary -->
 
 ### Reviewers
@@ -138,8 +146,10 @@ In 165 of the 201 reviewed chunks the reviewer was another model of the drafter'
 - Chunks were drafted side by side, so one being can have two keys and one key can hold two beings.
   The doubtful keys were decided by the verses, never by spelling alone, and two fathers for one man in two passages count as a disagreement of the text, not as two men.
   A Claude model made these decisions; on 2027-01-01 a Codex model read the 606 made by then against the verses and disputed 11, and after a second reading all 11 were changed.
-  The nine decisions added in later rewrites, also made by a Claude model, were not part of that reading.
-  `ledger-stats.md` lists the questions the verses leave open and the doubts nobody has read; the checks see shared parents, spouses and killers, spellings, kinds and sexes, and miss a namesake who differs in none of these.
+  The decisions made after that reading, also by a Claude model, have not been read by a model of another vendor: nine in the rewrites that followed it, and in the rewrite for the sixth release 18 keys merged, 13 uses split off and 16 doubts added or restated.
+- The matches by hand between keys and records (`entity-map.csv`, 558 rows) are a Claude model's as well, and nobody else has read them.
+  They compare the role and the verses of the key with the record, and a record of the Ramayana's figure or place was taken for the epic's where nothing in the two speaks against it.
+- `ledger-stats.md` lists the questions the verses leave open and the doubts nobody has read; the checks see shared parents, spouses and killers, spellings, kinds and sexes, and miss a namesake who differs in none of these.
 - `role`, `name_en` and `first_locator` come from single chunks, and the first chunk to give a role is not always the one that matters most.
 - `mentions` depends on how many statements the chunks wrote, so it ranks beings only roughly.
 - The ledger has no column for Sorensen's headwords or for the upaparvan: the cross-check against his Index has not been done.
@@ -163,4 +173,5 @@ A decision about a key is recorded in the desk's `ledger/` directory, each with 
 - `aliases.csv`: two keys are one being, and the first becomes the second.
 - `splits.csv`: one key holds two beings, and the uses of one chunk, or the rows it names, get a key of their own.
 - `identity.csv`: a doubt that was read and changes no key: the key is one being although its rows disagree, two keys stay apart, or the verses leave the question open.
-- `entity-map.csv`: the archive's record of a being, or that it has none.
+- `entity-map.csv`: the archive's record of a being, or that it has none, or only a place in another's.
+  It comes before the script's own matching: a being read as having no record does not keep one from its namesake.

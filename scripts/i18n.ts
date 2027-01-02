@@ -3,12 +3,13 @@
  *
  *   npm run i18n:status [-- <locale>] [--missing <kind>] [--limit <n>]
  *       Coverage of each language: translated records per kind, stale translations, and what awaits review.
- *       --missing lists the records of one kind (entities, sources, learning, articles) that have no translation.
+ *       --missing lists the records of one kind (entities, sources, learning, articles, orders-of-battle, lineages, labels) that have no translation.
  *
  *   npm run i18n:scaffold -- <locale> <id>... [--out <content root>] [--force]
  *       Writes a translation file for each record, filled with the English text to replace and the `basis`
  *       digest of that text. An id is an entity id (person.ashoka), a source id (src.x), a learning path id
- *       (learn.x) or an article reference (history/maurya-empire). --out writes into another content root,
+ *       (learn.x), an article reference (history/maurya-empire), a lineage id (lineage.x), order-of-battle:<the war's event id>,
+ *       or house:<id>, telling:<id> or cluster:<id>, whose rows are added to that registry's file. --out writes into another content root,
  *       relative to the repository root or absolute, for example staging/<batch> (default: content).
  *
  * The file formats and the workflow are in docs/i18n.md.
@@ -20,7 +21,8 @@ import matter from 'gray-matter';
 import YAML from 'yaml';
 import { ROOT, loadContentUncached, type ContentGraph } from '../src/lib/content/load';
 import { awaitingReview } from '../src/lib/content/labels';
-import { TRANSLATION_KINDS, articleText, basisOf, entityText, learningPathText, sourceText, type TextTree, type TranslationKind } from '../src/lib/content/translations';
+import { registryKey } from '../src/lib/content/corpus-rules';
+import { LABEL_FILES, LABEL_REGISTRIES, TRANSLATION_KINDS, articleText, basisOf, entityText, labelKey, labelRows, labelText, learningPathText, lineageText, orderKey, orderText, sourceText, type TextTree, type TranslationKind } from '../src/lib/content/translations';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, isLocale, type Locale } from '../src/i18n/locales';
 
 const TARGETS = LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE);
@@ -30,21 +32,28 @@ function fail(message: string, code = 2): never {
   process.exit(code);
 }
 
-/** Every record of a kind that has text to translate, as id -> English text. */
-function translatable(g: ContentGraph, kind: TranslationKind): Map<string, TextTree> {
+/** Every record of a kind that has text to translate, by its key in the TranslationSet: the id scaffold takes, and the English text. */
+function translatable(g: ContentGraph, kind: TranslationKind): Map<string, { id: string; text: TextTree }> {
+  const rows = (records: [key: string, text: TextTree, id?: string][]) => new Map(records.map(([key, text, id = key]) => [key, { id, text }]));
   switch (kind) {
     case 'entities':
-      return new Map([...g.entities].map(([id, e]) => [id, entityText(e)]));
+      return rows([...g.entities].map(([id, e]) => [id, entityText(e)]));
     case 'sources':
-      return new Map([...g.sources].filter(([, s]) => s.note).map(([id, s]) => [id, sourceText(s)]));
+      return rows([...g.sources].filter(([, s]) => s.note).map(([id, s]) => [id, sourceText(s)]));
     case 'learning':
-      return new Map(g.learningPaths.map((p) => [p.id, learningPathText(p)]));
+      return rows(g.learningPaths.map((p) => [p.id, learningPathText(p)]));
     case 'articles':
-      return new Map(g.articles.map((a) => [`${a.category}/${a.slug}`, articleText(a)]));
+      return rows(g.articles.map((a) => [`${a.category}/${a.slug}`, articleText(a)]));
+    case 'orders-of-battle':
+      return rows([...g.ordersOfBattle].map(([war, o]) => [war, orderText(o), orderKey(war)]));
+    case 'lineages':
+      return rows(g.lineages.map((l) => [l.id, lineageText(l)]));
+    case 'labels':
+      return rows(LABEL_REGISTRIES.flatMap((registry) => [...labelRows(g, registry).values()].map((row): [string, TextTree, string] => [labelKey(registry, row.id), labelText(row), registryKey(registry, row.id)])));
   }
 }
 
-const setKey = { entities: 'entities', sources: 'sources', learning: 'learningPaths', articles: 'articles' } as const;
+const setKey = { entities: 'entities', sources: 'sources', learning: 'learningPaths', articles: 'articles', 'orders-of-battle': 'ordersOfBattle', lineages: 'lineages', labels: 'labels' } as const;
 
 function status(args: string[]) {
   const flag = (name: string) => {
@@ -77,12 +86,13 @@ function status(args: string[]) {
       const done = set?.[setKey[kind]] ?? new Map();
       const pct = all.size ? Math.round((100 * done.size) / all.size) : 100;
       console.log(`  ${kind}: ${done.size} of ${all.size} translated (${pct}%)`);
-      for (const [id, t] of done) {
-        if (t.stale) stale.push(`${id} ${t.file} (basis is now ${basisOf(all.get(id)!)})`);
+      for (const [key, t] of done) {
+        const { id, text } = all.get(key)!;
+        if (t.stale) stale.push(`${id} ${t.file} (basis is now ${basisOf(text)})`);
         if (awaitingReview(t.data.review.status)) awaiting.push(`${id} ${t.file}`);
       }
       if (missing === kind) {
-        const ids = [...all.keys()].filter((id) => !done.has(id)).sort();
+        const ids = [...all].filter(([key]) => !done.has(key)).map(([, { id }]) => id).sort();
         console.log(`  missing ${kind}[${ids.length}]${ids.length > limit ? ` (first ${limit}; --limit <n> for more)` : ''}:`);
         for (const id of ids.slice(0, limit)) console.log(`    ${id}`);
       }
@@ -113,11 +123,14 @@ function scaffold(args: string[]) {
   for (const id of ids) {
     let file: string;
     let body: string;
-    const yaml = (text: object) => YAML.stringify({ id, basis: basisOf(text as TextTree), ...text, review }, { lineWidth: 100 });
+    const yaml = (text: object, of = id) => YAML.stringify({ id: of, basis: basisOf(text as TextTree), ...text, review }, { lineWidth: 100 });
     const entity = g.entities.get(id);
     const source = g.sources.get(id);
     const lp = g.learningPaths.find((p) => p.id === id);
     const article = g.articles.find((a) => `${a.category}/${a.slug}` === id);
+    const lineage = g.lineages.find((l) => l.id === id);
+    const registry = LABEL_REGISTRIES.find((name) => id.startsWith(`${name}:`));
+    const order = [...g.ordersOfBattle.values()].find((o) => orderKey(o.war) === id);
     if (entity) {
       file = path.join(dir, 'entities', `${id.replace('.', '/')}.yaml`);
       body = yaml(entityText(entity));
@@ -131,7 +144,23 @@ function scaffold(args: string[]) {
     } else if (article) {
       file = path.join(dir, 'articles', `${id}.md`);
       body = matter.stringify(article.body, { basis: basisOf(articleText(article)), title: article.title, summary: article.summary, review });
-    } else fail(`${id} is not an entity id, source id, learning path id or article reference (<category>/<slug>)`, 1);
+    } else if (order) {
+      file = path.join(dir, 'orders-of-battle', `${order.war.slice('event.'.length)}.yaml`);
+      body = yaml(orderText(order), order.war);
+    } else if (lineage) {
+      file = path.join(dir, 'lineages', `${id.slice('lineage.'.length)}.yaml`);
+      body = yaml(lineageText(lineage));
+    } else if (registry) {
+      // A row of a list, so it is added to the file and never replaces it.
+      const row = labelRows(g, registry).get(id.slice(registry.length + 1)) ?? fail(`${id}: no such row in content/${LABEL_FILES[registry]}`, 1);
+      file = path.join(dir, LABEL_FILES[registry]);
+      const rows = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+      if (((YAML.parse(rows) ?? []) as { id: string }[]).some((r) => r.id === row.id)) fail(`${path.relative(ROOT, file)} already has ${row.id}; edit it there`, 1);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(file, rows + YAML.stringify([{ id: row.id, basis: basisOf(labelText(row)), ...labelText(row), review }], { lineWidth: 100 }));
+      written.push(`${path.relative(ROOT, file)} (${row.id})`);
+      continue;
+    } else fail(`${id} is not an entity id, source id, learning path id, lineage id, article reference (<category>/<slug>), order of battle (${orderKey('event.<slug>')}) or registry row (${registryKey('house', 'house.<slug>')})`, 1);
     if (fs.existsSync(file) && !force) fail(`${path.relative(ROOT, file)} exists; edit it, or pass --force to replace it with a fresh scaffold`, 1);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, body);

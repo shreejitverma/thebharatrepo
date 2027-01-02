@@ -13,6 +13,17 @@ summary: >-
   killed by Garuda; he grows up in the world of the nagas, guarded by his mother. Hearing that Arjuna had gone to
   Indra's heaven, he goes there to meet his father. He fights for the Pandavas in the war and is beheaded by the
   rakshasa Arshyashringi, whom Duryodhana sends against him.
+summaries:
+  kids: >-
+    Iravat was the son of Arjuna and a princess of the nagas, the serpent people. He grew up with his mother's
+    people, far from his father. When he heard that Arjuna was in Indra's heaven, he went there to meet him. Arjuna
+    hugged him and asked him to help in the war. Iravat came and fought bravely, until a rakshasa who could change
+    his shape tricked him and killed him.
+  teen: >-
+    Iravat has to introduce himself to his own father, and he keeps the promise he makes to him. On the eighth day
+    of the war the nagas of his mother's people come to help him. The rakshasa takes the form of Garuda, the enemy
+    of all snakes, eats them, and beheads Iravat. Tamil tellings call him Aravan and give him another end: he
+    offers himself as the sacrifice before the war that will bring victory.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -28,7 +39,7 @@ claims:
       rakshasa takes the form of Garuda, devours the nagas who come to Iravat's aid, and cuts off his head.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.44-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.44-49" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.64-71" }
   - text: >-
       Tamil tellings call him Aravan and make him the victim offered before the war. In the Bharata Venba
@@ -46,6 +57,13 @@ claims:
     telling: villiputturar-bharatam
     sources:
       - { id: src.subrahmanya-kavirayar-1907-villiputturar-mahabharatam, locator: "pp. 307-308" }
+  - text: >-
+      In Indra's heaven he greets Arjuna with folded hands, tells him that he is his son and how his parents met.
+      Arjuna embraces him and asks him to give his help when the war comes. Iravat promises it, and comes with many
+      horses.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.10-15" }
 corpus:
   - mahabharata
 attested:
@@ -68,7 +86,7 @@ bonds:
     telling: mbh-ce
     event: event.kurukshetra-war-day-08
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.69-71" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.64-71" }
 tags:
   - mahabharata
   - kuru

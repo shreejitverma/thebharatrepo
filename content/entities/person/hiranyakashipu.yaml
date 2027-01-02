@@ -12,6 +12,17 @@ summary: >-
   Hiranyakashipu, son of Diti, is the first of the daityas and the father of Prahlada. In the Harivamsha he wins
   from Brahma safety from gods, men, weapons and curses, drives the gods from heaven, and is killed by Vishnu in
   the form of a man-lion. The Mahabharata says that he was born among men as Shishupala.
+summaries:
+  kids: >-
+    Hiranyakashipu was the first of the daityas, the rivals of the gods. The Harivamsha says that he lived a life
+    of hard penance for a very long time, and Brahma granted that no god, no human being and no weapon could kill
+    him. Then he drove the gods out of heaven. Vishnu came to his hall in a body that was half man and half lion,
+    and killed him.
+  teen: >-
+    The Mahabharata only points to this story. The gods recall it when they ask Vishnu for help, and Dhrishtadyumna
+    rushing at Drona is compared to Vishnu at that killing. The Harivamsha tells it. Brahma's gifts protect
+    Hiranyakashipu from gods, human beings, weapons and curses, until Vishnu meets him as a man-lion, neither
+    wholly man nor wholly beast. The epic adds that he was born again as Shishupala, the cousin whom Krishna kills.
 datings:
   - method: traditional-puranic
     range:
@@ -42,8 +53,8 @@ claims:
       compares Dhrishtadyumna rushing at Drona to Vishnu at that killing.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.20" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.146" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.18-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.143-146" }
   - text: >-
       In a story Krishna tells Arjuna, he changes his priest for Vishvarupa, and Vasishtha curses him: his
       sacrifice will not be finished, and he will be killed by a being such as never existed before.
@@ -88,7 +99,6 @@ bonds:
   - bond: slain-by
     target: person.vishnu
     telling: mbh-ce
-    speaker: person.sanjaya
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.146" }
   - bond: slain-by
@@ -104,7 +114,7 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.39-47" }
     note: >-
-      Safety from gods, demons, men and curses, and from weapons, stone and wood, dry or wet.
+      Safety from gods, demons, men and curses, and from weapons, mountains, trees and anything dry or wet.
   - bond: cursed-by
     target: person.vasishtha
     telling: mbh-ce
@@ -122,6 +132,27 @@ bonds:
     speaker: person.narada
     sources:
       - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.42-48" }
+  - bond: pupil-of
+    target: person.urva
+    telling: harivamsha-ce
+    speaker: person.urva
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.68" }
+    note: >-
+      Urva is glad that Hiranyakashipu thinks of him as his teacher.
+  - bond: boon-from
+    target: person.urva
+    telling: harivamsha-ce
+    speaker: person.varuna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.68-71" }
+    note: >-
+      The magic of fire that needs no fuel.
+image:
+  commons: "File:Hiranyakashipu commands his demon warriors to threaten and injure Prahlada. Preparatory drawing from the ‘Small Bhagavata Purana’ Series MET LC-TR 177 1 2020 sr1-001.jpg"
+  alt: Drawing of about 1740 to 1750 attributed to Manaku showing Hiranyakashipu on his seat ordering his warriors to attack the small Prahlada
+  credit: Manaku (attributed), Metropolitan Museum of Art
+  license: CC0
 tags:
   - mahabharata
   - asura

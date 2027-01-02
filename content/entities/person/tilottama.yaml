@@ -10,6 +10,18 @@ summary: >-
   Tilottama is the woman whom Vishvakarman makes, at Brahma's order, from what is most beautiful in the three
   worlds. She is named for the particle (tila) by particle from which she is put together. Sent to divide Sunda and
   Upasunda, she gathers flowers in a single red garment where they are drinking, and they kill each other for her.
+summaries:
+  kids: >-
+    Two asura brothers, Sunda and Upasunda, loved each other dearly and had beaten the whole world. Nothing could
+    kill them except each other. So the god Brahma had a woman made from all that was most beautiful, bit by bit,
+    and she was called Tilottama. When the brothers saw her, each of them wanted her for himself. They quarrelled,
+    picked up their clubs and killed each other.
+  teen: >-
+    Tilottama is made for a purpose: to break a friendship that no army can break. Her name comes from tila, a tiny
+    grain, because she was put together grain by grain. Even the gods stare at her; Shiva grows a face on every
+    side and Indra a thousand eyes, so as not to lose sight of her. In front of the drunken brothers she does
+    nothing but pick flowers, and that is enough. Brahma rewards her with the freedom of the worlds where the sun
+    travels.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -25,6 +37,14 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.21-24" }
+  - text: >-
+      To bring about the brothers' death Brahma orders Vishvakarman to make a woman. He gathers whatever is
+      beautiful in the three worlds, and Brahma names her Tilottama because she was put together grain by grain.
+      She picks flowers in a red garment where the brothers sit, and both spring up to seize her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.203.9-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.9-13" }
 corpus:
   - mahabharata
 attested:
@@ -43,6 +63,11 @@ bonds:
     speaker: person.narada
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.22-24" }
+image:
+  commons: "File:Fronton Cambodge Musée Guimet 9972.jpg"
+  alt: Khmer sandstone pediment of about 967 from Banteay Srei showing the asuras Sunda and Upasunda with raised clubs, each pulling at Tilottama
+  credit: Vassil, Musée Guimet, Paris
+  license: Public domain
 tags:
   - mahabharata
   - sub-tale

@@ -1,0 +1,91 @@
+id: person.prabhavati-daughter-of-vajranabha
+type: person
+kind: person
+names:
+  en: Prabhavati (daughter of Vajranabha)
+  iast: Prabhāvatī
+  native: प्रभावती
+  shared:
+    - Prabhavati
+  qualifier: "asura princess who marries Pradyumna in secret"
+summary: >-
+  Prabhavati, in the Harivamsha's appendix, is the daughter of the asura Vajranabha. She loves Pradyumna
+  before she has ever seen him, and a heavenly goose carries word between them. He comes to her rooms and
+  marries her in secret, and when her father's soldiers close in she gives him a sword.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Her family has left the choice of a husband to her, and she has refused every suitor. Indra sends the
+      heavenly geese to praise Pradyumna to her. She tells the goose Shuchimukhi that Krishna is said to be
+      the enemy of her people, but that she has heard of Pradyumna from the old asura women and always has him
+      in her heart, and asks her to be her messenger.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.71-95" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.131-149" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.162-183" }
+  - text: >-
+      Pradyumna slips into her rooms as a bee on a garland and marries her by the gandharva rite, leading her
+      round a fire that burns in a jewel. To her cousins Chandravati and Gunavati she teaches a spell that
+      Durvasas gave her, which brings a girl the husband she thinks of, and they marry Gada and Samba.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.326-334" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.356-379" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.419-454" }
+  - text: >-
+      She bears Pradyumna a son who is at once a grown man and knows everything. When her father's army comes,
+      Pradyumna asks what he should do, since her father and kin stand against him. She kneels weeping and
+      tells him to take up a weapon and save himself; Durvasas has promised that she will never be a widow.
+      Then she hands him a sword and wishes him victory.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.649-650" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.671-692" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.7" }
+bonds:
+  - bond: child-of
+    target: person.vajranabha
+    role: father
+    parentage: unstated
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29E.7" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.129" }
+  - bond: spouse-of
+    target: person.pradyumna
+    marriage: in secret, by the gandharva rite
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.374-379" }
+  - bond: boon-from
+    target: person.durvasas
+    telling: harivamsha-ce-apparatus
+    speaker: person.prabhavati-daughter-of-vajranabha
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.443-446" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.685-686" }
+    note: >-
+      A spell that brings the husband she thinks of, and the promise that she will never be a widow.
+  - bond: kin-of
+    target: person.krishna
+    relation: parent-in-law
+    telling: harivamsha-ce-apparatus
+    speaker: person.pradyumna
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29F.605-612" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

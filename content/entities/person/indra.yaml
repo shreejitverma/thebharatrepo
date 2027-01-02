@@ -112,10 +112,28 @@ bonds:
     telling: mbh-ce
     speaker: person.dhritarashtra
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.124.19" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.124.27-31" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.124.58" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.124.38-43" }
     note: >-
       Disguised as a brahmin, to win from him the good conduct by which he ruled the three worlds.
+  - bond: pupil-of
+    target: person.prahlada
+    telling: mbh-ce
+    speaker: person.lakshmi
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.124.56-59" }
+  - bond: child-of
+    target: person.raji
+    role: father
+    parentage: adoptive
+    telling: harivamsha-ce
+    speaker: person.indra
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.24-26" }
+    note: >-
+      Indra calls himself Raji's son after the king has won the war for the gods. The text calls it a
+      trick, by which he keeps his throne.
 tags:
   - ramayana
   - deity

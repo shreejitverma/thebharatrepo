@@ -1,0 +1,70 @@
+id: person.sanjaya-son-of-vidula
+type: person
+kind: person
+names:
+  en: Sanjaya (son of Vidula)
+  iast: Saṃjaya (Vidulāputra)
+  native: संजय
+  shared:
+    - Sanjaya
+  qualifier: "defeated prince whom his mother rouses to fight"
+summary: >-
+  Sanjaya is a young ruler beaten by the king of Sindhu and driven from his land. He lies dejected until his
+  mother Vidula talks him back to his feet. His name means "victory", and she tells him that she sees none
+  of it in him yet. Kunti tells the story to Krishna as a message for Yudhishthira.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He complains that his mother speaks to her only son as if he were a stranger, asks her for pity
+      rather than such advice, and says that with no treasure and no allies he has given up the thought
+      of his kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.133.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.133.17-20" }
+  - text: >-
+      His mother reminds him that a brahmin of clear sight said of him as a child that he would fall
+      into great distress and rise again. Remembering it, she hopes for his victory.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.132.7-9" }
+  - text: >-
+      Her words at last drive the darkness from him. He says that he kept silent so often because he
+      wanted to hear more, and that he will rise to subdue his enemies and win. Kunti ends by saying
+      that, goaded like a good horse, he did all as he was taught. She does not describe the battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.134.11-15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.131.27" }
+bonds:
+  - bond: child-of
+    target: person.vidula
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.kunti
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.131.4" }
+    note: >-
+      Kunti calls him the son of Vidula's own body.
+  - bond: child-of
+    target: person.vidula
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.sanjaya-son-of-vidula
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.133.1-2" }
+    note: >-
+      He calls himself her only child.
+tags:
+  - mahabharata
+  - kshatriya-dharma
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

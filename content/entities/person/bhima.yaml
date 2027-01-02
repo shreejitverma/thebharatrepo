@@ -107,7 +107,7 @@ bonds:
     target: person.kripa
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.18-21" }
   - bond: pupil-of
     target: person.drona
     telling: mbh-ce
@@ -154,6 +154,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.7.5-11" }
     note: In disguise, as the cook Ballava.
+image:
+  commons: "File:Bhima Tries to Lift Hanuman's Tail.jpg"
+  alt: Leaf from a Mughal Razmnama of 1598-99 showing Bhima bending to lift the tail of Hanuman, who sits on a rock
+  credit: Unknown artist, Free Library of Philadelphia
+  license: Public domain
 tags:
   - mahabharata
   - kuru

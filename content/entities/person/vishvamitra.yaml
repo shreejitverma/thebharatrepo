@@ -94,6 +94,17 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.33.7" }
     note: >-
       He calls her his elder sister.
+  - bond: kin-of
+    target: person.kushika
+    relation: grandparent
+    telling: mbh-ce
+    speaker: person.chyavana
+    status: foretold
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.55.30-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.56.11-12" }
+    note: >-
+      Chyavana foretells to King Kushika a grandson who will become a brahmin, Gadhi's son Vishvamitra.
 tags:
   - ramayana
   - rishi

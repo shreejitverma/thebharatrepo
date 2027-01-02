@@ -1,0 +1,88 @@
+id: person.baka-dalbhya
+type: person
+kind: person
+names:
+  en: Baka Dalbhya
+  iast: Baka Dālbhya
+  native: बक दाल्भ्य
+  alternates:
+    - Vaka Dalbhya
+  shared:
+    - Baka
+    - Dalbhya
+  qualifier: "seer who offers up Dhritarashtra's kingdom in the fire"
+summary: >-
+  Baka Dalbhya is an old seer of the Naimisha forest. When he begs King Dhritarashtra for cattle and is
+  insulted with the offer of dead cows, he offers the king's realm into the fire with their flesh, until
+  Dhritarashtra begs his pardon. In the years of exile he tells Yudhishthira that brahmin and kshatriya
+  must act together.
+summaries:
+  kids: >-
+    Baka Dalbhya gave his share of the cattle to his friends and went to ask the king for some more. The
+    king was rude and told him to take the cows that had just died. Baka began a fierce fire rite, and the
+    whole kingdom started to waste away. When the king bowed down and said he was sorry, Baka felt pity
+    and made the land well again.
+  teen: >-
+    A king who is rude to a beggar finds his country crumbling like a forest under the axe. Baka Dalbhya
+    uses the very insult as his weapon: he burns the flesh of the dead cows he was offered, and with it
+    the kingdom. What ends the rite is an apology. Dhritarashtra puts his head to the ground, calls
+    himself greedy and foolish, and the seer's anger turns to pity.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Vaishampayana tells that after a twelve-year sacrifice the seers of Naimisha asked among the
+      Panchalas for twenty-one strong young bulls. Baka told them to share out the cattle without him and
+      went to beg from Dhritarashtra. The king, angry, pointed to some cows that had happened to die, told
+      him to take those, and called him a brahmin in name only.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.40.3-8" }
+  - text: >-
+      At Avakirna on the Sarasvati he cuts up the dead cows and offers Dhritarashtra's realm with their
+      flesh, and it shrinks away. The king's efforts fail until diviners tell him the cause. He goes to
+      the river and bows his head to the ground. Baka takes pity, makes a second offering to free the
+      kingdom, accepts many cattle and goes back to Naimisha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.40.11-24" }
+  - text: >-
+      In the Dvaita forest, at dusk, he tells Yudhishthira that priestly and royal power joined burn up
+      enemies as fire and wind burn a forest, and that no king without a brahmin keeps the earth for long.
+      His example is Bali, who won the earth with brahmins' help and was ruined when he wronged them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.27.5-17" }
+  - text: >-
+      In a passage that the critical edition prints only in an appendix, Markandeya tells how Indra visits the
+      aged Baka in his hermitage by the eastern sea. Asked what pains those who live long, Baka names life with
+      the unloved, parting from the loved and the fall of good families. Their joy is a dish of greens cooked at
+      home, owed to nobody, and eaten when the guests have had theirs. The passage speaks of Baka and Dalbhya
+      as two long-lived friends of Indra.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.21" }
+  - text: >-
+      The Chandogya Upanishad knows a Baka Dalbhya who was singer-priest of the people of Naimisha. It
+      also tells how he, or Glava Maitreya, once watched a pack of dogs chant for food as priests do.
+    grade: D
+    sources:
+      - { id: src.muller-1879-upanishads-part-1, locator: "Chandogya Upanishad 1.2.13" }
+      - { id: src.muller-1879-upanishads-part-1, locator: "Chandogya Upanishad 1.12.1-5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.9" }
+relations:
+  - { kind: related-to, target: event.balarama-sarasvati-pilgrimage, note: "Balarama visits his hermitage, where the story is told (9.39.32-9.40.1)." }
+  - { kind: related-to, target: site.naimisharanya, note: "He comes from there and returns there (9.40.3, 9.40.24)." }
+  - { kind: related-to, target: person.dhritarashtra, note: "He burns the king's realm and then sets it free (9.40.7-24)." }
+tags:
+  - mahabharata
+  - rishi
+  - sarasvati
+  - sacrifice
+review:
+  status: draft
+  author: claude-opus-5-6

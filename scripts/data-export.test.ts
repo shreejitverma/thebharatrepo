@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { assembleContent, readContentRecords } from '../src/lib/content/load';
 import { readManifest } from '../src/lib/content/open-data';
 import { TRANSLATED_RECORDS } from '../src/lib/content/translation-files';
+import { allTranslations } from '../src/lib/content/translations';
 import { NO_GIT_NOTE, SHALLOW_NOTE, contentCommitDate, contentFileDates, type ContentCommitDate } from './content-commit-date';
 import { verifyDataExport, writeDataExport } from './data-export';
 
@@ -95,7 +96,7 @@ describe('translations in the export', () => {
     const read = (file: string) => JSON.parse(contents(file));
 
     expect(read(PERSON)).toEqual({
-      schemaVersion: 7, license: 'CC BY-SA 4.0', language: 'hi', records: 'person',
+      schemaVersion: 8, license: 'CC BY-SA 4.0', language: 'hi', records: 'person',
       translations: [expect.objectContaining({ id: 'person.someone', name: 'कोई व्यक्ति', basis: 'a2dcd0483fc3c094', claims: ['इस काल्पनिक व्यक्ति का नाम एक अभिलेख में आता है।'] })],
     });
     expect(read('translations/hi/source.json').translations).toEqual([expect.objectContaining({ id: 'src.doe-2001-a-book', note: 'दूसरा संस्करण, नई भूमिका के साथ।' })]);
@@ -125,7 +126,7 @@ describe('translations in the export', () => {
     const refs = JSON.parse(contents('archive.json')).translationFiles as { file: string }[];
     const exported = refs.flatMap(({ file }) => JSON.parse(contents(file)).translations as { id?: string; ref?: string; basis: string }[]);
     const set = graph.translations.get('hi')!;
-    const authored = [...set.entities.values(), ...set.sources.values(), ...set.learningPaths.values(), ...set.articles.values()].map(({ data }) => data as { id?: string; ref?: string; basis: string });
+    const authored = allTranslations(set).map(({ data }) => data as unknown as { id?: string; ref?: string; basis: string });
     const keys = (list: typeof exported) => list.map((t) => `${t.id ?? t.ref} ${t.basis}`).sort();
     expect(keys(exported)).toEqual(keys(authored));
   });
@@ -208,7 +209,7 @@ describe('open data export', () => {
     expect(fs.readdirSync(temp).sort()).toEqual([...DATA_FILES, 'manifest.json'].sort());
 
     const archive = JSON.parse(contents('archive.json'));
-    expect(archive).toMatchObject({ schemaVersion: 7, license: 'CC BY-SA 4.0', corrections: [] });
+    expect(archive).toMatchObject({ schemaVersion: 8, license: 'CC BY-SA 4.0', corrections: [] });
     expect(archive.entities.map((e: { id: string }) => e.id)).toEqual(['event.thing', 'person.someone']);
     expect(archive.articles[0]).not.toHaveProperty('body');
     expect(archive.articles[0].inlineCitations).toEqual([{ id: 'src.doe-2001-a-book', locator: 'p. 12' }, { id: 'src.doe-2001-a-book' }]);

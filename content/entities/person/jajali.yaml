@@ -9,7 +9,18 @@ names:
 summary: >-
   Jajali is a brahmin ascetic in a story that Bhishma tells Yudhishthira. He stands so still that birds raise
   their young in his hair, and believes that he has won dharma. A voice from the sky tells him that he is no
-  equal of Tuladhara, a trader of Varanasi, and he goes there to learn why.
+  equal of Tuladhara, a trader of Varanasi, and he goes there, indignant, to see him.
+summaries:
+  kids: >-
+    The holy man Jajali stood so still that two birds built a nest in his hair. He felt sorry for them and did not
+    move. They laid eggs, and the chicks hatched, grew up and flew away. Then Jajali grew proud and cried, "I have won
+    dharma!" But a voice from the sky said that he was not the equal of Tuladhara, a shopkeeper in Varanasi. Angry, he
+    went to see the shopkeeper, who taught him a better way.
+  teen: >-
+    Jajali is kind to the birds in his hair, and then his kindness makes him proud. Tuladhara, who sells herbs and
+    perfumes without cheating, teaches him another way: to harm living beings not at all, or as little as possible.
+    Jajali argues back, for people live by the plough and by cattle. In the end he calls down the birds that grew
+    up on his head, and they tell him to give up rivalry. He finds peace.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -26,7 +37,8 @@ claims:
       sacrifice depends on them, and that this is the talk of an unbeliever.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.254.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.254.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.254.37-45" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.255.1-3" }
   - text: >-
       Told to call down the birds that were born on his head, his children, he does so, and they tell him in a
