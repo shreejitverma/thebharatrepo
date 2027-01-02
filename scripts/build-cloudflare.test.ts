@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { headersFile } from '../src/lib/hosting/cloudflare';
-import { FULL_PAGE_SEGMENT, pageHeaderProblems, payloadLinks, removeUnprefetchedSegments, removeUnrequestedPayloadCopies } from './build-cloudflare';
+import { inspectUpload, FULL_PAGE_SEGMENT, pageHeaderProblems, payloadLinks, removeUnprefetchedSegments, removeUnrequestedPayloadCopies } from './build-cloudflare';
 
 let dir: string | null = null;
 
@@ -160,4 +160,15 @@ describe('the Link headers of static pages', () => {
     fs.writeFileSync(path.join(out, 'about.md'), '#');
     expect(pageHeaderProblems(out, headers)).toEqual(['/about: its Link header would name no Markdown, and /about.md exists']);
   });
+});
+
+it('checks oversized files in the actual upload including the private agents archive', () => {
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agents-upload-'));
+  fs.mkdirSync(path.join(dir, 'agents'));
+  const archive = path.join(dir, 'agents/archive.json');
+  fs.writeFileSync(archive, '');
+  fs.truncateSync(archive, 25 * 1024 * 1024 + 1);
+  const upload = inspectUpload('agents', { dir, without: [] });
+  expect(upload.files).toBe(1);
+  expect(upload.oversize).toEqual([{ level: 'error', message: expect.stringContaining('agents: agents/archive.json') }]);
 });

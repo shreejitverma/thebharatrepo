@@ -290,6 +290,17 @@ export function pageHeaderProblems(outDir: string, headers: string): string[] {
   return problems;
 }
 
+export function inspectUpload(id: string, assets: ReturnType<typeof assetsOf>) {
+  let files = 0;
+  const oversize: NonNullable<ReturnType<typeof fileSizeCheck>>[] = [];
+  if (assets) walkAssets(assets.dir, (file, size) => {
+    files += 1;
+    const check = fileSizeCheck(`${id}: ${file}`, size);
+    if (check) oversize.push(check);
+  }, assets.without);
+  return { files, oversize };
+}
+
 function mib(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MiB`;
 }
@@ -375,10 +386,13 @@ function main() {
     files += 1;
     bytes += size;
     if (size > largest.size) largest = { file, size };
-    const check = fileSizeCheck(file, size);
-    if (check) oversize.push(check);
     const kind = name.startsWith('__next.') ? 'segment .txt' : path.extname(name) || name;
     kinds.set(kind, (kinds.get(kind) ?? 0) + 1);
+  });
+  const counted = workers.map(({ id, file }) => {
+    const upload = inspectUpload(id, assetsOf(id, on));
+    oversize.push(...upload.oversize);
+    return { id, config: file, files: upload.files };
   });
   for (const { level, message } of oversize) {
     console.log(`build-cloudflare: ${level}: ${message}`);
@@ -386,12 +400,6 @@ function main() {
   }
   const tooLarge = oversize.filter((check) => check.level === 'error');
   if (tooLarge.length) fail(tooLarge.map((check) => check.message).join(' '));
-  const counted = workers.map(({ id, file }) => {
-    let own = 0;
-    const assets = assetsOf(id, on);
-    if (assets) walkAssets(assets.dir, () => { own += 1; }, assets.without);
-    return { id, config: file, files: own };
-  });
   const overBudget: string[] = [];
   for (const { id, files: own } of counted) {
     if (!assetsOf(id, on)) continue;
