@@ -19,6 +19,14 @@ import AxeBuilder from '@axe-core/playwright';
  * Every landmark here is matched by its tag and attributes, never by a named role query (docs/testing/firefox-axe-crash.md).
  */
 
+/**
+ * The traces of this file keep the screencast, the calls, the network and the console, but no snapshot of the page at each
+ * step. A snapshot reads the scroll position of every element, and in WebKit each read in a list whose layout is skipped
+ * (content-visibility, on the tree of all houses) lays it out again: 2 to 6 s a snapshot in CI, several for every step.
+ * The page's own script reads no such thing from every element, so a reader does not wait for it.
+ */
+test.use({ trace: { mode: 'retain-on-failure', snapshots: false } });
+
 const f = (name: string) => `person.fixture-${name}`;
 
 /** The label of every telling the end-to-end build registers: the real registry and the fixture root's. */
@@ -307,6 +315,33 @@ test.describe('two fathers in the tree', () => {
 
 test.describe('the page of a tree and the file of its drawing', () => {
   const PATH = '/mahabharata/tree/fixture-lunar';
+
+  for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree']) {
+    test(`offscreen drawing and list keep focus, keyboard citations and print at ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width: 412, height: 823 });
+      await page.goto(`${path}#focus=${f('garen')}`);
+      await drawn(page);
+      const canvas = page.locator('.tree__canvas');
+      const list = page.locator('.tree-list');
+      for (const block of [canvas, list]) await expect(block).toHaveCSS('content-visibility', 'auto');
+      await expect(node(page, f('garen'))).toHaveAttribute('data-focus', 'true');
+      await page.locator('.tree .telling-filter input[value="all"]').check();
+      const svg = canvas.locator('svg');
+      const start = await svg.getAttribute('viewBox');
+      await page.locator('.tree__frame').press('ArrowRight');
+      expect(await svg.getAttribute('viewBox')).not.toBe(start);
+
+      const cite = list.locator('li[data-id="person.fixture-garen"] > .tree-list__links .cite').first();
+      const summary = cite.locator('summary');
+      await summary.focus();
+      await expect(summary).toBeInViewport();
+      await summary.press('Enter');
+      await expect(cite.locator('.cite__sources a[href*="/sources/"]').first()).toBeVisible();
+
+      await page.emulateMedia({ media: 'print' });
+      for (const block of [canvas, list]) await expect(block).toHaveCSS('content-visibility', 'visible');
+    });
+  }
 
   test('without script: every person and bond listed, linked and cited, and the drawing in the frame', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ baseURL, javaScriptEnabled: false });

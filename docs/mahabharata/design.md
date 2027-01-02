@@ -248,6 +248,10 @@ Choices made while building:
   Each recitation is a column from the person down to its root, side by side, and on a narrow screen the columns scroll sideways inside the panel.
   A begetter or mother that a recitation names beside a member, and the other parents the bonds give where the line runs through a father in law, stand beside the step they belong to.
 - The tree's focus view (`#focus=<id>`) reads the focused person's ladders from their own page when they are focused, instead of carrying a ladder for every person in the tree page, which would grow with every generation of every house.
+- The tree of all houses, `/mahabharata/tree`, lets the browser skip the layout of its drawing and its list while they are off the screen (`content-visibility: auto`, `.tree-page--all-houses` in `src/styles/epics.css`), because laying them out whole put the page over its Total Blocking Time budget in CI.
+  No other tree does, since no other is over its budget.
+  The whole list stays in the HTML, and print lays everything out (`e2e/mahabharata.spec.ts`).
+  The height kept for the list until it is laid out is the number of persons times a measured height per person (`--tree-row`), so a change to how a list item looks means measuring that again, or the scroll bar jumps.
 - The war view groups the days of a corpus by the event each is `part-of`, orders them by `battle.day`, and reads a day's dead from the narrator's `slain-by` bonds that name it; a bond a character only asserts, or one denied or foretold, is no death.
   A warrior is everyone the days name as a commander, a slayer or one who falls, and where no day records a death none is assumed.
   A warrior whose own record gives a death on none of these days, such as one killed in the night raid, is said to be slain by that hand, with the event when the bond names one.
