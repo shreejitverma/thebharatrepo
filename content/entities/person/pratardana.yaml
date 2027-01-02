@@ -42,9 +42,11 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.87.13-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.88.26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.115.1" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.115.15" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.120.6-7" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.26-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.120.6-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.31.22-28" }
     telling: mbh-ce
 corpus:
   - ramayana

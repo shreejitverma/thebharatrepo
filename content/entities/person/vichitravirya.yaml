@@ -20,7 +20,8 @@ claims:
       him.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.52-58" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.3-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.51-58" }
   - text: >-
       Because he died childless, the sons Vyasa begets on his widows, Dhritarashtra and Pandu, are born in his
       field and counted as his.
@@ -55,6 +56,7 @@ bonds:
     marriage: carried off for him by Bhishma from her svayamvara at Kashi
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.3-13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.52" }
   - bond: spouse-of
     target: person.ambalika
@@ -62,6 +64,7 @@ bonds:
     marriage: carried off for him by Bhishma from her svayamvara at Kashi
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.3-13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.52" }
 tags:
   - mahabharata

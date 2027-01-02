@@ -76,9 +76,8 @@ export default function TreeIsland({ width, height, labels, drawing, sourceId, c
   const asked = useRef('');
 
   const svg = () => canvas.current?.querySelector('svg') ?? null;
-  const apply = () => {
+  const apply = (s = svg()) => {
     const el = frame.current;
-    const s = svg();
     if (!el || !s) return;
     const v = view.current;
     s.setAttribute('viewBox', `${v.x} ${v.y} ${el.clientWidth / v.k} ${el.clientHeight / v.k}`);
@@ -100,7 +99,7 @@ export default function TreeIsland({ width, height, labels, drawing, sourceId, c
     view.current = { ...v, x: v.x - dx / v.k, y: v.y - dy / v.k };
     apply();
   };
-  const fit = () => {
+  const fit = (s = svg()) => {
     const el = frame.current;
     if (!el) return;
     // Fit the width, but never so small that the qualifiers under the names, 11 px at full size, cannot be read (a
@@ -108,7 +107,7 @@ export default function TreeIsland({ width, height, labels, drawing, sourceId, c
     const floor = el.clientWidth < 600 ? 1 : 0.8;
     const k = clampK(Math.max(floor, Math.min(1, el.clientWidth / width, el.clientHeight / height)));
     view.current = { k, x: (width - el.clientWidth / k) / 2, y: Math.min(0, (height - el.clientHeight / k) / 2) };
-    apply();
+    apply(s);
   };
   const focusOn = (id: string) => {
     const el = frame.current;
@@ -150,9 +149,15 @@ export default function TreeIsland({ width, height, labels, drawing, sourceId, c
       });
   };
 
-  const fromHash = () => {
+  /** The person `#focus=<id>` in the address names, or null when it names none or cannot be decoded. */
+  const hashId = () => {
     const m = /(?:^#|&)focus=([^&]+)/.exec(window.location.hash);
-    return m ? focusOn(decodeURIComponent(m[1])) : false;
+    if (!m) return null;
+    try {
+      return decodeURIComponent(m[1]);
+    } catch {
+      return null;
+    }
   };
 
   // The drawing, once the frame is shown or about to be.
@@ -160,37 +165,48 @@ export default function TreeIsland({ width, height, labels, drawing, sourceId, c
     const el = frame.current;
     const at = canvas.current;
     if (!el || !at) return;
-    const left = new AbortController();
-    const load = () =>
-      fetch(drawing, { signal: left.signal })
-        .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${drawing}: ${r.status}`))))
-        .then((text) => {
-          const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
-          if (svg.localName !== 'svg') throw new Error(`${drawing}: not a drawing`);
-          // Its own style is for the file by itself; here the page's applies.
-          svg.querySelector('style')?.remove();
-          at.replaceChildren(document.adoptNode(svg));
-          setRead('done');
-          if (!fromHash()) fit();
-          el.dataset.live = 'true';
-        })
-        .catch((error: unknown) => {
-          if (left.signal.aborted) return;
-          console.error(error);
-          setRead('failed');
-        });
+    // Chromium parses the whole file when `response` is first read, about 30 ms for 1 MB. Whether WebKit and Firefox parse
+    // it as it arrives was not measured.
+    const request = new XMLHttpRequest();
+    const failed = () => {
+      console.error(`${drawing}: ${request.status || 'not read'}`);
+      setRead('failed');
+    };
+    request.onerror = failed;
+    request.onload = () => {
+      const root = (request.response as Document | null)?.documentElement;
+      if (request.status !== 200 || !(root instanceof SVGSVGElement)) {
+        failed();
+        return;
+      }
+      // Its own style is for the file by itself; here the page's applies.
+      root.querySelector('style')?.remove();
+      // Fitted before it is in the page: fitted after, its thousands of shapes and names would be laid out twice, first
+      // at the scale of the whole tree.
+      const id = hashId();
+      if (id === null) fit(root);
+      at.replaceChildren(document.adoptNode(root));
+      setRead('done');
+      if (id !== null && !focusOn(id)) fit();
+      el.dataset.live = 'true';
+    };
+    const load = () => {
+      request.open('GET', drawing);
+      request.responseType = 'document';
+      request.send();
+    };
     const shown = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         shown.disconnect();
-        void load();
+        load();
       },
       { rootMargin: '2000px' },
     );
     shown.observe(el);
     return () => {
       shown.disconnect();
-      left.abort();
+      request.abort();
     };
     // The view is read through refs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -211,6 +227,10 @@ export default function TreeIsland({ width, height, labels, drawing, sourceId, c
   useEffect(() => {
     const el = frame.current;
     if (!el) return;
+    const fromHash = () => {
+      const id = hashId();
+      if (id !== null) focusOn(id);
+    };
     window.addEventListener('hashchange', fromHash);
     const resize = new ResizeObserver(() => apply());
     resize.observe(el);
@@ -288,7 +308,7 @@ export default function TreeIsland({ width, height, labels, drawing, sourceId, c
         '=': () => zoom(1.25),
         '-': () => zoom(0.8),
         _: () => zoom(0.8),
-        '0': fit,
+        '0': () => fit(),
       };
       const run = moves[e.key];
       if (run) {
@@ -378,7 +398,7 @@ export default function TreeIsland({ width, height, labels, drawing, sourceId, c
         <button type="button" className="btn tree__tool" onClick={() => zoom(0.8)} aria-label={labels.zoomOut} title={labels.zoomOut}>
           &minus;
         </button>
-        <button type="button" className="btn tree__tool tree__tool--text" onClick={fit}>
+        <button type="button" className="btn tree__tool tree__tool--text" onClick={() => fit()}>
           {labels.fit}
         </button>
       </div>

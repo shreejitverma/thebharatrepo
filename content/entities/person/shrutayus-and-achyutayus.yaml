@@ -19,10 +19,9 @@ datings:
   - { profile: mbh-war, phase: war }
 claims:
   - text: >-
-      They come at him from right and left, eager for fame and for his death, and fill the air with arrows as
-      two clouds fill a pool. When the second wound follows the first, Sanjaya says, it was salt rubbed into it.
-      The Kaurava army roars, and Krishna speaks to his friend with gentle words while the two bury the chariot
-      in arrows.
+      They come at him from right and left, eager for fame and for his death, and fill him with arrows as two clouds
+      fill a pool. When the second wound follows the first, Sanjaya says, it was salt rubbed into it. The Kaurava army
+      roars, and Krishna speaks to his friend with gentle words while the two bury the chariot in arrows.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.68.7-18" }
@@ -42,6 +41,7 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.69.30" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.50.51-52" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.2.19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.68.56-65" }
 corpus:
   - mahabharata
 attested:

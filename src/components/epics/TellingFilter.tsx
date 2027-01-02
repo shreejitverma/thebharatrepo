@@ -13,16 +13,22 @@ export interface TellingOption {
  * checked telling. "All tellings" hides nothing. `initial` is checked when the page loads; `primary`, the corpus's default
  * telling, is announced as the default.
  *
- * Wrap the filter and the items in one element with class `telling-scope`; the rules apply inside it only. Telling
- * ids are slugs, so they are safe inside the generated selectors.
+ * Wrap the filter and the items in one element with class `telling-scope`, the items inside elements that follow the
+ * filter; the rule applies there only. Telling ids are slugs, so they are safe inside the generated selector.
+ *
+ * A family tree has 2,000 items, so the form of the rule matters. It is one rule that asks for the tellings an item names,
+ * where a rule for each telling climbed the tree for every telling an item does not name. And :has() is on the filter, not
+ * on the section: on the section, whatever was added to it, such as the drawing, had every item styled again.
  */
 export default function TellingFilter({ name, options, primary, initial, i18n }: { name: string; options: readonly TellingOption[]; primary: string | undefined; initial: string; i18n: PageI18n }) {
   const t = i18n.t.epic.telling;
   if (options.length < 2) return null;
-  const rules = options.map((o) => `.telling-scope:has(> .telling-filter input[value="${o.id}"]:checked) [data-t]:not([data-t~="${o.id}"]){display:none}`).join('\n');
+  const checked = (value: string) => `.telling-filter:has(input[value="${value}"]:checked) ~ *`;
+  const shown = [...options.map((o) => `${checked(o.id)} [data-t~="${o.id}"]`), `${checked('all')} [data-t]`];
+  const rule = `.telling-scope [data-t]:not(${shown.join(',')}){display:none}`;
   return (
     <>
-      <style>{rules}</style>
+      <style>{rule}</style>
       <fieldset className="telling-filter">
         <legend>{t.legend}</legend>
         <div className="telling-filter__options">

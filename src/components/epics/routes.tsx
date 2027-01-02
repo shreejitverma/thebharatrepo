@@ -519,8 +519,12 @@ export function treeRoute(hub: Hub) {
     const { d, model } = found;
     const title = found.house ? houseName(g, i18n, d, found.house) : x.combined;
     const path = treeHref(hub, found.house);
+    const allHouses = hub.id === 'mahabharata' && !found.house;
     return (
-      <div className="main-content tree-page">
+      <div
+        className={allHouses ? 'main-content tree-page tree-page--all-houses' : 'main-content tree-page'}
+        style={allHouses ? ({ '--tree-people': model.nodes.length } as React.CSSProperties) : undefined}
+      >
         <JsonLd data={breadcrumbJsonLd(locale, [{ name: s.name, path: hub.path }, { name: x.title, path: treeHref(hub) }, ...(found.house ? [{ name: title, path }] : [])])} />
         <Breadcrumbs i18n={i18n} hub={hub} trail={found.house ? [{ name: x.title, path: treeHref(hub) }, { name: title }] : [{ name: x.title }]} />
         <p className="eyebrow">{x.eyebrow}</p>

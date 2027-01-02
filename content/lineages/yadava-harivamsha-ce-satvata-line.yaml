@@ -1,7 +1,7 @@
-# Vaishampayana's account of Kroshtu's line through Vrijinivat, Jyamagha and Vidarbha to Madhu and Satvata, and of
-# Satvata's four lines of descent: Bhajamana, Devavridha, Andhaka (with the Kukuras, Ahuka, Devaka, Ugrasena and Kamsa,
-# and the Bhojas of Hridika) and Vrishni (HV 26.1-28.6). Satvata's birth (26.26-27) is told obscurely, after Madhu's son
-# Purutvat, without naming the father, so Satvata is entered as Purutvat's descendant. In 27.17 the e-text divides
+# Vaishampayana's account of Kroshtu's line through Vrijinivat, Jyamagha and Vidarbha to Madhu and Satvat, and of
+# Satvat's four lines of descent: Bhajamana, Devavridha, Andhaka (with the Kukuras, Ahuka, Devaka, Ugrasena and Kamsa,
+# and the Bhojas of Hridika) and Vrishni (HV 26.1-28.6). Satvat's birth (26.26-27) is told obscurely, after Madhu's son
+# Purutvat, without naming the father, so Satvat is entered as Purutvat's descendant. In 27.17 the e-text divides
 # punar vasus and punar vasoh, read here as the name Punarvasu. The Shami of 28.4 is entered as the son of Rajadhideva
 # named just before (28.3); the Shami son of Andhaka (27.16) is the other possible reading. Devanta's line and the sons
 # given to Asamaujas (28.7-8), whose parentage the verses leave unclear, are not
@@ -10,8 +10,8 @@ id: lineage.yadava-harivamsha-ce-satvata-line
 house: house.yadava
 telling: harivamsha-ce
 context: >-
-  Vaishampayana tells Janamejaya a second account of the line of Kroshtu, son of Yadu, down to Satvata, and the four
-  lines of Satvata's sons, among them the Kukuras of Ahuka, Devaka and Ugrasena and the Bhojas of Hridika and
+  Vaishampayana tells Janamejaya a second account of the line of Kroshtu, son of Yadu, down to Satvat, and the four
+  lines of Satvat's sons, among them the Kukuras of Ahuka, Devaka and Ugrasena and the Bhojas of Hridika and
   Kritavarman.
 source: { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 26.1-28; HV 27.1-31; HV 28.1-6" }
 members:
@@ -215,7 +215,7 @@ members:
     mother: { name: { en: "a princess of Vidarbha", native: "विदर्भ की एक राजकुमारी" } }
     locator: "HV 26.26"
   - node: satvata
-    name: { en: "Satvata", iast: "Satvata", native: "सत्वत" }
+    name: { en: "Satvat", iast: "Satvat", native: "सत्वत" }
     link: descendant
     parent: purutvat
     locator: "HV 26.27; HV 27.1"

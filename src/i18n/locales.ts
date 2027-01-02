@@ -19,7 +19,7 @@ export interface LocaleDefinition {
   ogLocale: string;
   /**
    * Font files (public/fonts/v1/<name>.woff2) preloaded on every page in this language: the subsets its
-   * above-the-fold text needs. Every other subset loads on demand through its unicode-range.
+   * above-the-fold text needs. Every other subset but IAST_FONT loads on demand through its unicode-range.
    */
   preloadFonts: readonly string[];
 }
@@ -45,6 +45,12 @@ export const LOCALES = {
 } as const satisfies Record<string, LocaleDefinition>;
 
 export type Locale = keyof typeof LOCALES;
+
+/**
+ * The interface face's transliteration letters (IAST). No language needs them above the fold, so no page preloads them but
+ * one too large to be laid out again when they arrive (TreeView.tsx).
+ */
+export const IAST_FONT = 'noto-sans-normal-latin-ext-iast-0eb81de2';
 
 /** The source language: its pages keep the unprefixed URLs, and every other language falls back to it. */
 export const DEFAULT_LOCALE: Locale = 'en';

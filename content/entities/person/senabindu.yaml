@@ -9,7 +9,8 @@ names:
 summary: >-
   Senabindu is a northern king whom Arjuna drives from his kingdom during the conquests before the Rajasuya, and
   who later fights for the Pandavas. Bhishma's count of the Pandava chariot fighters praises him, if the verse
-  means him, as the equal of Krishna and Bhima. His end is not told in the constituted text.
+  means him, as the equal of Krishna and Bhima. Karna kills a Senabindu among the
+  Panchalas; the text does not say whether he is this king.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -20,6 +21,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.24.9-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.24.15*278" }
   - text: >-
       Drupada wants him sent for when the Pandavas look for allies. Bhishma names Senabindu and Krodhahantri
       together and then speaks of one man, the equal of Krishna and Bhima and a fighter to be ranked with
@@ -31,11 +33,12 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.20.50-51" }
   - text: >-
       The account of the portions says that the asura Tuhunda was born as a king named Senabindu. A Senabindu is
-      also among Draupadi's suitors. Only the name links these kings.
+      also among Draupadi's suitors, and Karna kills one among the Panchalas. Only the name links them.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.20" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.32.37" }
 corpus:
   - mahabharata
 attested:

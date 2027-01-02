@@ -38,6 +38,7 @@ bonds:
     parentage: unstated
     patronymic: true
     telling: mbh-ce-apparatus
+    speaker: person.dhritarashtra
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.32*343" }
   - bond: slain-by

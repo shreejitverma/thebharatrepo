@@ -88,10 +88,10 @@ bonds:
     target: person.indra
     telling: mbh-ce
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.13-14" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.17" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.31" }
     note: >-
-      The bamboo pole and the crystal chariot of the sky.
+      The bamboo pole, and the crystal chariot of the sky that Indra promises him.
   - bond: pupil-of
     target: person.brihaspati
     telling: mbh-ce

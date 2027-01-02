@@ -35,12 +35,13 @@ claims:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.89-119" }
   - text: >-
       Pradyumna, armed for the fight, tells him to go on with the rite without fear and assures him that the demons
-      never touched his daughters. When Nikumbha is dead and the sacrifice finished, Krishna gives him the fine city
-      of Shatpura and bows to him before leaving for Dvaraka.
+      never touched his daughters. When Nikumbha is dead Krishna gives him the fine city of Shatpura, and when the
+      sacrifice is finished he bows to him before leaving for Dvaraka.
     grade: D
     telling: harivamsha-ce-apparatus
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.310-321" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.444-449" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.29B.459-468" }
 corpus:
   - mahabharata

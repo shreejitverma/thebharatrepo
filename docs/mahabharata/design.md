@@ -5,23 +5,25 @@ Phase 1 (the shared schema, validator, loader, export, tests, fixtures and docum
 Phase 3 is complete for the critical edition and the Harivamsha: the ledger of every named being, statement and recitation is beside this file ([`ledger.md`](ledger.md)).
 What the archive holds of the epic, counted on 2027-01-01 in the records whose `corpus` names it:
 
-- 741 records: 541 persons, 133 events, 29 places, 15 objects, 12 texts and 11 concepts, every one with its Hindi; the persons include gods and seers the Ramayana shares.
-  The sixth release adds 217 persons: gods, asuras and forms of Vishnu, seers and kings of the old lines, the people of the frame story and of the tales, Krishna's queens and the figures of the Harivamsha, and the last warriors with a part in the war.
+- 748 records: 548 persons, 133 events, 29 places, 15 objects, 12 texts and 11 concepts, every one with its Hindi; the persons include gods and seers the Ramayana shares.
+  The sixth release adds 224 persons: gods, asuras and forms of Vishnu, seers and kings of the old lines, the people of the frame story and of the tales, Krishna's queens and the figures of the Harivamsha, and the last warriors with a part in the war.
 - Phase 4, the houses: all twelve are entered, `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu`, `house.nagas`, `house.panchala`, `house.matsya`, `house.gandhara`, `house.madra`, `house.sindhu`, `house.bharadvaja`, `house.sharadvata` and `house.yadava` (rooted at Yadu).
 - Phases 5 and 6: the events of all eighteen books, the eighteen days of the war with their slain, the order of battle, the sub-tales, places, journeys and campaigns, weapons and objects, the Bhagavad Gita's concepts and the teaching books.
 - Phase 7: the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings).
   The comparison layer has seven sweeps of later tellings and the sources of the motifs the contract lists; see [`tellings/sources.md`](tellings/sources.md).
 - Phase 8: three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made).
-- Summaries for children and for teenagers: 196 persons have both, all 57 principals of the ledger among them, and 3 more have the one for teenagers only.
-  A story of a rape, of a child's sacrifice or of a mother's murder has no text for children, on purpose.
-- Images: 149 of the 741 records have a verified image, 97 of them persons, and of the 57 principals all but 8.
+- Summaries for children and for teenagers: 198 persons have both, all 57 principals of the ledger among them, 4 more have the one for teenagers only and 1 the one for children only.
+  A story of a rape, of a parent killed by their own family or on its order, or of a child who is sacrificed has no text for children, on purpose.
+- Images: 149 of the 748 records have a verified image, 97 of them persons, and of the 57 principals all but 8.
+- The final audit is done: models of other vendors read the release in 37 packs and made 448 findings, of which 443 were applied in full and 5 in part.
 
 Open are:
 
-- persons: 2,013 named persons and deities and 309 groups of the ledger have a role in the epic and no record of their own, most of them named at three places or fewer;
+- persons: 586 named persons and deities and 195 named groups of the ledger have a role in the epic and no record of their own, and 380 of the 586 are named at three places or fewer.
+  Counted in `ledger.csv`: the rows of `kind` `person` or `deity`, and those of `kind` `group`, with `tier` 1 or 2, `status` `none` and `unnamed` empty; the places are `mentions`;
 - images for the other records;
-- a sweep of the tellings [`tellings/sources.md`](tellings/sources.md) names as not yet read;
-- a reading by a model of another vendor of what Claude models decided or wrote last, and the final audit.
+- a sweep of the tellings [`tellings/sources.md`](tellings/sources.md) names as not yet read.
+
 The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 28, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
 This design extends the Ramayana desk's, in [`docs/ramayana/design.md`](../ramayana/design.md).
@@ -223,7 +225,7 @@ The Mahabharata's surfaces are the Ramayana desk's generic epic pages with one m
 | Line of descent | `src/components/epics/AncestryLadder.tsx`, in the family panel and the tree's focus view (`TreeIsland.tsx`) |
 | What only characters tell | `src/lib/epics/spoken.ts`, `hubHears` in `src/lib/epics/houses.ts`, `src/components/epics/SpokenMark.tsx` |
 | Edge styles of the two fathers | `PARENTAGE_STYLE` in `src/lib/epics/tree.ts`, `src/styles/epics.css` |
-| Routes | `src/app/[lang]/mahabharata/` (hub, `tree`, `lineages`, `war`) |
+| Routes | `src/app/[lang]/mahabharata/` (hub, `tree`, `drawings`, `lineages`, `war`) |
 | Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/lib/epics/spoken.test.ts`, `src/lib/epics/two-fathers.test.ts`, `src/lib/epics/marks.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
 
 Choices made while building:
@@ -246,6 +248,10 @@ Choices made while building:
   Each recitation is a column from the person down to its root, side by side, and on a narrow screen the columns scroll sideways inside the panel.
   A begetter or mother that a recitation names beside a member, and the other parents the bonds give where the line runs through a father in law, stand beside the step they belong to.
 - The tree's focus view (`#focus=<id>`) reads the focused person's ladders from their own page when they are focused, instead of carrying a ladder for every person in the tree page, which would grow with every generation of every house.
+- The tree of all houses, `/mahabharata/tree`, lets the browser skip the layout of its drawing and its list while they are off the screen (`content-visibility: auto`, `.tree-page--all-houses` in `src/styles/epics.css`), because laying them out whole put the page over its Total Blocking Time budget in CI.
+  No other tree does, since no other is over its budget.
+  The whole list stays in the HTML, and print lays everything out (`e2e/mahabharata.spec.ts`).
+  The height kept for the list until it is laid out is the number of persons times a measured height per person (`--tree-row`), so a change to how a list item looks means measuring that again, or the scroll bar jumps.
 - The war view groups the days of a corpus by the event each is `part-of`, orders them by `battle.day`, and reads a day's dead from the narrator's `slain-by` bonds that name it; a bond a character only asserts, or one denied or foretold, is no death.
   A warrior is everyone the days name as a commander, a slayer or one who falls, and where no day records a death none is assumed.
   A warrior whose own record gives a death on none of these days, such as one killed in the night raid, is said to be slain by that hand, with the event when the bond names one.
@@ -260,7 +266,7 @@ Choices made while building:
   The hub links its texts and the learning paths that step on its texts or its corpus.
 - The `mahabharata` wheel cluster is registered with the hub; it gathers the corpus's entities that carry only traditional datings (the first are the Lunar line's), so the Kaalchakra draws its mark and the hub links it.
 - The Fixture epic's entities list the `mahabharata` corpus second, as the first fixture family lists `ramayana`, so the end-to-end build fills `/mahabharata`, and its cluster's hub is `/mahabharata`.
-  The fixture orders its events in its own corpus, so none of them is an episode of a parvan and the hub's story shows the empty state while no real event is one; the story is tested with unit tests.
+  The fixture orders its events in its own corpus, so none of them is an episode of a parvan and the hub's story lists the real events only; the story is tested with unit tests.
   The real records cite the corpus default `mbh-ce`, so on `/mahabharata` the fixture's tellings are other tellings: its statements are named "As told in" their telling and every fixture line in a tree is numbered.
   The fixture tree therefore draws no solid main-telling line end to end; `src/lib/epics/layout.test.ts` and `src/components/epics/TreeView.test.ts` cover that layout.
   The hub links the real `mahabharata` cluster, the first registered for it that gathers something.

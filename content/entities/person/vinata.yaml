@@ -99,7 +99,7 @@ bonds:
     target: person.aruna
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.16-21" }
   - bond: servant-of
     target: person.kadru
     telling: mbh-ce

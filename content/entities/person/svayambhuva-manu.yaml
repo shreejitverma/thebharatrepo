@@ -13,8 +13,8 @@ names:
   qualifier: "first of the Manus, teacher of dharma; not Vaivasvata Manu"
 summary: >-
   Svayambhuva Manu, the Manu born of the Self-born, is the first of the Manus. In the Mahabharata he is
-  above all a teacher whom others quote on dharma: on marriage, sons, wealth, war and the eating of meat.
-  The Harivamsha makes him the husband of Shatarupa.
+  above all a teacher whom others quote on dharma: on marriage, sons, war and the eating of meat. The Harivamsha makes
+  him the husband of Shatarupa.
 datings:
   - method: traditional-puranic
     range:
@@ -78,7 +78,6 @@ bonds:
     telling: mbh-ce
     speaker: person.bhishma
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.322.41" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.101.8" }
     note: >-
       From the name Svayambhuva, of the Self-born.

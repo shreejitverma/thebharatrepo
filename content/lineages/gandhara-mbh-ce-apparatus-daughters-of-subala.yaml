@@ -1,6 +1,7 @@
 # A star passage some manuscripts insert after 1.103.17: Subala, asked by Bhishma, gives Dhritarashtra ten more
-# daughters, Gandhari's full sisters, all married on one day. The passage says ten but names nine. It stands in the
-# critical edition's apparatus, not its constituted text.
+# daughters, Gandhari's full sisters, all married on one day. The passage counts ten, so its eighth word, śubhām, is
+# read as the name Shubha and not as an adjective of Nikriti. It stands in the critical edition's apparatus, not its
+# constituted text.
 id: lineage.gandhara-mbh-ce-apparatus-daughters-of-subala
 kind: catalogue
 house: house.gandhara
@@ -27,6 +28,8 @@ members:
     name: { en: "Sushrava", iast: "Suśravā", native: "सुश्रवा" }
   - node: nikriti-daughter-of-subala
     name: { en: "Nikriti", iast: "Nikṛti", native: "निकृति" }
+  - node: shubha-daughter-of-subala
+    name: { en: "Shubha", iast: "Śubhā", native: "शुभा" }
   - node: shambhuva-daughter-of-subala
     name: { en: "Shambhuva", iast: "Śaṃbhuvā", native: "शंभुवा" }
   - node: dasharna-daughter-of-subala

@@ -10,7 +10,7 @@ names:
   qualifier: "Kaurava warrior, listed once under Dhritarashtra's sons"
 summary: >-
   Satyavrata is a Kaurava prince whom the text often names with Purumitra and Jaya. Dhritarashtra tells
-  Duryodhana that he does not want the war, and he fights in it all the same. Abhimanyu and Satyaki wound him,
+  Duryodhana that Satyavrata does not want the war, and Satyavrata fights in it all the same. Abhimanyu and Satyaki wound him,
   and Sanjaya counts him among the living in the list he gives after Karna's death.
 datings:
   - { profile: mbh-war, phase: war }
@@ -40,8 +40,8 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.58.26" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.69.24-25" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.92.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.69.23-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.92.6-8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.101" }
 corpus:
   - mahabharata

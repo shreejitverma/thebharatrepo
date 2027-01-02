@@ -19,6 +19,14 @@ import AxeBuilder from '@axe-core/playwright';
  * Every landmark here is matched by its tag and attributes, never by a named role query (docs/testing/firefox-axe-crash.md).
  */
 
+/**
+ * The traces of this file keep the screencast, the calls, the network and the console, but no snapshot of the page at each
+ * step. A snapshot reads the scroll position of every element, and in WebKit each read in a list whose layout is skipped
+ * (content-visibility, on the tree of all houses) lays it out again: 2 to 6 s a snapshot in CI, several for every step.
+ * The page's own script reads no such thing from every element, so a reader does not wait for it.
+ */
+test.use({ trace: { mode: 'retain-on-failure', snapshots: false } });
+
 const f = (name: string) => `person.fixture-${name}`;
 
 /** The label of every telling the end-to-end build registers: the real registry and the fixture root's. */
@@ -32,8 +40,12 @@ async function axeClean(page: Page, include: string) {
 }
 
 const node = (page: Page, id: string) => page.locator(`.tree__node[data-id="${id}"]`);
-/** The drawing is read in after the page: what is counted in one go waits for it. */
-const drawn = (page: Page) => expect(page.locator('.tree__frame[data-live] .tree__svg')).toBeVisible();
+/**
+ * The drawing is read in after the page: what is counted in one go waits for it. Not with expect(), which on every look
+ * that finds nothing yet describes the whole page for its error message: on a tree's 13,000 elements that held WebKit's
+ * main thread, and with it the drawing, for longer than the 5 s expect() waits.
+ */
+const drawn = (page: Page) => page.locator('.tree__frame[data-live] .tree__svg').waitFor();
 
 test.describe('hub', () => {
   test('gathers the corpus, its war, texts, tellings and debates, and leaves out what has nothing to show', async ({ page }) => {
@@ -175,12 +187,41 @@ test.describe('two fathers in the tree', () => {
 
   test('opens where the begetter line is stated', async ({ page }) => {
     await page.goto('/mahabharata/tree/fixture-lunar');
-    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    await drawn(page);
     await page.locator('.tree__edge--begetter .tree__edge-hit').dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
     const pop = page.locator('.tree__pop');
     await expect(pop).toBeVisible();
     await expect(pop).toContainText('As told in Fixture epic, main telling (test fixture)');
     await expect(pop).toContainText('1.1.23');
+  });
+
+  test('opens each place a line is stated, and its note, on a line of its own', async ({ page }) => {
+    // The variant telling makes Fixture Kesh the child of Fixture Elin at two places, with a note (fixture-kesh.yaml).
+    await page.goto('/mahabharata/tree/fixture-lunar');
+    await drawn(page);
+    const line = page.locator('.tree__edges .tree__edge', { has: page.locator('title', { hasText: 'Fixture Kesh, child of Fixture Elin' }) });
+    await line.locator('.tree__edge-hit').dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
+    const pop = page.locator('.tree__pop .cite__pop');
+    await expect(pop).toContainText('1.1.39');
+    /** Where the first letter of each of the three is drawn. */
+    const starts = await pop.evaluate((el) => {
+      const letters: { node: Node; at: number }[] = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) for (let at = 0; at < node.textContent!.length; at++) letters.push({ node, at });
+      const text = el.textContent!;
+      const first = text.indexOf('As told in');
+      return [first, text.indexOf('As told in', first + 1), text.indexOf('The variant telling makes all three brothers')].map((i) => {
+        const range = document.createRange();
+        range.setStart(letters[i].node, letters[i].at);
+        range.setEnd(letters[i].node, letters[i].at + 1);
+        const { left, top } = range.getBoundingClientRect();
+        return { left: Math.round(left), top };
+      });
+    });
+    const [place, second, note] = starts;
+    expect([second.left, note.left]).toEqual([place.left, place.left]);
+    expect(second.top).toBeGreaterThan(place.top);
+    expect(note.top).toBeGreaterThan(second.top);
   });
 
   test('keeps its zoom and Fit buttons off the drawing at every width, at first and after Fit', async ({ page }) => {
@@ -199,7 +240,7 @@ test.describe('two fathers in the tree', () => {
       await page.setViewportSize({ width, height: 900 });
       for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree/fixture-lunar']) {
         await page.goto(path);
-        await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+        await drawn(page);
         expect(await covered(), `${path} at ${width} px`).toEqual([]);
         await page.locator('.tree__tool').last().click();
         expect(await covered(), `${path} at ${width} px, fitted`).toEqual([]);
@@ -240,7 +281,7 @@ test.describe('two fathers in the tree', () => {
     await expect(line.locator('title')).toHaveText('Fixture Osha, child of Fixture Calen, by law; as Fixture Jorun tells it; As told in Fixture epic, main telling (test fixture)');
     await expect(page.locator('.tree__legend')).toContainText('Told by a character, not by the narrator');
     await expect(page.locator('.tree-list li[data-id="person.fixture-osha"] > .tree-list__links')).toContainText('as Fixture Jorun tells it');
-    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    await drawn(page);
     await line.locator('.tree__edge-hit').dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
     await expect(page.locator('.tree__pop')).toContainText('as Fixture Jorun tells it');
     await expect(page.locator('.tree__pop')).toContainText('1.1.64');
@@ -274,6 +315,33 @@ test.describe('two fathers in the tree', () => {
 
 test.describe('the page of a tree and the file of its drawing', () => {
   const PATH = '/mahabharata/tree/fixture-lunar';
+
+  for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree']) {
+    test(`offscreen drawing and list keep focus, keyboard citations and print at ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width: 412, height: 823 });
+      await page.goto(`${path}#focus=${f('garen')}`);
+      await drawn(page);
+      const canvas = page.locator('.tree__canvas');
+      const list = page.locator('.tree-list');
+      for (const block of [canvas, list]) await expect(block).toHaveCSS('content-visibility', 'auto');
+      await expect(node(page, f('garen'))).toHaveAttribute('data-focus', 'true');
+      await page.locator('.tree .telling-filter input[value="all"]').check();
+      const svg = canvas.locator('svg');
+      const start = await svg.getAttribute('viewBox');
+      await page.locator('.tree__frame').press('ArrowRight');
+      expect(await svg.getAttribute('viewBox')).not.toBe(start);
+
+      const cite = list.locator('li[data-id="person.fixture-garen"] > .tree-list__links .cite').first();
+      const summary = cite.locator('summary');
+      await summary.focus();
+      await expect(summary).toBeInViewport();
+      await summary.press('Enter');
+      await expect(cite.locator('.cite__sources a[href*="/sources/"]').first()).toBeVisible();
+
+      await page.emulateMedia({ media: 'print' });
+      for (const block of [canvas, list]) await expect(block).toHaveCSS('content-visibility', 'visible');
+    });
+  }
 
   test('without script: every person and bond listed, linked and cited, and the drawing in the frame', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
@@ -313,14 +381,16 @@ test.describe('the page of a tree and the file of its drawing', () => {
   });
 
   test('has its list and its drawing when a link inside the site leads to it, and after going back', async ({ page }) => {
+    // The list is in the page within half a second, but on a page of some 10,000 elements Playwright's expect can hold
+    // Firefox's main thread for 1 to 5 s, so the two looks at the list have 20 s.
     await page.goto(PATH);
     await page.locator('.tree-page__nav a').first().click();
     await expect(page).toHaveURL(/\/mahabharata\/tree$/);
-    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible();
+    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible({ timeout: 20_000 });
     await drawn(page);
     await page.goBack();
     await expect(page).toHaveURL(new RegExp(`${PATH}$`));
-    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible();
+    await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > a')).toBeVisible({ timeout: 20_000 });
     await drawn(page);
   });
 
@@ -385,7 +455,7 @@ test.describe('qualifiers', () => {
   test('are legible in a fitted tree and in the small drawing of a person on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('/mahabharata/tree');
-    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    await drawn(page);
     /** The size of the small text on the screen: its font size by the scale of the drawing. */
     const size = (selector: string) =>
       page.locator(selector).first().evaluate((el) => {

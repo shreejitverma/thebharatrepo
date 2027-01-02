@@ -76,9 +76,9 @@ claims:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.23" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.64" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.170.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.170.3-8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.171.20-22" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.6.6-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.6.6-20" }
 attested:
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 35.48" }
   - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.6.6" }

@@ -147,10 +147,10 @@ Scholarly dated items (texts, the Ramlila, the Ayodhya dispute, retelling events
 ## Surfaces
 
 - Family panel on person pages, server-rendered: parents, spouses, siblings and children with telling badges, a three-generation mini SVG, and a link into the tree.
-- Tree: a build-time layout (generations by birth depth, marriage junction nodes, barycentric ordering) emitted as static SVG and JSON per house, and a combined view.
+- Tree: a build-time layout (generations by birth depth, marriage junction nodes, barycentric ordering) emitted as a static SVG file per house, and a combined view.
   A client island of at most 15 KB gzipped handles pan and zoom (pointer, wheel, pinch), collapse (precomputed subtree classes), the telling filter (CSS attribute selectors on `data-tellings`), and a tap on an edge for a source and locator popover.
-  The drawing and its list are written as finished HTML (`src/components/StaticMarkup.tsx`), so React does not walk their elements when the page loads.
-  In Firefox on slow cores that halved the time until the drawing answers, on the combined tree of 217 persons from 1.5 s to 0.75 s (2026-12-23).
+  The list is written as finished HTML (`src/components/StaticMarkup.tsx`), so React does not walk its elements when the page loads.
+  In Firefox on slow cores that halved the time until the drawing answers, on the combined tree of 217 persons from 1.5 s to 0.75 s (2026-12-23, when the drawing was in the page too).
   Strokes are distinct for birth, adoption or fostering, and divine or boon parentage, and a variant (non-default telling) edge is dashed.
   A nested `<ul>` fallback is always server-rendered: it is the accessible form and the reduced-motion view.
   The tree must work at 360, 768 and 1440 pixels wide, in light and dark.
@@ -280,6 +280,7 @@ Choices made while building:
   A person may have several parents of one role (a birth father and a divine father, or two birth fathers in two tellings); each is its own edge.
 - The zoom and Fit buttons have a row above the frame at every width: a tree fills its frame to the corners, so buttons over the frame would cover somebody.
 - The telling filter is CSS only: radio buttons read with `:has()`, and every item carries the tellings it is in (`data-t`).
+  The `:has()` is on the filter, and the items are in elements that follow it: on the section, it had the browser style all 2,000 items again whenever anything was added, the drawing included.
 - The drawing is a static file of its own, `/<hub>/drawings/<house>.svg` (`all.svg` for the combined tree), in each language.
   In the page it was most of the weight and said nothing the list does not: with 452 persons the Mahabharata's tree page was 288 KB compressed and 27,500 elements.
   The list alone has every person and every bond, linked and cited, so the page is whole for a reader without script and for a search engine.
@@ -289,6 +290,9 @@ Choices made while building:
 - A citation in the list is lines of text in a `<details>`, each with the number of its source, and the page gives each source in full once, below the list.
   The island adds the numbered sources to a citation when it is opened.
 - The island reads the drawing into the frame, moves its `viewBox` (drag, wheel, pinch, keys), hides collapsed branches with one generated rule per person (`data-h`), opens a line's citation from the list, and follows `#focus=<id>`.
+  Unless the address names a person to focus, it fits the drawing before putting it in the page, so its text is laid out once.
+  The page preloads the font of the transliterated names in its sources (`IAST_FONT`), whose late arrival would lay out the whole list again.
+  The names keep the widths the font gives them at every zoom (`text-rendering: geometricPrecision`), since the build breaks them for a box of a fixed width.
   It fetches nothing while the frame is hidden, and says so, with a button to try again, when the drawing cannot be read.
 - Under reduced motion the list is the view and the drawing is a choice away.
 - Routes use optional catch-all segments (`/ramayana/tree/[[...house]]`, `/ramayana/lineages/[[...path]]`), so a static export never meets an empty `generateStaticParams` before the houses are entered.

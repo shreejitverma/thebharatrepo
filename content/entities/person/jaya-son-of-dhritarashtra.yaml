@@ -16,8 +16,8 @@ datings:
   - { profile: mbh-war, phase: war }
 claims:
   - text: >-
-      He is among the younger brothers of Duryodhana whom Bhima comes upon on the sixth day. On the twelfth he,
-      Durjaya and Vijaya, called Dhritarashtra's sons, hold back three warriors, one of whom is also named Jaya.
+      He is among the younger brothers of Duryodhana whom Bhima comes upon on the sixth day. On the twelfth he, Vijaya
+      and Durjaya, whom the verse calls Dhritarashtra's son, hold back three warriors, one of whom is also named Jaya.
       The list of the hundred sons does not have his name.
     grade: D
     sources:
@@ -37,8 +37,8 @@ claims:
       text does not say whether these are one man.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.82-85" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.133.54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.81-86" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.133.44-57" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.133.59-61" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.101" }
 corpus:
@@ -52,7 +52,7 @@ bonds:
     parentage: birth
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.5-8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.110.28-29" }
   - bond: slain-by
     target: person.bhima

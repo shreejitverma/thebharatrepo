@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { LOCALES, LOCALE_CODES, pageHasFontsFor } from './locales';
+import { IAST_FONT, LOCALES, LOCALE_CODES, pageHasFontsFor } from './locales';
 
 /**
  * Fonts per language. Every family a font stack names is a file the browser may fetch before the text it is for
@@ -49,7 +49,7 @@ describe('fonts per language', () => {
   });
 
   it.each(LOCALE_CODES)('%s preloads only files that exist and that fonts.css declares', (locale) => {
-    for (const name of LOCALES[locale].preloadFonts) {
+    for (const name of [...LOCALES[locale].preloadFonts, IAST_FONT]) {
       expect(declaredFiles.has(name), name).toBe(true);
       expect(fs.existsSync(path.join(root, 'public/fonts/v1', `${name}.woff2`)), name).toBe(true);
     }

@@ -1,5 +1,7 @@
 import { Fragment } from 'react';
+import { preload } from 'react-dom';
 import { fmt } from '@/i18n/format';
+import { IAST_FONT } from '@/i18n/locales';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
 import { langAttr, type LocalizedGraph } from '@/lib/content/translations';
@@ -43,6 +45,9 @@ export default function TreeView({ model, g, i18n, houseName, id, drawing }: { m
   // The sources of every line, in the order the list first cites them by number.
   const cited = [...new Set(model.edges.flatMap((e) => e.bonds.flatMap((b) => b.sources.map((c) => c.id))))].sort();
   const sourceNumber = new Map(cited.map((source, i) => [source, i + 1]));
+  // The titles of the sources have transliterated names. Found only there, at the end of the page, their font would come
+  // after the page is laid out, and the browser would lay out the whole list a second time.
+  preload(`/fonts/v1/${IAST_FONT}.woff2`, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
 
   return (
     <div className="tree telling-scope" id={id}>

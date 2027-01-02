@@ -110,7 +110,8 @@ test.describe('family tree', () => {
   test('pans, zooms, collapses and switches telling', async ({ page, hasTouch }) => {
     await page.goto('/ramayana/tree');
     const frame = page.locator('.tree__frame[data-live]');
-    await expect(frame).toBeVisible();
+    // Not expect(), which holds WebKit's main thread on a page of this size (`drawn` in mahabharata.spec.ts).
+    await frame.waitFor();
     // The corpus's own telling (the Valmiki critical edition) is shown first; the fixture family is in its first telling.
     await page.locator('.tree .telling-filter label', { hasText: 'Test fixture: first telling' }).click();
     const svg = page.locator('.tree__svg');
@@ -160,7 +161,7 @@ test.describe('family tree', () => {
 
   test('opens where a line is stated', async ({ page }) => {
     await page.goto('/ramayana/tree');
-    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    await page.locator('.tree__frame[data-live]').waitFor();
     // The fixture's one divine line; the archive's own families (Hanuman and Vayu, among others) draw divine lines too.
     const edge = page.locator(`.tree__edge--divine[data-t~="${FIRST}"] .tree__edge-hit`);
     await edge.dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
@@ -178,6 +179,13 @@ test.describe('family tree', () => {
     await page.evaluate(() => (window.location.hash = '#focus=person.e2e-fixture-twin-prince'));
     await expect(node(page, p('twin-prince'))).toHaveAttribute('data-focus', 'true');
     await expect(node(page, p('heir'))).not.toHaveAttribute('data-focus', 'true');
+  });
+
+  test('draws the tree when the #focus= of a link cannot be decoded', async ({ page }) => {
+    await page.goto('/ramayana/tree/e2e-fixture-first-house#focus=%');
+    await page.locator('.tree__frame[data-live] .tree__svg').waitFor();
+    await expect(node(page, p('heir'))).toBeVisible();
+    await expect(page.locator('.tree__node[data-focus]')).toHaveCount(0);
   });
 
   test('names the name-only sons of a catalogue without linking them into the archive', async ({ page }) => {

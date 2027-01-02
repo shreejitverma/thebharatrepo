@@ -333,6 +333,8 @@
   fill: var(--ink);
   font-family: var(--font-ui);
   font-size: 12.5px;
+  /* As in a tree's boxes (.tree__node text). */
+  text-rendering: geometricPrecision;
 }
 
 .family-mini__box--focus text {
@@ -505,6 +507,9 @@
   fill: var(--ink);
   font-family: var(--font-ui);
   font-size: 13px;
+  /* The build breaks the lines for a box of a fixed width, so they must be as wide as the font says at every zoom. Else
+     Linux sets each letter on a whole pixel, and a long qualifier runs out of its box. */
+  text-rendering: geometricPrecision;
 }
 
 .tree__node .tree__qualifier {
@@ -700,6 +705,7 @@
   font-family: var(--font-ui);
   font-size: 10px;
   font-weight: 700;
+  text-rendering: geometricPrecision;
 }
 
 .tree__edge-hit {
@@ -739,6 +745,7 @@
 
 .tree__pop .cite__pop {
   margin: 0;
+  white-space: pre-line;
 }
 
 .tree__pop-title {
@@ -817,6 +824,30 @@
 
 .tree__list {
   margin-top: 8px;
+}
+
+/* Keep the drawing and the complete list searchable while skipping offscreen layout on the largest tree.
+   The canvas fills a sized frame. For the list, reserve the measured average per person until the browser
+   knows its height. At phone widths more names and bonds wrap, particularly in English. */
+@media screen {
+  .tree-page--all-houses .tree__canvas,
+  .tree-page--all-houses .tree-list {
+    content-visibility: auto;
+  }
+
+  .tree-page--all-houses .tree-list {
+    contain-intrinsic-block-size: auto calc(var(--tree-people) * var(--tree-row, 5rem));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .tree-page--all-houses .tree-list {
+    --tree-row: 7.25rem;
+  }
+
+  .tree-page--all-houses .tree-list:lang(hi) {
+    --tree-row: 6rem;
+  }
 }
 
 .tree-list,

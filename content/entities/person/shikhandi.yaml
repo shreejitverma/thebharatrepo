@@ -85,7 +85,7 @@ bonds:
     target: person.yudhishthira
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.161.5-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.161.1-7" }
     note: Set to face Bhishma in the order of battle.
   - bond: boon-from
     target: person.sthuna

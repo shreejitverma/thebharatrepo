@@ -20,7 +20,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.45-46" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.70.36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.70.35-36" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.82.1-7" }
   - text: >-
       In the first battle under Karna the king of the Kulutas challenges Bhima, elephant against elephant. They
@@ -36,9 +36,10 @@ claims:
       asked for help.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.20.8" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.59" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.4.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.20.7-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.54-61" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.4.1-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.4.23-25" }
 corpus:
   - mahabharata
 attested:

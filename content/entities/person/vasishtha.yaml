@@ -71,7 +71,7 @@ claims:
   - text: >-
       In the Mahabharata he is also called Apava, a son of Varuna. Krishna tells how the fire, fed by
       Kartavirya Arjuna, burns the empty hermitage and forest of Varuna's son, and how Apava in anger
-      curses the king that Rama will cut off his arms in battle.
+      curses the king that Rama Jamadagnya (Parashurama) will cut off his arms in battle.
     grade: D
     telling: mbh-ce
     sources:
@@ -150,7 +150,7 @@ bonds:
     telling: mbh-ce-apparatus
     speaker: person.bhishma
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13 App.I.7.25-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13 App.I.7.24-26" }
   - bond: child-of
     target: person.varuna
     role: father
@@ -158,7 +158,7 @@ bonds:
     telling: mbh-ce-apparatus
     speaker: person.bhishma
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13 App.I.7.25-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13 App.I.7.24-26" }
 tags:
   - ramayana
   - rishi

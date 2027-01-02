@@ -17,19 +17,20 @@ summaries:
     Yudhishthira came and saved him. Nobody knows where this place was.
   teen: >-
     The year at Vishakhayupa is a pause between the heights of the Himalaya and the last part of the exile. The
-    epic compares the forest with the garden of the gandharva Chitraratha. Then a serpent in a mountain cleft does
-    what no enemy has managed: it holds Bhima so that he cannot move. Strength is no use here; Yudhishthira sets
-    him free. The priest Dhaumya had already named the place as one where gods once practised austerity.
+    epic compares the forest with Chaitraratha, the grove of Kubera. Then a serpent in a mountain cleft does what no
+    enemy has managed: it holds Bhima so that he cannot move. Strength is no use here; Yudhishthira sets him free. The
+    priest Dhaumya had already named the place as one where gods once practised austerity.
 region: "On the mountain of the Yamuna, in epic geography"
 datings:
   - { profile: mbh-war, phase: exile }
 claims:
   - text: >-
       After a night with king Subahu, the brothers go to the mountain of the Yamuna, make their home at Vishakhayupa
-      and live a full year in a forest like the garden of Chitraratha.
+      and live a full year in a forest like Chaitraratha, the grove of Kubera.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.174.12-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.79.6" }
   - text: >-
       In a mountain cleft there a hungry serpent grips Bhima, and Yudhishthira frees him.
     grade: D

@@ -47,6 +47,7 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.12" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.24-36" }
   - text: >-
       The Vishnu Purana tells it almost the same way. There Indra presses his head to Raji's feet, Raji
@@ -80,7 +81,7 @@ bonds:
     relation: grandparent
     telling: harivamsha-ce
     sources:
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.18" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 21.17-18" }
     note: >-
       His mother Prabha is Svarbhanu's daughter.
 tags:
