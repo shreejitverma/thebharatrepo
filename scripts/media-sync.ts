@@ -21,7 +21,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { contentRoots, loadContentUncached } from '../src/lib/content/load';
 import { IMMUTABLE } from '../src/lib/hosting/cloudflare';
-import { FORMATS, MEDIA_TYPES, MEDIA_VERSION, commonsKey, loadMedia, objectKey, readLock, writeLock, type LockedPicture, type MediaLock, type PictureFormat } from '../src/lib/content/media';
+import { LOCK_FILE, FORMATS, MEDIA_TYPES, MEDIA_VERSION, commonsKey, loadMedia, objectKey, readLock, writeLock, type LockedPicture, type MediaLock, type PictureFormat } from '../src/lib/content/media';
 import { verifiedImage } from '../src/lib/content/verification';
 import { directoryStore, s3Store, type MediaStore } from './media-store';
 
@@ -145,8 +145,16 @@ export async function syncPictures({ wanted, originals, store, lock, save, dryRu
   for (const picture of wanted) {
     const file = path.join(originals, picture.file);
     const locked = Object.hasOwn(lock.pictures, picture.key) ? lock.pictures[picture.key] : undefined;
+    const absent = locked && store
+      ? locked.widths.flatMap((w) => FORMATS.map((f) => objectKey(locked.name, w, f))).filter((key) => !stored.has(key))
+      : [];
+    if (absent.length && !dryRun) {
+      delete lock.pictures[picture.key];
+      save(lock);
+    }
     if (!fs.existsSync(file)) {
-      if (!locked) result.missing.push(`${picture.key}: no ${picture.file} in the folder of originals`);
+      if (absent.length) result.problems.push(`${picture.key}: missing ${absent.join(', ')} and no original to repair them`);
+      else if (!locked) result.missing.push(`${picture.key}: no ${picture.file} in the folder of originals`);
       else if (locked.name !== pictureName(locked.original, picture.credit, picture.zoom)) result.warnings.push(`${picture.key}: its credit or the encoder settings changed, and ${picture.file} is not in the folder, so it keeps its earlier sizes`);
       else result.current.push(picture.key);
       continue;
@@ -158,7 +166,7 @@ export async function syncPictures({ wanted, originals, store, lock, save, dryRu
       continue;
     }
     const name = pictureName(digest, picture.credit, picture.zoom);
-    if (locked?.name === name && (!store || locked.widths.every((w) => FORMATS.every((f) => stored.has(objectKey(name, w, f)))))) {
+    if (locked?.name === name && !absent.length) {
       result.current.push(picture.key);
       continue;
     }
@@ -182,7 +190,13 @@ export async function syncPictures({ wanted, originals, store, lock, save, dryRu
         if (fresh.includes(v)) {
           if (!back.body.equals(v.body)) throw new Error(`${key} came back different from what was sent`);
         } else {
-          const meta = await sharp(back.body).metadata();
+          const image = sharp(back.body, { failOn: 'warning' });
+          const meta = await image.metadata();
+          const format = meta.format === 'heif' && meta.compression === 'av1' ? 'avif' : meta.format;
+          if (format !== v.format) throw new Error(`${key} has the wrong image format`);
+          if (meta.xmp?.toString() !== xmp(picture.credit) || !meta.exif?.includes(ascii(picture.credit.creator)) ||
+              !meta.exif.includes(ascii(`${picture.credit.license}. ${picture.credit.source}`))) throw new Error(`${key} lacks the expected credit`);
+          await image.raw().toBuffer();
           if (meta.width !== v.width || meta.height !== v.height) throw new Error(`${key} is ${meta.width} by ${meta.height}, not ${v.width} by ${v.height}`);
         }
         sizes[v.format].push(back.body.length);
@@ -219,10 +233,14 @@ async function fetchOriginals(wanted: readonly Wanted[], originals: string): Pro
   }
 }
 
+export function lockForStore(name?: string): string {
+  return name && name !== 'r2' ? path.resolve(name, 'trial-media.lock.json') : path.resolve(LOCK_FILE);
+}
+
 function storeFor(name: string): MediaStore {
   if (name !== 'r2') return directoryStore(path.resolve(name));
   const need = (variable: string) => process.env[variable] || (() => { throw new Error(`${variable} must be set in the environment to write to the bucket (docs/media.md)`); })();
-  return s3Store({ endpoint: `https://${need('R2_ACCOUNT_ID')}.r2.cloudflarestorage.com`, bucket: process.env.R2_BUCKET ?? 'thebharatrepo-media', accessKeyId: need('R2_ACCESS_KEY_ID'), secretAccessKey: need('R2_SECRET_ACCESS_KEY') });
+  return s3Store({ endpoint: `https://${need('R2_ACCOUNT_ID')}.r2.cloudflarestorage.com`, bucket: 'thebharatrepo-media', accessKeyId: need('R2_ACCESS_KEY_ID'), secretAccessKey: need('R2_SECRET_ACCESS_KEY') });
 }
 
 async function main(): Promise<number> {
@@ -240,7 +258,8 @@ async function main(): Promise<number> {
   const only = value('--only');
   const wanted = wantedPictures().filter((w) => !only || w.key.includes(only));
   if (args.includes('--fetch') && !dryRun) await fetchOriginals(wanted, originals);
-  const r = await syncPictures({ wanted, originals: path.resolve(originals), store: store ? storeFor(store) : null, lock: readLock(), save: writeLock, dryRun, today: new Date().toISOString().slice(0, 10), log: (line) => console.log(`  ${line}`) });
+  const file = lockForStore(store);
+  const r = await syncPictures({ wanted, originals: path.resolve(originals), store: store ? storeFor(store) : null, lock: readLock(file), save: (lock) => writeLock(lock, file), dryRun, today: new Date().toISOString().slice(0, 10), log: (line) => console.log(`  ${line}`) });
   const list = (what: string, items: string[]) => {
     if (items.length) console.log(`media-sync: ${items.length} ${what}:\n${items.slice(0, 20).map((i) => `  ${i}`).join('\n')}${items.length > 20 ? `\n  ...and ${items.length - 20} more` : ''}`);
   };

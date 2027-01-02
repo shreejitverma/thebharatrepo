@@ -59,7 +59,10 @@ git diff content/media.lock.json                                          # one 
 
 A run uploads only names the bucket does not have, reads every file back, and compares it with what was sent.
 It can be stopped and started again at any point.
-A sync to another folder writes the lock file too: run `git checkout content/media.lock.json` after a trial.
+Directory trials use `trial-media.lock.json` in the trial folder.
+Only a sync to the fixed `thebharatrepo-media` bucket updates the production lock.
+A missing variant without an original fails the sync and removes the picture from the verified set.
+Resumed uploads must decode completely with the expected format, dimensions and embedded credit.
 
 The keys come from R2, Manage API tokens, Create API token: Object Read and Write, this one bucket, no expiry needed on the owner's Mac.
 CI needs none: it never uploads.

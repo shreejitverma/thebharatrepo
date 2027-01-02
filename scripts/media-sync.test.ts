@@ -1,3 +1,4 @@
+import { createHash, createHmac } from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -6,7 +7,7 @@ import sharp from 'sharp';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { readLock, servedPicture, writeLock, type MediaLock } from '../src/lib/content/media';
 import { directoryStore, s3Store, signedHeaders, type MediaStore } from './media-store';
-import { commonsFile, makeVariants, pictureName, syncPictures, wantedPictures, type EmbeddedCredit, type Wanted } from './media-sync';
+import { lockForStore, commonsFile, makeVariants, pictureName, syncPictures, wantedPictures, type EmbeddedCredit, type Wanted } from './media-sync';
 
 const credit: EmbeddedCredit = { creator: 'Zoë Ñandú', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:X.jpg', title: 'X.jpg', ai: false };
 const picture: Wanted = { key: 'commons:File:A b.jpg', file: commonsFile('File:A b.jpg'), credit, zoom: false };
@@ -79,6 +80,49 @@ describe('media-sync', () => {
     expect(second.result).toMatchObject({ uploaded: [], current: [picture.key] });
     expect(second.saves).toEqual([]);
   }, 30_000);
+
+  it('keeps a trial lock separate even when the trial directory is content', async () => {
+    const trial = path.join(dir, 'bucket');
+    await original(100, 80);
+    const file = lockForStore(trial);
+    await sync(directoryStore(trial), readLock(file), { save: (lock) => writeLock(lock, file) });
+    expect(path.dirname(file)).toBe(trial);
+    expect(readLock(file).pictures[picture.key]).toBeDefined();
+    expect(lockForStore('content')).not.toBe(lockForStore('r2'));
+    expect(lockForStore('r2')).toBe(path.resolve('content/media.lock.json'));
+  });
+
+  it('drops unverifiable sizes when both an original and a locked variant disappear', async () => {
+    await original(100, 80);
+    const store = directoryStore(path.join(dir, 'bucket'));
+    const lock: MediaLock = { version: 1, pictures: {} };
+    await sync(store, lock);
+    fs.renameSync(path.join(dir, 'originals'), path.join(dir, 'offline'));
+    const missing = { ...store, list: async () => new Set([...(await store.list('v1/'))].filter((k) => !k.endsWith('.webp'))) };
+    const { result, saves } = await sync(missing, lock);
+    expect(result.current).toEqual([]);
+    expect(result.problems.join()).toContain('100.webp');
+    expect(saves).toEqual([0]);
+    expect(servedPicture(picture.key, { on: true, lock })).toBeNull();
+  });
+
+  it('refuses to resume with truncated, wrongly encoded or uncredited objects', async () => {
+    await original(320, 230);
+    const good = directoryStore(path.join(dir, 'bucket'));
+    const lock: MediaLock = { version: 1, pictures: {} };
+    await sync(good, lock);
+    const key = `v1/${lock.pictures[picture.key].name}/320.avif`;
+    const object = (await good.get(key))!;
+    const invalid = [object.body.subarray(0, -40), await sharp(object.body).webp().toBuffer(), await sharp(object.body).avif().toBuffer()];
+    for (const body of invalid) {
+      const empty: MediaLock = { version: 1, pictures: {} };
+      const store = { ...good, get: async (k: string) => k === key ? { ...object, body } : good.get(k) };
+      const first = await sync({ ...store, list: async () => new Set(), put: async () => undefined }, empty);
+      expect(first.result.problems.join()).toContain('came back different');
+      expect((await sync(store, empty)).result.problems).toHaveLength(1);
+      expect(empty.pictures).toEqual({});
+    }
+  });
 
   it('writes nothing in a dry run', async () => {
     await original(700, 500);
@@ -160,6 +204,29 @@ describe('the lock file', () => {
   });
 });
 
+// Independent fixtures for this server's fixed date, scope and three request shapes.
+// Python hmac.digest, starting with AWS4secret and applying 20270101, auto, s3, aws4_request.
+const signingKey = Buffer.from('812c8160ea6742918bff2b808d024aa372f4ededdfcc1dcbac2d7884dcb8c65d', 'hex');
+function authenticated(request: http.IncomingMessage, url: URL, body: Buffer) {
+  const headers = request.headers;
+  const payload = createHash('sha256').update(body).digest('hex');
+  if (headers['x-amz-content-sha256'] !== payload || headers['x-amz-date'] !== '20270101T000000Z') return false;
+  const put = request.method === 'PUT';
+  if (put && headers['if-none-match'] !== '*') return false;
+  const names = (put ? 'cache-control;content-type;host;if-none-match;' : 'host;') + 'x-amz-content-sha256;x-amz-date';
+  const token = url.searchParams.get('continuation-token');
+  const query = url.pathname === '/pictures'
+    ? (token ? `continuation-token=${encodeURIComponent(token)}&` : '') + 'list-type=2&prefix=v1%2F'
+    : '';
+  const canonical = [
+    request.method, url.pathname, query,
+    ...names.split(';').map((name) => `${name}:${headers[name]}`), '', names, payload,
+  ].join('\n');
+  const digest = createHash('sha256').update(canonical).digest('hex');
+  const signature = createHmac('sha256', signingKey).update(`AWS4-HMAC-SHA256\n20270101T000000Z\n20270101/auto/s3/aws4_request\n${digest}`).digest('hex');
+  return headers.authorization === `AWS4-HMAC-SHA256 Credential=id/20270101/auto/s3/aws4_request, SignedHeaders=${names}, Signature=${signature}`;
+}
+
 describe('the S3 store', () => {
   it('signs requests as AWS documents it', () => {
     const keys = { accessKeyId: 'AKIAIOSFODNN7EXAMPLE', secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY', region: 'us-east-1', now: new Date('2013-05-24T00:00:00Z') };
@@ -178,16 +245,12 @@ describe('the S3 store', () => {
       const chunks: Buffer[] = [];
       request.on('data', (c: Buffer) => chunks.push(c)).on('end', () => {
         const body = Buffer.concat(chunks);
-        const expected = signedHeaders(
-          { method: request.method ?? '', url: new URL(request.url ?? '/', `http://${request.headers.host}`), body, headers: Object.fromEntries(['content-type', 'cache-control', 'if-none-match'].flatMap((h) => (request.headers[h] ? [[h, String(request.headers[h])]] : []))) },
-          { accessKeyId: 'id', secretAccessKey: 'secret', now: new Date('2027-01-01T00:00:00Z') },
-        );
-        if (request.headers.authorization !== expected.authorization) return response.writeHead(403).end('SignatureDoesNotMatch');
+        if (!authenticated(request, url, body)) return response.writeHead(403).end('SignatureDoesNotMatch');
         const key = decodeURIComponent(url.pathname.slice('/pictures/'.length));
         if (request.method === 'GET' && !key) {
           const keys = [...objects.keys()].filter((k) => k.startsWith(url.searchParams.get('prefix') ?? '')).sort();
-          const from = Number(url.searchParams.get('continuation-token') ?? 0);
-          const more = from + 2 < keys.length ? `<NextContinuationToken>${from + 2}</NextContinuationToken>` : '';
+          const from = Number(url.searchParams.get('continuation-token')?.split('+')[0] ?? 0);
+          const more = from + 2 < keys.length ? `<NextContinuationToken>${from + 2}+/=</NextContinuationToken>` : '';
           return response.writeHead(200).end(`<ListBucketResult>${keys.slice(from, from + 2).map((k) => `<Contents><Key>${k}</Key></Contents>`).join('')}${more}</ListBucketResult>`);
         }
         if (request.method === 'PUT') {
