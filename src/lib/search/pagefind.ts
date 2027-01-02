@@ -164,6 +164,9 @@ export function facetCounts(counts: FilterCounts): FilterCounts {
 
 const fragmentIds = new WeakMap<Pick<Pagefind, 'search'>, Set<string>>();
 
+/** The name index names a record that the loaded index does not have: a deploy replaced the files since the page was opened. */
+export class IndexUpdatedError extends Error {}
+
 /** A name absent from ranked hits may be an alternate spelling or a newer deployment.
  * Ask the loaded index for its IDs once, without downloading result fragments. */
 export async function pinCurrent(pagefind: Pick<Pagefind, 'search'>, ranked: PagefindResult[], groups: readonly PagefindResult[][]): Promise<PagefindResult[]> {
@@ -177,7 +180,7 @@ export async function pinCurrent(pagefind: Pick<Pagefind, 'search'>, ranked: Pag
       fragmentIds.set(pagefind, ids);
     }
     for (const hit of exact) {
-      if (!ids.has(hit.id)) throw new Error('the search index was updated, reload the page');
+      if (!ids.has(hit.id)) throw new IndexUpdatedError(`the loaded search index has no record ${hit.id}, which the name index has`);
     }
   }
   return pinExact(ranked, groups);

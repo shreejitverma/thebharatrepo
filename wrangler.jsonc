@@ -1,5 +1,5 @@
 // The configuration with every switch off (src/lib/hosting/switches.ts). Each build writes the one it is served and deployed with,
-// this file and what its switches change, to build/cloudflare/wrangler.json (wranglerConfig in src/lib/hosting/cloudflare.ts).
+// this file and what its switches change, to build/cloudflare/wrangler.json (deployments in src/lib/hosting/deployments.ts).
 //
 // Cloudflare Workers static assets: the whole site is static files (the export in out/, laid out by
 // scripts/build-cloudflare.ts), with a small Worker in front of the few paths that need a decision at request time.

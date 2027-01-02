@@ -53,13 +53,6 @@ function writeEntries(locale: Locale, entries: readonly KcItem[]): void {
   fs.renameSync(staging, entryDir);
 }
 
-// Remove only the previous layout's generated wheel files.
-for (const locale of LOCALE_CODES) {
-  for (const name of ['kaalchakra', 'kaalchakra-names.json', 'kaalchakra-search.json']) {
-    fs.rmSync(path.join(pub, locale, 'data', name), { recursive: true, force: true });
-  }
-}
-
 // Every language's text first and the core last: a reader that sees the new core finds the files of the same version already in place.
 for (const locale of LOCALE_CODES) {
   if (locale === DEFAULT_LOCALE) continue;

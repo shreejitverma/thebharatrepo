@@ -82,7 +82,8 @@
     "errors": {
       "load": "the search index could not be loaded",
       "search": "the search failed",
-      "more": "loading more results failed"
+      "more": "loading more results failed",
+      "updated": "The archive was updated a moment ago. Load the page again to search it."
     },
     "unavailableHelp": "Browse the {archive}, the {bibliography} or the {kaalchakra} instead.",
     "archiveLink": "archive",

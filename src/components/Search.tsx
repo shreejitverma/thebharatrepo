@@ -26,6 +26,7 @@ import { hitsIn, loadNamePack } from '@/lib/search/names';
 import { rich } from '@/i18n/rich';
 import {
   HOUSE_FILTER,
+  IndexUpdatedError,
   excerptWithEllipses,
   facetCounts,
   isGenuineResult,
@@ -65,11 +66,8 @@ export type SearchTerms = Messages['search']['ui'];
 /** The labels the filters and results show, in the page language: part of the `labels` namespace. */
 export type SearchLabels = Pick<Messages['labels'], 'kind' | 'category' | 'grade' | 'gradeTitle' | 'lens'>;
 
-/** A failure to show: the browser's own message when it gave one, else the fallback message named here. */
-interface SearchError {
-  fallback: keyof SearchTerms['errors'];
-  message: string;
-}
+/** A failure to show, by its message in the page language; the technical reason goes to the console only. */
+type SearchError = keyof SearchTerms['errors'];
 
 type Outcome =
   | { status: 'idle'; counts: FilterCounts }
@@ -130,7 +128,10 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
   useEffect(() => {
     loadPagefind(locale)
       .then(setHandle)
-      .catch((e: Error) => setError({ fallback: 'load', message: e.message }));
+      .catch((e: unknown) => {
+        console.error(e);
+        setError('load');
+      });
   }, [locale]);
 
   useEffect(() => {
@@ -221,10 +222,11 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
       // The rest of the first page renders below the first batch, so nothing visible moves.
       const rest = await Promise.all(results.slice(FIRST_BATCH, PAGE_SIZE).map((r) => r.data()));
       if (!cancelled) setOutcome((o) => (o && o.status === 'done' && o.for === key ? { ...o, items: [...o.items, ...rest], complete: true } : o));
-    })().catch((e: Error) => {
+    })().catch((e: unknown) => {
       if (!cancelled) {
+        console.error(e);
         setOutcome((previous) => previous?.status === 'done' && previous.for !== key ? null : previous);
-        setError({ fallback: 'search', message: e.message });
+        setError(e instanceof IndexUpdatedError ? 'updated' : 'search');
       }
     });
     return () => {
@@ -255,7 +257,8 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
       setError(null);
       focusResult.current = from;
     } catch (e) {
-      setError({ fallback: 'more', message: (e as Error).message });
+      console.error(e);
+      setError('more');
     } finally {
       setLoadingMore(false);
     }
@@ -327,7 +330,8 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
   const indexed = Object.values(outcome?.status === 'idle' ? (outcome.counts.kind ?? {}) : {}).reduce((a, b) => a + b, 0);
 
   let status: string;
-  if (error) status = fmt(t.status.unavailable, { error: error.message || t.errors[error.fallback] });
+  if (error === 'updated') status = t.errors.updated;
+  else if (error) status = fmt(t.status.unavailable, { error: t.errors[error] });
   else if (!handle) status = t.status.loadingIndex;
   else if (!isActive(state)) status = indexed ? plural(locale, indexed, t.status.indexed) : t.status.idle;
   else if (!current) status = t.status.searching;

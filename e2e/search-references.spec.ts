@@ -43,29 +43,35 @@ test.describe('search', () => {
     expect(errors).toEqual([]);
   });
 
-  test('an open tab rejects a newer fragment for an already ranked URL', async ({ page }) => {
-    await page.goto('/search?q=Ashok');
+  for (const { path, query, entry, message } of [
+    { path: '/search', query: ['Ashok', 'Ashoka'], entry: '/archive/person/ashoka', message: 'The archive was updated a moment ago. Load the page again to search it.' },
+    { path: '/hi/search', query: ['अशो', 'अशोक'], entry: '/hi/archive/person/ashoka', message: 'संग्रह अभी-अभी अद्यतन हुआ है। खोजने के लिए पृष्ठ फिर से लोड करें।' },
+  ]) test(`an open tab on ${path} whose index was replaced asks for a reload in the page language`, async ({ page }) => {
+    await page.goto(`${path}?q=${encodeURIComponent(query[0])}`);
     await expect(results(page).first()).toBeVisible();
     await page.route('**/pagefind/names/**', async (route) => {
       const response = await route.fetch();
       const pack = await response.json();
-      const ashoka = pack.records.find((r: { url: string }) => r.url === '/archive/person/ashoka');
+      const ashoka = pack.records.find((r: { url: string }) => r.url === entry);
       if (ashoka) ashoka.id = 'different-build';
       await route.fulfill({ response, json: pack });
     });
-    await page.getByLabel('Search entities, articles and sources').fill('Ashoka');
-    await expect(page.getByText(/^Search is unavailable:/)).toBeVisible();
-    await expect(results(page).locator('a[href="/archive/person/ashoka"]')).toHaveCount(0);
+    await page.locator('#search-q').fill(query[1]);
+    await expect(page.locator('.search-status')).toHaveText(message);
+    await expect(results(page).locator(`a[href="${entry}"]`)).toHaveCount(0);
   });
 
-  test('a failed exact name lookup retries once and shows the search error', async ({ page }) => {
+  for (const { path, message } of [
+    { path: '/search', message: 'Search is unavailable: the search failed.' },
+    { path: '/hi/search', message: 'खोज उपलब्ध नहीं है: खोज विफल रही।' },
+  ]) test(`a failed exact name lookup on ${path} retries once and shows the search error in the page language`, async ({ page }) => {
     let requests = 0;
     await page.route('**/pagefind/names/**', (route) => {
       requests += 1;
       return route.fulfill({ status: 503 });
     });
-    await page.goto('/search?q=Ashoka');
-    await expect(page.getByText(/^Search is unavailable:/)).toBeVisible();
+    await page.goto(`${path}?q=Ashoka`);
+    await expect(page.locator('.search-status')).toHaveText(message);
     expect(requests).toBe(2);
     await expect(results(page)).toHaveCount(0);
   });

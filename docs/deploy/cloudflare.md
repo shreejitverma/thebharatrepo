@@ -231,6 +231,7 @@ Now the export is built with a placeholder, and the build replaces it with a has
 The router compares that id to notice that a page is older than the code it is about to load, which a hash of the code does exactly.
 
 Measured on the real content: two builds of the same content are the same, byte for byte, in all 40,320 files; editing the summary of one record changes 125 files (0.3%): its pages, its packs, the files of the whole archive, and about 100 chunks of the English search index.
+Adding a record changes more: Pagefind bundles its fragments in page order, so a new page shifts the bundles after it and renames up to about 3,360 search files a language.
 A change of the client code still changes every page, as it must.
 
 **HTML has no `ETag`, and nothing in this repository can give it one.**

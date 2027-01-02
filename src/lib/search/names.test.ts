@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { pinCurrent, type PagefindSearchResponse } from './pagefind';
+import { IndexUpdatedError, pinCurrent, type PagefindSearchResponse } from './pagefind';
 import { emptySelection } from './facets';
 import { NAME_PACKS, hitsIn, loadNamePack, namePackOf, packNames, startOf, type NamedRecord } from './names';
 import { exactHash, exactKey, exactValues, nameOnlyValues } from './normalise';
@@ -26,7 +26,7 @@ describe('the name index', () => {
     const [hit] = ask('vardhamana').groups.flat();
     const old = { ...hit, id: 'old' };
     const pagefind = { search: async (): Promise<PagefindSearchResponse> => ({ results: [old], filters: {}, totalFilters: {}, unfilteredResultCount: 1 }) };
-    await expect(pinCurrent(pagefind, [old], [[hit]])).rejects.toThrow(/updated/);
+    await expect(pinCurrent(pagefind, [old], [[hit]])).rejects.toBeInstanceOf(IndexUpdatedError);
     await expect(pinCurrent(pagefind, [], [[old]])).resolves.toEqual([old]);
   });
 

@@ -12,7 +12,7 @@
   "preview_urls": false,
   "observability": { "enabled": true, "head_sampling_rate": 0.1 },
   "assets": {
-    // What the endpoints read: the open data, the agents' index and the Markdown pages (agentAssets in scripts/build-cloudflare.ts).
+    // What the endpoints read: the open data, the agents' index and the Markdown pages (layOutAgentAssets in scripts/cloudflare-assets.ts).
     "directory": "./build/cloudflare/agents-assets",
     "binding": "ASSETS",
     "html_handling": "none",

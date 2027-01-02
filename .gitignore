@@ -49,8 +49,7 @@ next-env.d.ts
 /staging/
 /public/pagefind/
 /public/data/
-# the files of each language other than English: its Kaalchakra text and its search index
-/public/[a-z][a-z]/data/
+# the search index of each language other than English
 /public/[a-z][a-z]/pagefind/
 # staging directories of the open data export, left behind only if the export is killed
 /public/.data-export-*/
