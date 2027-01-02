@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { pinCurrent, type PagefindSearchResponse } from './pagefind';
 import { emptySelection } from './facets';
 import { NAME_PACKS, hitsIn, loadNamePack, namePackOf, packNames, startOf, type NamedRecord } from './names';
 import { exactHash, exactKey, exactValues, nameOnlyValues } from './normalise';
@@ -19,6 +20,14 @@ describe('the name index', () => {
     expect(ids(ask('The VARDHAMANA.').groups)).toEqual([[], ['mahavira'], [], []]);
     expect(ask('nobody').groups.flat()).toEqual([]);
     expect(ask(' . ')).toEqual({ groups: [], counts: {} });
+  });
+
+  it('rejects an unknown fragment hash but preserves unranked alternate names from the same index', async () => {
+    const [hit] = ask('vardhamana').groups.flat();
+    const old = { ...hit, id: 'old' };
+    const pagefind = { search: async (): Promise<PagefindSearchResponse> => ({ results: [old], filters: {}, totalFilters: {}, unfilteredResultCount: 1 }) };
+    await expect(pinCurrent(pagefind, [old], [[hit]])).rejects.toThrow(/updated/);
+    await expect(pinCurrent(pagefind, [], [[old]])).resolves.toEqual([old]);
   });
 
   it('keeps to the selected filters, and counts what it found by facet', () => {

@@ -43,6 +43,21 @@ test.describe('search', () => {
     expect(errors).toEqual([]);
   });
 
+  test('an open tab rejects a newer fragment for an already ranked URL', async ({ page }) => {
+    await page.goto('/search?q=Ashok');
+    await expect(results(page).first()).toBeVisible();
+    await page.route('**/pagefind/names/**', async (route) => {
+      const response = await route.fetch();
+      const pack = await response.json();
+      const ashoka = pack.records.find((r: { url: string }) => r.url === '/archive/person/ashoka');
+      if (ashoka) ashoka.id = 'different-build';
+      await route.fulfill({ response, json: pack });
+    });
+    await page.getByLabel('Search entities, articles and sources').fill('Ashoka');
+    await expect(page.getByText(/^Search is unavailable:/)).toBeVisible();
+    await expect(results(page).locator('a[href="/archive/person/ashoka"]')).toHaveCount(0);
+  });
+
   test('a failed exact name lookup retries once and shows the search error', async ({ page }) => {
     let requests = 0;
     await page.route('**/pagefind/names/**', (route) => {

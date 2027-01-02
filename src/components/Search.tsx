@@ -33,7 +33,7 @@ import {
   matchedWords,
   pagefindDirectory,
   exactHits,
-  pinExact,
+  pinCurrent,
   prepareQuery,
   similarSpellings,
   type FilterCounts,
@@ -179,7 +179,7 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
         searchFiltered(),
       ]);
       // Exact hits go first, so their fragments load with the first batch and the first paint is in final order.
-      const ranked = pinExact(filtered[0].results, groups);
+      const ranked = await pinCurrent(pagefind, filtered[0].results, groups);
       const firstData = ranked.slice(0, FIRST_BATCH).map((r) => r.data());
       // Without filters the probe's top hit is usually among the first batch: reuse its fragment.
       const probeTop = probe?.results[0];

@@ -162,6 +162,27 @@ export function facetCounts(counts: FilterCounts): FilterCounts {
   return Object.fromEntries(FACETS.filter((f) => counts[f]).map((f) => [f, counts[f]]));
 }
 
+const fragmentIds = new WeakMap<Pick<Pagefind, 'search'>, Set<string>>();
+
+/** A name absent from ranked hits may be an alternate spelling or a newer deployment.
+ * Ask the loaded index for its IDs once, without downloading result fragments. */
+export async function pinCurrent(pagefind: Pick<Pagefind, 'search'>, ranked: PagefindResult[], groups: readonly PagefindResult[][]): Promise<PagefindResult[]> {
+  const exact = groups.flat();
+  if (!exact.length) return ranked;
+  const present = new Set(ranked.map((r) => r.id));
+  if (exact.some((hit) => !present.has(hit.id))) {
+    let ids = fragmentIds.get(pagefind);
+    if (!ids) {
+      ids = new Set((await pagefind.search(null)).results.map((r) => r.id));
+      fragmentIds.set(pagefind, ids);
+    }
+    for (const hit of exact) {
+      if (!ids.has(hit.id)) throw new Error('the search index was updated, reload the page');
+    }
+  }
+  return pinExact(ranked, groups);
+}
+
 /**
  * Puts the exact-name hits first, then the ranked results without them. `groups` are the hits by how the name is
  * theirs, best first (lookupValues in ./normalise.ts): titled with it, having it as an alternate name, sharing it with
