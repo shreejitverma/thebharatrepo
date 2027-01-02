@@ -197,7 +197,7 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
       const response = await assets.fetch(markdown ? withPath(request, page.markdown) : request);
       if (response.status === 404) return notFound(request, assets, { ...site, Vary: 'Accept' });
       if (response.status !== 200 && response.status !== 304) return withHeaders(response, site);
-      return withHeaders(response, { ...site, ...(markdown ? { ...page.markdownHeaders, 'Content-Location': page.markdown } : page.pageHeaders), Vary: 'Accept' });
+      return withHeaders(response, { ...site, ...(markdown ? { ...page.markdownHeaders, 'Content-Location': page.markdown, 'X-Markdown-Asset': 'negotiated' } : page.pageHeaders), Vary: 'Accept' });
     }
 
     const withoutExtension = pathname.endsWith('.md') ? pathname.slice(0, -'.md'.length) : null;
@@ -214,7 +214,7 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
         'Content-Signal': routes.contentSignal,
         Vary: 'Accept',
         // The address of what was negotiated, which also tells a deploy that the Worker answered and not the zone's rules (scripts/cloudflare-deploy.ts).
-        ...(isMarkdownFile ? {} : { 'Content-Location': `${pathname}.md` }),
+        ...(isMarkdownFile ? { 'X-Markdown-Asset': pathname } : { 'X-Markdown-Asset': 'negotiated', 'Content-Location': `${pathname}.md` }),
       });
     }
 

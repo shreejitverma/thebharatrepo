@@ -112,7 +112,9 @@ describe('a request the zone rewrote to a page\'s .md address', () => {
   it('is the Markdown where there is one, without the mark of a page the Worker negotiated itself', async () => {
     const zone = (await get('/archive/person/ashoka.md', MARKDOWN)).response;
     expect([zone.status, await zone.text(), zone.headers.get('content-location')]).toEqual([200, '# Ashoka', null]);
+    expect(zone.headers.get('x-markdown-asset')).toBe('/archive/person/ashoka.md');
     const worker = (await get('/archive/person/ashoka', MARKDOWN)).response;
+    expect(worker.headers.get('x-markdown-asset')).not.toBe('/archive/person/ashoka.md');
     expect([worker.status, await worker.text(), worker.headers.get('content-location')]).toEqual([200, '# Ashoka', '/archive/person/ashoka.md']);
   });
 

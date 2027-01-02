@@ -20,10 +20,12 @@ describe('the Cloudflare deploy guard', () => {
   });
 
   it('makes pages static assets only when the zone already answers a request for Markdown', () => {
-    const zone = { status: 200, contentType: 'text/markdown; charset=utf-8', contentLocation: null };
-    expect(markdownRuleProblem(zone)).toBeNull();
-    expect(markdownRuleProblem({ ...zone, contentLocation: '/archive/person/ashoka.md' })).toMatch(/still negotiated by the Worker/);
-    expect(markdownRuleProblem({ ...zone, contentType: 'text/html' })).toMatch(/answered 200 text\/html/);
+    const zone = { status: 200, contentType: 'text/markdown; charset=utf-8', asset: '/home.md' };
+    expect(markdownRuleProblem('/', zone)).toBeNull();
+    expect(markdownRuleProblem('/', { ...zone, asset: null })).toMatch(/no proof/);
+    expect(markdownRuleProblem('/archive/person/ashoka', zone)).toMatch(/no proof/);
+    expect(markdownRuleProblem('/archive/person/ashoka', { ...zone, asset: '/archive/person/ashoka.md' })).toBeNull();
+    expect(markdownRuleProblem('/', { ...zone, contentType: 'text/html' })).toMatch(/answered 200 text\/html/);
   });
 
   it('releases one Worker at a time, rolls back only the one that fails its check, and leaves the later ones alone', async () => {
@@ -44,6 +46,8 @@ describe('the Cloudflare deploy guard', () => {
     // One bad answer while a deploy spreads is not a bad deploy.
     expect((await attempt({ hi: 1 })).error).toBeNull();
     expect(await attempt({ hi: 2 })).toEqual({ error: 'hi failed its check and was rolled back; site not deployed', log: ['deploy agents', 'agents good', 'deploy hi', 'hi bad', 'hi bad', 'rollback hi', 'hi good'] });
+    expect((await attempt({ all: 3 })).error).toMatch(/still failing after rollback/);
+    expect((await attempt({ agents: 2 }, false)).error).toMatch(/rollback failed.*hi and site not deployed/);
     expect((await attempt({ all: 3 })).log.slice(-4)).toEqual(['all bad', 'all bad', 'rollback site', 'all bad']);
     expect((await attempt({ agents: 2 }, false)).log).toEqual(['deploy agents', 'agents bad', 'agents bad', 'rollback agents']);
   });

@@ -66,12 +66,11 @@ function deployableBuild(): BuildStamp {
 
 /**
  * Why pages must not become static assets yet, or null when they may: the zone's rules must already answer a request for Markdown. Without
- * them an agent would get HTML. The answer of a page asked for as Markdown tells which of the two gave it: the Worker
- * names the .md file it negotiated in Content-Location, and a request the zone rewrote asked for that file itself.
+ * them an agent would get HTML. Only a request arriving at the .md path carries its asset marker.
  */
-export function markdownRuleProblem(answer: { status: number; contentType: string; contentLocation: string | null }): string | null {
+export function markdownRuleProblem(page: string, answer: { status: number; contentType: string; asset: string | null }): string | null {
   if (answer.status !== 200 || !answer.contentType.startsWith('text/markdown')) return `answered ${answer.status} ${answer.contentType || 'without a type'} to a request for Markdown`;
-  if (answer.contentLocation) return 'is still negotiated by the Worker, so the zone has no rewrite rule for it';
+  if (answer.asset !== (page === '/' ? '/home.md' : `${page}.md`)) return 'gave no proof of a zone rewrite';
   return null;
 }
 
@@ -79,7 +78,7 @@ async function checkMarkdownRules(site: string): Promise<void> {
   for (const page of ['/', '/archive/person/ashoka', '/history/maurya-empire']) {
     const response = await fetch(`${site}${page}`, { headers: { Accept: 'text/markdown' }, redirect: 'manual' });
     await response.body?.cancel();
-    const problem = markdownRuleProblem({ status: response.status, contentType: response.headers.get('content-type') ?? '', contentLocation: response.headers.get('content-location') });
+    const problem = markdownRuleProblem(page, { status: response.status, contentType: response.headers.get('content-type') ?? '', asset: response.headers.get('x-markdown-asset') });
     if (problem) fail(`staticPages is on, but ${site}${page} ${problem}. Create the two rules that \`npx tsx scripts/zone-rules.ts\` prints, or turn the switch off (docs/deploy/cloudflare.md, "Every page a static asset")`);
   }
 }
@@ -123,13 +122,18 @@ export async function release(workers: BuildStamp['workers'], { deploy, healthy,
     await wait(60);
     if (healthy(part)) continue;
     log(`::error title=Production check failed::Rolling ${worker.id} back to its previous version.`);
-    if (!rollback(worker)) log(`::error title=Rollback failed::${worker.id} could not be rolled back (a first version has nothing before it). See docs/deploy/incident-guide.md.`);
+    const restored = rollback(worker);
+    let outcome = restored ? 'and was rolled back' : 'and rollback failed';
+    if (!restored) log(`::error title=Rollback failed::${worker.id} could not be rolled back (a first version has nothing before it). See docs/deploy/incident-guide.md.`);
     else {
       await wait(20);
-      if (!healthy(part)) log('::error title=Still failing after the rollback::See docs/deploy/incident-guide.md.');
+      if (!healthy(part)) {
+        outcome = 'and is still failing after rollback';
+        log('::error title=Still failing after the rollback::See docs/deploy/incident-guide.md.');
+      }
     }
     const left = workers.slice(workers.indexOf(worker) + 1).map((w) => w.id);
-    fail(`${worker.id} failed its check and was rolled back${left.length ? `; ${left.join(' and ')} not deployed` : ''}`);
+    fail(`${worker.id} failed its check ${outcome}${left.length ? `; ${left.join(' and ')} not deployed` : ''}`);
   }
 }
 

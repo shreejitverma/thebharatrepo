@@ -152,6 +152,10 @@ URL rewrite rules run before cache rules, caches and Workers (<https://developer
 A browser or another cache in between sees `Vary: Accept` on both answers, as today.
 If the rule is deleted or wrong, an agent gets the page as HTML, with its `Link` to the Markdown: a fault for agents, and none for readers.
 
+Before enabling static pages, deploy the Worker with the switches off so it can mark direct Markdown responses.
+The deploy checks that each home and content probe carries the exact rewritten path in `X-Markdown-Asset`.
+Negotiated responses are private and cannot satisfy this check.
+
 A rewritten request with no `.md` file behind it (a listing, an old page, an unknown record) falls through to the Worker, which answers as the page's own address would.
 
 Options compared, at 375 million page views a month, of which 80% are of pages that run the Worker:

@@ -195,6 +195,9 @@ export function discoveryRouting(): { negotiated: Record<string, NegotiatedPage>
     if (rewrite.has.length !== 1 || rewrite.has[0] !== ACCEPTS_MARKDOWN) throw new Error(`the rewrite of ${rewrite.source} has a condition the Cloudflare Worker does not implement`);
     negotiated[rewrite.source] ??= { markdown: rewrite.destination, markdownHeaders: {}, pageHeaders: {} };
   }
+  for (const [path, headers] of files) {
+    if (rewrites.some((rewrite) => rewrite.destination === path)) headers['X-Markdown-Asset'] = path;
+  }
   return { negotiated, files };
 }
 
@@ -331,7 +334,7 @@ export function pageHeaderRules(): [string, string[]][] {
     const page = section === 'archive' ? '/archive/:type/:slug' : `/${section}/:slug`;
     rules.push(
       [page, line({ Link: markdownLink(page), Vary: 'Accept' })],
-      [`${page}.md`, [...takeBack, ...line({ 'Content-Type': 'text/markdown; charset=utf-8', Link: `<${SITE_URL}${page}>; rel="canonical"`, 'Content-Signal': contentSignalValue(), Vary: 'Accept' })]],
+      [`${page}.md`, [...takeBack, ...line({ 'X-Markdown-Asset': `${page}.md`, 'Content-Type': 'text/markdown; charset=utf-8', Link: `<${SITE_URL}${page}>; rel="canonical"`, 'Content-Signal': contentSignalValue(), Vary: 'Accept' })]],
       [`${page}.txt`, takeBack],
     );
   }
