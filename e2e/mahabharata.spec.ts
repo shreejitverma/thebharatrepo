@@ -32,8 +32,12 @@ async function axeClean(page: Page, include: string) {
 }
 
 const node = (page: Page, id: string) => page.locator(`.tree__node[data-id="${id}"]`);
-/** The drawing is read in after the page: what is counted in one go waits for it. */
-const drawn = (page: Page) => expect(page.locator('.tree__frame[data-live] .tree__svg')).toBeVisible();
+/**
+ * The drawing is read in after the page: what is counted in one go waits for it. Not with expect(), which on every look
+ * that finds nothing yet describes the whole page for its error message: on a tree's 13,000 elements that held WebKit's
+ * main thread, and with it the drawing, for longer than the 5 s expect() waits.
+ */
+const drawn = (page: Page) => page.locator('.tree__frame[data-live] .tree__svg').waitFor();
 
 test.describe('hub', () => {
   test('gathers the corpus, its war, texts, tellings and debates, and leaves out what has nothing to show', async ({ page }) => {
@@ -175,7 +179,7 @@ test.describe('two fathers in the tree', () => {
 
   test('opens where the begetter line is stated', async ({ page }) => {
     await page.goto('/mahabharata/tree/fixture-lunar');
-    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    await drawn(page);
     await page.locator('.tree__edge--begetter .tree__edge-hit').dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
     const pop = page.locator('.tree__pop');
     await expect(pop).toBeVisible();
@@ -186,7 +190,7 @@ test.describe('two fathers in the tree', () => {
   test('opens each place a line is stated, and its note, on a line of its own', async ({ page }) => {
     // The variant telling makes Fixture Kesh the child of Fixture Elin at two places, with a note (fixture-kesh.yaml).
     await page.goto('/mahabharata/tree/fixture-lunar');
-    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    await drawn(page);
     const line = page.locator('.tree__edges .tree__edge', { has: page.locator('title', { hasText: 'Fixture Kesh, child of Fixture Elin' }) });
     await line.locator('.tree__edge-hit').dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
     const pop = page.locator('.tree__pop .cite__pop');
@@ -228,7 +232,7 @@ test.describe('two fathers in the tree', () => {
       await page.setViewportSize({ width, height: 900 });
       for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree/fixture-lunar']) {
         await page.goto(path);
-        await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+        await drawn(page);
         expect(await covered(), `${path} at ${width} px`).toEqual([]);
         await page.locator('.tree__tool').last().click();
         expect(await covered(), `${path} at ${width} px, fitted`).toEqual([]);
@@ -269,7 +273,7 @@ test.describe('two fathers in the tree', () => {
     await expect(line.locator('title')).toHaveText('Fixture Osha, child of Fixture Calen, by law; as Fixture Jorun tells it; As told in Fixture epic, main telling (test fixture)');
     await expect(page.locator('.tree__legend')).toContainText('Told by a character, not by the narrator');
     await expect(page.locator('.tree-list li[data-id="person.fixture-osha"] > .tree-list__links')).toContainText('as Fixture Jorun tells it');
-    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    await drawn(page);
     await line.locator('.tree__edge-hit').dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
     await expect(page.locator('.tree__pop')).toContainText('as Fixture Jorun tells it');
     await expect(page.locator('.tree__pop')).toContainText('1.1.64');
@@ -416,7 +420,7 @@ test.describe('qualifiers', () => {
   test('are legible in a fitted tree and in the small drawing of a person on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('/mahabharata/tree');
-    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    await drawn(page);
     /** The size of the small text on the screen: its font size by the scale of the drawing. */
     const size = (selector: string) =>
       page.locator(selector).first().evaluate((el) => {

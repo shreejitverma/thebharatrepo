@@ -46,6 +46,12 @@ export const LOCALES = {
 
 export type Locale = keyof typeof LOCALES;
 
+/**
+ * The interface face's transliteration letters (IAST). No language needs them above the fold, so no page preloads them but
+ * one too large to be laid out again when they arrive (TreeView.tsx).
+ */
+export const IAST_FONT = 'noto-sans-normal-latin-ext-iast-0eb81de2';
+
 /** The source language: its pages keep the unprefixed URLs, and every other language falls back to it. */
 export const DEFAULT_LOCALE: Locale = 'en';
 

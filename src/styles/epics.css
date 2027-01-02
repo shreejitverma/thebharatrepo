@@ -333,6 +333,8 @@
   fill: var(--ink);
   font-family: var(--font-ui);
   font-size: 12.5px;
+  /* As in a tree's boxes (.tree__node text). */
+  text-rendering: geometricPrecision;
 }
 
 .family-mini__box--focus text {
@@ -505,6 +507,9 @@
   fill: var(--ink);
   font-family: var(--font-ui);
   font-size: 13px;
+  /* The build breaks the lines for a box of a fixed width, so they must be as wide as the font says at every zoom. Else
+     Linux sets each letter on a whole pixel, and a long qualifier runs out of its box. */
+  text-rendering: geometricPrecision;
 }
 
 .tree__node .tree__qualifier {
@@ -700,6 +705,7 @@
   font-family: var(--font-ui);
   font-size: 10px;
   font-weight: 700;
+  text-rendering: geometricPrecision;
 }
 
 .tree__edge-hit {
