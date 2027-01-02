@@ -13,15 +13,17 @@ What the archive holds of the epic, counted on 2027-01-01 in the records whose `
   The comparison layer has seven sweeps of later tellings and the sources of the motifs the contract lists; see [`tellings/sources.md`](tellings/sources.md).
 - Phase 8: three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made).
 - Summaries for children and for teenagers: 198 persons have both, all 57 principals of the ledger among them, 4 more have the one for teenagers only and 1 the one for children only.
-  A story of a rape, or of a child's sacrifice or of a mother's murder that is carried out, has no text for children, on purpose.
+  A story of a rape, of a parent killed by their own family or on its order, or of a child who is sacrificed has no text for children, on purpose.
 - Images: 149 of the 748 records have a verified image, 97 of them persons, and of the 57 principals all but 8.
+- The final audit is done: models of other vendors read the release in 37 packs and made 448 findings, of which 443 were applied in full and 5 in part.
 
 Open are:
 
-- persons: 2,013 named persons and deities and 309 groups of the ledger have a role in the epic and no record of their own, most of them named at three places or fewer;
+- persons: 586 named persons and deities and 195 named groups of the ledger have a role in the epic and no record of their own, and 380 of the 586 are named at three places or fewer.
+  Counted in `ledger.csv`: the rows of `kind` `person` or `deity`, and those of `kind` `group`, with `tier` 1 or 2, `status` `none` and `unnamed` empty; the places are `mentions`;
 - images for the other records;
-- a sweep of the tellings [`tellings/sources.md`](tellings/sources.md) names as not yet read;
-- a reading by a model of another vendor of what Claude models decided or wrote last, and the final audit.
+- a sweep of the tellings [`tellings/sources.md`](tellings/sources.md) names as not yet read.
+
 The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 28, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
 This design extends the Ramayana desk's, in [`docs/ramayana/design.md`](../ramayana/design.md).

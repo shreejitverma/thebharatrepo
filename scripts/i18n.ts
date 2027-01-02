@@ -32,23 +32,24 @@ function fail(message: string, code = 2): never {
   process.exit(code);
 }
 
-/** Every record of a kind that has text to translate, as id -> English text. */
-function translatable(g: ContentGraph, kind: TranslationKind): Map<string, TextTree> {
+/** Every record of a kind that has text to translate, by its key in the TranslationSet: the id scaffold takes, and the English text. */
+function translatable(g: ContentGraph, kind: TranslationKind): Map<string, { id: string; text: TextTree }> {
+  const rows = (records: [key: string, text: TextTree, id?: string][]) => new Map(records.map(([key, text, id = key]) => [key, { id, text }]));
   switch (kind) {
     case 'entities':
-      return new Map([...g.entities].map(([id, e]) => [id, entityText(e)]));
+      return rows([...g.entities].map(([id, e]) => [id, entityText(e)]));
     case 'sources':
-      return new Map([...g.sources].filter(([, s]) => s.note).map(([id, s]) => [id, sourceText(s)]));
+      return rows([...g.sources].filter(([, s]) => s.note).map(([id, s]) => [id, sourceText(s)]));
     case 'learning':
-      return new Map(g.learningPaths.map((p) => [p.id, learningPathText(p)]));
+      return rows(g.learningPaths.map((p) => [p.id, learningPathText(p)]));
     case 'articles':
-      return new Map(g.articles.map((a) => [`${a.category}/${a.slug}`, articleText(a)]));
+      return rows(g.articles.map((a) => [`${a.category}/${a.slug}`, articleText(a)]));
     case 'orders-of-battle':
-      return new Map([...g.ordersOfBattle].map(([war, o]) => [war, orderText(o)]));
+      return rows([...g.ordersOfBattle].map(([war, o]) => [war, orderText(o), orderKey(war)]));
     case 'lineages':
-      return new Map(g.lineages.map((l) => [l.id, lineageText(l)]));
+      return rows(g.lineages.map((l) => [l.id, lineageText(l)]));
     case 'labels':
-      return new Map(LABEL_REGISTRIES.flatMap((registry) => [...labelRows(g, registry).values()].map((row) => [labelKey(registry, row.id), labelText(row)])));
+      return rows(LABEL_REGISTRIES.flatMap((registry) => [...labelRows(g, registry).values()].map((row): [string, TextTree, string] => [labelKey(registry, row.id), labelText(row), registryKey(registry, row.id)])));
   }
 }
 
@@ -85,12 +86,13 @@ function status(args: string[]) {
       const done = set?.[setKey[kind]] ?? new Map();
       const pct = all.size ? Math.round((100 * done.size) / all.size) : 100;
       console.log(`  ${kind}: ${done.size} of ${all.size} translated (${pct}%)`);
-      for (const [id, t] of done) {
-        if (t.stale) stale.push(`${id} ${t.file} (basis is now ${basisOf(all.get(id)!)})`);
+      for (const [key, t] of done) {
+        const { id, text } = all.get(key)!;
+        if (t.stale) stale.push(`${id} ${t.file} (basis is now ${basisOf(text)})`);
         if (awaitingReview(t.data.review.status)) awaiting.push(`${id} ${t.file}`);
       }
       if (missing === kind) {
-        const ids = [...all.keys()].filter((id) => !done.has(id)).sort();
+        const ids = [...all].filter(([key]) => !done.has(key)).map(([, { id }]) => id).sort();
         console.log(`  missing ${kind}[${ids.length}]${ids.length > limit ? ` (first ${limit}; --limit <n> for more)` : ''}:`);
         for (const id of ids.slice(0, limit)) console.log(`    ${id}`);
       }
