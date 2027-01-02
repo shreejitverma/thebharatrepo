@@ -19,7 +19,7 @@ export interface LocaleDefinition {
   ogLocale: string;
   /**
    * Font files (public/fonts/v1/<name>.woff2) preloaded on every page in this language: the subsets its
-   * above-the-fold text needs. Every other subset loads on demand through its unicode-range.
+   * above-the-fold text needs. Every other subset but IAST_FONT loads on demand through its unicode-range.
    */
   preloadFonts: readonly string[];
 }

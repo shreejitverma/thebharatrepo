@@ -290,7 +290,8 @@ Choices made while building:
 - A citation in the list is lines of text in a `<details>`, each with the number of its source, and the page gives each source in full once, below the list.
   The island adds the numbered sources to a citation when it is opened.
 - The island reads the drawing into the frame, moves its `viewBox` (drag, wheel, pinch, keys), hides collapsed branches with one generated rule per person (`data-h`), opens a line's citation from the list, and follows `#focus=<id>`.
-  It fits the drawing before putting it in the page, so its text is laid out once, and the page preloads the font of the transliterated names in its sources (`IAST_FONT`), whose late arrival would lay out the whole list again.
+  Unless the address names a person to focus, it fits the drawing before putting it in the page, so its text is laid out once.
+  The page preloads the font of the transliterated names in its sources (`IAST_FONT`), whose late arrival would lay out the whole list again.
   The names keep the widths the font gives them at every zoom (`text-rendering: geometricPrecision`), since the build breaks them for a box of a fixed width.
   It fetches nothing while the frame is hidden, and says so, with a button to try again, when the drawing cannot be read.
 - Under reduced motion the list is the view and the drawing is a choice away.

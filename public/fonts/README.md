@@ -39,17 +39,18 @@ uv run scripts/fonts-subset-latin-ext.py
 
 It writes the new subsets, deletes the ones they replace, and rewrites the generated rules in `src/styles/fonts.css`.
 A new subset gets a new hash in its name, so the immutable cache below never serves a stale one.
+When the Noto Sans subset gets a new name, set `IAST_FONT` in `src/i18n/locales.ts`, which family trees preload, to it; `src/i18n/fonts.test.ts` fails until then.
 
 ## Scripts covered
 
 Latin (with the latin-ext subset for IAST diacritics), Devanagari, Greek, Cyrillic and Vietnamese.
 Devanagari is covered in all three roles, so the Hindi site (`/hi`) needed no new file: Tiro Devanagari Hindi for headings, Noto Sans for interface text, and Noto Serif Devanagari for reading text (on a Devanagari page, `--font-read` in `src/app/globals.css` falls through Noto Serif to it; a Latin page does not name it).
 Noto Serif Devanagari is the weight 400 file only, so bold Devanagari reading text is synthesised by the browser.
-Each language preloads the subsets its first screen needs (`preloadFonts` in `src/i18n/locales.ts`); every other subset loads on demand through its `unicode-range`.
+Each language preloads the subsets its first screen needs (`preloadFonts` in `src/i18n/locales.ts`), and a family tree the transliteration subset of Noto Sans too (`IAST_FONT`); every other subset loads on demand through its `unicode-range`.
 A language in another script needs its Noto family added here in the same way, with its licence text in `licenses/` and a row in the table above.
 
 ## Changing a font
 
 `/fonts/*` is served with an immutable, one-year cache (`next.config.ts`).
-Never replace a file in place: add the new files in a new directory (`v2`), point `src/styles/fonts.css` and the preloads (`preloadFonts` in `src/i18n/locales.ts`, used by `src/components/SiteShell.tsx`) at it, and delete the old directory.
+Never replace a file in place: add the new files in a new directory (`v2`), point `src/styles/fonts.css` and the preloads (`preloadFonts` and `IAST_FONT` in `src/i18n/locales.ts`, used by `src/components/SiteShell.tsx` and `src/components/epics/TreeView.tsx`) at it, and delete the old directory.
 Keep the fallback faces in `src/styles/fonts.css` in step with the new font's metrics, or text will shift when the web font loads.
