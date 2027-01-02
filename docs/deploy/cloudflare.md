@@ -242,6 +242,9 @@ It is a question for Cloudflare support.
 
 ## Capacity
 
+This change prepares for about 15,000 records (four times today's 3,669), which was built and measured.
+Ten times needs one more partition of the English files, which is later work.
+
 Measured with an invented archive (`scripts/synthetic-archive.ts`), copies of the real records under invented names, built with the switches `staticPages`, `agentsWorker`, `languageWorkers` and `entityFiles` on.
 The archive is written outside the repository and never published.
 All of it was measured before the Mahabharata release, which brought the site to 3,669 records, and the copies have no bonds, which that release added most of; so the figures for the data files and the agents' memory are a little low.
@@ -259,6 +262,8 @@ All of it was measured before the Mahabharata release, which brought the site to
 | First search result, `/search?q=Harappa`: LCP in Lighthouse's simulation | 2.8 to 3.0 s | 2.9 s | not measured |
 | The same on a real line of 1.6 Mbit/s with a CPU four times slower | 4.5 s | 5.5 s | not measured |
 | Pages over the weight budget | 0 | 1 in two languages | 1 in two languages |
+
+These measurements predate moving the Hindi wheel files back to the site Worker, which shifts 514 files from Hindi to the site.
 
 The budget is 90,000 files a deployment; the site passes 80%, where the build begins to warn, just under 15,000 records.
 
