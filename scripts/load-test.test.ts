@@ -46,7 +46,7 @@ describe('the load test', () => {
       asked += 1;
       response.writeHead(asked > 15 ? 503 : 200, { 'Content-Type': 'text/html' }).end('page');
     });
-    await new Promise<void>((resolve) => server.listen(0, 'localhost', resolve));
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
     try {
       const lines: string[] = [];
       const results = await loadTest({ base: new URL(`http://localhost:${(server.address() as { port: number }).port}`), peak: 100, minutes: 2 / 60, dryRun: false }, (l) => lines.push(l));

@@ -53,7 +53,8 @@ function zoneProxy(workers: ReadonlyMap<string, URL>, rewrites: boolean, listen:
     response.on('close', () => forward.destroy());
     request.pipe(forward);
   });
-  return new Promise((resolve, reject) => server.once('error', reject).listen(listen, 'localhost', () => resolve(server)));
+  // The address and not its name, as Wrangler itself does: in a Linux container Node binds 'localhost' to ::1 alone, and its clients look for 127.0.0.1 alone.
+  return new Promise((resolve, reject) => server.once('error', reject).listen(listen, '127.0.0.1', () => resolve(server)));
 }
 
 async function main() {

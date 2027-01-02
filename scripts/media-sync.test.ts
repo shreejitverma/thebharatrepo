@@ -264,7 +264,7 @@ describe('the S3 store', () => {
         return response.writeHead(200, { 'content-type': found.headers['content-type'], 'cache-control': found.headers['cache-control'] }).end(found.body);
       });
     });
-    await new Promise<void>((resolve) => server.listen(0, 'localhost', resolve));
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
     try {
       const { port } = server.address() as { port: number };
       const store = s3Store({ endpoint: `http://localhost:${port}`, bucket: 'pictures', accessKeyId: 'id', secretAccessKey: 'secret', now: () => new Date('2027-01-01T00:00:00Z') });
