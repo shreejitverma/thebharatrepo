@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
+import { deploymentHost } from '../hosting/target';
 import { switches } from '../hosting/switches';
 import { FORMATS, MEDIA_BASE_URL, objectKey, type PictureFormat } from './media-address';
 
@@ -25,7 +26,7 @@ export { FORMATS, MEDIA_BASE_URL, MEDIA_VERSION, objectKey, type PictureFormat }
 export function mediaBaseUrl(env: Readonly<Record<string, string | undefined>> = process.env): string {
   const override = env.MEDIA_BASE_URL;
   if (!override) return MEDIA_BASE_URL;
-  if (env.DEPLOY_TARGET || env.VERCEL) throw new Error('MEDIA_BASE_URL is for local and test builds; a deployment uses the address in src/lib/content/media-address.ts');
+  if (deploymentHost(env)) throw new Error('MEDIA_BASE_URL is for local and test builds; a deployment uses the address in src/lib/content/media-address.ts');
   return override.replace(/\/$/, '');
 }
 

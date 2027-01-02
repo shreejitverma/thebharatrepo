@@ -67,6 +67,7 @@ describe('next.config.ts', () => {
 
     for (const [name, value] of [['BUILD_TARGET', 'cloudflare'], ['DEPLOY_TARGET', 'cloudflare']] as const) {
       vi.unstubAllEnvs();
+      vi.stubEnv('SITE_SWITCHES', undefined);
       vi.stubEnv(name, value);
       vi.resetModules();
       const exported = (await import('../../../next.config')).default;

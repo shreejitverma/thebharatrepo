@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { verifyDataExport, writeDataExport } from '../../../scripts/data-export';
 import type { ContentCommitDate } from '../../../scripts/content-commit-date';
 import { createA2AServer } from '../a2a/server';
@@ -21,6 +21,12 @@ import { buildCitationIndex } from '../content/references';
 import { Archive, type ArchiveExport } from './archive';
 import { exportFiles, isolateArchive } from './__fixtures__/export';
 import { TOOLS, ToolError, checkArguments, type ToolContext } from './tools';
+
+// These tamper tests edit the inline version 8 document.
+vi.mock(import('../hosting/switches'), async (original) => {
+  const actual = await original();
+  return { ...actual, switches: () => ({ ...actual.SWITCHES, entityFiles: false }) };
+});
 
 const SITE = 'https://www.thebharatrepo.com';
 const known: ContentCommitDate = { date: '2026-12-15T00:00:00.000Z', note: null };

@@ -19,8 +19,9 @@ import { assembleContent } from '../content/load';
 import { basisOf, orderText } from '../content/translations';
 import { nodeRef } from '../content/kinship';
 import { buildCitationIndex } from '../content/references';
-import { Archive, type ArchiveExport } from './archive';
-import { exportFiles, isolateArchive } from './__fixtures__/export';
+import { DATA_SCHEMA_VERSION } from '../content/open-data';
+import { ARCHIVE_SCHEMA_VERSION, Archive, type ArchiveExport } from './archive';
+import { exportFiles, isolateArchive, publicArchive } from './__fixtures__/export';
 import { TOOLS, checkArguments, type ToolContext } from './tools';
 
 const SITE = 'https://www.thebharatrepo.com';
@@ -34,7 +35,7 @@ beforeAll(() => {
   expect(graph.errors).toEqual([]);
   temp = fs.mkdtempSync(path.join(os.tmpdir(), 'bharat-epic-'));
   writeDataExport(temp, graph, known);
-  exported = JSON.parse(fs.readFileSync(path.join(temp, 'archive.json'), 'utf8'));
+  exported = publicArchive((file) => fs.readFileSync(path.join(temp, file), 'utf8'));
   ctx = { archive: isolateArchive(exportFiles(temp)), markdown: async () => null, today: () => '2026-12-15' };
 });
 
@@ -50,7 +51,8 @@ const names = (lines: Line[]) => lines.map((l) => l.name);
 
 describe('the open data export from schema version 4 on', () => {
   it('the Worker reads the version the exporter writes', () => {
-    expect(exported.schemaVersion).toBe(8);
+    expect(exported.schemaVersion).toBe(DATA_SCHEMA_VERSION);
+    expect(JSON.parse(exportFiles(temp)['/agents/archive.json']).schemaVersion).toBe(ARCHIVE_SCHEMA_VERSION);
   });
 
   it('carries the registries of corpora, houses and dating profiles', () => {
@@ -101,7 +103,7 @@ describe('the open data export from schema version 4 on', () => {
   it('describes the new lists and fields in schema.json', () => {
     const schema = JSON.parse(fs.readFileSync(path.join(temp, 'schema.json'), 'utf8'));
     expect(schema.required).toEqual(expect.arrayContaining(['corpora', 'houses', 'datingProfiles']));
-    const entity = schema.properties.entities.items.properties;
+    const entity = (schema.$defs.entityFile ?? schema).properties.entities.items.properties;
     expect(Object.keys(entity)).toEqual(expect.arrayContaining(['origin', 'sequence', 'battle', 'datingProfile']));
     expect(Object.keys(entity.names.properties)).toEqual(expect.arrayContaining(['shared', 'qualifier']));
     const bond = entity.bonds.items.properties;
@@ -114,7 +116,7 @@ describe('the open data export from schema version 4 on', () => {
     expect(schema.properties.lineages.items.required).not.toContain('kind');
     expect(schema.properties.sources.items.properties).toHaveProperty('locatorShape');
     expect(schema.properties.tellings.items.properties).toHaveProperty('corpus');
-    for (const key of ['origin', 'sequence', 'battle', 'datingProfile']) expect(schema.properties.entities.items.required).not.toContain(key);
+    for (const key of ['origin', 'sequence', 'battle', 'datingProfile']) expect((schema.$defs.entityFile ?? schema).properties.entities.items.required).not.toContain(key);
   });
 
   it('round-trips through the validators, and proves the datings of a profile are the profile\'s', () => {
@@ -127,7 +129,7 @@ describe('the open data export from schema version 4 on', () => {
       const plain = fixtureGraph();
       for (const article of plain.articles) article.file = `_content/${article.category}/${article.slug}.md`;
       writeDataExport(dir, plain, known);
-      const archive = JSON.parse(fs.readFileSync(path.join(dir, 'archive.json'), 'utf8'));
+      const archive = publicArchive((file) => fs.readFileSync(path.join(dir, file), 'utf8'));
       expect([archive.corpora, archive.houses, archive.datingProfiles]).toEqual([[], [], []]);
       for (const e of archive.entities) for (const key of ['origin', 'sequence', 'battle', 'datingProfile']) expect(e).not.toHaveProperty(key);
       for (const s of archive.sources) expect(s).not.toHaveProperty('locatorShape');
@@ -225,9 +227,9 @@ describe('the order of battle and its Hindi notes', () => {
       const manifest = writeDataExport(dir, translated, known);
       expect(JSON.parse(fs.readFileSync(path.join(dir, 'translations/hi/order-of-battle.json'), 'utf8'))).toMatchObject({ records: 'order-of-battle', translations: [data] });
       expect(verifyDataExport(dir, translated, known)).toEqual(manifest);
-      const archive = JSON.parse(fs.readFileSync(path.join(dir, 'archive.json'), 'utf8')) as ArchiveExport;
+      const archive = publicArchive((file) => fs.readFileSync(path.join(dir, file), 'utf8')) as ArchiveExport;
       expect(archive.translationFiles.map((t) => t.records)).toEqual(['order-of-battle']);
-      expect(new Archive(archive).hindiFiles()).toEqual([]);
+      expect(new Archive({ ...archive, schemaVersion: ARCHIVE_SCHEMA_VERSION }).hindiFiles()).toEqual([]);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
@@ -320,7 +322,7 @@ describe('a bond the telling contests, denies, states under a condition or foret
     expect(bonds(f('miro')).find((b) => b.patronymic)).toMatchObject({ parentage: 'unstated', patronymic: true, telling: VARIANT });
     expect(bonds(f('miro')).find((b) => b.bond === 'kin-of')).toMatchObject({ relation: 'twin', target: f('lera') });
     const schema = JSON.parse(fs.readFileSync(path.join(temp, 'schema.json'), 'utf8'));
-    const bond = schema.properties.entities.items.properties.bonds.items.properties;
+    const bond = (schema.$defs.entityFile ?? schema).properties.entities.items.properties.bonds.items.properties;
     expect(bond.status.enum).toEqual(['stated', 'contested', 'denied', 'conditional', 'foretold']);
     expect(bond.parentage.enum).toContain('unstated');
     expect(bond.relation.enum).toContain('twin');
@@ -454,7 +456,7 @@ describe('A2A skills', () => {
 
 describe('a name several figures share', () => {
   it('finds everyone who bears it in the Worker search, and is the exact name of none', () => {
-    const archive = new Archive(exported as unknown as ArchiveExport);
+    const archive = new Archive({ ...exported, schemaVersion: ARCHIVE_SCHEMA_VERSION });
     const ids = archive.search('Fixture Prince', { type: 'person' }).map((h) => h.ref.id);
     expect(ids.slice(0, 3).sort()).toEqual([f('garen'), f('ivar'), f('kesh')]);
     expect(archive.search('sky god', { type: 'person' }).map((h) => h.ref.id)).toContain(f('ivar'));

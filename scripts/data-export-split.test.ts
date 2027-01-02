@@ -12,20 +12,27 @@ let graph: ReturnType<(typeof import('./data-export'))['loadPublicContent']>;
 const commit = { date: '2026-12-01T00:00:00.000Z', note: null } as const;
 const read = (dir: string, file: string) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
 
+async function exporter(entityFiles: boolean) {
+  vi.resetModules();
+  vi.doMock(import('../src/lib/hosting/switches'), async (original) => {
+    const actual = await original();
+    return { ...actual, switches: () => ({ ...actual.SWITCHES, entityFiles }) };
+  });
+  return import('./data-export');
+}
+
 beforeAll(async () => {
   whole = fs.mkdtempSync(path.join(os.tmpdir(), 'data-whole-'));
   split = fs.mkdtempSync(path.join(os.tmpdir(), 'data-split-'));
-  const before = await import('./data-export');
+  const before = await exporter(false);
   before.writeDataExport(whole, before.loadPublicContent() as never, commit);
-  vi.stubEnv('SITE_SWITCHES', 'entityFiles');
-  vi.resetModules();
-  data = await import('./data-export');
+  data = await exporter(true);
   graph = data.loadPublicContent();
   data.writeDataExport(split, graph as never, commit);
 }, 120_000);
 
 afterAll(() => {
-  vi.unstubAllEnvs();
+  vi.doUnmock('../src/lib/hosting/switches');
   for (const dir of [whole, split]) fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -67,9 +74,7 @@ describe('the open data split by entity type', () => {
   }, 60_000);
 
   it('leaves no entity file behind when the switch goes off again', async () => {
-    vi.stubEnv('SITE_SWITCHES', '');
-    vi.resetModules();
-    const off = await import('./data-export');
+    const off = await exporter(false);
     off.writeDataExport(split, off.loadPublicContent() as never, commit);
     expect(fs.readdirSync(split).sort()).toEqual(fs.readdirSync(whole).sort());
   }, 60_000);

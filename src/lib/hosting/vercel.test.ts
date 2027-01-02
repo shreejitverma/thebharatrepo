@@ -14,6 +14,7 @@ const onHeader = (rule: Rule) => [...(rule.has ?? []), ...(rule.missing ?? [])].
 
 async function config(vercel: boolean) {
   vi.resetModules();
+  vi.stubEnv('SITE_SWITCHES', undefined);
   if (vercel) vi.stubEnv('VERCEL', '1');
   else vi.stubEnv('VERCEL', '');
   const next = (await import('../../../next.config')).default;

@@ -13,7 +13,7 @@ const routes = workerRoutes({
     ['event.dholavira-unesco-inscription', 'site.dholavira'],
   ]),
   sources: new Map([['src.steinkellner-1999-tabo-renovation', 'src.petech-luczanits-1999-tabo-inscriptions']]),
-});
+}, { languageWorkers: [] });
 const handle = createHandler(routes);
 
 const FILES: Record<string, { type: string; body: string }> = {

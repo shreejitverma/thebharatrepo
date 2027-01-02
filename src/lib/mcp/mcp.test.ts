@@ -12,9 +12,9 @@ import { agentData } from '../hosting/cloudflare';
 import { createHandler, type WorkerRoutes } from '../hosting/worker';
 import { A2A_PATH, BOT_KEY_DIRECTORY_PATH, MCP_PATH, SEARCH_PATH } from '../agents/endpoints';
 import { DIRECTORY_MEDIA_TYPE, DIRECTORY_PATH, generateEd25519Jwk } from '../webbotauth/signatures';
-import { exportFiles, fakeAssets, isolateArchive } from './__fixtures__/export';
+import { exportFiles, fakeAssets, isolateArchive, publicArchive } from './__fixtures__/export';
 import { packOf } from '../hash';
-import { Archive, ENTITY_TYPES, RECORD_PACKS, astronomicalYear, historicalYear, normalizeText, searchLang, tokenize, type ArchiveExport, type Lang, type TranslationFileExport } from './archive';
+import { ARCHIVE_SCHEMA_VERSION, Archive, ENTITY_TYPES, RECORD_PACKS, astronomicalYear, historicalYear, normalizeText, searchLang, tokenize, type ArchiveExport, type Lang, type TranslationFileExport } from './archive';
 import { searchResponse } from './search';
 import { TOOLS, TOOL_NAMES, ToolError, checkArguments, type ToolContext } from './tools';
 import { ARCHIVE_PATH, createAgentEndpoints } from './worker';
@@ -410,14 +410,15 @@ describe('the Hindi translation files', () => {
 });
 
 describe('what an isolate holds', () => {
-  const full = () => new Archive(JSON.parse(exported['archive.json']) as ArchiveExport);
+  const full = () => new Archive({ ...publicArchive((file) => exported[file]), schemaVersion: ARCHIVE_SCHEMA_VERSION });
 
   it('is a fraction of the export, and gives the same answers', async () => {
     const load = isolateArchive(files);
     const slim = await load('hi');
     const whole = full();
-    whole.addHindi(slim.hindiFiles().map((f) => JSON.parse(exported[f.file]) as TranslationFileExport));
-    expect(files[ARCHIVE_PATH].length).toBeLessThan(0.5 * exported['archive.json'].length);
+    whole.addHindi(slim.hindiFiles().map((f) => ({ ...JSON.parse(exported[f.file]), schemaVersion: ARCHIVE_SCHEMA_VERSION }) as TranslationFileExport));
+    const fullSize = Object.entries(exported).filter(([file]) => file === 'archive.json' || file.startsWith('entities/')).reduce((sum, [, text]) => sum + text.length, 0);
+    expect(files[ARCHIVE_PATH].length).toBeLessThan(0.5 * fullSize);
     for (const q of ['ashoka', 'Aśoka', 'अशोक', 'temple', 'ka', 'maurya empire', '1950', 'kurukshetra war', 'nala', 'गंगा']) expect(slim.search(q), q).toEqual(whole.search(q));
     for (const id of [...slim.sources.keys()].filter((_, i) => i % 23 === 0)) expect(slim.citedBy(id), id).toEqual(whole.citedBy(id));
     const ask = (a: Archive, id: string, lang: Lang) => TOOLS.find((t) => t.name === 'get_entity')!.handler({ id, lang, include_markdown: false }, { archive: async () => a, markdown: async () => null, today: () => '2026-12-06' });

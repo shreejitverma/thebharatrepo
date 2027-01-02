@@ -1242,8 +1242,8 @@ test('open data page links every export file, each matching its manifest checksu
     expect(response.status()).toBe(200);
     expect(createHash('sha256').update(await response.body()).digest('hex')).toBe(sha256);
     expect((await response.body()).length, name).toBe(manifest.bytes[name]);
-    // A file has a card of its own; the translation files of a language share one, each with its checksum.
-    const listed = name.startsWith('translations/') ? page.locator('.data-file__list > li', { hasText: name }) : page.locator('.data-file', { hasText: `Download ${name}` });
+    // A file has a card of its own; entity and translation files share lists, each with its checksum.
+    const listed = name.startsWith('translations/') || name.startsWith('entities/') ? page.locator('.data-file__list > li', { hasText: name }) : page.locator('.data-file', { hasText: `Download ${name}` });
     await expect(listed.locator('code')).toHaveText(sha256 as string);
   }
   // Compared as the page writes it ("1,027"), through the page's own formatter.

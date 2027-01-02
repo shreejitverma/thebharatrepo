@@ -10,6 +10,7 @@
  * Dependency-free but for the list of languages: the build scripts, the tests and next.config.ts read it.
  */
 
+import { deploymentHost } from './target';
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '../../i18n/locales';
 
 export interface Switches {
@@ -62,7 +63,7 @@ type Env = Readonly<Record<string, string | undefined>>;
 /** The switches of this build: SWITCHES, with those SITE_SWITCHES names turned on. */
 export function switches(env: Env = process.env): Switches {
   const named = (env.SITE_SWITCHES ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  if (named.length && (env.DEPLOY_TARGET || env.WORKERS_CI || env.CF_PAGES || env.VERCEL)) {
+  if (named.length && deploymentHost(env)) {
     throw new Error('SITE_SWITCHES is for local and test builds; a deployment is built with the switches committed in src/lib/hosting/switches.ts');
   }
   const unknown = named.filter((name) => !Object.hasOwn(SWITCHES, name));

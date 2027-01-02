@@ -12,6 +12,12 @@ import { allTranslations } from '../src/lib/content/translations';
 import { NO_GIT_NOTE, SHALLOW_NOTE, contentCommitDate, contentFileDates, type ContentCommitDate } from './content-commit-date';
 import { verifyDataExport, writeDataExport } from './data-export';
 
+// These tamper tests edit the inline version 8 document.
+vi.mock(import('../src/lib/hosting/switches'), async (original) => {
+  const actual = await original();
+  return { ...actual, switches: () => ({ ...actual.SWITCHES, entityFiles: false }) };
+});
+
 const fixture = path.join(__dirname, '../src/lib/content/__fixtures__/ok');
 const known: ContentCommitDate = { date: '2026-11-21T18:00:00.000Z', note: null };
 const unknown: ContentCommitDate = { date: null, note: SHALLOW_NOTE };

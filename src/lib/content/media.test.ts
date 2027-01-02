@@ -4,6 +4,7 @@ import path from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { switches } from '../hosting/switches';
 import Picture from '../../components/Picture';
 import { MediaSchema, loadMedia, mediaBaseUrl, readLock, servedPicture, type MediaLock } from './media';
 
@@ -56,8 +57,7 @@ describe('a picture on a page', () => {
     expect(servedPicture('commons:File:A.jpg', { on: false, lock, base })).toBeNull();
     expect(servedPicture('commons:File:B.jpg', { on: true, lock, base })).toBeNull();
     expect(servedPicture('constructor', { on: true, lock, base })).toBeNull();
-    // As committed: off, so the site keeps the pictures it has.
-    expect(servedPicture('commons:File:A.jpg', { lock })).toBeNull();
+    expect(Boolean(servedPicture('commons:File:A.jpg', { lock }))).toBe(switches().pictures);
   });
 
   it('lets the browser choose format and width, and keeps its place', () => {
@@ -74,7 +74,9 @@ describe('a picture on a page', () => {
   it('comes from one address, which only a test build may change', () => {
     expect(mediaBaseUrl({})).toBe('https://media.thebharatrepo.com');
     expect(mediaBaseUrl({ MEDIA_BASE_URL: 'http://localhost:9000/' })).toBe('http://localhost:9000');
-    expect(() => mediaBaseUrl({ MEDIA_BASE_URL: 'http://localhost:9000', DEPLOY_TARGET: 'cloudflare' })).toThrow(/local and test builds/);
+    for (const host of ['DEPLOY_TARGET', 'WORKERS_CI', 'CF_PAGES', 'VERCEL', 'VERCEL_ENV']) {
+      expect(() => mediaBaseUrl({ MEDIA_BASE_URL: 'http://localhost:9000', [host]: host === 'DEPLOY_TARGET' ? 'cloudflare' : '1' })).toThrow(/local and test builds/);
+    }
   });
 
   it('has a lock file that reads, and no picture is committed to public/ but the share cards', () => {

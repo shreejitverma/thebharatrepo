@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Assets } from '../../hosting/worker';
 import { SITE_URL } from '../../content/site-url';
-import type { Archive, Lang, VerifiedIdentifiers } from '../archive';
+import type { Archive, ArchiveExport, Lang, VerifiedIdentifiers } from '../archive';
 import { agentArchiveFiles } from '../agent-files';
 import { archiveLoader } from '../worker';
 
@@ -34,4 +34,14 @@ export function isolateArchive(files: Record<string, string>, verifiedIdentifier
   const assets = fakeAssets(files);
   const load = archiveLoader({ verifiedIdentifiers });
   return Object.assign((lang?: Lang) => load(new Request(SITE_URL), assets, lang), { fetched: assets.fetched });
+}
+
+/** Read the complete public records independently of the Worker's slim projection. */
+export function publicArchive(read: (file: string) => string): ArchiveExport & Record<string, unknown> {
+  const archive = JSON.parse(read('archive.json'));
+  if (archive.entityFiles) {
+    archive.entities = archive.entityFiles.flatMap(({ file }: { file: string }) => JSON.parse(read(file)).entities)
+      .sort((a: { id: string }, b: { id: string }) => a.id < b.id ? -1 : 1);
+  }
+  return archive;
 }
