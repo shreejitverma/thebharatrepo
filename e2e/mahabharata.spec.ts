@@ -308,6 +308,33 @@ test.describe('two fathers in the tree', () => {
 test.describe('the page of a tree and the file of its drawing', () => {
   const PATH = '/mahabharata/tree/fixture-lunar';
 
+  for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree']) {
+    test(`offscreen drawing and list keep focus, keyboard citations and print at ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width: 412, height: 823 });
+      await page.goto(`${path}#focus=${f('garen')}`);
+      await drawn(page);
+      const canvas = page.locator('.tree__canvas');
+      const list = page.locator('.tree-list');
+      for (const block of [canvas, list]) await expect(block).toHaveCSS('content-visibility', 'auto');
+      await expect(node(page, f('garen'))).toHaveAttribute('data-focus', 'true');
+      await page.locator('.tree .telling-filter input[value="all"]').check();
+      const svg = canvas.locator('svg');
+      const start = await svg.getAttribute('viewBox');
+      await page.locator('.tree__frame').press('ArrowRight');
+      expect(await svg.getAttribute('viewBox')).not.toBe(start);
+
+      const cite = list.locator('li[data-id="person.fixture-garen"] > .tree-list__links .cite').first();
+      const summary = cite.locator('summary');
+      await summary.focus();
+      await expect(summary).toBeInViewport();
+      await summary.press('Enter');
+      await expect(cite.locator('.cite__sources a[href*="/sources/"]').first()).toBeVisible();
+
+      await page.emulateMedia({ media: 'print' });
+      for (const block of [canvas, list]) await expect(block).toHaveCSS('content-visibility', 'visible');
+    });
+  }
+
   test('without script: every person and bond listed, linked and cited, and the drawing in the frame', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
     const page = await context.newPage();

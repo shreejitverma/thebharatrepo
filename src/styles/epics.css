@@ -826,6 +826,30 @@
   margin-top: 8px;
 }
 
+/* Keep the drawing and the complete list searchable while skipping offscreen layout on the largest tree.
+   The canvas fills a sized frame. For the list, reserve the measured average per person until the browser
+   knows its height. At phone widths more names and bonds wrap, particularly in English. */
+@media screen {
+  .tree-page--all-houses .tree__canvas,
+  .tree-page--all-houses .tree-list {
+    content-visibility: auto;
+  }
+
+  .tree-page--all-houses .tree-list {
+    contain-intrinsic-block-size: auto calc(var(--tree-people) * var(--tree-row, 5rem));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .tree-page--all-houses .tree-list {
+    --tree-row: 7.25rem;
+  }
+
+  .tree-page--all-houses .tree-list:lang(hi) {
+    --tree-row: 6rem;
+  }
+}
+
 .tree-list,
 .tree-list__children {
   margin: 0;
