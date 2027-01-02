@@ -110,7 +110,7 @@ describe('a run of the monitor', () => {
       const { inputs } = JSON.parse(w.sent[0].body);
       expect(inputs.alarm).toBe(broken);
       expect(step.env.ALARM).toBe('${{ inputs.alarm }}');
-      expect(spawnSync('bash', ['-e', '-c', step.run], { env: { ALARM: String(inputs.alarm) } }).status).toBe(broken ? 1 : 0);
+      expect(spawnSync('bash', ['-e', '-c', step.run], { env: { NODE_ENV: 'test', ALARM: String(inputs.alarm) } }).status).toBe(broken ? 1 : 0);
     }
   });
 
