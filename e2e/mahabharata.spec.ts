@@ -19,6 +19,14 @@ import AxeBuilder from '@axe-core/playwright';
  * Every landmark here is matched by its tag and attributes, never by a named role query (docs/testing/firefox-axe-crash.md).
  */
 
+/**
+ * The traces of this file keep the screencast, the calls, the network and the console, but no snapshot of the page at each
+ * step. A snapshot reads the scroll position of every element, and in WebKit each read in a list whose layout is skipped
+ * (content-visibility, on the tree of all houses) lays it out again: 2 to 6 s a snapshot in CI, several for every step.
+ * The page's own script reads no such thing from every element, so a reader does not wait for it.
+ */
+test.use({ trace: { mode: 'retain-on-failure', snapshots: false } });
+
 const f = (name: string) => `person.fixture-${name}`;
 
 /** The label of every telling the end-to-end build registers: the real registry and the fixture root's. */
@@ -310,9 +318,6 @@ test.describe('the page of a tree and the file of its drawing', () => {
 
   for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree']) {
     test(`offscreen drawing and list keep focus, keyboard citations and print at ${path}`, async ({ page }) => {
-      // The page answers at once, but the trace copies its thousands of elements at every step: in WebKit that alone takes
-      // some 25 s, close to the default limit of 30 s.
-      test.setTimeout(180_000);
       await page.setViewportSize({ width: 412, height: 823 });
       await page.goto(`${path}#focus=${f('garen')}`);
       await drawn(page);
