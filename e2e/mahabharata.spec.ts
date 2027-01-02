@@ -310,6 +310,9 @@ test.describe('the page of a tree and the file of its drawing', () => {
 
   for (const path of ['/mahabharata/tree', '/hi/mahabharata/tree']) {
     test(`offscreen drawing and list keep focus, keyboard citations and print at ${path}`, async ({ page }) => {
+      // The page answers at once, but the trace copies its thousands of elements at every step: in WebKit that alone takes
+      // some 25 s, close to the default limit of 30 s.
+      test.setTimeout(180_000);
       await page.setViewportSize({ width: 412, height: 823 });
       await page.goto(`${path}#focus=${f('garen')}`);
       await drawn(page);
