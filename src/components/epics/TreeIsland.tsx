@@ -149,10 +149,15 @@ export default function TreeIsland({ width, height, labels, drawing, sourceId, c
       });
   };
 
-  /** The person `#focus=<id>` in the address names. */
+  /** The person `#focus=<id>` in the address names, or null when it names none or cannot be decoded. */
   const hashId = () => {
     const m = /(?:^#|&)focus=([^&]+)/.exec(window.location.hash);
-    return m ? decodeURIComponent(m[1]) : null;
+    if (!m) return null;
+    try {
+      return decodeURIComponent(m[1]);
+    } catch {
+      return null;
+    }
   };
 
   // The drawing, once the frame is shown or about to be.
@@ -160,8 +165,8 @@ export default function TreeIsland({ width, height, labels, drawing, sourceId, c
     const el = frame.current;
     const at = canvas.current;
     if (!el || !at) return;
-    // Not fetch() and DOMParser, which parse the whole file, 700 KB for the largest tree, in one go: the browser parses
-    // a document it is sent piece by piece, as it comes.
+    // Chromium parses the whole file when `response` is first read, about 30 ms for 1 MB. Whether WebKit and Firefox parse
+    // it as it arrives was not measured.
     const request = new XMLHttpRequest();
     const failed = () => {
       console.error(`${drawing}: ${request.status || 'not read'}`);

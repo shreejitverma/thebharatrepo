@@ -181,6 +181,13 @@ test.describe('family tree', () => {
     await expect(node(page, p('heir'))).not.toHaveAttribute('data-focus', 'true');
   });
 
+  test('draws the tree when the #focus= of a link cannot be decoded', async ({ page }) => {
+    await page.goto('/ramayana/tree/e2e-fixture-first-house#focus=%');
+    await page.locator('.tree__frame[data-live] .tree__svg').waitFor();
+    await expect(node(page, p('heir'))).toBeVisible();
+    await expect(page.locator('.tree__node[data-focus]')).toHaveCount(0);
+  });
+
   test('names the name-only sons of a catalogue without linking them into the archive', async ({ page }) => {
     // lineage.fixture-rival-sons lists three name-only sons of Fixture Ulan; the Mahabharata hub shows the Fixture
     // epic's lineages, so each name links to its line on the catalogue's page there.
