@@ -225,7 +225,7 @@ The Mahabharata's surfaces are the Ramayana desk's generic epic pages with one m
 | Line of descent | `src/components/epics/AncestryLadder.tsx`, in the family panel and the tree's focus view (`TreeIsland.tsx`) |
 | What only characters tell | `src/lib/epics/spoken.ts`, `hubHears` in `src/lib/epics/houses.ts`, `src/components/epics/SpokenMark.tsx` |
 | Edge styles of the two fathers | `PARENTAGE_STYLE` in `src/lib/epics/tree.ts`, `src/styles/epics.css` |
-| Routes | `src/app/[lang]/mahabharata/` (hub, `tree`, `lineages`, `war`) |
+| Routes | `src/app/[lang]/mahabharata/` (hub, `tree`, `drawings`, `lineages`, `war`) |
 | Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/lib/epics/spoken.test.ts`, `src/lib/epics/two-fathers.test.ts`, `src/lib/epics/marks.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
 
 Choices made while building:
@@ -262,7 +262,7 @@ Choices made while building:
   The hub links its texts and the learning paths that step on its texts or its corpus.
 - The `mahabharata` wheel cluster is registered with the hub; it gathers the corpus's entities that carry only traditional datings (the first are the Lunar line's), so the Kaalchakra draws its mark and the hub links it.
 - The Fixture epic's entities list the `mahabharata` corpus second, as the first fixture family lists `ramayana`, so the end-to-end build fills `/mahabharata`, and its cluster's hub is `/mahabharata`.
-  The fixture orders its events in its own corpus, so none of them is an episode of a parvan and the hub's story shows the empty state while no real event is one; the story is tested with unit tests.
+  The fixture orders its events in its own corpus, so none of them is an episode of a parvan and the hub's story lists the real events only; the story is tested with unit tests.
   The real records cite the corpus default `mbh-ce`, so on `/mahabharata` the fixture's tellings are other tellings: its statements are named "As told in" their telling and every fixture line in a tree is numbered.
   The fixture tree therefore draws no solid main-telling line end to end; `src/lib/epics/layout.test.ts` and `src/components/epics/TreeView.test.ts` cover that layout.
   The hub links the real `mahabharata` cluster, the first registered for it that gathers something.

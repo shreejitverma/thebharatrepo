@@ -45,7 +45,7 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 | `content/lineages/<slug>.yaml` | One recitation of a house's line, or one catalogue of names a passage lists together, with name-only nodes; id `lineage.<slug>` |
 | `content/clusters.yaml` | Registry of the Kaalchakra's wheel clusters: a corpus's traditionally dated entries drawn as one mark |
 | `_content/<category>/<slug>.md` | Articles, with inline citations `[@src.id, locator]` |
-| `content/i18n/<locale>/...` | Translations, one file per record and language: text only, never facts (`docs/i18n.md`) |
+| `content/i18n/<locale>/...` | Translations, one file per record and language, and one per registry for its labels: text only, never facts (`docs/i18n.md`) |
 
 ## Commands
 
@@ -138,11 +138,12 @@ Three deliberate departures from the product brief, all measured:
 the brief's 100 KB JavaScript budget for article pages is below the roughly 128 KB that React 19 and the Next.js 16 App Router runtime ship on every page, so the gate is 150 KB;
 `/search` also carries Pagefind's runtime and the search interface, 161.4 KB in all (158.4 KB before the language switcher and the per-language links, which add about 2 KB to every page), so it is held to 164 KB;
 and a hard load of search results (`/search?q=...`) paints its first result only after hydration and the index downloads, so it is held to a 3.4 s LCP ratchet (measured 2.8 s, 3.6 to 3.8 s before the latin-ext fonts were subset, `public/fonts/README.md`) until search results are rendered on the server.
-Lighthouse runs against one page of each type, including the index pages (`/archive`, `/sources`, `/corrections`), the epic hubs, the combined family tree of each epic and the Mahabharata's war view; the list, and which pages are measured filled only on the end-to-end build, is the header comment of `lighthouserc.js`.
+Lighthouse runs against one page of each type, including the index pages (`/archive`, `/sources`, `/corrections`), the epic hubs, the combined family tree of each epic and the Mahabharata's war view; the list is the header comment of `lighthouserc.js`.
 The Hindi site is held to the same budgets on its home page, the archive's index, Kaalchakra, a translated entity, a translated article and search.
 English pages fetch no Devanagari font for untagged Devanagari text or for the language switcher (`src/i18n/fonts.test.ts`, `e2e/i18n.spec.ts`): the 50 KB Noto Serif Devanagari file, fetched for names quoted in search excerpts, pushed `/search?q=Harappa` from 3.6 to 3.8 s to 3.9 to 4.1 s in CI, over its 4.0 s ratchet of the time.
 `package.json` overrides Lighthouse to 13.7.0, which `@lhci/cli` 0.16.1 pins at 13.6.0.
 Lighthouse 13.6.0 estimated a text LCP painted in the first frame from the small FCP graph only when Chrome's two trace timestamps matched exactly, and Chrome writes the FCP one 1 µs early in some runs (crbug.com/583885865), so the same page measured 0.9 s or 1.8 to 4.1 s at random (`/learn/how-we-date-ashoka`); 13.7.0 accepts timestamps within 10 µs as the same frame.
+Its other override lifts `ws`, which miniflare (under Wrangler) pins at 8.23.1, to a release without the open security alert.
 
 Kaalchakra as measured on 2026-12-06 (`npm run build` at 2,116 entities, with 12 extents and 4 routes, then `npx lhci autorun`, median of three runs on the profile above, on a heavily loaded laptop):
 
@@ -188,7 +189,7 @@ Content-hashed chunks (`/pagefind/{index,filter,fragment}/`) are served as immut
 Pages declare what is indexed with `data-pagefind-body` and `data-pagefind-ignore`, and their filters (kind, article category, evidence grade, lens) through `src/components/SearchIndexMeta.tsx`.
 Pagefind files a word under its letters without their marks, so "asoka" finds "Aśoka"; in an Indic script the vowel signs are marks too, so "कर्ण", "कारण" and "किरण" are one entry.
 A query in an Indic script therefore asks only for the words of that entry spelled as it is typed (`prepareQuery` in `src/lib/search/pagefind.ts`), and the index keeps the virama its indexer would drop (`SPELLING_MARKS` in `src/lib/search/normalise.ts`); a nukta may be left out.
-"गंगा" and "गङ्गा" are two correct spellings of one word, so `prepareQuery` searches for each word of a query in the spelling of its nasals that most pages of the index have, and exact names compare the two as equal (`foldWord`).
+"गंगा" and "गङ्गा" are two correct spellings of one word, so `prepareQuery` searches for each word of a query in the spelling of its nasals, with its nuktas or without, that most pages of the index have, and exact names compare the two as equal (`foldWord`).
 A word whose two spellings are two words (`NAMESAKES`, such as कुम्भ the rakshasa and कुंभ the fair) is searched as typed when the index has it, and as an exact name each spelling finds only its own records.
 When nothing at all is spelled as such a query is, the page falls back to the whole entry (`similarSpellings`) and says so in its live status line, so a wrong vowel length still finds the word; the `search_archive` WebMCP tool adds a `note`.
 For a word it does not hold, Pagefind returns the pages of the longest shorter word; `isGenuineResult` tells that fallback from a match on a stem, and the page then says there are no results.
