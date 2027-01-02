@@ -13,6 +13,7 @@ import { createHandler, type WorkerRoutes } from '../hosting/worker';
 import { A2A_PATH, BOT_KEY_DIRECTORY_PATH, MCP_PATH, SEARCH_PATH } from '../agents/endpoints';
 import { DIRECTORY_MEDIA_TYPE, DIRECTORY_PATH, generateEd25519Jwk } from '../webbotauth/signatures';
 import { exportFiles, fakeAssets, isolateArchive, publicArchive } from './__fixtures__/export';
+import { agentArchiveFiles } from './agent-files';
 import { packOf } from '../hash';
 import { ARCHIVE_SCHEMA_VERSION, Archive, ENTITY_TYPES, RECORD_PACKS, astronomicalYear, historicalYear, normalizeText, searchLang, tokenize, type ArchiveExport, type Lang, type TranslationFileExport } from './archive';
 import { searchResponse } from './search';
@@ -183,9 +184,25 @@ describe('tools', () => {
     expect(doi).toMatchObject({ verified: true, url: `https://doi.org/${withDoi.doi}` });
     for (const i of s.identifiers) expect(Boolean(i.url)).toBe(i.verified);
     expect(s.citation).toContain(withDoi.title.slice(0, 20));
-    const cited = [...archive.sources.keys()].find((id) => archive.citedBy(id).entities.length > 0)!;
-    const c = (await call('get_source', { id: cited })) as { citedBy: { entities: { total: number } } };
-    expect(c.citedBy.entities.total).toBe(archive.citedBy(cited).entities.length);
+  });
+
+  it('get_source counts repeated claims once and includes a record cited only by an attestation', async () => {
+    const id = 'src.fixture';
+    const person = (id: string) => ({ id, type: 'person', kind: 'person', names: { en: id }, aliases: [], tags: [], summary: 'Fixture', datings: [], claims: [], relations: [] });
+    const fixture = {
+      schemaVersion: 8, license: 'CC', articles: [], debates: [], learningPaths: [], tellings: [], lineages: [], houses: [], translationFiles: [],
+      sources: [{ id, type: 'book', title: 'Fixture source', authors: [], editors: [] }],
+      entities: [
+        { ...person('person.alpha'), claims: [{ text: 'One', sources: [id] }, { text: 'Two', sources: [id] }] },
+        { ...person('person.beta'), attested: [{ telling: 'telling.fixture', source: id }] },
+        person('person.gamma'),
+      ],
+    };
+    const projected = agentArchiveFiles(() => JSON.stringify(fixture));
+    const load = isolateArchive(Object.fromEntries([...projected].map(([file, text]) => [`/${file}`, text])));
+    const tool = TOOLS.find((t) => t.name === 'get_source')!;
+    const answer = await tool.handler(checkArguments(tool.inputSchema, { id }), { ...ctx, archive: load });
+    expect(answer).toMatchObject({ citedBy: { entities: { total: 2, records: [{ id: 'person.alpha' }, { id: 'person.beta' }] } } });
   });
 
   it('lists the debates and returns one in full', async () => {
