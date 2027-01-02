@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { loadTest, planOf, summarise } from './load-test';
 
 describe('the load test', () => {
@@ -11,6 +11,25 @@ describe('the load test', () => {
     expect(planOf(['https://pr-1-thebharatrepo.someone.workers.dev', '--approved-by', 'The owner', '--peak', '200'])).toMatchObject({ peak: 200, minutes: 5, dryRun: false });
     expect(planOf(['http://localhost:8787', '--peak', '5000'])).toMatch(/up to 500/);
     expect(planOf([])).toMatch(/usage/);
+  });
+
+  it('guards execution, including sitemap redirects, network paths and previews without proof of isolation', async () => {
+    const run = (base: string) => loadTest({ base: new URL(base), peak: 1, minutes: 0.001, dryRun: false });
+    const local = 'http://localhost:3341';
+    const send = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(''));
+    try {
+      await expect(run('https://www.thebharatrepo.com')).rejects.toThrow(/may not be load tested/);
+      expect(send).not.toHaveBeenCalled();
+      await expect(run('https://pr-1-thebharatrepo.someone.workers.dev')).rejects.toThrow(/bindings/);
+      send.mockResolvedValueOnce(Response.redirect('https://www.thebharatrepo.com'));
+      await expect(run(local)).rejects.toThrow(/302/);
+      send.mockResolvedValueOnce(new Response('<loc>https://example.org//www.thebharatrepo.com/page</loc>'));
+      await expect(run(local)).rejects.toThrow(/origin/);
+      expect(send).toHaveBeenCalledTimes(3);
+      for (const [, init] of send.mock.calls) expect(init?.redirect).toBe('manual');
+    } finally {
+      send.mockRestore();
+    }
   });
 
   it('sums up a step: how many, how slow, what went wrong most', () => {

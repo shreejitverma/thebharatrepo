@@ -146,7 +146,7 @@ describe('removeUnprefetchedSegments', () => {
 describe('the Link headers of static pages', () => {
   it('are checked against the files: a page names its Markdown exactly where that exists', () => {
     const out = exportFixture('');
-    const headers = headersFile({ staticPages: true });
+    const headers = headersFile({ staticPages: true, agentsWorker: false, languageWorkers: [] });
     expect(pageHeaderProblems(out, headers).sort()).toEqual(['/: its Link header would name /home.md, and /home.md does not exist', '/history/maurya-empire: its Link header would name /history/maurya-empire.md, and /history/maurya-empire.md does not exist']);
     fs.writeFileSync(path.join(out, 'home.md'), '#');
     fs.writeFileSync(path.join(out, 'history', 'maurya-empire.md'), '#');

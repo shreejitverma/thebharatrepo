@@ -128,6 +128,10 @@ describe('_redirects', () => {
 describe('_headers', () => {
   it('gives every file the site headers, the hashed and versioned files a year of immutable caching, and the search index a content type', () => {
     const headers = headerRules(headersFile(OFF));
+    expect(headers('/sitemap.xml').get('x-service-bindings')).toBe('none');
+    for (const on of [{ ...OFF, agentsWorker: true }, { ...OFF, languageWorkers: ['hi'] as const }]) {
+      expect(headerRules(headersFile(on))('/sitemap.xml').has('x-service-bindings')).toBe(false);
+    }
     expect(Object.fromEntries(headers('/robots.txt'))).toMatchObject({ 'strict-transport-security': 'max-age=63072000', 'access-control-allow-origin': '*' });
     expect(headers('/home.md').get('x-markdown-asset')).toBe('/home.md');
     for (const path of ['/_next/static/chunks/a.js', '/fonts/v1/a.woff2']) expect(headers(path).get('cache-control')).toBe('public, max-age=31536000, immutable');

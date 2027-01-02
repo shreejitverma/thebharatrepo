@@ -276,6 +276,8 @@ What needs attention as the archive grows, in order:
 ## Load test
 
 `scripts/load-test.ts` sends page views at a rising rate to a preview version or a local build.
+A preview must report `X-Service-Bindings: none` on its sitemap, which excludes builds with agents or language bindings to live Workers.
+The script refuses redirects and checks the resolved origin before each request.
 It refuses every other host, production first of all, and it is run by nothing: the owner decides, and names who approved it on the command line.
 `--dry-run` says how many requests it would send and what they could cost at most.
 

@@ -351,7 +351,7 @@ const NO_MARKDOWN: readonly string[] = ['/archive/by-kind/:kind', ...CATEGORIES.
  * page, unless `staticPages` is on, when those are static assets too and their rules are here (pageHeaderRules). The agent
  * discovery files (the home page's Markdown, auth.md, the API catalog) are plain files, so their headers are always here.
  */
-export function headersFile({ staticPages }: Pick<Switches, 'staticPages'> = switches()): string {
+export function headersFile({ staticPages, agentsWorker, languageWorkers }: Pick<Switches, 'staticPages' | 'agentsWorker' | 'languageWorkers'> = switches()): string {
   const rules: [string, string[]][] = [
     ...(
       [
@@ -362,6 +362,7 @@ export function headersFile({ staticPages }: Pick<Switches, 'staticPages'> = swi
         ...discoveryRouting().files,
       ] as [string, Record<string, string>][]
     ).map(([path, headers]): [string, string[]] => [path, Object.entries(headers).map(([name, value]) => `${name}: ${value}`)]),
+    ...(!agentsWorker && !languageWorkers.length ? [['/sitemap.xml', ['X-Service-Bindings: none']] as [string, string[]]] : []),
     ...(staticPages ? pageHeaderRules() : []),
   ];
   if (rules.length > LIMITS.headerRules) throw new Error(`_headers would hold ${rules.length} rules; Cloudflare allows ${LIMITS.headerRules}`);
