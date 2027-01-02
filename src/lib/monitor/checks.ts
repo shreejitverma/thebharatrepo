@@ -22,6 +22,7 @@ export interface Answer {
   type: string;
   location: string | null;
   body: string;
+  bytes: number;
   /** Milliseconds to the whole answer. */
   ms: number;
 }
@@ -47,7 +48,7 @@ const page = (site: string, text: string, limit: number) => (a: Answer): string 
   if (!a.type.startsWith('text/html')) return `is ${a.type || 'without a type'}, not a page`;
   if (!a.body.startsWith('<!DOCTYPE html>') || !a.body.includes('rel="stylesheet"')) return 'is not a whole page with its styles';
   if (!a.body.includes(text)) return `does not say "${text}"`;
-  if (a.body.length > limit) return `is ${Math.round(a.body.length / 1000)} KB unpacked, over ${limit / 1000} KB`;
+  if (a.bytes > limit) return `is ${Math.round(a.bytes / 1000)} KB unpacked, over ${limit / 1000} KB`;
   const scripts = foreignScripts(a.body, site);
   if (scripts.length) return `loads scripts from ${scripts.join(', ')}`;
   return a.ms > SLOW_MS ? `took ${(a.ms / 1000).toFixed(1)} s` : null;
@@ -85,8 +86,9 @@ export async function ask(check: Check, get: typeof fetch = fetch, now: () => nu
       headers: { Accept: check.accept ?? BROWSER, 'User-Agent': 'thebharatrepo-monitor', ...(check.body ? { 'Content-Type': 'application/json' } : {}) },
       body: check.body,
     });
-    const body = await response.text();
-    return check.verdict({ status: response.status, type: response.headers.get('content-type') ?? '', location: response.headers.get('location'), body, ms: now() - started });
+    const bytes = await response.arrayBuffer();
+    const body = new TextDecoder().decode(bytes);
+    return check.verdict({ status: response.status, type: response.headers.get('content-type') ?? '', location: response.headers.get('location'), body, bytes: bytes.byteLength, ms: now() - started });
   } catch (error) {
     return `no answer: ${(error as Error).message}`;
   }

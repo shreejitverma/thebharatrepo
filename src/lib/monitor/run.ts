@@ -46,16 +46,17 @@ interface Options {
 
 const github = (token: string) => ({ Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'thebharatrepo-monitor' });
 
-/** Whether a deep check is running, or failed within the last half hour: then the alarm is already out. */
+/** Only a recent confirmed alarm can suppress another notification. */
 async function alarmStands(token: string, at: Date, get: typeof fetch): Promise<boolean> {
   const response = await get(`${WORKFLOW}/runs?per_page=5`, { headers: github(token) });
   if (!response.ok) throw new Error(`GitHub answered ${response.status} to the list of runs`);
-  const { workflow_runs: runs } = (await response.json()) as { workflow_runs: { status: string; conclusion: string | null; updated_at: string }[] };
-  return runs.some((r) => r.status !== 'completed' || (r.conclusion === 'failure' && at.getTime() - Date.parse(r.updated_at) < QUIET_MS));
+  const { workflow_runs: runs } = (await response.json()) as { workflow_runs: { display_title: string; status: string; conclusion: string | null; updated_at: string }[] };
+  return runs.some((r) => r.display_title === 'Confirmed production alarm' && at.getTime() - Date.parse(r.updated_at) < QUIET_MS &&
+    (r.status !== 'completed' || r.conclusion === 'failure'));
 }
 
-async function startDeepCheck(token: string, reason: string, get: typeof fetch): Promise<void> {
-  const response = await get(`${WORKFLOW}/dispatches`, { method: 'POST', headers: github(token), body: JSON.stringify({ ref: 'main', inputs: { reason: reason.slice(0, 900) } }) });
+async function startDeepCheck(token: string, reason: string, alarm: boolean, get: typeof fetch): Promise<void> {
+  const response = await get(`${WORKFLOW}/dispatches`, { method: 'POST', headers: github(token), body: JSON.stringify({ ref: 'main', inputs: { alarm, reason: reason.slice(0, 900) } }) });
   if (response.status !== 204 && response.status !== 200) throw new Error(`GitHub answered ${response.status} to the start of the deep check`);
 }
 
@@ -111,7 +112,7 @@ export async function run({ checks, env, at, get = fetch, wait = (ms) => new Pro
         raise = false;
         told = true;
       } else {
-        await startDeepCheck(env.GITHUB_TOKEN, problems.length ? problems.join('; ') : 'the half-hourly deep check', get);
+        await startDeepCheck(env.GITHUB_TOKEN, problems.length ? problems.join('; ') : 'the half-hourly deep check', raise, get);
         told = true;
       }
     } catch (error) {

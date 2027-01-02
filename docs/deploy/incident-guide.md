@@ -55,6 +55,8 @@ Once a quarter, at a quiet hour: roll the site back by one version, run the chec
 
 With the switch `monitorWorker` on, the Worker `thebharatrepo-monitor` asks ten things of the live site every five minutes, on Cloudflare's clock.
 A fault that is still there 20 seconds later starts the workflow "Production monitor" on GitHub with what was seen; its failed run is mailed by GitHub, and no second one is started for half an hour.
+Confirmed alarms fail even if the separate deep checks pass.
+Only a recent confirmed alarm that is pending, running or failed suppresses another notification.
 It also starts that workflow every half hour, which GitHub's own schedule does every 6.7 hours.
 
 | Secret | Lets it | How to make it |

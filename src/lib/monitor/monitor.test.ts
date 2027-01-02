@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { ask, foreignScripts, productionChecks, type Check } from './checks';
 import { run, type MonitorEnv } from './run';
@@ -54,6 +57,7 @@ describe('the checks', () => {
     expect(await fault('the home page', () => html(PAGE.replace('The Bharat Repo', 'Parked')))).toBe('does not say "The Bharat Repo"');
     expect(await fault('the home page', () => html(PAGE + 'x'.repeat(200_000)))).toMatch(/KB unpacked, over 170 KB/);
     expect(await fault('the home page', () => html(`${PAGE}<script async src="https://evil.test/x.js"></script>`))).toBe('loads scripts from evil.test');
+    expect(await fault('the Hindi home page', () => html(PAGE + 'क'.repeat(60_000)))).toMatch(/180 KB unpacked, over 170 KB/);
     expect(await fault('the apex', () => new Response(null, { status: 503 }))).toMatch(/expected a redirect to www/);
     expect(await ask(checks[0], (async () => { throw new Error('connection refused'); }) as unknown as typeof fetch)).toBe('no answer: connection refused');
     let clock = 0;
@@ -84,14 +88,30 @@ describe('a run of the monitor', () => {
     expect(report.problems).toEqual([`the Hindi home page (${SITE}/hi) status 503`]);
     expect(w.alarms()).toEqual(report.problems);
     expect(w.sent.at(-1)).toEqual({ url: 'https://hook.test/', body: `thebharatrepo.com: ${report.problems[0]}` });
+    const routine = world({ site: down, runs: [{ status: 'in_progress', updated_at: AT.toISOString(), display_title: 'Production monitor' }] });
+    await go(routine, { GITHUB_TOKEN: 't', ALERT_WEBHOOK: 'https://hook.test/' });
+    expect(routine.sent.map((s) => s.url)).toEqual([expect.stringContaining('/dispatches'), 'https://hook.test/']);
     for (const runs of [[{ status: 'in_progress', conclusion: null, updated_at: AT.toISOString() }], [{ status: 'completed', conclusion: 'failure', updated_at: '2027-01-01T10:00:00Z' }]]) {
-      const standing = world({ site: down, runs });
+      const standing = world({ site: down, runs: runs.map((r) => ({ ...r, display_title: 'Confirmed production alarm' })) });
       expect((await go(standing, { GITHUB_TOKEN: 't', ALERT_WEBHOOK: 'https://hook.test/' })).undelivered).toBeNull();
       expect(standing.sent).toEqual([]);
     }
-    const old = world({ site: down, runs: [{ status: 'completed', conclusion: 'failure', updated_at: '2027-01-01T09:30:00Z' }] });
+    const old = world({ site: down, runs: [{ display_title: 'Confirmed production alarm', status: 'completed', conclusion: 'failure', updated_at: '2027-01-01T09:30:00Z' }] });
     await go(old);
     expect(old.alarms()).toHaveLength(1);
+  });
+
+  it('makes a token-only picture alarm fail the workflow even when other checks pass', async () => {
+    const workflow = parse(fs.readFileSync('.github/workflows/production-monitor.yml', 'utf8'));
+    const step = workflow.jobs.check.steps.find((s: { id?: string }) => s.id === 'alarm');
+    for (const broken of [false, true]) {
+      const w = world({ site: (url, init) => broken && url.startsWith('https://media.test') ? html('', 503) : healthy(url, init) });
+      await go(w, { GITHUB_TOKEN: 't' }, new Date('2027-01-01T10:30:04Z'));
+      const { inputs } = JSON.parse(w.sent[0].body);
+      expect(inputs.alarm).toBe(broken);
+      expect(step.env.ALARM).toBe('${{ inputs.alarm }}');
+      expect(spawnSync('bash', ['-e', '-c', step.run], { env: { ALARM: String(inputs.alarm) } }).status).toBe(broken ? 1 : 0);
+    }
   });
 
   it('lets one bad answer pass', async () => {

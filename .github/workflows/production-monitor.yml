@@ -5,12 +5,17 @@
 # deploy job itself (ci.yml), and a failure here means something outside the code changed (a zone setting, DNS,
 # the Worker route, a cache rule) and needs a person.
 name: Production monitor
+run-name: ${{ inputs.alarm && 'Confirmed production alarm' || 'Production monitor' }}
 
 on:
   schedule:
     - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
+      alarm:
+        description: A production fault was confirmed by the monitor
+        type: boolean
+        default: false
       reason:
         description: What the monitor saw, or why a person started this
         required: false
@@ -20,7 +25,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: production-monitor
+  group: production-monitor-${{ inputs.alarm && 'alarm' || 'routine' }}
   cancel-in-progress: false
 
 jobs:
@@ -60,3 +65,13 @@ jobs:
             if [ "$attempt" -lt 3 ]; then sleep 20; fi
           done
           exit 1
+      - name: Fail a confirmed alarm even if the deep checks passed
+        id: alarm
+        if: ${{ !cancelled() }}
+        env:
+          ALARM: ${{ inputs.alarm }}
+        run: |
+          if [ "$ALARM" = true ]; then
+            echo "::error::Confirmed production alarm. See the run summary."
+            exit 1
+          fi
