@@ -144,7 +144,7 @@ describe('a request the zone rewrote to a page\'s .md address', () => {
       for (const headers of [MARKDOWN, {}]) {
         const { response } = await get(path, headers);
         expect(response.headers.get('vary'), path).toContain('Accept');
-        expect(response.headers.get('cache-control'), path).toMatch(/private|no-store/);
+        expect(response.headers.get('cache-control'), path).toBe('private, max-age=0, must-revalidate'); // and never no-store, which would end the browser's instant Back
       }
     }
   });

@@ -148,7 +148,8 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
     const { pathname } = url;
     const isPage = markdownPage.test(pathname);
     const negotiated = isPage || Object.hasOwn(routes.negotiated, pathname);
-    const site = negotiated ? { ...siteHeaders(url), Vary: 'Accept', 'Cache-Control': 'private, no-store' } : siteHeaders(url);
+    // No shared cache keeps an answer that depends on Accept. Not no-store: a browser would then drop the page it leaves, and load it anew on Back.
+    const site = negotiated ? { ...siteHeaders(url), Vary: 'Accept', 'Cache-Control': 'private, max-age=0, must-revalidate' } : siteHeaders(url);
 
     // A language with a Worker of its own. Its routes in the zone send it nearly everything; what still comes here is what a route cannot name
     // ("/hi?from=x": a route without a wildcard matches no query, and "/hi*" would match /history), and the workers.dev address.
