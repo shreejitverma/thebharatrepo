@@ -222,7 +222,10 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
       const rest = await Promise.all(results.slice(FIRST_BATCH, PAGE_SIZE).map((r) => r.data()));
       if (!cancelled) setOutcome((o) => (o && o.status === 'done' && o.for === key ? { ...o, items: [...o.items, ...rest], complete: true } : o));
     })().catch((e: Error) => {
-      if (!cancelled) setError({ fallback: 'search', message: e.message });
+      if (!cancelled) {
+        setOutcome((previous) => previous?.status === 'done' && previous.for !== key ? null : previous);
+        setError({ fallback: 'search', message: e.message });
+      }
     });
     return () => {
       cancelled = true;
