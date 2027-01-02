@@ -68,12 +68,20 @@ export function formatCount(n: number): string {
   return n.toLocaleString('en-IN');
 }
 
+function archiveDescription(split: boolean) {
+  return split ? 'Every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. The entities are in files of their own, by type, which entityFiles lists. Text is in English; the translations are in files of their own, which translationFiles lists.' : 'Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. Text is in English; the translations are in files of their own, which translationFiles lists.';
+}
+
+export function fileDescription(name: DataFile, manifest: Manifest): string {
+  return name === 'archive.json' ? archiveDescription(entityFilesOf(manifest).length > 0) : DATA_FILES[name].description;
+}
+
 /** Every file the export writes, besides manifest.json, in the order the /data page lists them. */
 export const DATA_FILES = {
   'archive.json': {
     label: 'Full archive',
     format: 'JSON',
-    description: split ? 'Every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. The entities are in files of their own, by type, which entityFiles lists. Text is in English; the translations are in files of their own, which translationFiles lists.' : 'Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. Text is in English; the translations are in files of their own, which translationFiles lists.',
+    description: archiveDescription(split),
   },
   'entities.csv': {
     label: 'Entities',
@@ -94,8 +102,10 @@ export const DATA_FILES = {
 export type DataFile = keyof typeof DATA_FILES;
 
 /** What the translation files are, for the pages and files that list the export. Each file's format is JSON. */
-export const TRANSLATION_FILES_DESCRIPTION =
-  'The text of the records in another language, one file per language and record type. Each translation names the record it belongs to by id and the digest of the English text it was made from, and carries text only: datings, grades and sources stay in archive.json.';
+export function translationFilesDescription(manifest: Manifest): string {
+  return 'The text of the records in another language, one file per language and record type. Each translation names the record it belongs to by id and the digest of the English text it was made from, and carries text only' +
+    (entityFilesOf(manifest).length ? '. Entity datings and grades are in the entity files. Sources are in archive.json.' : ': datings, grades and sources stay in archive.json.');
+}
 
 /**
  * Files earlier versions of the export wrote into public/data. The export removes these, and only these,

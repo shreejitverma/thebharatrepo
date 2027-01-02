@@ -89,6 +89,7 @@
       "description": "The entities, one file for each type, with their datings, claims, relations and kinship bonds. archive.json has everything else and lists these files in {field}."
     },
     "translations": {
+      "descriptionSplit": "Each translation contains only text and identifies its record by ID. Entity datings and grades are in the entity files. Sources and the list of translations under {field} are in archive.json.",
       "heading": "Translations: {language}",
       "description": "The text of the records in another language, one file per type of record. Each translation names the record it belongs to by its identifier, and carries text only: datings, grades and sources stay in archive.json, which lists these files under {field}."
     },

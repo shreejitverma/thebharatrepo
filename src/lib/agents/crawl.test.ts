@@ -13,7 +13,7 @@ import { MIN_SOURCE_CITATIONS, sourceCitationTotal } from '../seo/indexing';
 import { AGENT_FILE_ROOTS, markdownPath, pageLastModified, publicPages, sitemapLastModified, type PublicPage } from './pages';
 import { llmsTxt } from './llms';
 import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite, markdownHeaders, markdownRewrites } from './negotiation';
-import { apiCatalog, authMd, homeMarkdown } from './discovery';
+import { apiCatalog, authMd, homeMarkdown, researchSkill } from './discovery';
 import { epicGraph } from '../content/__fixtures__/fixture-epic';
 import { fixtureGraph, i18nFixtureGraph } from './__fixtures__/graph';
 
@@ -421,6 +421,15 @@ describe('llms.txt', () => {
     markdownBytes: 15_000_000,
   });
   const lines = text.split('\n');
+
+  it('directs bulk readers to the files containing the entities and bonds in a split export', () => {
+    const split: Manifest = { ...manifest, schemaVersion: 10, sha256: { ...manifest.sha256, 'entities/person.json': 'a'.repeat(64) }, bytes: { ...manifest.bytes, 'entities/person.json': 100 } };
+    const guide = llmsTxt({ graph: fixtureGraph(), manifest: split, dataSizes, markdownBytes: 1 });
+    expect(guide).toContain('For the whole archive use archive.json and every file listed under entityFiles');
+    expect(guide).toContain('entity files carry the bonds');
+    expect(guide).not.toContain('datings, grades and sources stay in archive.json');
+    for (const file of [researchSkill(SITE, [], true), authMd(SITE, true)]) expect(file).toContain('entityFiles');
+  });
 
   it('follows the llmstxt.org layout: H1, blockquote summary, detail without H1 or H2, then H2 link sections', () => {
     expect(lines[0]).toBe('# The Bharat Repo');
